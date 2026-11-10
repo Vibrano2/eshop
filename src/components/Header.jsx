@@ -22,8 +22,9 @@ import {
   Moon
 } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
-import { MAIN_CATEGORIES } from '../data/categories';
+import { MAIN_CATEGORIES, getCategoryName, getSubcategoryName } from '../data/categories';
 import { TRANSLATIONS } from '../data/translations';
+import { formatPrice } from '../utils/formatPrice';
 
 export default function Header({
   cartCount,
@@ -39,7 +40,7 @@ export default function Header({
   onOpenShop,
   activeView,
   selectedCategory,
-  lang = 'fr',
+  lang = 'de',
   setLang,
   onOpenAbout,
   onOpenLoyalty,
@@ -49,6 +50,7 @@ export default function Header({
   onLogout,
   onOpenAdmin,
   onOpenAccount,
+  onOpenProduct,
   isDarkMode = false,
   onToggleDarkMode
 }) {
@@ -63,8 +65,8 @@ export default function Header({
   const langMenuRef = useRef(null);
   const userMenuRef = useRef(null);
 
-  const t = TRANSLATIONS[lang] || TRANSLATIONS.fr;
-  const currentLangObj = TRANSLATIONS[lang] || TRANSLATIONS.fr;
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
+  const currentLangObj = TRANSLATIONS[lang] || TRANSLATIONS.de;
 
   // Search filter across name, category, subcategory, keywords, shortDescription
   const suggestions = React.useMemo(() => {
@@ -106,10 +108,14 @@ export default function Header({
   };
 
   const handleSelectSuggestion = (product) => {
-    setSearchQuery(product.name);
     setShowSuggestions(false);
-    if (onOpenShop) {
-      onOpenShop(product.category);
+    if (onOpenProduct) {
+      onOpenProduct(product);
+    } else {
+      setSearchQuery(product.name);
+      if (onOpenShop) {
+        onOpenShop(product.category);
+      }
     }
   };
 
@@ -189,7 +195,7 @@ export default function Header({
               <input
                 type="text"
                 className="search-input-modern"
-                placeholder="Rechercher un produit, mode, tech, maison, animaux..."
+                placeholder={t.nav?.searchPlaceholder || 'Rechercher un produit, mode, tech, maison, animaux...'}
                 value={searchQuery}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
@@ -221,7 +227,7 @@ export default function Header({
                   <div className="search-suggestions-zero-state">
                     <div className="suggestions-section-header">
                       <TrendingUp size={14} className="trend-header-icon" />
-                      <span>Recherches tendances</span>
+                      <span>{t.nav?.searchTrends || 'Recherches tendances'}</span>
                     </div>
                     <div className="search-trends-chips">
                       {SEARCH_TRENDS.map((trend) => (
@@ -243,7 +249,7 @@ export default function Header({
 
                     <div className="suggestions-section-header" style={{ marginTop: '0.75rem' }}>
                       <Sparkles size={14} color="#f59e0b" />
-                      <span>Coups de cœur du moment</span>
+                      <span>{t.nav?.popularPicks || 'Coups de cœur du moment'}</span>
                     </div>
                     <div className="search-popular-picks">
                       {popularPicks.map((pick) => (
@@ -271,7 +277,7 @@ export default function Header({
                               </span>
                             </div>
                           </div>
-                          <span className="suggestion-price">{pick.price.toFixed(2)} €</span>
+                          <span className="suggestion-price">{formatPrice(pick.price)}</span>
                         </div>
                       ))}
                     </div>
@@ -308,7 +314,7 @@ export default function Header({
                                 {item.categoryLabel}
                                 {item.subcategory ? ` • ${item.subcategory}` : ''}
                               </span>
-                              <span className="suggestion-stock-tag">✓ En stock UE</span>
+                              <span className="suggestion-stock-tag">{t.nav?.inStockEU || '✓ En stock UE'}</span>
                               <span className="suggestion-rating">
                                 <Star size={11} fill="#f59e0b" color="#f59e0b" />
                                 <span>{item.rating}</span>
@@ -316,9 +322,9 @@ export default function Header({
                             </div>
                           </div>
                           <div className="suggestion-price-col">
-                            <span className="suggestion-price">{item.price.toFixed(2)} €</span>
+                            <span className="suggestion-price">{formatPrice(item.price)}</span>
                             {item.compareAtPrice && (
-                              <span className="suggestion-old-price">{item.compareAtPrice.toFixed(2)} €</span>
+                              <span className="suggestion-old-price">{formatPrice(item.compareAtPrice)}</span>
                             )}
                           </div>
                         </div>
@@ -328,7 +334,7 @@ export default function Header({
                       className="suggestion-see-all"
                       onClick={handleSearchSubmit}
                     >
-                      Voir tous les résultats pour « {searchQuery} » ➔
+                      {t.nav?.seeAllResults || 'Voir tous les résultats pour'} « {searchQuery} » ➔
                     </button>
                   </>
                 )}
@@ -336,7 +342,7 @@ export default function Header({
                 {/* Query with No Results */}
                 {searchQuery && searchQuery.trim().length >= 2 && suggestions.length === 0 && (
                   <div className="suggestions-no-results">
-                    <p className="no-results-text">Aucun produit direct pour « <strong>{searchQuery}</strong> »</p>
+                    <p className="no-results-text">{t.nav?.noResults || 'Aucun produit direct pour'} « <strong>{searchQuery}</strong> »</p>
                     <div className="suggestions-section-header" style={{ marginTop: '0.5rem' }}>
                       <TrendingUp size={13} />
                       <span>Essayez plutôt :</span>
@@ -489,7 +495,7 @@ export default function Header({
                       }}
                     >
                       <User size={16} color="#2563eb" />
-                      <span>Mon Compte Client</span>
+                      <span>{t.nav?.account || 'Mon Compte Client'}</span>
                     </button>
                     <button
                       className="user-dropdown-item"
@@ -500,7 +506,7 @@ export default function Header({
                       }}
                     >
                       <Package size={16} />
-                      <span>Mes Commandes & Colis</span>
+                      <span>{t.nav?.orders || 'Mes Commandes & Colis'}</span>
                     </button>
                     <button
                       className="user-dropdown-item"
@@ -510,7 +516,7 @@ export default function Header({
                       }}
                     >
                       <Gift size={16} color="#ec4899" />
-                      <span>Mon Club Fidélité & Parrainage</span>
+                      <span>{t.loyalty?.headerBtn || 'Mon Club Fidélité & Parrainage'}</span>
                     </button>
                     {currentUser.role === 'admin' && (
                       <button
@@ -533,7 +539,7 @@ export default function Header({
                       }}
                     >
                       <LogOut size={16} />
-                      <span>Se déconnecter</span>
+                      <span>{t.nav?.logout || 'Se déconnecter'}</span>
                     </button>
                   </div>
                 )}
@@ -542,11 +548,11 @@ export default function Header({
               <button
                 className="header-icon-action header-desktop-control"
                 onClick={() => onOpenAuth && onOpenAuth('login')}
-                title="Se connecter / Mon compte"
-                aria-label="Se connecter"
+                title={t.nav?.login || 'Se connecter / Mon compte'}
+                aria-label={t.nav?.login || 'Se connecter'}
               >
                 <User size={20} />
-                <span className="action-text">Connexion</span>
+                <span className="action-text">{t.nav?.login || 'Connexion'}</span>
               </button>
             )}
 
@@ -554,19 +560,19 @@ export default function Header({
             <button
               className="header-icon-action header-desktop-control"
               onClick={onOpenTracking}
-              title="Suivre ma commande"
-              aria-label="Suivre ma commande"
+              title={t.nav?.tracking || 'Suivre ma commande'}
+              aria-label={t.nav?.tracking || 'Suivre ma commande'}
             >
               <Package size={20} />
-              <span className="action-text">Suivi Colis</span>
+              <span className="action-text">{t.nav?.tracking || 'Suivi Colis'}</span>
             </button>
 
             {/* Wishlist - Desktop only */}
             <button
               className="header-icon-action header-desktop-control"
               onClick={() => (onOpenShop ? onOpenShop('all') : null)}
-              title={`Favoris (${wishlistCount})`}
-              aria-label={`Favoris (${wishlistCount})`}
+              title={`${t.nav?.wishlist || 'Favoris'} (${wishlistCount})`}
+              aria-label={`${t.nav?.wishlist || 'Favoris'} (${wishlistCount})`}
             >
               <Heart size={20} />
               {wishlistCount > 0 && (
@@ -578,17 +584,17 @@ export default function Header({
             <button
               className="header-cart-action"
               onClick={onOpenCart}
-              title="Voir mon panier"
-              aria-label={`Panier avec ${cartCount} articles, montant total ${cartTotal.toFixed(2)} €`}
+              title={t.nav?.cart || 'Voir mon panier'}
+              aria-label={`${t.nav?.cart || 'Panier'} (${cartCount}), ${formatPrice(cartTotal)}`}
             >
               <div className="cart-icon-wrapper">
                 <ShoppingBag size={18} />
                 <span className="cart-badge-count">{cartCount}</span>
               </div>
               <div className="cart-total-info">
-                <span className="cart-label">Panier</span>
+                <span className="cart-label">{t.nav?.cart || 'Panier'}</span>
                 <span className="cart-amount">
-                  {cartTotal > 0 ? `${cartTotal.toFixed(2)} €` : '0,00 €'}
+                  {cartTotal > 0 ? formatPrice(cartTotal) : formatPrice(0)}
                 </span>
               </div>
             </button>
@@ -596,11 +602,10 @@ export default function Header({
         </div>
       </div>
 
-      {/* Secondary Navigation Bar (Desktop) with 10 Main Categories & Mega-Menu */}
+      {/* Secondary Navigation Bar (Desktop) with 7 Main Categories & Dropdown Menus */}
       <nav
         className="header-secondary-nav"
-        aria-label="Navigation principale"
-        onMouseLeave={handleMouseLeaveNav}
+        aria-label="Hauptnavigation"
       >
         <div className="container">
           <ul className="secondary-nav-list">
@@ -609,62 +614,88 @@ export default function Header({
                 className={`secondary-nav-link ${activeView === 'home' ? 'active' : ''}`}
                 onClick={onNavigateHome}
               >
-                Accueil
+                {t.nav?.home || 'Startseite'}
               </button>
             </li>
 
             <li>
               <button
-                className={`secondary-nav-link ${activeView === 'shop' && selectedCategory === 'all' ? 'active' : ''}`}
+                className={`secondary-nav-link ${activeView === 'shop' && (!selectedCategory || selectedCategory === 'all') ? 'active' : ''}`}
                 onClick={() => onOpenShop('all')}
               >
-                Boutique
+                {t.nav?.shop || 'Shop'}
               </button>
             </li>
 
-            <li>
-              <button
-                className={`secondary-nav-link ${activeView === 'shop' && (selectedCategory === 'tech' || selectedCategory === 'technologie') ? 'active' : ''}`}
-                onClick={() => onOpenShop('tech')}
-              >
-                Tech
-              </button>
-            </li>
+            {MAIN_CATEGORIES.map((cat) => {
+              const catName = getCategoryName(cat, lang);
+              const isActive = activeView === 'shop' && (selectedCategory === cat.id || (cat.aliases && cat.aliases.includes(selectedCategory)));
+              const isOpen = activeMegaMenu === cat.id;
 
-            <li>
-              <button
-                className={`secondary-nav-link ${activeView === 'shop' && selectedCategory === 'maison' ? 'active' : ''}`}
-                onClick={() => onOpenShop('maison')}
-              >
-                Maison
-              </button>
-            </li>
+              return (
+                <li
+                  key={cat.id}
+                  className="nav-category-dropdown-container"
+                  onMouseEnter={() => setActiveMegaMenu(cat.id)}
+                  onMouseLeave={() => setActiveMegaMenu(null)}
+                >
+                  <button
+                    className={`secondary-nav-link ${isActive ? 'active' : ''}`}
+                    onClick={() => {
+                      setActiveMegaMenu(null);
+                      onOpenShop(cat.id);
+                    }}
+                  >
+                    <span>{catName}</span>
+                    <ChevronDown size={12} className={`category-chevron ${isOpen ? 'open' : ''}`} />
+                  </button>
 
-            <li>
-              <button
-                className={`secondary-nav-link ${activeView === 'shop' && selectedCategory === 'beaute' ? 'active' : ''}`}
-                onClick={() => onOpenShop('beaute')}
-              >
-                Beauté
-              </button>
-            </li>
+                  {/* Clear Subcategory Dropdown Menu */}
+                  {isOpen && cat.subcategories && cat.subcategories.length > 0 && (
+                    <div className="category-subnav-dropdown">
+                      <div className="category-dropdown-header">
+                        <span className="dropdown-title">{catName}</span>
+                        <button
+                          className="dropdown-all-btn"
+                          onClick={() => {
+                            setActiveMegaMenu(null);
+                            onOpenShop(cat.id);
+                          }}
+                        >
+                          {t.sections?.viewAll || 'Alle anzeigen'} →
+                        </button>
+                      </div>
+                      <div className="category-dropdown-grid">
+                        {cat.subcategories.map((sub) => {
+                          const subName = getSubcategoryName(sub, lang);
+                          return (
+                            <button
+                              key={sub.id}
+                              className="category-dropdown-item"
+                              onClick={() => {
+                                setActiveMegaMenu(null);
+                                onOpenShop(cat.id, sub.id);
+                              }}
+                            >
+                              <ChevronRight size={13} className="subcat-arrow" />
+                              <span>{subName}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
 
-            <li>
-              <button
-                className={`secondary-nav-link ${activeView === 'shop' && (selectedCategory === 'voyage-auto' || selectedCategory === 'voyage' || selectedCategory === 'auto') ? 'active' : ''}`}
-                onClick={() => onOpenShop('voyage-auto')}
-              >
-                Voyage & Auto
-              </button>
-            </li>
-
-            {/* Contact */}
+            {/* About / Contact */}
             <li>
               <button
                 className="secondary-nav-link"
                 onClick={onOpenAbout}
               >
-                Contact
+                {t.nav?.about || 'Über uns'}
               </button>
             </li>
           </ul>
@@ -851,8 +882,8 @@ export default function Header({
                 )}
               </div>
 
-              {/* Navigation links */}
-              <div className="mobile-nav-section-title">Navigation</div>
+              {/* Category Navigation with Expandable Subcategories */}
+              <div className="mobile-nav-section-title">{t.nav?.allCategories || 'Kategorien'}</div>
               <ul className="mobile-nav-links">
                 <li>
                   <button
@@ -861,7 +892,7 @@ export default function Header({
                       setIsMobileMenuOpen(false);
                     }}
                   >
-                    Accueil
+                    {t.nav?.home || 'Startseite'}
                   </button>
                 </li>
                 <li>
@@ -871,60 +902,89 @@ export default function Header({
                       setIsMobileMenuOpen(false);
                     }}
                   >
-                    Boutique
-                  </button>
-                </li>
-                <li>
-                  <button
-                    onClick={() => {
-                      onOpenShop('tech');
-                      setIsMobileMenuOpen(false);
-                    }}
-                  >
-                    Tech
-                  </button>
-                </li>
-                <li>
-                  <button
-                    onClick={() => {
-                      onOpenShop('maison');
-                      setIsMobileMenuOpen(false);
-                    }}
-                  >
-                    Maison
-                  </button>
-                </li>
-                <li>
-                  <button
-                    onClick={() => {
-                      onOpenShop('beaute');
-                      setIsMobileMenuOpen(false);
-                    }}
-                  >
-                    Beauté
-                  </button>
-                </li>
-                <li>
-                  <button
-                    onClick={() => {
-                      onOpenShop('voyage-auto');
-                      setIsMobileMenuOpen(false);
-                    }}
-                  >
-                    Voyage & Auto
-                  </button>
-                </li>
-                <li>
-                  <button
-                    onClick={() => {
-                      onOpenAbout?.();
-                      setIsMobileMenuOpen(false);
-                    }}
-                  >
-                    Contact
+                    {t.nav?.shop || 'Alle Produkte'}
                   </button>
                 </li>
               </ul>
+
+              {/* Expandable Categories Accordion */}
+              <div className="mobile-category-accordion">
+                {MAIN_CATEGORIES.map((cat) => {
+                  const catName = getCategoryName(cat, lang);
+                  const isExpanded = !!expandedMobileCats[cat.id];
+
+                  return (
+                    <div key={cat.id} className="mobile-accordion-item">
+                      <div className="mobile-accordion-header">
+                        <button
+                          className="mobile-accordion-title"
+                          onClick={() => {
+                            onOpenShop(cat.id);
+                            setIsMobileMenuOpen(false);
+                          }}
+                        >
+                          {catName}
+                        </button>
+                        {cat.subcategories && cat.subcategories.length > 0 && (
+                          <button
+                            type="button"
+                            className="mobile-accordion-toggle"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setExpandedMobileCats((prev) => ({
+                                ...prev,
+                                [cat.id]: !prev[cat.id]
+                              }));
+                            }}
+                            aria-label={`Unterkategorien für ${catName}`}
+                          >
+                            <ChevronDown
+                              size={16}
+                              className={`accordion-chevron ${isExpanded ? 'rotated' : ''}`}
+                            />
+                          </button>
+                        )}
+                      </div>
+
+                      {isExpanded && cat.subcategories && (
+                        <div className="mobile-accordion-body">
+                          {cat.subcategories.map((sub) => {
+                            const subName = getSubcategoryName(sub, lang);
+                            return (
+                              <button
+                                key={sub.id}
+                                className="mobile-accordion-sub-item"
+                                onClick={() => {
+                                  onOpenShop(cat.id, sub.id);
+                                  setIsMobileMenuOpen(false);
+                                }}
+                              >
+                                <ChevronRight size={13} className="sub-icon" />
+                                <span>{subName}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div style={{ marginTop: '0.75rem' }}>
+                <ul className="mobile-nav-links">
+                  <li>
+                    <button
+                      onClick={() => {
+                        onOpenAbout?.();
+                        setIsMobileMenuOpen(false);
+                      }}
+                    >
+                      {t.nav?.about || 'Über uns'}
+                    </button>
+                  </li>
+                </ul>
+              </div>
 
               {/* Mobile Language Switcher */}
               <div className="mobile-nav-section-title">Langue / Language</div>

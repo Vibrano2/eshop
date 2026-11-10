@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import {
+import { formatPrice } from '../utils/formatPrice';
   ShieldCheck,
   Lock,
   Smartphone,
@@ -127,7 +128,7 @@ export default function ThreeDSModal({
           <div className="summary-row">
             <span className="summary-label">Montant à régler :</span>
             <span className="summary-value font-bold text-highlight">
-              {Number(totalAmount).toFixed(2)} €
+              {formatPrice(Number(totalAmount))}
             </span>
           </div>
           <div className="summary-row">
@@ -216,7 +217,7 @@ export default function ThreeDSModal({
                 ) : (
                   <>
                     <Lock size={16} />
-                    <span>Confirmer et régler {Number(totalAmount).toFixed(2)} €</span>
+                    <span>Confirmer et régler {formatPrice(Number(totalAmount))}</span>
                   </>
                 )}
               </button>
@@ -240,7 +241,7 @@ export default function ThreeDSModal({
               </div>
               <h4>Vérifiez votre application {selectedBank.name}</h4>
               <p>
-                Une demande d'autorisation de <strong>{Number(totalAmount).toFixed(2)} €</strong> pour <strong>EshopStore</strong> vous attend sur votre smartphone.
+                Une demande d'autorisation de <strong>{formatPrice(Number(totalAmount))}</strong> pour <strong>EshopStore</strong> vous attend sur votre smartphone.
               </p>
               <div className="app-timer">
                 <Clock size={14} />

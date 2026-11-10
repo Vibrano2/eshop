@@ -5,14 +5,15 @@ import {
   ShieldCheck,
   RotateCcw,
   Headphones,
-  CheckCircle2,
-  Lock,
-  Clock,
-  Sparkles
+  CheckCircle2
 } from 'lucide-react';
+import { TRANSLATIONS } from '../data/translations';
 
-export default function ReassuranceModal({ isOpen, onClose, onOpenLegal }) {
+export default function ReassuranceModal({ isOpen, onClose, onOpenLegal, lang = 'de' }) {
   if (!isOpen) return null;
+
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
+  const tr = t.reassurance || {};
 
   const guarantees = [
     {
@@ -20,13 +21,13 @@ export default function ReassuranceModal({ isOpen, onClose, onOpenLegal }) {
       color: '#1e3a8a',
       bgColor: '#eff6ff',
       borderColor: '#bfdbfe',
-      title: 'Livraison Rapide UE',
-      subtitle: '2 à 5 jours ouvrés depuis nos entrepôts en Europe',
-      details: [
-        'Expédition sous 24h ouvrées depuis nos plateformes (France & Allemagne)',
-        'Suivi de colis numéroté en temps réel (Colissimo, DHL Express, DPD)',
-        'Livraison offerte dès 40 € d\'achat dans toute l\'Union Européenne',
-        'Emballages renforcés et contrôles qualité avant envoi'
+      title: tr.deliveryTitle || 'Schnelle EU-Lieferung',
+      subtitle: tr.deliverySubtitle || '2 bis 5 Werktage aus europäischen Lagern',
+      details: tr.deliveryDetails || [
+        'Versand innerhalb von 24h an Werktagen (Deutschland & Frankreich)',
+        'Sendungsverfolgung in Echtzeit (DHL, DPD, Colissimo)',
+        'Versandkostenfrei ab 40 € Einkaufswert in ganz Europa',
+        'Sorgfältige Verpackung und Qualitätskontrolle vor dem Versand'
       ]
     },
     {
@@ -34,13 +35,13 @@ export default function ReassuranceModal({ isOpen, onClose, onOpenLegal }) {
       color: '#059669',
       bgColor: '#ecfdf5',
       borderColor: '#a7f3d0',
-      title: 'Paiement Sécurisé Stripe',
-      subtitle: 'Transactions traitées de manière sécurisée par Stripe avec 3D Secure',
-      details: [
-        'Cartes bancaires acceptées : CB, Visa, Mastercard, American Express',
-        'Paiements express pris en charge via Stripe : Apple Pay et Google Pay',
-        'Vos données de paiement sont traitées directement par Stripe',
-        'Aucune coordonnée bancaire ne transite ni n\'est stockée sur nos serveurs'
+      title: tr.paymentTitle || 'Sichere Bezahlung mit Stripe',
+      subtitle: tr.paymentSubtitle || 'Vollständig verschlüsselte Transaktionen mit 3D Secure',
+      details: tr.paymentDetails || [
+        'Akzeptierte Karten: Visa, Mastercard, American Express',
+        'Express-Checkout: Apple Pay & Google Pay',
+        'Höchste Sicherheitsstufe nach PCI-DSS Standard',
+        'Keine Speicherung Ihrer sensiblen Bankdaten auf unseren Servern'
       ]
     },
     {
@@ -48,13 +49,13 @@ export default function ReassuranceModal({ isOpen, onClose, onOpenLegal }) {
       color: '#ea580c',
       bgColor: '#fff7ed',
       borderColor: '#fed7aa',
-      title: 'Satisfait ou Remboursé (14 Jours)',
-      subtitle: 'Droit de rétractation européen garanti sans justification',
-      details: [
-        '14 jours francs à compter de la réception pour tester vos articles',
-        'Procédure de retour simple et rapide via notre service client',
-        'Remboursement intégral effectué sous 14 jours par le moyen de paiement initial',
-        'Garantie légale de conformité européenne de 2 ans sur tous les produits'
+      title: tr.returnsTitle || '14 Tage Geld-zurück-Garantie',
+      subtitle: tr.returnsSubtitle || 'Gesetzliches europäisches Widerrufsrecht ohne Wenn und Aber',
+      details: tr.returnsDetails || [
+        '14 volle Kalendertage ab Zustellung zur Ansicht',
+        'Einfache Rückabwicklung über unseren Kundensupport',
+        'Vollständige Rückerstattung innerhalb von 14 Tagen',
+        '2 Jahre gesetzliche Gewährleistung auf alle Artikel'
       ]
     },
     {
@@ -62,13 +63,12 @@ export default function ReassuranceModal({ isOpen, onClose, onOpenLegal }) {
       color: '#7c3aed',
       bgColor: '#f5f3ff',
       borderColor: '#ddd6fe',
-      title: 'Service Client Dédié & Réactif',
-      subtitle: 'Équipe basée en Europe disponible 7j/7',
-      details: [
-        'Assistance 100% en français, allemand et anglais',
-        'Réponse garantie en moins de 24h ouvrées',
-        'Contact direct par email : support@eshopstore.shop',
-        'Aide au suivi de commande, échanges et conseils personnalisés'
+      title: tr.supportTitle || 'Reaktionsschneller Support',
+      subtitle: tr.supportSubtitle || 'Unser Team antwortet werktags innerhalb von 24 Stunden',
+      details: tr.supportDetails || [
+        'Persönlicher E-Mail-Support bei allen Fragen zur Bestellung',
+        'Hilfe bei Sendungsverfolgung, Retouren und Produktauswahl',
+        'Kundenservice in Deutsch, Englisch und Französisch'
       ]
     }
   ];
@@ -80,7 +80,7 @@ export default function ReassuranceModal({ isOpen, onClose, onOpenLegal }) {
         style={{ maxWidth: '750px' }}
         onClick={(e) => e.stopPropagation()}
       >
-        <button className="modal-close-btn" onClick={onClose} aria-label="Fermer">
+        <button className="modal-close-btn" onClick={onClose} aria-label={tr.close || 'Schließen'}>
           <X size={20} />
         </button>
 
@@ -102,13 +102,13 @@ export default function ReassuranceModal({ isOpen, onClose, onOpenLegal }) {
               }}
             >
               <ShieldCheck size={16} color="#10b981" />
-              <span>ENGAGEMENTS QUALITÉ & CONFORMITÉ EUROPÉENNE</span>
+              <span>{lang === 'de' ? 'EU-VERBRAUCHERSCHUTZ & QUALITÄT' : lang === 'en' ? 'EU QUALITY & CONSUMER PROTECTION' : 'ENGAGEMENTS QUALITÉ & CONFORMITÉ EUROPÉENNE'}</span>
             </div>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', fontWeight: 800, color: '#0f172a' }}>
-              Nos Garanties pour Acheter en Toute Sérénité
+              {tr.modalTitle || 'Unsere Garantien für einen sicheren Einkauf'}
             </h2>
             <p style={{ fontSize: '0.875rem', color: '#64748b', maxWidth: '520px', margin: '0.35rem auto 0' }}>
-              Chez <strong>eshopstore.shop</strong>, nous sélectionnons des gadgets innovants avec une logistique et un cadre juridique 100% conformes aux normes de l'Union Européenne.
+              {tr.modalSubtitle || 'Sicherheit, Transparenz und europäische Qualitätsstandards bei jeder Bestellung.'}
             </p>
           </div>
 
@@ -184,17 +184,6 @@ export default function ReassuranceModal({ isOpen, onClose, onOpenLegal }) {
             }}
           >
             <div style={{ fontSize: '0.8125rem', color: '#475569' }}>
-              Besoin de plus d'informations ? Consultez nos{' '}
-              <button
-                onClick={() => {
-                  onClose();
-                  if (onOpenLegal) onOpenLegal('retractation');
-                }}
-                style={{ color: '#1e3a8a', fontWeight: 600, textDecoration: 'underline' }}
-              >
-                conditions de rétractation
-              </button>{' '}
-              ou nos{' '}
               <button
                 onClick={() => {
                   onClose();
@@ -202,12 +191,12 @@ export default function ReassuranceModal({ isOpen, onClose, onOpenLegal }) {
                 }}
                 style={{ color: '#1e3a8a', fontWeight: 600, textDecoration: 'underline' }}
               >
-                CGV
-              </button>.
+                {tr.consultLegal || 'Rechtliche Bestimmungen & AGB einsehen'}
+              </button>
             </div>
 
             <button className="btn btn-primary btn-sm" onClick={onClose}>
-              J'ai compris
+              {tr.close || 'Schließen'}
             </button>
           </div>
         </div>

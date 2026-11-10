@@ -26,9 +26,12 @@ import {
   Trash2
 } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
+import { getCategoryById, getCategoryName } from '../data/categories';
 import { apiFetchProductReviews, apiSubmitProductReview, apiVoteReviewHelpful } from '../services/api';
 import { firebaseSubmitReview } from '../services/firebase';
-import { updatePageSEO, injectProductJsonLd, injectBreadcrumbJsonLd, resetSEO } from '../services/seo';
+import { updatePageSEO, injectProductJsonLd, injectBreadcrumbJsonLd, clearProductJsonLd, clearBreadcrumbJsonLd } from '../services/seo';
+import { formatPrice } from '../utils/formatPrice';
+import { TRANSLATIONS } from '../data/translations';
 
 /**
  * Compresses an image file in the browser using HTML5 Canvas
@@ -82,9 +85,14 @@ export default function ProductDetailModal({
   onOpenReassurance,
   isCompared = false,
   onToggleCompare,
-  onOpenCompare
+  onOpenCompare,
+  lang = 'de'
 }) {
   if (!product) return null;
+
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
+  const tpd = t.productDetail || {};
+  const tp = t.product || {};
 
   const [selectedImage, setSelectedImage] = useState(product.gallery?.[0] || product.image);
   const [quantity, setQuantity] = useState(1);
@@ -282,11 +290,15 @@ export default function ProductDetailModal({
   // Synchronize dynamic SEO, OpenGraph and Schema.org Product Rich Snippet
   useEffect(() => {
     if (!product) return;
+    const catObj = getCategoryById(product.category);
+    const catName = catObj ? getCategoryName(catObj, lang) : (product.categoryLabel || 'Produits');
+    const catSlug = catObj?.slug || product.category || 'products';
+
     const priceFormatted = Number(product.price || 0).toFixed(2);
     const title = `${product.name} • ${priceFormatted} € | eshopstore.shop`;
     const desc = product.shortDescription || product.short_description || `Achetez ${product.name} à ${priceFormatted} €. Expédition express UE en 2 à 5 jours, garantie légale 2 ans et retours 30 jours.`;
     const img = product.image;
-    const url = `https://eshopstore.shop/?product=${product.id}`;
+    const url = `https://eshopstore.shop/products/${product.slug || product.id}`;
 
     updatePageSEO({
       title,
@@ -296,18 +308,20 @@ export default function ProductDetailModal({
       type: 'product'
     });
 
-    injectProductJsonLd(product, reviews);
+    injectProductJsonLd(product, reviews, url);
 
+    const homeLabel = lang === 'fr' ? 'Accueil' : (lang === 'en' ? 'Home' : 'Startseite');
     injectBreadcrumbJsonLd([
-      { name: 'Accueil', url: '/' },
-      { name: product.category || 'Catalogue', url: `/?category=${product.category || 'all'}` },
-      { name: product.name, url: `/?product=${product.id}` }
+      { name: homeLabel, url: '/' },
+      { name: catName, url: `/${catSlug}` },
+      { name: product.name, url: `/products/${product.slug || product.id}` }
     ]);
 
     return () => {
-      resetSEO();
+      clearProductJsonLd();
+      clearBreadcrumbJsonLd();
     };
-  }, [product, reviews]);
+  }, [product, reviews, lang]);
 
   const handleSubmitReview = async (e) => {
     e.preventDefault();
@@ -533,7 +547,7 @@ export default function ProductDetailModal({
               >
                 <Truck size={16} />
                 <span>
-                  {product.shippingEU || 'En stock dans nos entrepôts UE — Expédié sous 24h'}
+                  {tpd.inStockEU || 'Auf Lager in unseren EU-Lagern — Versandfertig in 24h'}
                 </span>
               </div>
             </div>
@@ -543,12 +557,12 @@ export default function ProductDetailModal({
               {/* Category & Badges */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem' }}>
                 <span className="pdp-category-tag">
-                  {product.categoryLabel || product.category}
+                  {catObj ? getCategoryName(catObj, lang) : (product.categoryLabel || product.category)}
                 </span>
                 <div className="product-rating">
                   <Star size={14} className="stars-icon" />
                   <span style={{ fontWeight: 700 }}>{product.rating.toFixed(1)}</span>
-                  <span>({product.reviewCount} avis vérifiés)</span>
+                  <span>({product.reviewCount} {tp.reviews || 'reviews'})</span>
                 </div>
                 {product.badge && (
                   <span className="product-badge" style={{ position: 'static' }}>
@@ -560,14 +574,17 @@ export default function ProductDetailModal({
               <h2 className="pdp-title">{product.name}</h2>
 
               {/* Pricing */}
-              <div className="pdp-price-box">
-                <span className="pdp-current-price">{product.price.toFixed(2)} €</span>
+              <div className="pdp-price-box" style={{ flexWrap: 'wrap', alignItems: 'baseline', gap: '0.5rem' }}>
+                <span className="pdp-current-price">{formatPrice(product.price)}</span>
                 {product.compareAtPrice && (
                   <>
-                    <span className="pdp-old-price">{product.compareAtPrice.toFixed(2)} €</span>
-                    <span className="pdp-save-badge">Économisez -{discountPercent}%</span>
+                    <span className="pdp-old-price">{formatPrice(product.compareAtPrice)}</span>
+                    <span className="pdp-save-badge">{tpd.saveBadge || 'Save'} -{discountPercent}%</span>
                   </>
                 )}
+                <span style={{ fontSize: '0.8125rem', color: '#64748b', fontWeight: 500 }}>
+                  {lang === 'de' ? 'inkl. MwSt., versandkostenfrei' : lang === 'fr' ? 'TTC (TVA incluse), livraison offerte' : 'Incl. VAT, free delivery'}
+                </span>
               </div>
 
               {/* Short Description */}
@@ -579,7 +596,7 @@ export default function ProductDetailModal({
               {product.colors && product.colors.length > 0 && (
                 <div className="pdp-variant-block">
                   <div className="pdp-variant-header">
-                    <span className="pdp-variant-label">Couleur :</span>
+                    <span className="pdp-variant-label">{tpd.color || 'Farbe:'}</span>
                     <span className="pdp-variant-chosen">{selectedColor}</span>
                   </div>
                   <div className="pdp-color-swatches">
@@ -591,7 +608,7 @@ export default function ProductDetailModal({
                         style={{ backgroundColor: c.hex }}
                         onClick={() => setSelectedColor(c.name)}
                         title={c.name}
-                        aria-label={`Choisir couleur ${c.name}`}
+                        aria-label={`Color ${c.name}`}
                       />
                     ))}
                   </div>
@@ -601,7 +618,7 @@ export default function ProductDetailModal({
               {product.sizes && product.sizes.length > 0 && (
                 <div className="pdp-variant-block">
                   <div className="pdp-variant-header">
-                    <span className="pdp-variant-label">Taille :</span>
+                    <span className="pdp-variant-label">{tpd.size || 'Größe:'}</span>
                     <span className="pdp-variant-chosen">{selectedSize}</span>
                   </div>
                   <div className="pdp-size-chips">
@@ -634,12 +651,12 @@ export default function ProductDetailModal({
               {/* Quantity & Actions */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '1.5rem', marginTop: '1rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                  <span style={{ fontSize: '0.875rem', fontWeight: 600 }}>Quantité :</span>
+                  <span style={{ fontSize: '0.875rem', fontWeight: 600 }}>{tpd.quantity || 'Menge:'}</span>
                   <div className="qty-control">
                     <button
                       className="qty-btn"
                       onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                      aria-label="Diminuer la quantité"
+                      aria-label="-"
                     >
                       -
                     </button>
@@ -647,7 +664,7 @@ export default function ProductDetailModal({
                     <button
                       className="qty-btn"
                       onClick={() => setQuantity(quantity + 1)}
-                      aria-label="Augmenter la quantité"
+                      aria-label="+"
                     >
                       +
                     </button>
@@ -660,7 +677,7 @@ export default function ProductDetailModal({
                     onClick={handleAddToCartWithVariants}
                   >
                     <ShoppingBag size={18} />
-                    <span>Ajouter au panier</span>
+                    <span>{tpd.addToCart || tp.addToCart || 'In den Warenkorb'}</span>
                   </button>
 
                   <button
@@ -668,7 +685,7 @@ export default function ProductDetailModal({
                     onClick={handleDirectCheckoutWithVariants}
                   >
                     <Zap size={18} color="#fbbf24" />
-                    <span>Acheter maintenant</span>
+                    <span>{tpd.buyNow || tp.buyNow || 'Jetzt kaufen'}</span>
                   </button>
                 </div>
 
@@ -680,7 +697,7 @@ export default function ProductDetailModal({
                       onClick={() => onToggleCompare(product.id)}
                     >
                       <ArrowLeftRight size={16} />
-                      <span>{isCompared ? 'Retirer du comparateur' : 'Ajouter au comparateur'}</span>
+                      <span>{isCompared ? (tpd.compareRemove || 'Aus dem Vergleich entfernen') : (tpd.compareAdd || 'Zum Vergleich hinzufügen')}</span>
                     </button>
                     {isCompared && onOpenCompare && (
                       <button
@@ -688,7 +705,7 @@ export default function ProductDetailModal({
                         className="pdp-compare-view-link"
                         onClick={onOpenCompare}
                       >
-                        Ouvrir le comparateur ➔
+                        {tpd.openCompare || 'Vergleich öffnen ➔'}
                       </button>
                     )}
                   </div>
@@ -698,7 +715,7 @@ export default function ProductDetailModal({
               {/* Micro-Reassurance Icons */}
               <div
                 onClick={onOpenReassurance}
-                title="Cliquez pour voir le détail de nos garanties UE"
+                title="Garantien"
                 style={{
                   display: 'grid',
                   gridTemplateColumns: 'repeat(3, 1fr)',
@@ -717,15 +734,15 @@ export default function ProductDetailModal({
               >
                 <div>
                   <Truck size={16} style={{ margin: '0 auto 2px', color: '#1e3a8a' }} />
-                  <div style={{ fontWeight: 600 }}>Livraison 2-5j UE</div>
+                  <div style={{ fontWeight: 600 }}>{tpd.expressEU || '2-5 Tage EU-Lieferung'}</div>
                 </div>
                 <div>
                   <ShieldCheck size={16} style={{ margin: '0 auto 2px', color: '#10b981' }} />
-                  <div style={{ fontWeight: 600 }}>Garantie 2 ans</div>
+                  <div style={{ fontWeight: 600 }}>{tpd.warranty2y || '2 Jahre Garantie'}</div>
                 </div>
                 <div>
                   <RotateCcw size={16} style={{ margin: '0 auto 2px', color: '#ea580c' }} />
-                  <div style={{ fontWeight: 600 }}>Retours 14j ➔</div>
+                  <div style={{ fontWeight: 600 }}>{tpd.returns14d || '14 Tage Rückgabe ➔'}</div>
                 </div>
               </div>
 
@@ -733,7 +750,7 @@ export default function ProductDetailModal({
               {product.specs && (
                 <div style={{ marginBottom: '1.5rem' }}>
                   <h4 style={{ fontSize: '0.875rem', fontWeight: 700, marginBottom: '0.5rem' }}>
-                    Caractéristiques & Spécifications
+                    {tpd.specsTitle || 'Eigenschaften & Spezifikationen'}
                   </h4>
                   <table style={{ width: '100%', fontSize: '0.8125rem', borderCollapse: 'collapse' }}>
                     <tbody>
@@ -1467,7 +1484,7 @@ export default function ProductDetailModal({
                         + {bundleProduct.name}
                       </div>
                       <div style={{ fontSize: '0.75rem', color: '#9a3412' }}>
-                        Combiné parfait pour seulement <strong>{bundleProduct.price.toFixed(2)} €</strong>
+                        Combiné parfait pour seulement <strong>{formatPrice(bundleProduct.price)}</strong>
                       </div>
                     </div>
                     <button

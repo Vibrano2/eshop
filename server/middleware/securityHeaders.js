@@ -17,25 +17,23 @@ export function securityHeaders(req, res, next) {
   // Cross-Origin Resource Policy
   res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
 
-  // Content Security Policy (CSP) tailored for the React frontend, Google Fonts, Unsplash images & Firebase
+  // Content Security Policy (CSP) tailored for React, Stripe, Google Fonts, Unsplash, Firebase & Google Analytics
   const cspDirectives = [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' https://apis.google.com https://*.firebaseapp.com",
+    "script-src 'self' 'unsafe-inline' https://apis.google.com https://*.firebaseapp.com https://js.stripe.com https://www.googletagmanager.com",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com data:",
-    "img-src 'self' data: blob: https://images.unsplash.com https://*.unsplash.com https://*.firebasestorage.app https://lh3.googleusercontent.com",
-    "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com",
-    "frame-src 'self' https://*.firebaseapp.com",
+    "img-src 'self' data: blob: https://images.unsplash.com https://*.unsplash.com https://*.firebasestorage.app https://lh3.googleusercontent.com https://*.stripe.com https://*.google-analytics.com https://*.googletagmanager.com",
+    "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://api.stripe.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
+    "frame-src 'self' https://*.firebaseapp.com https://js.stripe.com https://hooks.stripe.com",
     "object-src 'none'",
     "base-uri 'self'"
   ];
 
   res.setHeader('Content-Security-Policy', cspDirectives.join('; '));
 
-  // Enforce HTTPS HSTS in production
-  if (process.env.NODE_ENV === 'production') {
-    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
-  }
+  // Enforce HTTPS HSTS
+  res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
 
   // Hide Express server header
   res.removeHeader('X-Powered-By');

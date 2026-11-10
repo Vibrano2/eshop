@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useMemo, useRef, useCallback, lazy, Suspense } from 'react';
 import AnnouncementBar from './components/AnnouncementBar';
 import Header from './components/Header';
 import HeroBanner from './components/HeroBanner';
@@ -23,13 +23,13 @@ const AboutModal = lazy(() => import('./components/AboutModal'));
 const LoyaltyModal = lazy(() => import('./components/LoyaltyModal'));
 const ProductCompareModal = lazy(() => import('./components/ProductCompareModal'));
 const AbandonedCartModal = lazy(() => import('./components/AbandonedCartModal'));
+const CheckoutModal = lazy(() => import('./components/CheckoutModal'));
+const AuthModal = lazy(() => import('./components/AuthModal'));
 
 // Eager Modals & Core Widgets
 import ProductDetailModal from './components/ProductDetailModal';
 import CartDrawer from './components/CartDrawer';
-import CheckoutModal from './components/CheckoutModal';
 import ChatWidget from './components/ChatWidget';
-import AuthModal from './components/AuthModal';
 import CompareFloatingBar from './components/CompareFloatingBar';
 import LivePurchaseToasts from './components/LivePurchaseToasts';
 import CookieBanner from './components/CookieBanner';
@@ -37,18 +37,43 @@ import CookieBanner from './components/CookieBanner';
 // Services & API
 import { apiGetMe, apiLogout, apiVerifyCheckoutSession } from './services/api';
 import { onFirebaseAuthStateChange, firebaseSignOutUser } from './services/firebase';
+import { injectBreadcrumbJsonLd, clearBreadcrumbJsonLd } from './services/seo';
+import {
+  trackPageView,
+  trackViewItem,
+  trackAddToCart,
+  trackRemoveFromCart,
+  trackBeginCheckout,
+  trackPurchase
+} from './services/analytics';
 
 // Data
 import { PRODUCTS } from './data/products';
-import { MAIN_CATEGORIES } from './data/categories';
+import { MAIN_CATEGORIES, getCategoryById, getCategoryName } from './data/categories';
+import { TRANSLATIONS } from './data/translations';
 import { ShieldCheck } from 'lucide-react';
 import { validatePromoCode } from './data/promoCodes';
 import { INITIAL_LOYALTY_STATE, calculatePointsForAmount } from './data/loyalty';
+import {
+  isEligibleProduct,
+  getNewArrivals,
+  getFeaturedProducts,
+  getRecentlyViewed
+} from './utils/productCatalog';
 
 const VALID_CATEGORY_SLUGS = [
+  'electronics-accessories',
+  'computers-gaming',
+  'home-kitchen',
+  'beauty-personal-care',
+  'travel-automotive',
+  'sports-outdoor',
+  'fashion-accessories',
+  // Backwards compatibility aliases
   'tech',
   'technologie',
   'maison',
+  'cuisine',
   'beaute',
   'voyage-auto',
   'voyage',
@@ -63,6 +88,70 @@ const VALID_CATEGORY_SLUGS = [
 const isAdminPath = (pathname) => {
   const clean = (pathname || '').replace(/^\/+|\/+$/g, '').toLowerCase();
   return clean === 'admin' || clean === 'admin/dashboard' || clean === 'dashboard/admin';
+};
+
+const isProductsPath = (pathname) => {
+  const clean = (pathname || '').replace(/^\/+|\/+$/g, '').toLowerCase();
+  return clean === 'products' || clean === 'shop' || clean === 'catalogue' || clean === 'catalog';
+};
+
+const isCheckoutPath = (pathname) => {
+  const clean = (pathname || '').replace(/^\/+|\/+$/g, '').toLowerCase();
+  return clean === 'checkout' || clean === 'payment' || clean === 'paiement' || clean === 'kasse' || clean === 'checkout/payment' || clean === 'order-success' || clean === 'checkout/success';
+};
+
+const isCartPath = (pathname) => {
+  const clean = (pathname || '').replace(/^\/+|\/+$/g, '').toLowerCase();
+  return clean === 'cart' || clean === 'panier' || clean === 'warenkorb';
+};
+
+const isTrackingPath = (pathname) => {
+  const clean = (pathname || '').replace(/^\/+|\/+$/g, '').toLowerCase();
+  return clean === 'tracking' || clean === 'order-tracking' || clean === 'suivi' || clean === 'sendungsverfolgung';
+};
+
+const LEGAL_PATH_MAP = {
+  'cgv': 'cgv',
+  'terms': 'cgv',
+  'conditions': 'cgv',
+  'agb': 'cgv',
+  'mentions': 'mentions',
+  'mentions-legales': 'mentions',
+  'legal': 'mentions',
+  'impressum': 'mentions',
+  'contact': 'mentions',
+  'aide': 'mentions',
+  'hilfe': 'mentions',
+  'confidentialite': 'rgpd',
+  'privacy': 'rgpd',
+  'rgpd': 'rgpd',
+  'datenschutz': 'rgpd',
+  'retours': 'retractation',
+  'returns': 'retractation',
+  'retractation': 'retractation',
+  'widerruf': 'retractation',
+  'faq': 'cgv'
+};
+
+const isLegalPath = (pathname) => {
+  const clean = (pathname || '').replace(/^\/+|\/+$/g, '').toLowerCase();
+  return Boolean(LEGAL_PATH_MAP[clean]);
+};
+
+const isAboutPath = (pathname) => {
+  const clean = (pathname || '').replace(/^\/+|\/+$/g, '').toLowerCase();
+  return clean === 'about' || clean === 'a-propos' || clean === 'ueber-uns' || clean === 'histoire';
+};
+
+const findProductFromPath = (pathname) => {
+  const clean = (pathname || '').replace(/^\/+|\/+$/g, '').toLowerCase();
+  let slug = clean;
+  if (clean.startsWith('products/') && clean !== 'products') {
+    slug = clean.slice('products/'.length);
+  } else if (clean.startsWith('product/')) {
+    slug = clean.slice('product/'.length);
+  }
+  return PRODUCTS.find((p) => (p.slug && p.slug.toLowerCase() === slug) || (p.id && p.id.toLowerCase() === slug)) || null;
 };
 
 export default function App() {
@@ -84,8 +173,11 @@ export default function App() {
     if (path === 'account' || path === 'mon-compte') {
       return 'account';
     }
-    if (VALID_CATEGORY_SLUGS.includes(path) || path === 'shop') {
+    if (VALID_CATEGORY_SLUGS.includes(path) || isProductsPath(path)) {
       return 'shop';
+    }
+    if (isCheckoutPath(path) || isCartPath(path) || isTrackingPath(path) || isLegalPath(path) || isAboutPath(path) || findProductFromPath(path)) {
+      return 'home';
     }
     return '404';
   });
@@ -100,6 +192,55 @@ export default function App() {
 
   const [selectedSubcategory, setSelectedSubcategory] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [catalogueInitialSort, setCatalogueInitialSort] = useState(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const s = params.get('sort');
+      if (s && ['featured', 'newest', 'price_asc', 'price_desc'].includes(s)) {
+        return s;
+      }
+    } catch {}
+    return 'featured';
+  });
+
+  // Multi-Language State (Default German for Germany, English secondary)
+  const [currentLang, setCurrentLang] = useState(() => {
+    try {
+      const saved = localStorage.getItem('eshop_lang');
+      if (saved && ['de', 'en', 'fr'].includes(saved)) {
+        return saved;
+      }
+    } catch {}
+    return 'de';
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('eshop_lang', currentLang);
+    } catch {}
+  }, [currentLang]);
+
+  // Recently Viewed Products Tracking (persisted across sessions)
+  const [recentlyViewedIds, setRecentlyViewedIds] = useState(() => {
+    try {
+      const saved = localStorage.getItem('eshop_recently_viewed');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const handleTrackRecentlyViewed = (productId) => {
+    if (!productId) return;
+    setRecentlyViewedIds((prev) => {
+      const filtered = prev.filter((id) => id !== productId);
+      const updated = [productId, ...filtered].slice(0, 10);
+      try {
+        localStorage.setItem('eshop_recently_viewed', JSON.stringify(updated));
+      } catch {}
+      return updated;
+    });
+  };
 
   // Global Theme: Dark / Light Mode with localStorage & system preference
   const [isDarkMode, setIsDarkMode] = useState(() => {
@@ -148,6 +289,70 @@ export default function App() {
   useEffect(() => {
     const handlePopState = () => {
       const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+
+      // 1. Checkout & Payment Overlay Routing
+      if (isCheckoutPath(path)) {
+        const isPay = path === 'payment' || path === 'paiement' || path === 'checkout/payment';
+        setCheckoutInitialStep(isPay ? 2 : 1);
+        setIsCheckoutOpen(true);
+        setIsCartOpen(false);
+        setIsTrackingOpen(false);
+        setIsLegalOpen(false);
+        setIsAboutOpen(false);
+        return;
+      } else {
+        setIsCheckoutOpen(false);
+      }
+
+      // 2. Cart Drawer Overlay Routing
+      if (isCartPath(path)) {
+        setIsCartOpen(true);
+        setIsTrackingOpen(false);
+        setIsLegalOpen(false);
+        setIsAboutOpen(false);
+        return;
+      } else {
+        setIsCartOpen(false);
+      }
+
+      // 3. Tracking Modal Routing
+      if (isTrackingPath(path)) {
+        setIsTrackingOpen(true);
+        setIsLegalOpen(false);
+        setIsAboutOpen(false);
+        return;
+      } else {
+        setIsTrackingOpen(false);
+      }
+
+      // 4. Legal / FAQ Modal Routing
+      if (isLegalPath(path)) {
+        setLegalTab(LEGAL_PATH_MAP[path] || 'cgv');
+        setIsLegalOpen(true);
+        setIsAboutOpen(false);
+        return;
+      } else {
+        setIsLegalOpen(false);
+      }
+
+      // 5. About Modal Routing
+      if (isAboutPath(path)) {
+        setIsAboutOpen(true);
+        return;
+      } else {
+        setIsAboutOpen(false);
+      }
+
+      // 6. Direct Product Modal Routing
+      const matchedProd = findProductFromPath(path);
+      if (matchedProd) {
+        setSelectedProduct(matchedProd);
+        return;
+      } else {
+        setSelectedProduct(null);
+      }
+
+      // 7. Core Views Routing
       if (isAdminPath(path)) {
         if (currentUser?.role === 'admin') {
           setActiveView('admin');
@@ -159,13 +364,18 @@ export default function App() {
         }
       } else if (path === 'account' || path === 'mon-compte') {
         setActiveView('account');
+      } else if (isProductsPath(path)) {
+        setActiveView('shop');
+        setSelectedCategory('all');
+        setSelectedSubcategory(null);
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const s = params.get('sort');
+          if (s) setCatalogueInitialSort(s);
+        } catch {}
       } else if (VALID_CATEGORY_SLUGS.includes(path)) {
         setActiveView('shop');
         setSelectedCategory(path);
-        setSelectedSubcategory(null);
-      } else if (path === 'shop') {
-        setActiveView('shop');
-        setSelectedCategory('all');
         setSelectedSubcategory(null);
       } else if (path === '' || path === 'home') {
         setActiveView('home');
@@ -179,6 +389,101 @@ export default function App() {
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, [currentUser]);
+
+  // Synchronize dynamic SEO metadata (Page Title, Meta Description, Canonical URL)
+  useEffect(() => {
+    const DOMAIN = 'https://eshopstore.shop';
+    const currentPath = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+
+    let title = 'eshopstore.shop — Gadgets Pratiques du Quotidien | Livraison Rapide UE';
+    let description = 'Découvrez notre sélection de gadgets innovants et astucieux pour la maison, la voiture, les animaux et le voyage. Expédition rapide depuis l\'Union Européenne en 2 à 5 jours.';
+    let canonical = `${DOMAIN}/`;
+
+    if (isCheckoutOpen || isCheckoutPath(currentPath)) {
+      const isPay = currentPath === 'payment' || currentPath === 'paiement' || currentPath === 'checkout/payment' || checkoutInitialStep === 2;
+      title = isPay
+        ? (currentLang === 'fr' ? 'Paiement Sécurisé avec Stripe — eshopstore.shop' : currentLang === 'en' ? 'Secure Payment with Stripe — eshopstore.shop' : 'Sichere Bezahlung mit Stripe — eshopstore.shop')
+        : (currentLang === 'fr' ? 'Paiement Sécurisé — eshopstore.shop' : currentLang === 'en' ? 'Secure Checkout — eshopstore.shop' : 'Sichere Kasse — eshopstore.shop');
+      description = 'Finalisez votre commande en toute sécurité avec garantie européenne 2 ans, paiement chiffré SSL 256 bits et livraison express.';
+      canonical = `${DOMAIN}/${isPay ? 'payment' : 'checkout'}`;
+      clearBreadcrumbJsonLd();
+    } else if (isCartOpen || isCartPath(currentPath)) {
+      title = currentLang === 'fr' ? 'Mon Panier — eshopstore.shop' : currentLang === 'en' ? 'Shopping Cart — eshopstore.shop' : 'Warenkorb — eshopstore.shop';
+      description = 'Vérifiez les articles dans votre panier et profitez de la livraison offerte dès 40€ d\'achats.';
+      canonical = `${DOMAIN}/cart`;
+      clearBreadcrumbJsonLd();
+    } else if (isTrackingOpen || isTrackingPath(currentPath)) {
+      title = currentLang === 'fr' ? 'Suivi de Commande en Direct — eshopstore.shop' : currentLang === 'en' ? 'Live Order Tracking — eshopstore.shop' : 'Live-Sendungsverfolgung — eshopstore.shop';
+      description = 'Suivez l\'expédition et la livraison de votre commande en direct.';
+      canonical = `${DOMAIN}/order-tracking`;
+      clearBreadcrumbJsonLd();
+    } else if (selectedProduct) {
+      title = `${selectedProduct.name} — eshopstore.shop`;
+      description = selectedProduct.shortDescription || selectedProduct.name;
+      canonical = `${DOMAIN}/products/${selectedProduct.slug || selectedProduct.id}`;
+    } else if (activeView === 'home') {
+      title = 'eshopstore.shop — Gadgets Pratiques du Quotidien | Livraison Rapide UE';
+      description = 'Découvrez notre sélection de gadgets innovants et astucieux pour la maison, la voiture, les animaux et le voyage. Expédition rapide depuis l\'Union Européenne en 2 à 5 jours.';
+      canonical = `${DOMAIN}/`;
+      clearBreadcrumbJsonLd();
+    } else if (activeView === 'shop') {
+      if (selectedCategory && selectedCategory !== 'all') {
+        const catObj = getCategoryById(selectedCategory);
+        const catName = catObj ? getCategoryName(catObj, currentLang) : selectedCategory;
+        title = `${catName} — Gadgets & Accessoires | eshopstore.shop`;
+        description = catObj?.description?.[currentLang] || catObj?.description?.fr || `Découvrez nos meilleurs articles dans la catégorie ${catName}. Expédition rapide UE en 2 à 5 jours.`;
+        canonical = `${DOMAIN}/${catObj?.slug || selectedCategory}`;
+      } else {
+        title = 'Catalogue Produits & Gadgets Innovants — eshopstore.shop';
+        description = 'Explorez tous nos gadgets et accessoires pratiques du quotidien avec livraison express dans toute l\'Union Européenne.';
+        canonical = `${DOMAIN}/shop`;
+      }
+    } else if (activeView === 'account') {
+      title = 'Mon Compte Client — eshopstore.shop';
+      description = 'Gérez vos commandes, vos informations personnelles et vos points de fidélité sur eshopstore.shop.';
+      canonical = `${DOMAIN}/account`;
+      const homeLabel = currentLang === 'fr' ? 'Accueil' : (currentLang === 'en' ? 'Home' : 'Startseite');
+      const accountLabel = currentLang === 'fr' ? 'Mon Compte' : (currentLang === 'en' ? 'Account' : 'Mein Konto');
+      injectBreadcrumbJsonLd([
+        { name: homeLabel, url: '/' },
+        { name: accountLabel, url: '/account' }
+      ]);
+    } else if (activeView === 'admin') {
+      title = 'Administration — eshopstore.shop';
+      description = 'Tableau de bord administrateur sécurisé eshopstore.shop.';
+      canonical = `${DOMAIN}/admin`;
+      clearBreadcrumbJsonLd();
+    } else if (activeView === '404') {
+      title = 'Page Introuvable (404) — eshopstore.shop';
+      description = 'La page que vous recherchez n\'existe pas ou a été déplacée. Retrouvez tous nos gadgets pratiques sur notre catalogue officiel.';
+      canonical = `${DOMAIN}/`;
+      clearBreadcrumbJsonLd();
+    }
+
+    // 1. Update Document Title
+    document.title = title;
+
+    // 2. Update Meta Description
+    let metaDesc = document.querySelector('meta[name="description"]');
+    if (!metaDesc) {
+      metaDesc = document.createElement('meta');
+      metaDesc.setAttribute('name', 'description');
+      document.head.appendChild(metaDesc);
+    }
+    metaDesc.setAttribute('content', description);
+
+    // 3. Update Canonical Tag
+    let linkCanonical = document.querySelector('link[rel="canonical"]');
+    if (!linkCanonical) {
+      linkCanonical = document.createElement('link');
+      linkCanonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(linkCanonical);
+    }
+    linkCanonical.setAttribute('href', canonical);
+
+    // 4. Track SPA Page View in GA4
+    trackPageView(window.location.pathname, title);
+  }, [activeView, selectedCategory, currentLang, selectedProduct, isCheckoutOpen, isCartOpen, isTrackingOpen, checkoutInitialStep]);
 
   // Handle return redirect from Stripe Checkout
   useEffect(() => {
@@ -200,6 +505,12 @@ export default function App() {
           if (confirmedOrder) {
             setTrackingOrderNumber(confirmedOrder);
             setIsTrackingOpen(true);
+            trackPurchase({
+              orderNumber: confirmedOrder,
+              totalAmount: res.order?.total_amount || res.order?.totalAmount,
+              currency: 'EUR',
+              items: res.order?.items || []
+            });
           }
         }
         window.history.replaceState({}, document.title, window.location.pathname);
@@ -278,19 +589,55 @@ export default function App() {
     }
   });
 
-  // Modals & Drawers States
-  const [isCartOpen, setIsCartOpen] = useState(false);
-  const [selectedProduct, setSelectedProduct] = useState(null);
-  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
-  const [isTrackingOpen, setIsTrackingOpen] = useState(false);
-  const [isLegalOpen, setIsLegalOpen] = useState(false);
+  // Modals & Drawers States initialized with URL routing support
+  const [isCheckoutOpen, setIsCheckoutOpen] = useState(() => {
+    const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+    return isCheckoutPath(path);
+  });
+  const [checkoutInitialStep, setCheckoutInitialStep] = useState(() => {
+    const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+    return (path === 'payment' || path === 'paiement' || path === 'checkout/payment') ? 2 : 1;
+  });
+  const [isCartOpen, setIsCartOpen] = useState(() => {
+    const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+    return isCartPath(path);
+  });
+  const [selectedProduct, setSelectedProduct] = useState(() => {
+    return findProductFromPath(window.location.pathname);
+  });
+  const [isTrackingOpen, setIsTrackingOpen] = useState(() => {
+    const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+    return isTrackingPath(path);
+  });
+  const [isLegalOpen, setIsLegalOpen] = useState(() => {
+    const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+    return isLegalPath(path);
+  });
+  const [legalTab, setLegalTab] = useState(() => {
+    const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+    return LEGAL_PATH_MAP[path] || 'cgv';
+  });
+  const [isAboutOpen, setIsAboutOpen] = useState(() => {
+    const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+    return isAboutPath(path);
+  });
   const [isReassuranceOpen, setIsReassuranceOpen] = useState(false);
-  const [isAboutOpen, setIsAboutOpen] = useState(false);
   const [isLoyaltyOpen, setIsLoyaltyOpen] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState('login');
-  const [legalTab, setLegalTab] = useState('cgv');
   const [accountInitialTab, setAccountInitialTab] = useState('orders');
+
+  // Ref to track underlying page URL before opening modal overlays
+  const previousUrlRef = useRef(
+    isCheckoutPath(window.location.pathname) ||
+    isCartPath(window.location.pathname) ||
+    isTrackingPath(window.location.pathname) ||
+    isLegalPath(window.location.pathname) ||
+    isAboutPath(window.location.pathname) ||
+    findProductFromPath(window.location.pathname)
+      ? '/'
+      : window.location.pathname + window.location.search
+  );
 
   // Product Comparison State (Max 4 items, persisted)
   const [compareList, setCompareList] = useState(() => {
@@ -534,22 +881,6 @@ export default function App() {
     handleApplyPromo(reward.code);
   };
 
-  // Language state persisted in localStorage
-  const [currentLang, setCurrentLang] = useState(() => {
-    try {
-      return localStorage.getItem('eshop_lang') || 'fr';
-    } catch {
-      return 'fr';
-    }
-  });
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('eshop_lang', currentLang);
-    } catch (err) {
-      console.error(err);
-    }
-  }, [currentLang]);
 
   // Promo code in cart & checkout
   const [discountCode, setDiscountCode] = useState('');
@@ -611,6 +942,8 @@ export default function App() {
       ? `${canonicalProd.id}-${variant.size || ''}-${variant.color || ''}`
       : canonicalProd.id;
 
+    trackAddToCart(canonicalProd, quantity, variant);
+
     setCartItems((prev) => {
       const existingIndex = prev.findIndex((item) => item.key === itemKey || (item.id === canonicalProd.id && !variant && !item.selectedSize));
       if (existingIndex > -1) {
@@ -649,6 +982,10 @@ export default function App() {
   };
 
   const handleRemoveFromCart = (keyOrId) => {
+    const itemToRemove = cartItems.find((item) => item.key === keyOrId || item.id === keyOrId);
+    if (itemToRemove) {
+      trackRemoveFromCart(itemToRemove, itemToRemove.quantity || 1);
+    }
     setCartItems((prev) => prev.filter((item) => item.key !== keyOrId && item.id !== keyOrId));
   };
 
@@ -678,15 +1015,198 @@ export default function App() {
     setPromoMessage('');
   };
 
+  // Comprehensive URL-synchronized modal and overlay navigation helpers
+  const handleOpenCheckout = (step = 1) => {
+    const cur = window.location.pathname + window.location.search;
+    if (!isCheckoutPath(cur)) {
+      previousUrlRef.current = cur;
+    }
+    setCheckoutInitialStep(step);
+    setIsCartOpen(false);
+    setIsTrackingOpen(false);
+    setIsLegalOpen(false);
+    setIsAboutOpen(false);
+    setSelectedProduct(null);
+    setIsCheckoutOpen(true);
+    trackBeginCheckout(cartItems, finalCheckoutAmount);
+    const targetUrl = step === 2 ? '/payment' : '/checkout';
+    if (window.location.pathname !== targetUrl) {
+      window.history.pushState({ modal: 'checkout', step }, '', targetUrl);
+    }
+  };
+
+  const handleCloseCheckout = () => {
+    setIsCheckoutOpen(false);
+    const cur = window.location.pathname;
+    if (isCheckoutPath(cur)) {
+      const restore = previousUrlRef.current && !isCheckoutPath(previousUrlRef.current)
+        ? previousUrlRef.current
+        : '/';
+      window.history.pushState({}, '', restore);
+    }
+  };
+
+  const handleCheckoutStepChange = (step) => {
+    const currentPath = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+    if (step === 2 && currentPath !== 'payment') {
+      window.history.pushState({ modal: 'checkout', step: 2 }, '', '/payment');
+    } else if (step === 1 && currentPath !== 'checkout') {
+      window.history.pushState({ modal: 'checkout', step: 1 }, '', '/checkout');
+    } else if (step === 3 && currentPath !== 'order-success') {
+      window.history.pushState({ modal: 'checkout', step: 3 }, '', '/order-success');
+    }
+  };
+
+  const handleOpenCart = () => {
+    const cur = window.location.pathname + window.location.search;
+    if (!isCartPath(cur)) {
+      previousUrlRef.current = cur;
+    }
+    setIsCheckoutOpen(false);
+    setIsTrackingOpen(false);
+    setIsLegalOpen(false);
+    setIsAboutOpen(false);
+    setSelectedProduct(null);
+    setIsCartOpen(true);
+    if (window.location.pathname !== '/cart') {
+      window.history.pushState({ modal: 'cart' }, '', '/cart');
+    }
+  };
+
+  const handleCloseCart = () => {
+    setIsCartOpen(false);
+    if (isCartPath(window.location.pathname)) {
+      const restore = previousUrlRef.current && !isCartPath(previousUrlRef.current)
+        ? previousUrlRef.current
+        : '/';
+      window.history.pushState({}, '', restore);
+    }
+  };
+
+  const handleOpenTracking = (orderNum = null) => {
+    const cur = window.location.pathname + window.location.search;
+    if (!isTrackingPath(cur)) {
+      previousUrlRef.current = cur;
+    }
+    if (orderNum) setTrackingOrderNumber(orderNum);
+    setIsCheckoutOpen(false);
+    setIsCartOpen(false);
+    setIsLegalOpen(false);
+    setIsAboutOpen(false);
+    setSelectedProduct(null);
+    setIsTrackingOpen(true);
+    if (window.location.pathname !== '/order-tracking') {
+      window.history.pushState({ modal: 'tracking' }, '', '/order-tracking');
+    }
+  };
+
+  const handleCloseTracking = () => {
+    setIsTrackingOpen(false);
+    setTrackingOrderNumber(null);
+    if (isTrackingPath(window.location.pathname)) {
+      const restore = previousUrlRef.current && !isTrackingPath(previousUrlRef.current)
+        ? previousUrlRef.current
+        : '/';
+      window.history.pushState({}, '', restore);
+    }
+  };
+
+  const handleOpenLegal = (tab = 'cgv') => {
+    const cur = window.location.pathname + window.location.search;
+    if (!isLegalPath(cur)) {
+      previousUrlRef.current = cur;
+    }
+    setLegalTab(tab);
+    setIsCheckoutOpen(false);
+    setIsCartOpen(false);
+    setIsTrackingOpen(false);
+    setIsAboutOpen(false);
+    setSelectedProduct(null);
+    setIsLegalOpen(true);
+    const targetUrl = `/${tab}`;
+    if (window.location.pathname !== targetUrl) {
+      window.history.pushState({ modal: 'legal', tab }, '', targetUrl);
+    }
+  };
+
+  const handleCloseLegal = () => {
+    setIsLegalOpen(false);
+    if (isLegalPath(window.location.pathname)) {
+      const restore = previousUrlRef.current && !isLegalPath(previousUrlRef.current)
+        ? previousUrlRef.current
+        : '/';
+      window.history.pushState({}, '', restore);
+    }
+  };
+
+  const handleOpenAbout = () => {
+    const cur = window.location.pathname + window.location.search;
+    if (!isAboutPath(cur)) {
+      previousUrlRef.current = cur;
+    }
+    setIsCheckoutOpen(false);
+    setIsCartOpen(false);
+    setIsTrackingOpen(false);
+    setIsLegalOpen(false);
+    setSelectedProduct(null);
+    setIsAboutOpen(true);
+    if (window.location.pathname !== '/about') {
+      window.history.pushState({ modal: 'about' }, '', '/about');
+    }
+  };
+
+  const handleCloseAbout = () => {
+    setIsAboutOpen(false);
+    if (isAboutPath(window.location.pathname)) {
+      const restore = previousUrlRef.current && !isAboutPath(previousUrlRef.current)
+        ? previousUrlRef.current
+        : '/';
+      window.history.pushState({}, '', restore);
+    }
+  };
+
+  const handleOpenProduct = (product) => {
+    if (!product) return;
+    const cur = window.location.pathname + window.location.search;
+    if (!cur.startsWith('/products/') && !cur.startsWith('/product/')) {
+      previousUrlRef.current = cur;
+    }
+    handleTrackRecentlyViewed(product.id);
+    setIsCheckoutOpen(false);
+    setIsCartOpen(false);
+    setIsTrackingOpen(false);
+    setIsLegalOpen(false);
+    setIsAboutOpen(false);
+    setSelectedProduct(product);
+    trackViewItem(product);
+    const targetUrl = `/products/${product.slug || product.id}`;
+    if (window.location.pathname !== targetUrl) {
+      window.history.pushState({ modal: 'product', id: product.id }, '', targetUrl);
+    }
+  };
+
+  const handleCloseProduct = () => {
+    setSelectedProduct(null);
+    const cur = window.location.pathname;
+    if (cur.startsWith('/products/') || cur.startsWith('/product/')) {
+      const restore = previousUrlRef.current && !previousUrlRef.current.startsWith('/products/')
+        ? previousUrlRef.current
+        : '/';
+      window.history.pushState({}, '', restore);
+    }
+  };
+
   // Direct checkout handler (Buy Now button from PDP)
   const handleDirectCheckout = (product, quantity = 1, variant = null) => {
     handleAddToCart(product, quantity, variant);
-    setSelectedProduct(null);
-    setIsCartOpen(false);
-    setIsCheckoutOpen(true);
+    handleCloseProduct();
+    handleOpenCheckout(1);
   };
 
   const handleOrderSuccess = (order) => {
+    if (order) {
+      trackPurchase(order);
+    }
     const earned = calculatePointsForAmount(order?.totalAmount || finalCheckoutAmount);
     if (earned > 0) {
       setLoyaltyState((prev) => ({
@@ -719,9 +1239,8 @@ export default function App() {
   const [trackingOrderNumber, setTrackingOrderNumber] = useState(null);
 
   const handleOpenTrackingWithOrder = (orderNum) => {
-    setTrackingOrderNumber(orderNum);
-    setIsCheckoutOpen(false);
-    setIsTrackingOpen(true);
+    handleCloseCheckout();
+    handleOpenTracking(orderNum);
   };
 
   // View Navigation Helpers with Browser URL Sync & Instant Scroll-To-Top
@@ -748,14 +1267,19 @@ export default function App() {
     scrollToPageTop();
   }, [activeView, selectedCategory, selectedSubcategory]);
 
-  const handleOpenShop = (category = 'all', subcategory = null) => {
+  const handleOpenShop = (category = 'all', subcategory = null, sort = 'featured') => {
     setSelectedCategory(category);
     setSelectedSubcategory(subcategory);
+    setCatalogueInitialSort(sort || 'featured');
     setActiveView('shop');
 
-    const targetUrl = category === 'all' ? '/shop' : `/${category}`;
-    if (window.location.pathname !== targetUrl) {
-      window.history.pushState({ category, subcategory }, '', targetUrl);
+    const sortQuery = sort && sort !== 'featured' ? `?sort=${sort}` : '';
+    const targetUrl = category === 'all'
+      ? `/products${sortQuery}`
+      : `/${category}${sortQuery}`;
+
+    if (window.location.pathname + window.location.search !== targetUrl) {
+      window.history.pushState({ category, subcategory, sort }, '', targetUrl);
     }
 
     scrollToPageTop();
@@ -794,57 +1318,39 @@ export default function App() {
     scrollToPageTop();
   };
 
-  // =========================================================================
-  // Homepage Curated Product Slices (Section 13 & 19 Order: 4–8 products max)
-  // =========================================================================
-  // Curated Homepage Slices: Maximum 4 products each (1 per collection)
-  // Tech & Gadgets, Maison & Cuisine, Beauté & Lifestyle, Voyage & Auto
-  // =========================================================================
-  const bestSellers = useMemo(() => {
-    const ids = [
-      'batterie-externe-compacte-10000', // Tech & Gadgets
-      'blender-portable-rechargeable',    // Maison & Cuisine
-      'rouleau-boucles-sans-chaleur',     // Beauté & Lifestyle
-      'aspirateur-voiture-sans-fil'       // Voyage, Auto & Outdoor
-    ];
-    const map = new Map(PRODUCTS.map((p) => [p.id, p]));
-    return ids.map((id) => map.get(id)).filter(Boolean);
-  }, []);
+  // Keep recently viewed synchronized whenever a product detail view is opened
+  useEffect(() => {
+    if (selectedProduct?.id) {
+      handleTrackRecentlyViewed(selectedProduct.id);
+    }
+  }, [selectedProduct?.id]);
 
-  const trendingProducts = useMemo(() => {
-    const ids = [
-      'support-telephone-voiture',        // Tech & Gadgets
-      'brosse-nettoyage-electrique',      // Maison & Cuisine
-      'rouleau-glace-visage',             // Beauté & Lifestyle
-      'cubes-rangement-valise'            // Voyage, Auto & Outdoor
-    ];
-    const map = new Map(PRODUCTS.map((p) => [p.id, p]));
-    return ids.map((id) => map.get(id)).filter(Boolean);
-  }, []);
+  // =========================================================================
+  // Homepage Synchronized Product Slices (8 products per section)
+  // Derived directly from the single centralized PRODUCTS catalog
+  // =========================================================================
+  const featuredProducts = getFeaturedProducts(PRODUCTS, 8);
 
-  const newArrivals = useMemo(() => {
-    const ids = [
-      'mini-imprimante-thermique-bluetooth', // Tech & Gadgets
-      'lunch-box-electrique-chauffante',     // Maison & Cuisine
-      'defroisseur-vapeur-portable',          // Beauté & Lifestyle
-      'ventilateur-cou-rechargeable'          // Voyage, Auto & Outdoor
-    ];
-    const map = new Map(PRODUCTS.map((p) => [p.id, p]));
-    return ids.map((id) => map.get(id)).filter(Boolean);
-  }, []);
+  const newArrivals = getNewArrivals(PRODUCTS, 8);
+
+  const recentlyViewedProducts = getRecentlyViewed(PRODUCTS, recentlyViewedIds, 8);
 
   const renderProductCard = (product) => (
     <ProductCard
       key={product.id}
       product={product}
-      onOpenDetails={(p) => setSelectedProduct(p)}
+      onOpenDetails={handleOpenProduct}
       onAddToCart={(p) => handleAddToCart(p, 1)}
       isWishlisted={wishlist.includes(product.id)}
       onToggleWishlist={handleToggleWishlist}
       isCompared={compareList.includes(product.id)}
       onToggleCompare={handleToggleCompare}
+      lang={currentLang}
     />
   );
+
+  const t = TRANSLATIONS[currentLang] || TRANSLATIONS.de;
+  const ts = t.sections || {};
 
   return (
     <div className="app-layout">
@@ -859,15 +1365,16 @@ export default function App() {
       <Header
         cartCount={totalCartCount}
         cartTotal={cartSubtotal}
-        onOpenCart={() => setIsCartOpen(true)}
+        onOpenCart={handleOpenCart}
         wishlistCount={wishlist.length}
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
         onSelectCategory={handleOpenShop}
         onOpenShop={handleOpenShop}
-        onOpenTracking={() => setIsTrackingOpen(true)}
+        onOpenProduct={handleOpenProduct}
+        onOpenTracking={() => handleOpenTracking()}
         onOpenReassurance={() => setIsReassuranceOpen(true)}
-        onOpenAbout={() => setIsAboutOpen(true)}
+        onOpenAbout={handleOpenAbout}
         onOpenLoyalty={() => setIsLoyaltyOpen(true)}
         loyaltyPoints={loyaltyState.points}
         onNavigateHome={handleNavigateHome}
@@ -903,7 +1410,7 @@ export default function App() {
           /* ========================================================
              CUSTOMER MY ACCOUNT VIEW (/account, /mon-compte)
              ======================================================== */
-          <Suspense fallback={<div className="container" style={{ padding: '6rem 1rem', textAlign: 'center', color: '#64748b' }}>Chargement de votre compte...</div>}>
+          <Suspense fallback={<div className="container" style={{ padding: '6rem 1rem', textAlign: 'center', color: '#64748b' }}>{currentLang === 'fr' ? 'Chargement de votre compte...' : currentLang === 'en' ? 'Loading your account...' : 'Konto wird geladen...'}</div>}>
             <AccountPage
               currentUser={currentUser}
               onUpdateUser={(updated) => setCurrentUser(updated)}
@@ -915,6 +1422,7 @@ export default function App() {
               onAddToCart={handleAddToCart}
               onOpenAuth={handleOpenAuth}
               initialTab={accountInitialTab}
+              lang={currentLang}
             />
           </Suspense>
         ) : activeView === 'shop' ? (
@@ -927,7 +1435,8 @@ export default function App() {
               initialCategory={selectedCategory}
               initialSubcategory={selectedSubcategory}
               initialSearch={searchQuery}
-              onOpenDetails={(p) => setSelectedProduct(p)}
+              initialSort={catalogueInitialSort}
+              onOpenDetails={handleOpenProduct}
               onAddToCart={(p, qty, variant) => handleAddToCart(p, qty, variant)}
               wishlist={wishlist}
               onToggleWishlist={handleToggleWishlist}
@@ -935,6 +1444,7 @@ export default function App() {
               onSelectCategory={handleOpenShop}
               compareList={compareList}
               onToggleCompare={handleToggleCompare}
+              lang={currentLang}
             />
           </Suspense>
         ) : activeView === '404' ? (
@@ -943,13 +1453,17 @@ export default function App() {
              ======================================================== */
           <div className="container" style={{ minHeight: '65vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '4rem 1rem' }}>
             <div style={{ fontSize: '4.5rem', fontWeight: '900', color: '#2563eb', lineHeight: 1, marginBottom: '1rem' }}>
-              404
+              {t.notFound?.code || '404'}
             </div>
             <h1 style={{ fontSize: '1.8rem', fontWeight: '800', color: 'var(--text-primary, #0f172a)', marginBottom: '0.75rem' }}>
-              Page introuvable
+              {t.notFound?.title || (currentLang === 'fr' ? 'Page introuvable' : currentLang === 'en' ? 'Page Not Found' : 'Seite nicht gefunden')}
             </h1>
             <p style={{ maxWidth: '480px', color: 'var(--text-secondary, #64748b)', fontSize: '1rem', marginBottom: '2rem', lineHeight: 1.6 }}>
-              Désolé, la page que vous recherchez n'existe pas ou a été déplacée. Retrouvez tous nos gadgets pratiques sur notre catalogue officiel.
+              {t.notFound?.desc || (currentLang === 'fr'
+                ? "Désolé, la page que vous recherchez n'existe pas ou a été déplacée. Retrouvez tous nos gadgets pratiques sur notre catalogue officiel."
+                : currentLang === 'en'
+                ? 'Sorry, the page you are looking for does not exist or has been moved. Discover all our practical products in our catalog.'
+                : 'Die aufgerufene Seite existiert leider nicht oder wurde verschoben. Entdecken Sie unser Sortiment im Katalog.')}
             </p>
             <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}>
               <button
@@ -958,7 +1472,7 @@ export default function App() {
                 className="btn btn-primary"
                 style={{ padding: '0.85rem 1.75rem', fontSize: '0.95rem' }}
               >
-                Retour à l'accueil
+                {t.notFound?.backHome || (currentLang === 'fr' ? "Retour à l'accueil" : currentLang === 'en' ? 'Back to Home' : 'Zurück zur Startseite')}
               </button>
               <button
                 type="button"
@@ -966,7 +1480,7 @@ export default function App() {
                 className="btn btn-outline"
                 style={{ padding: '0.85rem 1.75rem', fontSize: '0.95rem' }}
               >
-                Explorer le catalogue
+                {t.notFound?.exploreCatalog || (currentLang === 'fr' ? 'Explorer le catalogue' : currentLang === 'en' ? 'Explore Catalog' : 'Katalog entdecken')}
               </button>
             </div>
           </div>
@@ -978,75 +1492,64 @@ export default function App() {
             {/* 1. Hero Banner */}
             <HeroBanner
               onExploreProducts={() => handleOpenShop('all')}
-              onExploreNewArrivals={() => handleOpenShop('mode')}
+              onExploreNewArrivals={() => handleOpenShop('all', null, 'newest')}
               onSelectProduct={(id) => {
                 const prod = PRODUCTS.find((p) => p.id === id);
-                if (prod) setSelectedProduct(prod);
+                if (prod) {
+                  handleTrackRecentlyViewed(prod.id);
+                  setSelectedProduct(prod);
+                }
               }}
+              lang={currentLang}
             />
 
-            {/* 2. Shop by Collection (4 Primary Collections Grid) */}
+            {/* 2. Shop by Category (All 7 Main Categories) */}
             <section className="homepage-section category-discovery-section">
               <div className="container">
                 <SectionHeader
-                  title="Nos 4 Collections"
-                  subtitle="Une sélection rigoureuse d'objets astucieux pour simplifier et moderniser votre quotidien."
-                  actionText="Explorer la boutique"
+                  title={ts.shopByCategory || 'Kategorien entdecken'}
+                  subtitle={ts.shopByCategorySub || 'Finden Sie genau das Richtige in unseren 7 Kernbereichen.'}
+                  actionText={ts.viewAll || 'Alle anzeigen'}
                   onAction={() => handleOpenShop('all')}
                 />
 
-                <div className="category-grid-modern four-collections-grid">
+                <div className="category-grid-modern seven-categories-grid">
                   {MAIN_CATEGORIES.map((cat) => (
                     <CategoryCard
                       key={cat.id}
                       category={cat}
                       onSelect={(catId) => handleOpenShop(catId)}
+                      lang={currentLang}
                     />
                   ))}
                 </div>
               </div>
             </section>
 
-            {/* 3. Nos meilleures ventes (Maximum 4 products) */}
+            {/* 3. Featured Products (8 products) */}
             <section className="homepage-section">
               <div className="container">
                 <SectionHeader
-                  title="Nos meilleures ventes"
-                  subtitle="Les essentiels les plus plébiscités par nos clients à travers l'Europe."
-                  actionText="Voir toute la boutique"
+                  title={ts.featuredProducts || 'Empfohlene Produkte'}
+                  subtitle={ts.featuredProductsSub || 'Von Experten geprüfte Auswahl für höchste Ansprüche.'}
+                  actionText={ts.viewAll || 'Alle anzeigen'}
                   onAction={() => handleOpenShop('all')}
                 />
 
                 <div className="products-grid-standardized">
-                  {bestSellers.map(renderProductCard)}
+                  {featuredProducts.map(renderProductCard)}
                 </div>
               </div>
             </section>
 
-            {/* 4. Produits tendance (Maximum 4 products) */}
+            {/* 4. New Arrivals (8 products, sorted newest first) */}
             <section className="homepage-section">
               <div className="container">
                 <SectionHeader
-                  title="Produits tendance"
-                  subtitle="Des innovations pratiques et ingénieuses qui facilitent la vie de tous les jours."
-                  actionText="Découvrir les tendances"
-                  onAction={() => handleOpenShop('all')}
-                />
-
-                <div className="products-grid-standardized">
-                  {trendingProducts.map(renderProductCard)}
-                </div>
-              </div>
-            </section>
-
-            {/* 5. Nouveautés (Maximum 4 products) */}
-            <section className="homepage-section">
-              <div className="container">
-                <SectionHeader
-                  title="Nouveautés"
-                  subtitle="Les dernières trouvailles utiles ajoutées à notre catalogue sélectionné."
-                  actionText="Voir toutes les nouveautés"
-                  onAction={() => handleOpenShop('all')}
+                  title={ts.newArrivals || 'Neuheiten'}
+                  subtitle={ts.newArrivalsSub || 'Entdecken Sie die neuesten Innovationen im Shop.'}
+                  actionText={ts.viewAll || 'Alle anzeigen'}
+                  onAction={() => handleOpenShop('all', null, 'newest')}
                 />
 
                 <div className="products-grid-standardized">
@@ -1055,36 +1558,51 @@ export default function App() {
               </div>
             </section>
 
+            {/* 5. Recently Viewed (Genuinely viewed products only, hidden if no history) */}
+            {recentlyViewedProducts.length > 0 && (
+              <section className="homepage-section" id="recently-viewed-section">
+                <div className="container">
+                  <SectionHeader
+                    title={ts.recentlyViewed || 'Kürzlich angesehen'}
+                    subtitle={ts.recentlyViewedSub || 'Ihre zuletzt aufgerufenen Artikel.'}
+                    actionText={ts.viewAll || 'Alle anzeigen'}
+                    onAction={() => handleOpenShop('all')}
+                  />
+
+                  <div className="products-grid-standardized">
+                    {recentlyViewedProducts.map(renderProductCard)}
+                  </div>
+                </div>
+              </section>
+            )}
+
             {/* 6. Value proposition / trust section */}
             <TrustBar
               onOpenReassurance={() => setIsReassuranceOpen(true)}
               lang={currentLang}
             />
-            <WhyChooseUs onOpenReassurance={() => setIsReassuranceOpen(true)} />
-            <ReviewsSection />
+            <WhyChooseUs onOpenReassurance={() => setIsReassuranceOpen(true)} lang={currentLang} />
+            <ReviewsSection lang={currentLang} />
 
             {/* 7. Newsletter or CTA */}
-            <NewsletterSection />
+            <NewsletterSection lang={currentLang} />
           </>
         )}
       </main>
 
       {/* Footer (4-column structure with 10 categories) */}
       <Footer
-        onOpenLegal={(tab) => {
-          setLegalTab(tab);
-          setIsLegalOpen(true);
-        }}
-        onOpenTracking={() => setIsTrackingOpen(true)}
+        onOpenLegal={handleOpenLegal}
+        onOpenTracking={() => handleOpenTracking()}
         onSelectCategory={(catId) => handleOpenShop(catId)}
-        onOpenAbout={() => setIsAboutOpen(true)}
+        onOpenAbout={handleOpenAbout}
         lang={currentLang}
       />
 
       {/* Slide-In Cart Drawer */}
       <CartDrawer
         isOpen={isCartOpen}
-        onClose={() => setIsCartOpen(false)}
+        onClose={handleCloseCart}
         items={cartItems}
         onUpdateQty={handleUpdateCartQty}
         onRemoveItem={handleRemoveFromCart}
@@ -1100,45 +1618,53 @@ export default function App() {
         lang={currentLang}
         onProceedToCheckout={() => {
           setIsCartOpen(false);
-          setIsCheckoutOpen(true);
+          handleOpenCheckout(1);
         }}
       />
 
       {/* Product Detail Modal */}
       <ProductDetailModal
         product={selectedProduct}
-        onClose={() => setSelectedProduct(null)}
+        onClose={handleCloseProduct}
         onAddToCart={(prod, qty, variant) => {
           handleAddToCart(prod, qty, variant);
-          setSelectedProduct(null);
+          handleCloseProduct();
         }}
         onDirectCheckout={handleDirectCheckout}
         onOpenReassurance={() => setIsReassuranceOpen(true)}
         isCompared={selectedProduct ? compareList.includes(selectedProduct.id) : false}
         onToggleCompare={handleToggleCompare}
         onOpenCompare={() => {
-          setSelectedProduct(null);
+          handleCloseProduct();
           setIsCompareModalOpen(true);
         }}
+        lang={currentLang}
       />
 
       {/* 3-Step Checkout Modal */}
-      <CheckoutModal
-        isOpen={isCheckoutOpen}
-        onClose={() => setIsCheckoutOpen(false)}
-        items={cartItems}
-        subtotal={cartSubtotal}
-        shippingFee={shippingFee}
-        isFreeShipping={isFreeShipping}
-        totalAmount={finalCheckoutAmount}
-        discountCode={discountCode}
-        discountAmount={discountAmount}
-        onApplyPromo={handleApplyPromo}
-        onRemovePromo={handleRemovePromo}
-        onOrderSuccess={handleOrderSuccess}
-        onOpenTracking={handleOpenTrackingWithOrder}
-        currentUser={currentUser}
-      />
+      {isCheckoutOpen && (
+        <Suspense fallback={null}>
+          <CheckoutModal
+            isOpen={isCheckoutOpen}
+            onClose={handleCloseCheckout}
+            initialStep={checkoutInitialStep}
+            onStepChange={handleCheckoutStepChange}
+            items={cartItems}
+            subtotal={cartSubtotal}
+            shippingFee={shippingFee}
+            isFreeShipping={isFreeShipping}
+            totalAmount={finalCheckoutAmount}
+            discountCode={discountCode}
+            discountAmount={discountAmount}
+            onApplyPromo={handleApplyPromo}
+            onRemovePromo={handleRemovePromo}
+            onOrderSuccess={handleOrderSuccess}
+            onOpenTracking={handleOpenTrackingWithOrder}
+            currentUser={currentUser}
+            lang={currentLang}
+          />
+        </Suspense>
+      )}
 
       {/* Order Tracking Modal */}
       {isTrackingOpen && (
@@ -1146,10 +1672,8 @@ export default function App() {
           <OrderTracking
             isOpen={isTrackingOpen}
             initialOrderNumber={trackingOrderNumber}
-            onClose={() => {
-              setIsTrackingOpen(false);
-              setTrackingOrderNumber(null);
-            }}
+            onClose={handleCloseTracking}
+            lang={currentLang}
           />
         </Suspense>
       )}
@@ -1160,7 +1684,8 @@ export default function App() {
           <LegalPagesModal
             isOpen={isLegalOpen}
             initialTab={legalTab}
-            onClose={() => setIsLegalOpen(false)}
+            onClose={handleCloseLegal}
+            lang={currentLang}
           />
         </Suspense>
       )}
@@ -1172,9 +1697,9 @@ export default function App() {
             isOpen={isReassuranceOpen}
             onClose={() => setIsReassuranceOpen(false)}
             onOpenLegal={(tab) => {
-              setLegalTab(tab);
-              setIsLegalOpen(true);
+              handleOpenLegal(tab);
             }}
+            lang={currentLang}
           />
         </Suspense>
       )}
@@ -1184,7 +1709,7 @@ export default function App() {
         <Suspense fallback={null}>
           <AboutModal
             isOpen={isAboutOpen}
-            onClose={() => setIsAboutOpen(false)}
+            onClose={handleCloseAbout}
             lang={currentLang}
             onOpenShop={handleOpenShop}
             onOpenReassurance={() => setIsReassuranceOpen(true)}
@@ -1207,16 +1732,21 @@ export default function App() {
       )}
 
       {/* Authentication & Customer Account Modal */}
-      <AuthModal
-        isOpen={isAuthModalOpen}
-        onClose={() => setIsAuthModalOpen(false)}
-        initialMode={authModalMode}
-        onAuthSuccess={handleAuthSuccess}
-        onOpenLoyalty={() => {
-          setIsAuthModalOpen(false);
-          setIsLoyaltyOpen(true);
-        }}
-      />
+      {isAuthModalOpen && (
+        <Suspense fallback={null}>
+          <AuthModal
+            isOpen={isAuthModalOpen}
+            onClose={() => setIsAuthModalOpen(false)}
+            initialMode={authModalMode}
+            onAuthSuccess={handleAuthSuccess}
+            onOpenLoyalty={() => {
+              setIsAuthModalOpen(false);
+              setIsLoyaltyOpen(true);
+            }}
+            lang={currentLang}
+          />
+        </Suspense>
+      )}
 
       {/* Automated Support Chatbot Widget */}
       <ChatWidget
@@ -1286,16 +1816,19 @@ export default function App() {
       />
 
       {/* EU GDPR Cookie Consent Banner & Privacy Center */}
-      <CookieBanner onOpenPrivacyPolicy={() => handleOpenLegal('rgpd')} />
+      <CookieBanner
+        onOpenPrivacyPolicy={() => handleOpenLegal('rgpd')}
+        lang={currentLang}
+      />
 
       {/* Floating Trust Badge Button */}
       <button
         onClick={() => setIsReassuranceOpen(true)}
-        title="Voir nos engagements & garanties UE"
+        title={t.nav?.guarantees || 'EU-Garantien'}
         className="floating-trust-pill"
       >
         <ShieldCheck size={16} color="#10b981" />
-        <span>Garanties UE 🇪🇺</span>
+        <span>{t.nav?.guarantees || 'EU-Garantien'} 🇪🇺</span>
       </button>
     </div>
   );

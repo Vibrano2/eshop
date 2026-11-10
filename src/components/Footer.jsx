@@ -1,63 +1,68 @@
 import React from 'react';
 import { Truck, ShieldCheck, Lock, Globe } from 'lucide-react';
+import { TRANSLATIONS } from '../data/translations';
+import { MAIN_CATEGORIES, getCategoryName } from '../data/categories';
 
-export default function Footer({ onOpenLegal, onOpenTracking, onSelectCategory, onOpenAbout, lang = 'fr' }) {
+export default function Footer({ onOpenLegal, onOpenTracking, onSelectCategory, onOpenAbout, lang = 'de' }) {
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
+  const tf = t.footer || {};
+
   return (
-    <footer className="site-footer-modern" aria-label="Pied de page">
+    <footer className="site-footer-modern" aria-label={tf.aboutTitle || 'Footer'}>
       <div className="container">
         {/* Main 4 Columns Structure */}
         <div className="footer-columns-grid">
-          {/* Col 1: À propos */}
+          {/* Col 1: About */}
           <div className="footer-column">
-            <h3 className="footer-column-title">{lang === 'de' ? 'Über uns' : lang === 'en' ? 'About Us' : 'À propos'}</h3>
+            <h3 className="footer-column-title">{tf.aboutTitle || 'Über uns'}</h3>
             <ul className="footer-column-links">
               <li>
                 <button onClick={onOpenAbout || (() => onOpenLegal('mentions'))}>
-                  {lang === 'de' ? 'Unsere Geschichte' : lang === 'en' ? 'Our Story' : 'Notre histoire'}
+                  {tf.story || 'Unsere Geschichte'}
                 </button>
               </li>
               <li>
-                <button onClick={() => onOpenLegal('mentions')}>Contactez-nous</button>
+                <button onClick={() => onOpenLegal('mentions')}>{tf.contact || 'Kontakt & Hilfe'}</button>
               </li>
               <li>
-                <button onClick={() => onOpenLegal('mentions')}>Le Blog & Guides</button>
+                <button onClick={() => onOpenLegal('mentions')}>{tf.blog || 'Blog & Ratgeber'}</button>
               </li>
               <li>
                 <span className="footer-note-text">
-                  Boutique européenne dédiée aux produits utiles du quotidien.
+                  {tf.tagline || 'Ihr europäischer Online-Shop für praktische Qualitätsprodukte im Alltag.'}
                 </span>
               </li>
             </ul>
           </div>
 
-          {/* Col 2: Aide */}
+          {/* Col 2: Help */}
           <div className="footer-column">
-            <h3 className="footer-column-title">Aide</h3>
+            <h3 className="footer-column-title">{tf.helpTitle || 'Hilfe & Support'}</h3>
             <ul className="footer-column-links">
               <li>
-                <button onClick={() => onOpenLegal('cgv')}>Foire Aux Questions (FAQ)</button>
+                <button onClick={() => onOpenLegal('cgv')}>{tf.faq || 'Häufig gestellte Fragen (FAQ)'}</button>
               </li>
               <li>
-                <button onClick={() => onOpenLegal('cgv')}>Modalités de Livraison</button>
+                <button onClick={() => onOpenLegal('cgv')}>{tf.deliveryTerms || 'Versand & Lieferzeiten'}</button>
               </li>
               <li>
-                <button onClick={() => onOpenLegal('retractation')}>Retours & Rétractation (14j)</button>
+                <button onClick={() => onOpenLegal('retractation')}>{tf.returns14d || 'Rückgabe & Widerrufsrecht (14 Tage)'}</button>
               </li>
               <li>
-                <button onClick={onOpenTracking}>Suivi de commande</button>
+                <button onClick={onOpenTracking}>{tf.orderTracking || 'Sendungsverfolgung'}</button>
               </li>
             </ul>
           </div>
 
-          {/* Col 3: Informations */}
+          {/* Col 3: Information */}
           <div className="footer-column">
-            <h3 className="footer-column-title">Informations</h3>
+            <h3 className="footer-column-title">{tf.infoTitle || 'Rechtliches'}</h3>
             <ul className="footer-column-links">
               <li>
-                <button onClick={() => onOpenLegal('cgv')}>Conditions Générales (CGV)</button>
+                <button onClick={() => onOpenLegal('cgv')}>{tf.cgv || 'Allgemeine Geschäftsbedingungen (AGB)'}</button>
               </li>
               <li>
-                <button onClick={() => onOpenLegal('rgpd')}>Politique de confidentialité</button>
+                <button onClick={() => onOpenLegal('rgpd')}>{tf.privacy || 'Datenschutzerklärung'}</button>
               </li>
               <li>
                 <button
@@ -66,49 +71,26 @@ export default function Footer({ onOpenLegal, onOpenTracking, onSelectCategory, 
                     window.dispatchEvent(new CustomEvent('eshop:open-cookie-preferences'));
                   }}
                 >
-                  Gestion des cookies
+                  {tf.cookies || 'Cookie-Einstellungen'}
                 </button>
               </li>
               <li>
-                <button onClick={() => onOpenLegal('mentions')}>Mentions légales</button>
+                <button onClick={() => onOpenLegal('mentions')}>{tf.legal || 'Impressum'}</button>
               </li>
             </ul>
           </div>
 
-          {/* Col 4: Rayons & Catégories */}
+          {/* Col 4: Categories */}
           <div className="footer-column">
-            <h3 className="footer-column-title">Rayons</h3>
+            <h3 className="footer-column-title">{tf.categoriesTitle || 'Produktwelten'}</h3>
             <ul className="footer-column-links">
-              <li>
-                <button onClick={() => onSelectCategory('mode')}>Mode & Tendances</button>
-              </li>
-              <li>
-                <button onClick={() => onSelectCategory('beaute')}>Beauté & Bien-être</button>
-              </li>
-              <li>
-                <button onClick={() => onSelectCategory('technologie')}>Technologie & Gadgets</button>
-              </li>
-              <li>
-                <button onClick={() => onSelectCategory('maison')}>Maison & Cuisine</button>
-              </li>
-              <li>
-                <button onClick={() => onSelectCategory('animaux')}>Animaux</button>
-              </li>
-              <li>
-                <button onClick={() => onSelectCategory('sport')}>Sport & Fitness</button>
-              </li>
-              <li>
-                <button onClick={() => onSelectCategory('auto')}>Auto & Accessoires</button>
-              </li>
-              <li>
-                <button onClick={() => onSelectCategory('securite')}>Sécurité & Caméras</button>
-              </li>
-              <li>
-                <button onClick={() => onSelectCategory('voyage')}>Voyage & Bagagerie</button>
-              </li>
-              <li>
-                <button onClick={() => onSelectCategory('accessoires')}>Accessoires</button>
-              </li>
+              {MAIN_CATEGORIES.map((cat) => (
+                <li key={cat.id}>
+                  <button onClick={() => onSelectCategory(cat.id)}>
+                    {getCategoryName(cat, lang)}
+                  </button>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
@@ -128,7 +110,7 @@ export default function Footer({ onOpenLegal, onOpenTracking, onSelectCategory, 
               <span>EshopStore</span>
             </div>
             <p className="copyright-text">
-              © {new Date().getFullYear()} eshopstore.shop. Tous droits réservés. Vente en ligne conforme aux directives de l'Union Européenne (RGPD, droit de rétractation 14j, garantie légale 2 ans).
+              © {new Date().getFullYear()} eshopstore.shop. {tf.copyright || 'Alle Rechte vorbehalten. Online-Handel konform mit den Richtlinien der Europäischen Union (DSGVO, 14 Tage Widerrufsrecht, 2 Jahre gesetzliche Gewährleistung).'}
             </p>
           </div>
 

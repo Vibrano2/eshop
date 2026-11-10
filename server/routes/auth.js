@@ -103,23 +103,29 @@ router.post('/register', authRateLimiter, (req, res) => {
       return res.status(409).json({ success: false, error: 'Cette adresse e-mail est déjà associée à un compte.' });
     }
 
-    // Generate loyalty code & account with 50 welcome points
-    const loyaltyCode = `ESHOP-EU${Math.floor(1000 + Math.random() * 9000)}`;
+    // Generate unique loyalty code & account with 50 welcome points
+    let activeLoyaltyCode = `ESHOP-EU${Math.floor(1000 + Math.random() * 9000)}-${Date.now().toString(36).slice(-4).toUpperCase()}`;
     const existingLoyalty = db.prepare('SELECT referral_code, points FROM loyalty_accounts WHERE email = ?').get(normalizedEmail);
 
-    let activeLoyaltyCode = loyaltyCode;
     let points = 50;
 
     if (!existingLoyalty) {
+      // Ensure unique referral_code collision avoidance loop
+      let attempts = 0;
+      while (db.prepare('SELECT 1 FROM loyalty_accounts WHERE referral_code = ?').get(activeLoyaltyCode) && attempts < 5) {
+        activeLoyaltyCode = `ESHOP-EU${Math.floor(1000 + Math.random() * 9000)}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
+        attempts++;
+      }
+
       db.prepare(`
         INSERT INTO loyalty_accounts (referral_code, email, points, referrals_count, claimed_coupons_json, created_at)
         VALUES (?, ?, 50, 0, '[]', datetime('now'))
-      `).run(loyaltyCode, normalizedEmail);
+      `).run(activeLoyaltyCode, normalizedEmail);
 
       db.prepare(`
         INSERT INTO loyalty_history (id, referral_code, label, points, type, date)
         VALUES (?, ?, 'Cadeau de bienvenue', 50, 'credit', date('now'))
-      `).run(`h-${Date.now()}`, loyaltyCode);
+      `).run(`h-${Date.now()}`, activeLoyaltyCode);
     } else {
       activeLoyaltyCode = existingLoyalty.referral_code;
       points = existingLoyalty.points;

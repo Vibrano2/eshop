@@ -5,35 +5,12 @@ import { execSync } from 'node:child_process';
 const rootDir = process.cwd();
 const tempDir = path.join(rootDir, 'temp_cpanel');
 const zipFile = path.join(rootDir, 'cpanel-deploy.zip');
+const coreZipFile = path.join(rootDir, 'cpanel-app-core.zip');
+const imagesZipFile = path.join(rootDir, 'cpanel-products-images.zip');
 
-console.log('📦 Preparing cPanel deployment package...');
+console.log('📦 Preparing cPanel deployment packages...');
 
-// 1. Clean previous temp and zip
-if (fs.existsSync(tempDir)) fs.rmSync(tempDir, { recursive: true, force: true });
-if (fs.existsSync(zipFile)) {
-  try {
-    fs.rmSync(zipFile, { force: true });
-  } catch (rmErr) {
-    console.warn('⚠️ Notice: existing zip is busy, will overwrite during archiving.');
-  }
-}
-
-fs.mkdirSync(tempDir, { recursive: true });
-
-// 2. Copy root files
-const rootFiles = ['app.js', 'package.json', 'package-lock.json', '.env.example'];
-for (const file of rootFiles) {
-  const src = path.join(rootDir, file);
-  if (fs.existsSync(src)) {
-    fs.copyFileSync(src, path.join(tempDir, file));
-  }
-}
-// Copy .htaccess to root for cPanel Apache rewrite
-if (fs.existsSync(path.join(rootDir, 'public', '.htaccess'))) {
-  fs.copyFileSync(path.join(rootDir, 'public', '.htaccess'), path.join(tempDir, '.htaccess'));
-}
-
-// 3. Copy dist
+// Helper: recursive copy with optional filter
 function copyDirSync(src, dest, filterFn = null) {
   fs.mkdirSync(dest, { recursive: true });
   const entries = fs.readdirSync(src, { withFileTypes: true });
@@ -49,53 +26,100 @@ function copyDirSync(src, dest, filterFn = null) {
   }
 }
 
-if (fs.existsSync(path.join(rootDir, 'dist'))) {
-  copyDirSync(path.join(rootDir, 'dist'), path.join(tempDir, 'dist'));
-}
-
-// 4. Copy server (exclude *.db and *.db-journal)
-if (fs.existsSync(path.join(rootDir, 'server'))) {
-  copyDirSync(
-    path.join(rootDir, 'server'),
-    path.join(tempDir, 'server'),
-    (name) => !name.endsWith('.db') && !name.endsWith('.db-journal')
-  );
-}
-
-// 5. Copy public if present
-if (fs.existsSync(path.join(rootDir, 'public'))) {
-  copyDirSync(path.join(rootDir, 'public'), path.join(tempDir, 'public'));
-}
-
-// 6. Copy src/data for catalog sync
-if (fs.existsSync(path.join(rootDir, 'src', 'data'))) {
-  copyDirSync(path.join(rootDir, 'src', 'data'), path.join(tempDir, 'src', 'data'));
-}
-
-// 7. Create zip archive (cross-platform support for Windows, Linux, macOS, and CI runners)
-console.log('🗜️ Compressing files into cpanel-deploy.zip...');
-try {
+function createZip(sourceDirectory, destinationZip) {
+  if (fs.existsSync(destinationZip)) {
+    try { fs.rmSync(destinationZip, { force: true }); } catch {}
+  }
   if (process.platform === 'win32') {
     try {
-      execSync(`powershell -NoProfile -Command "Compress-Archive -Path '${tempDir}/*' -DestinationPath '${zipFile}' -Force"`, {
-        stdio: 'inherit'
-      });
+      execSync(`tar -a -c -f "${destinationZip}" -C "${sourceDirectory}" .`, { stdio: 'pipe' });
     } catch {
-      execSync(`tar -a -c -f "${zipFile}" -C "${tempDir}" .`, { stdio: 'inherit' });
+      execSync(`powershell -NoProfile -Command "Compress-Archive -Path '${sourceDirectory}/*' -DestinationPath '${destinationZip}' -Force"`, {
+        stdio: 'pipe'
+      });
     }
   } else {
     try {
-      execSync(`cd "${tempDir}" && zip -r "${zipFile}" .`, { stdio: 'inherit' });
+      execSync(`tar -czf "${destinationZip}" -C "${sourceDirectory}" .`, { stdio: 'pipe' });
     } catch {
-      execSync(`tar -czf "${zipFile}" -C "${tempDir}" .`, { stdio: 'inherit' });
+      execSync(`cd "${sourceDirectory}" && zip -r "${destinationZip}" .`, { stdio: 'pipe' });
+    }
+  }
+}
+
+// 1. Clean previous temp
+if (fs.existsSync(tempDir)) fs.rmSync(tempDir, { recursive: true, force: true });
+fs.mkdirSync(tempDir, { recursive: true });
+
+try {
+  // 2. Copy root configuration files
+  const rootFiles = ['app.js', 'package.json', 'package-lock.json', '.env.example'];
+  for (const file of rootFiles) {
+    const src = path.join(rootDir, file);
+    if (fs.existsSync(src)) {
+      fs.copyFileSync(src, path.join(tempDir, file));
     }
   }
 
-  const stats = fs.statSync(zipFile);
-  const sizeMb = (stats.size / (1024 * 1024)).toFixed(2);
-  console.log(`✅ cpanel-deploy.zip created successfully! (${sizeMb} MB)`);
+  // Copy .htaccess to root for Apache / Passenger routing
+  if (fs.existsSync(path.join(rootDir, 'public', '.htaccess'))) {
+    fs.copyFileSync(path.join(rootDir, 'public', '.htaccess'), path.join(tempDir, '.htaccess'));
+  }
+
+  // 3. Copy dist (Frontend build)
+  if (fs.existsSync(path.join(rootDir, 'dist'))) {
+    copyDirSync(path.join(rootDir, 'dist'), path.join(tempDir, 'dist'));
+  }
+
+  // 4. Copy server (exclude *.db and *.db-journal)
+  if (fs.existsSync(path.join(rootDir, 'server'))) {
+    copyDirSync(
+      path.join(rootDir, 'server'),
+      path.join(tempDir, 'server'),
+      (name) => !name.endsWith('.db') && !name.endsWith('.db-journal')
+    );
+  }
+
+  // 5. Copy src/data for catalog sync
+  if (fs.existsSync(path.join(rootDir, 'src', 'data'))) {
+    copyDirSync(path.join(rootDir, 'src', 'data'), path.join(tempDir, 'src', 'data'));
+  }
+
+  // 6. Create complete single archive: cpanel-deploy.zip (no public duplication)
+  console.log('🗜️ Compressing complete deployment into cpanel-deploy.zip...');
+  createZip(tempDir, zipFile);
+  const fullStats = fs.statSync(zipFile);
+  console.log(`✅ cpanel-deploy.zip created: ${(fullStats.size / (1024 * 1024)).toFixed(2)} MB`);
+
+  // 7. Create lightweight core archive: cpanel-app-core.zip (< 5 MB, code only without heavy product images)
+  const coreTemp = path.join(rootDir, 'temp_cpanel_core');
+  if (fs.existsSync(coreTemp)) fs.rmSync(coreTemp, { recursive: true, force: true });
+  fs.mkdirSync(coreTemp, { recursive: true });
+
+  copyDirSync(tempDir, coreTemp, (name, srcPath) => {
+    // Exclude the heavy products images directory
+    if (srcPath.includes(path.join('dist', 'products'))) return false;
+    return true;
+  });
+
+  console.log('🗜️ Compressing lightweight core app into cpanel-app-core.zip...');
+  createZip(coreTemp, coreZipFile);
+  const coreStats = fs.statSync(coreZipFile);
+  console.log(`✅ cpanel-app-core.zip created: ${(coreStats.size / (1024 * 1024)).toFixed(2)} MB (fast upload!)`);
+  fs.rmSync(coreTemp, { recursive: true, force: true });
+
+  // 8. Create standalone images archive: cpanel-products-images.zip
+  const imagesDist = path.join(rootDir, 'dist', 'products');
+  if (fs.existsSync(imagesDist)) {
+    console.log('🗜️ Compressing product images into cpanel-products-images.zip...');
+    createZip(imagesDist, imagesZipFile);
+    const imgStats = fs.statSync(imagesZipFile);
+    console.log(`✅ cpanel-products-images.zip created: ${(imgStats.size / (1024 * 1024)).toFixed(2)} MB`);
+  }
+
 } finally {
   if (fs.existsSync(tempDir)) {
     fs.rmSync(tempDir, { recursive: true, force: true });
   }
 }
+

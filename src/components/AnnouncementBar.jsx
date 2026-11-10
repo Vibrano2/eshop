@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Truck, RotateCcw, ShieldCheck, Sparkles } from 'lucide-react';
+import { formatPrice } from '../utils/formatPrice';
 
 const MESSAGES = [
   { icon: Truck, text: 'Expédition express sous 24h depuis nos entrepôts UE 🇪🇺' },
@@ -43,9 +44,9 @@ export default function AnnouncementBar({ cartSubtotal = 0, onOpenReassurance, l
 
   const getSubtotalNotice = () => {
     if (cartSubtotal > 0 && remainingForFree > 0) {
-      if (lang === 'de') return <>Noch <strong>{remainingForFree.toFixed(2)} €</strong> für kostenlosen Versand!</>;
-      if (lang === 'en') return <>Only <strong>€{remainingForFree.toFixed(2)}</strong> left to get FREE shipping!</>;
-      return <>Plus que <strong>{remainingForFree.toFixed(2)} €</strong> pour bénéficier de la livraison offerte !</>;
+      if (lang === 'de') return <>Noch <strong>{formatPrice(remainingForFree)}</strong> für kostenlosen Versand!</>;
+      if (lang === 'en') return <>Only <strong>{formatPrice(remainingForFree)}</strong> left to get FREE shipping!</>;
+      return <>Plus que <strong>{formatPrice(remainingForFree)}</strong> pour bénéficier de la livraison offerte !</>;
     }
     if (cartSubtotal >= 40) {
       if (lang === 'de') return <>🎉 Glückwunsch! <strong>Kostenloser EU-Versand</strong> freigeschaltet.</>;

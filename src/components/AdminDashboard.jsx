@@ -28,6 +28,7 @@ import {
   RotateCcw,
   Lock
 } from 'lucide-react';
+import { formatPrice } from '../utils/formatPrice';
 import {
   apiLogin,
   apiGetAdminStats,
@@ -651,7 +652,7 @@ export default function AdminDashboard({ onNavigateHome, currentUser, onAuthSucc
                           <span className="recent-order-client">{o.firstName} {o.lastName}</span>
                         </div>
                         <div className="recent-order-meta">
-                          <span className="recent-order-amount">{o.totalAmount.toFixed(2)} €</span>
+                          <span className="recent-order-amount">{formatPrice(o.totalAmount)}</span>
                           <span className="admin-status-pill small" style={{ color: cfg.color, backgroundColor: cfg.bg }}>
                             {cfg.label}
                           </span>
@@ -768,7 +769,7 @@ export default function AdminDashboard({ onNavigateHome, currentUser, onAuthSucc
                             </span>
                           </td>
                           <td>
-                            <strong className="order-price">{o.totalAmount.toFixed(2)} €</strong>
+                            <strong className="order-price">{formatPrice(o.totalAmount)}</strong>
                           </td>
                           <td>
                             <span className="carrier-badge">
@@ -902,7 +903,7 @@ export default function AdminDashboard({ onNavigateHome, currentUser, onAuthSucc
                           <span className="category-tag">{p.category}</span>
                         </td>
                         <td>
-                          <strong>{p.price.toFixed(2)} €</strong>
+                          <strong>{formatPrice(p.price)}</strong>
                         </td>
                         <td>
                           <div className="stock-level-cell">
@@ -1220,7 +1221,7 @@ export default function AdminDashboard({ onNavigateHome, currentUser, onAuthSucc
                 </div>
                 <div>
                   <span className="sum-label">Total Payé</span>
-                  <strong className="sum-price">{selectedOrder.totalAmount.toFixed(2)} €</strong>
+                  <strong className="sum-price">{formatPrice(selectedOrder.totalAmount)}</strong>
                 </div>
               </div>
 
@@ -1333,7 +1334,7 @@ export default function AdminDashboard({ onNavigateHome, currentUser, onAuthSucc
                       <span className="modal-item-title">{it.product_name || it.name}</span>
                       <span className="modal-item-qty">Quantité : {it.quantity}</span>
                     </div>
-                    <span className="modal-item-price">{(it.unit_price || it.price || 0).toFixed(2)} €</span>
+                    <span className="modal-item-price">{formatPrice((it.unit_price || it.price || 0))}</span>
                   </div>
                 ))}
               </div>

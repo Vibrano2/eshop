@@ -20,14 +20,19 @@ import {
   firebaseSignInWithGoogle,
   firebaseSignInWithApple
 } from '../services/firebase';
+import { TRANSLATIONS } from '../data/translations';
 
 export default function AuthModal({
   isOpen,
   onClose,
   initialMode = 'login',
   onAuthSuccess,
-  onOpenLoyalty
+  onOpenLoyalty,
+  lang = 'de'
 }) {
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
+  const ta = t.auth || {};
+
   const [mode, setMode] = useState(initialMode); // 'login' | 'register'
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -254,12 +259,12 @@ export default function AuthModal({
             <User size={22} className="text-primary" />
           </div>
           <h2 id="auth-modal-title" className="auth-title">
-            {mode === 'login' ? 'Espace Client & Connexion' : 'Créer votre Compte Privilège'}
+            {mode === 'login' ? (ta.loginTitle || 'Anmelden') : (ta.registerTitle || 'Konto erstellen')}
           </h2>
           <p className="auth-subtitle">
             {mode === 'login'
-              ? 'Accédez à vos commandes, vos points de fidélité et vos avantages exclusifs.'
-              : 'Rejoignez eshopstore.shop et recevez instantanément 50 points fidélité de bienvenue.'}
+              ? (ta.loginSubtitle || 'Greifen Sie auf Ihre Bestellungen und Treuepunkte zu.')
+              : (ta.registerSubtitle || 'Erstellen Sie Ihr Konto in wenigen Sekunden und erhalten Sie 50 Treuepunkte.')}
           </p>
         </div>
 
@@ -273,7 +278,7 @@ export default function AuthModal({
               setErrorMessage('');
             }}
           >
-            Se connecter
+            {ta.loginBtn || (lang === 'fr' ? 'Se connecter' : lang === 'en' ? 'Sign In' : 'Anmelden')}
           </button>
           <button
             type="button"
@@ -283,7 +288,7 @@ export default function AuthModal({
               setErrorMessage('');
             }}
           >
-            Créer un compte
+            {ta.registerBtn || (lang === 'fr' ? 'Créer un compte' : lang === 'en' ? 'Create Account' : 'Registrieren')}
             <span className="auth-tab-badge">+50 pts</span>
           </button>
         </div>
@@ -296,7 +301,7 @@ export default function AuthModal({
               className="auth-social-btn auth-google-btn"
               onClick={handleGoogleSignIn}
               disabled={loading}
-              title="Continuer avec Google"
+              title={ta.googleBtn || 'Google'}
             >
               <svg className="google-icon" width="18" height="18" viewBox="0 0 24 24">
                 <path
@@ -316,7 +321,7 @@ export default function AuthModal({
                   d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
                 />
               </svg>
-              <span>Google</span>
+              <span>{ta.googleBtn ? ta.googleBtn.replace(/^(Mit|Continue with|Continuer avec)\s+/i, '') : 'Google'}</span>
             </button>
 
             <button
@@ -324,17 +329,17 @@ export default function AuthModal({
               className="auth-social-btn auth-apple-btn"
               onClick={handleAppleSignIn}
               disabled={loading}
-              title="Continuer avec Apple"
+              title={ta.appleBtn || 'Apple'}
             >
               <svg className="apple-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.87c.6-1.06 1.01-2.53.9-4.01-1.28.05-2.83.85-3.74 1.91-.53.61-.99 1.6-1.12 2.56 1.4.11 2.85-.79 3.96-2.46z" />
               </svg>
-              <span>Apple</span>
+              <span>{ta.appleBtn ? ta.appleBtn.replace(/^(Mit|Continue with|Continuer avec)\s+/i, '') : 'Apple'}</span>
             </button>
           </div>
 
           <div className="auth-divider">
-            <span>ou avec votre adresse e-mail</span>
+            <span>{ta.orDivider || (lang === 'fr' ? 'ou avec votre adresse e-mail' : lang === 'en' ? 'or with your email' : 'oder mit Ihrer E-Mail')}</span>
           </div>
         </div>
 
@@ -357,14 +362,14 @@ export default function AuthModal({
         {mode === 'login' && (
           <form onSubmit={handleLoginSubmit} className="auth-form">
             <div className="auth-form-group">
-              <label htmlFor="login-email">Adresse e-mail</label>
+              <label htmlFor="login-email">{ta.email || 'E-Mail-Adresse'}</label>
               <div className="auth-input-wrapper">
                 <Mail size={18} className="auth-input-icon" />
                 <input
                   id="login-email"
                   type="email"
                   required
-                  placeholder="votre.email@exemple.fr"
+                  placeholder="name@example.com"
                   value={loginEmail}
                   onChange={(e) => setLoginEmail(e.target.value)}
                   disabled={loading}
@@ -374,7 +379,7 @@ export default function AuthModal({
 
             <div className="auth-form-group">
               <div className="auth-label-row">
-                <label htmlFor="login-password">Mot de passe</label>
+                <label htmlFor="login-password">{ta.password || 'Passwort'}</label>
               </div>
               <div className="auth-input-wrapper">
                 <Lock size={18} className="auth-input-icon" />
@@ -406,18 +411,18 @@ export default function AuthModal({
               {loading ? (
                 <>
                   <Loader2 size={18} className="spin" />
-                  <span>Connexion en cours...</span>
+                  <span>{lang === 'fr' ? 'Connexion en cours...' : lang === 'en' ? 'Signing in...' : 'Anmeldung läuft...'}</span>
                 </>
               ) : (
                 <>
-                  <span>Me connecter</span>
+                  <span>{ta.loginBtn || (lang === 'fr' ? 'Me connecter' : lang === 'en' ? 'Sign In' : 'Anmelden')}</span>
                   <ArrowRight size={18} />
                 </>
               )}
             </button>
 
             <div className="auth-switch-footer">
-              <span>Vous n'avez pas encore de compte ?</span>
+              <span>{ta.dontHaveAccount || (lang === 'fr' ? "Vous n'avez pas encore de compte ?" : lang === 'en' ? "Don't have an account?" : 'Noch kein Konto?')}</span>
               <button
                 type="button"
                 className="auth-link-btn"
@@ -426,7 +431,7 @@ export default function AuthModal({
                   setErrorMessage('');
                 }}
               >
-                Créer un compte (+50 pts offerts)
+                {lang === 'fr' ? 'Créer un compte (+50 pts offerts)' : lang === 'en' ? 'Create an account (+50 pts gift)' : 'Konto erstellen (+50 Punkte)'}
               </button>
             </div>
           </form>
@@ -438,21 +443,21 @@ export default function AuthModal({
             <div className="auth-welcome-gift-card">
               <Gift size={20} color="#ec4899" />
               <div>
-                <strong>50 points de bienvenue offerts</strong>
-                <p>Cumulables dès votre première commande pour débloquer des bons d'achat.</p>
+                <strong>{lang === 'fr' ? '50 points de bienvenue offerts' : lang === 'en' ? '50 Welcome Points Gift' : '50 Willkommens-Treuepunkte'}</strong>
+                <p>{lang === 'fr' ? "Cumulables dès votre première commande pour débloquer des bons d'achat." : lang === 'en' ? 'Valid on your first order to unlock discount vouchers.' : 'Sofort aktivierbar zur Einlösung bei Ihrer nächsten Bestellung.'}</p>
               </div>
             </div>
 
             <div className="auth-row-2">
               <div className="auth-form-group">
-                <label htmlFor="reg-first-name">Prénom</label>
+                <label htmlFor="reg-first-name">{ta.firstName || 'Vorname'}</label>
                 <div className="auth-input-wrapper">
                   <User size={18} className="auth-input-icon" />
                   <input
                     id="reg-first-name"
                     type="text"
                     required
-                    placeholder="Jean"
+                    placeholder="Max"
                     value={regFirstName}
                     onChange={(e) => setRegFirstName(e.target.value)}
                     disabled={loading}
@@ -461,14 +466,14 @@ export default function AuthModal({
               </div>
 
               <div className="auth-form-group">
-                <label htmlFor="reg-last-name">Nom</label>
+                <label htmlFor="reg-last-name">{ta.lastName || 'Nachname'}</label>
                 <div className="auth-input-wrapper">
                   <User size={18} className="auth-input-icon" />
                   <input
                     id="reg-last-name"
                     type="text"
                     required
-                    placeholder="Dupont"
+                    placeholder="Mustermann"
                     value={regLastName}
                     onChange={(e) => setRegLastName(e.target.value)}
                     disabled={loading}
@@ -478,14 +483,14 @@ export default function AuthModal({
             </div>
 
             <div className="auth-form-group">
-              <label htmlFor="reg-email">Adresse e-mail</label>
+              <label htmlFor="reg-email">{ta.email || 'E-Mail-Adresse'}</label>
               <div className="auth-input-wrapper">
                 <Mail size={18} className="auth-input-icon" />
                 <input
                   id="reg-email"
                   type="email"
                   required
-                  placeholder="jean.dupont@exemple.fr"
+                  placeholder="contact@example.com"
                   value={regEmail}
                   onChange={(e) => setRegEmail(e.target.value)}
                   disabled={loading}
@@ -495,7 +500,7 @@ export default function AuthModal({
 
             <div className="auth-row-2">
               <div className="auth-form-group">
-                <label htmlFor="reg-password">Mot de passe (min 8 car.)</label>
+                <label htmlFor="reg-password">{ta.password || 'Passwort'} (min 8 car.)</label>
                 <div className="auth-input-wrapper">
                   <Lock size={18} className="auth-input-icon" />
                   <input
@@ -503,7 +508,7 @@ export default function AuthModal({
                     type={showPassword ? 'text' : 'password'}
                     required
                     minLength={8}
-                    placeholder="Au moins 8 caractères"
+                    placeholder="••••••••"
                     value={regPassword}
                     onChange={(e) => setRegPassword(e.target.value)}
                     disabled={loading}
@@ -520,12 +525,12 @@ export default function AuthModal({
               </div>
 
               <div className="auth-form-group">
-                <label htmlFor="reg-city">Ville (Optionnel)</label>
+                <label htmlFor="reg-city">{lang === 'fr' ? 'Ville (Optionnel)' : lang === 'en' ? 'City (Optional)' : 'Stadt (Optional)'}</label>
                 <div className="auth-input-wrapper">
                   <input
                     id="reg-city"
                     type="text"
-                    placeholder="Paris, Lyon, Bruxelles..."
+                    placeholder="Berlin, Paris, Wien..."
                     value={regCity}
                     onChange={(e) => setRegCity(e.target.value)}
                     disabled={loading}
@@ -542,18 +547,18 @@ export default function AuthModal({
               {loading ? (
                 <>
                   <Loader2 size={18} className="spin" />
-                  <span>Création du compte...</span>
+                  <span>{lang === 'fr' ? 'Création du compte...' : lang === 'en' ? 'Creating account...' : 'Konto wird erstellt...'}</span>
                 </>
               ) : (
                 <>
-                  <span>Créer mon compte et recevoir mes 50 points</span>
+                  <span>{ta.registerBtn || (lang === 'fr' ? 'Créer mon compte' : lang === 'en' ? 'Create Account' : 'Konto erstellen')}</span>
                   <ArrowRight size={18} />
                 </>
               )}
             </button>
 
             <div className="auth-switch-footer">
-              <span>Vous possédez déjà un compte ?</span>
+              <span>{ta.alreadyHaveAccount || (lang === 'fr' ? 'Vous possédez déjà un compte ?' : lang === 'en' ? 'Already have an account?' : 'Bereits registriert?')}</span>
               <button
                 type="button"
                 className="auth-link-btn"
@@ -562,7 +567,7 @@ export default function AuthModal({
                   setErrorMessage('');
                 }}
               >
-                Se connecter
+                {ta.loginBtn || (lang === 'fr' ? 'Se connecter' : lang === 'en' ? 'Sign In' : 'Anmelden')}
               </button>
             </div>
           </form>
@@ -571,7 +576,7 @@ export default function AuthModal({
         {/* Security Reassurance Footer */}
         <div className="auth-security-note">
           <ShieldCheck size={14} color="#16a34a" />
-          <span>Données chiffrées & conformes RGPD UE. Aucun spam, sécurité garantie.</span>
+          <span>{lang === 'fr' ? 'Données chiffrées & conformes RGPD UE. Aucun spam, sécurité garantie.' : lang === 'en' ? 'Encrypted & EU GDPR compliant. No spam, guaranteed security.' : 'Verschlüsselt & DSGVO-konform. Kein Spam, garantierte Sicherheit.'}</span>
         </div>
       </div>
     </div>

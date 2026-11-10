@@ -1,7 +1,12 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 
-export default function CategoryCard({ category, onSelect }) {
+import { getCategoryName } from '../data/categories';
+
+export default function CategoryCard({ category, onSelect, lang = 'de' }) {
+  const categoryName = getCategoryName(category, lang);
+  const discoverText = lang === 'de' ? 'Entdecken' : lang === 'en' ? 'Explore' : 'Découvrir';
+
   return (
     <div
       className="category-card-modern"
@@ -17,7 +22,7 @@ export default function CategoryCard({ category, onSelect }) {
       <div className="category-card-image-wrapper">
         <img
           src={category.image}
-          alt={category.name}
+          alt={categoryName}
           className="category-card-img"
           loading="lazy"
           onError={(e) => {
@@ -29,12 +34,12 @@ export default function CategoryCard({ category, onSelect }) {
 
       <div className="category-card-info">
         <div className="category-card-header">
-          <h3 className="category-card-title">{category.name}</h3>
-          <span className="category-card-count">{category.itemCount}</span>
+          <h3 className="category-card-title">{categoryName}</h3>
+          {category.itemCount && <span className="category-card-count">{category.itemCount}</span>}
         </div>
 
         <div className="category-card-cta">
-          <span>Découvrir</span>
+          <span>{discoverText}</span>
           <ArrowRight size={14} className="category-card-arrow" />
         </div>
       </div>

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { formatPrice } from '../utils/formatPrice';
 import {
   X,
   Timer,
@@ -187,15 +188,15 @@ export default function AbandonedCartModal({
             <div className="preview-pricing-col">
               <div className="pricing-line">
                 <span className="pricing-label">Sous-total initial :</span>
-                <span className="pricing-val old-price">{subtotal.toFixed(2)} €</span>
+                <span className="pricing-val old-price">{formatPrice(subtotal)}</span>
               </div>
               <div className="pricing-line discount-line">
                 <span className="pricing-label">Réduction immédiate (-10%) :</span>
-                <span className="pricing-val discount-val">-{discountAmount.toFixed(2)} €</span>
+                <span className="pricing-val discount-val">-{formatPrice(discountAmount)}</span>
               </div>
               <div className="pricing-line total-line">
                 <span className="pricing-label">Nouveau total :</span>
-                <span className="pricing-val new-total">{discountedTotal.toFixed(2)} €</span>
+                <span className="pricing-val new-total">{formatPrice(discountedTotal)}</span>
               </div>
             </div>
           </div>
@@ -208,7 +209,7 @@ export default function AbandonedCartModal({
               onClick={() => onApplyDiscountAndCheckout('REVIENS10')}
             >
               <Percent size={18} />
-              <span>Valider mes -10% et commander ({discountedTotal.toFixed(2)} €)</span>
+              <span>Valider mes -10% et commander ({formatPrice(discountedTotal)})</span>
               <ArrowRight size={18} />
             </button>
 

@@ -1,24 +1,33 @@
 import React from 'react';
-import { ArrowRight, Star, ShieldCheck, Sparkles, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Truck, RotateCcw, ShieldCheck, Lock, Sparkles } from 'lucide-react';
+import { TRANSLATIONS } from '../data/translations';
 
-export default function HeroBanner({ onExploreProducts, onExploreNewArrivals, onSelectProduct }) {
+export default function HeroBanner({
+  onExploreProducts,
+  onExploreNewArrivals,
+  onSelectProduct,
+  lang = 'de'
+}) {
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
+  const th = t.hero || {};
+
   return (
     <section className="hero-section-modern">
       <div className="container">
         <div className="hero-grid-modern">
-          {/* Left Column: Typography, Copy, CTAs, Trust */}
+          {/* Left Column: Headline, Subheadline, CTAs, Trust Badges */}
           <div className="hero-content-modern">
             <div className="hero-tag-modern">
               <Sparkles size={14} color="#ea580c" />
-              <span>Sélection exclusive 2026 — Expédition depuis l'Union Européenne</span>
+              <span>{th.tag || 'Offizieller Store — Direkter EU-Versand'}</span>
             </div>
 
             <h1 className="hero-title-modern">
-              Des produits pratiques, intelligents et tendance pour simplifier votre quotidien.
+              {th.title || 'Praktische & innovative Produkte für Ihren Alltag.'}
             </h1>
 
             <p className="hero-description-modern">
-              Une sélection soignée d'objets astucieux pour la maison, la tech, la beauté et les déplacements. Moins de superflu, plus d'utilité au meilleur prix.
+              {th.subtitle || 'Sorgfältig ausgewählte Gadgets für Elektronik, Computer, Haushalt und Freizeit. Schneller Versand innerhalb der EU.'}
             </p>
 
             <div className="hero-actions-modern">
@@ -26,7 +35,7 @@ export default function HeroBanner({ onExploreProducts, onExploreNewArrivals, on
                 className="btn btn-primary hero-btn-main"
                 onClick={onExploreProducts}
               >
-                <span>Découvrir la sélection</span>
+                <span>{th.ctaPrimary || 'Katalog entdecken'}</span>
                 <ArrowRight size={18} />
               </button>
 
@@ -34,19 +43,27 @@ export default function HeroBanner({ onExploreProducts, onExploreNewArrivals, on
                 className="btn btn-secondary hero-btn-sub"
                 onClick={onExploreNewArrivals}
               >
-                <span>Voir les nouveautés</span>
+                <span>{th.ctaSecondary || 'Neuheiten ansehen'}</span>
               </button>
             </div>
 
-            <div className="hero-trust-indicators">
-              <div className="hero-trust-item">
-                <span className="hero-trust-rating">★ 4.9 / 5</span>
-                <span className="hero-trust-label">+1 400 avis vérifiés</span>
+            {/* Required Trust Badges: Fast EU delivery, 14-day returns, 2-year warranty, secure payment */}
+            <div className="hero-trust-badges-grid">
+              <div className="hero-trust-badge-item">
+                <Truck size={17} color="#ea580c" />
+                <span>{th.trustDelivery || 'Schnelle EU-Lieferung'}</span>
               </div>
-              <div className="hero-trust-divider" />
-              <div className="hero-trust-item">
-                <ShieldCheck size={16} color="#10b981" />
-                <span className="hero-trust-label">Livraison 2-4j & Retours 14j</span>
+              <div className="hero-trust-badge-item">
+                <RotateCcw size={17} color="#ea580c" />
+                <span>{th.trustReturns || '14 Tage Rückgaberecht'}</span>
+              </div>
+              <div className="hero-trust-badge-item">
+                <ShieldCheck size={17} color="#ea580c" />
+                <span>{th.trustWarranty || '2 Jahre Garantie'}</span>
+              </div>
+              <div className="hero-trust-badge-item">
+                <Lock size={17} color="#ea580c" />
+                <span>{th.trustPayment || 'Sichere Zahlung'}</span>
               </div>
             </div>
           </div>
@@ -57,34 +74,27 @@ export default function HeroBanner({ onExploreProducts, onExploreNewArrivals, on
               <div className="hero-image-wrap">
                 <img
                   src="/products/batterie-externe-compacte-10000-hero-v2.jpg"
-                  alt="Batterie externe magnétique sans fil 10000mAh"
+                  alt="Magnetic Wireless Power Bank 10000mAh"
                   className="hero-main-img"
                   loading="eager"
                   onError={(e) => {
-                    e.currentTarget.src = '/products/batterie-externe-compacte-10000-hero-v2.jpg';
+                    e.currentTarget.src = 'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=800&q=80';
                   }}
                 />
-                <span className="hero-featured-badge">Bestseller Tech</span>
               </div>
 
               <div className="hero-card-floating-bar">
                 <div className="floating-bar-info">
-                  <div className="floating-bar-stars">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} size={13} fill="#f59e0b" color="#f59e0b" />
-                    ))}
-                    <span className="floating-score">4.9</span>
-                  </div>
-                  <span className="floating-title">Batterie externe magnétique sans fil</span>
-                  <span className="floating-price">29,90 € • En stock UE</span>
+                  <span className="floating-title">{th.floatingTitle || 'Magnetische Powerbank 10000mAh'}</span>
+                  <span className="floating-price">{th.floatingPrice || '29,90 € • Direkt ab EU-Lager'}</span>
                 </div>
 
                 <button
                   className="btn btn-sm btn-primary floating-cta"
-                  onClick={() => onSelectProduct('batterie-externe-compacte-10000')}
-                  aria-label="Voir la batterie externe magnétique"
+                  onClick={() => onSelectProduct?.('batterie-externe-compacte-10000')}
+                  aria-label={th.floatingCta || 'Ansehen'}
                 >
-                  Voir
+                  {th.floatingCta || 'Ansehen'}
                 </button>
               </div>
             </div>

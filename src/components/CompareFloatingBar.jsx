@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { ArrowLeftRight, X, ChevronDown, ChevronUp, Sparkles, Trash2 } from 'lucide-react';
+import { formatPrice } from '../utils/formatPrice';
 
 const MAX_COMPARE_ITEMS = 4;
 
@@ -94,7 +95,7 @@ export default function CompareFloatingBar({
                   <span className="compare-slot-name" title={product.name}>
                     {product.name}
                   </span>
-                  <span className="compare-slot-price">{product.price.toFixed(2)} €</span>
+                  <span className="compare-slot-price">{formatPrice(product.price)}</span>
                 </div>
                 <button
                   type="button"

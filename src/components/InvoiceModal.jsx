@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Printer, CheckCircle, ShieldCheck, Download, Loader2 } from 'lucide-react';
 import { apiDownloadInvoicePdf } from '../services/api';
+import { formatPrice } from '../utils/formatPrice';
 
 export default function InvoiceModal({ order, isOpen, onClose }) {
   const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
@@ -200,9 +201,9 @@ export default function InvoiceModal({ order, isOpen, onClose }) {
                         <div className="invoice-item-sku">SKU : {item.product_id || `SKU-${idx + 101}`}</div>
                       </td>
                       <td className="text-center">{qty}</td>
-                      <td className="text-right">{(itemTotalHt / qty).toFixed(2)} €</td>
+                      <td className="text-right">{formatPrice((itemTotalHt / qty))}</td>
                       <td className="text-right">20 %</td>
-                      <td className="text-right font-bold">{itemTotalTtc.toFixed(2)} €</td>
+                      <td className="text-right font-bold">{formatPrice(itemTotalTtc)}</td>
                     </tr>
                   );
                 })
@@ -213,9 +214,9 @@ export default function InvoiceModal({ order, isOpen, onClose }) {
                     <div className="invoice-item-sku">Réf : {order.orderNumber}</div>
                   </td>
                   <td className="text-center">1</td>
-                  <td className="text-right">{(subtotal / 1.20).toFixed(2)} €</td>
+                  <td className="text-right">{formatPrice((subtotal / 1.20))}</td>
                   <td className="text-right">20 %</td>
-                  <td className="text-right font-bold">{subtotal.toFixed(2)} €</td>
+                  <td className="text-right font-bold">{formatPrice(subtotal)}</td>
                 </tr>
               )}
             </tbody>
@@ -237,27 +238,27 @@ export default function InvoiceModal({ order, isOpen, onClose }) {
               <tbody>
                 <tr>
                   <td>Sous-total Hors Taxes (HT) :</td>
-                  <td className="text-right">{totalHt.toFixed(2)} €</td>
+                  <td className="text-right">{formatPrice(totalHt)}</td>
                 </tr>
                 <tr>
                   <td>TVA (20.00 % collectée) :</td>
-                  <td className="text-right">{tvaTotal.toFixed(2)} €</td>
+                  <td className="text-right">{formatPrice(tvaTotal)}</td>
                 </tr>
                 {discount > 0 && (
                   <tr className="discount-row">
                     <td>Remise fidélité / promotion :</td>
-                    <td className="text-right text-danger">-{discount.toFixed(2)} €</td>
+                    <td className="text-right text-danger">-{formatPrice(discount)}</td>
                   </tr>
                 )}
                 <tr>
                   <td>Frais de livraison UE :</td>
                   <td className="text-right">
-                    {shipping === 0 ? <span className="text-success font-bold">OFFERT</span> : `${shipping.toFixed(2)} €`}
+                    {shipping === 0 ? <span className="text-success font-bold">OFFERT</span> : formatPrice(shipping)}
                   </td>
                 </tr>
                 <tr className="grand-total-row">
                   <td><strong>TOTAL TTC RÉGLÉ :</strong></td>
-                  <td className="text-right"><strong>{totalTtc.toFixed(2)} €</strong></td>
+                  <td className="text-right"><strong>{formatPrice(totalTtc)}</strong></td>
                 </tr>
               </tbody>
             </table>

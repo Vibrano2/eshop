@@ -1,110 +1,2299 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <!-- Homepage -->
   <url>
     <loc>https://eshopstore.shop/</loc>
-    <lastmod>2026-09-09</lastmod>
+    <lastmod>2026-11-10</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
 
-  <!-- Categories -->
   <url>
-    <loc>https://eshopstore.shop/?category=maison</loc>
-    <lastmod>2026-09-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://eshopstore.shop/shop</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
   </url>
+
   <url>
-    <loc>https://eshopstore.shop/?category=auto</loc>
-    <lastmod>2026-09-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://eshopstore.shop/?category=beaute</loc>
-    <lastmod>2026-09-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://eshopstore.shop/?category=hightech</loc>
-    <lastmod>2026-09-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://eshopstore.shop/?category=voyage</loc>
-    <lastmod>2026-09-09</lastmod>
+    <loc>https://eshopstore.shop/electronics-accessories</loc>
+    <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
-  <!-- Key Products with Image Sitemaps -->
   <url>
-    <loc>https://eshopstore.shop/?product=accessoires-airfryer</loc>
-    <lastmod>2026-09-09</lastmod>
+    <loc>https://eshopstore.shop/computers-gaming</loc>
+    <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/home-kitchen</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/beauty-personal-care</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/travel-automotive</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/sports-outdoor</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/fashion-accessories</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/batterie-externe-magnetique-sans-fil</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?auto=format&amp;fit=crop&amp;w=800&amp;q=80</image:loc>
-      <image:title>Kit Accessoires Airfryer Universel</image:title>
+      <image:loc>https://eshopstore.shop/products/batterie-externe-compacte-10000-hero-v2.jpg</image:loc>
+      <image:title>Batterie externe magnétique sans fil</image:title>
     </image:image>
   </url>
 
   <url>
-    <loc>https://eshopstore.shop/?product=ampoule-connectee-wifi-rgb</loc>
-    <lastmod>2026-09-09</lastmod>
+    <loc>https://eshopstore.shop/products/mini-imprimante-thermique-bluetooth</loc>
+    <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.7</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1550985616-10810253b84d?auto=format&amp;fit=crop&amp;w=800&amp;q=80</image:loc>
-      <image:title>Ampoule Connectée WiFi RGB E27</image:title>
+      <image:loc>https://eshopstore.shop/products/mini-imprimante-thermique.jpg</image:loc>
+      <image:title>Mini imprimante thermique Bluetooth</image:title>
     </image:image>
   </url>
 
   <url>
-    <loc>https://eshopstore.shop/?product=aspirateur-voiture-sans-fil</loc>
-    <lastmod>2026-09-09</lastmod>
+    <loc>https://eshopstore.shop/products/souffleur-air-electrique-rechargeable</loc>
+    <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.7</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&amp;fit=crop&amp;w=800&amp;q=80</image:loc>
-      <image:title>Mini Aspirateur à Main Sans Fil Puissant</image:title>
+      <image:loc>https://eshopstore.shop/products/souffleur-air-electrique-rechargeable-hero.jpg</image:loc>
+      <image:title>Souffleur d’air électrique rechargeable</image:title>
     </image:image>
   </url>
 
   <url>
-    <loc>https://eshopstore.shop/?product=batterie-externe-compacte-10000</loc>
-    <lastmod>2026-09-09</lastmod>
+    <loc>https://eshopstore.shop/products/support-telephone-magnetique-voiture</loc>
+    <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.7</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&amp;fit=crop&amp;w=800&amp;q=80</image:loc>
-      <image:title>Batterie Externe Ultra-Compacte 10 000 mAh</image:title>
+      <image:loc>https://eshopstore.shop/products/support-telephone-voiture.jpg</image:loc>
+      <image:title>Support téléphone magnétique pour voiture</image:title>
     </image:image>
   </url>
 
   <url>
-    <loc>https://eshopstore.shop/?product=robe-fluide-ete</loc>
-    <lastmod>2026-09-09</lastmod>
+    <loc>https://eshopstore.shop/products/chargeur-rapide-multiport-usb-c</loc>
+    <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.7</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&amp;fit=crop&amp;w=800&amp;q=80</image:loc>
+      <image:loc>https://eshopstore.shop/products/chargeur-65w-gan.jpg</image:loc>
+      <image:title>Chargeur rapide multiport USB-C</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/mini-machine-sceller-sachets</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/mini-machine-sceller-sachets-hero.jpg</image:loc>
+      <image:title>Mini machine à sceller les sachets</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/blender-portable-rechargeable</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/blender-portable-rechargeable-hero.jpg</image:loc>
+      <image:title>Blender portable rechargeable</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/lunch-box-electrique-chauffante</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/lunch-box-electrique-chauffante-hero-v2.jpg</image:loc>
+      <image:title>Lunch box électrique chauffante</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/brosse-nettoyage-electrique-rotative</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/brosse-nettoyage-electrique-hero.jpg</image:loc>
+      <image:title>Brosse de nettoyage électrique rotative</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/lampe-led-detecteur-mouvement</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/reglette-led-detecteur-mouvement.jpg</image:loc>
+      <image:title>Lampe LED avec détecteur de mouvement</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/rasoir-anti-bouloches-rechargeable</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/rouleau-anti-peluches.jpg</image:loc>
+      <image:title>Rasoir anti-bouloches rechargeable</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/rouleau-glace-visage</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/rouleau-glace-visage.jpg</image:loc>
+      <image:title>Rouleau de glace pour le visage</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/masseur-cuir-chevelu</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/masseur-cuir-chevelu.jpg</image:loc>
+      <image:title>Masseur de cuir chevelu</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/kit-de-boucles-sans-chaleur</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/rouleau-boucles-sans-chaleur.jpg</image:loc>
+      <image:title>Kit de boucles sans chaleur</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/defroisseur-vapeur-portable</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/defroisseur-vapeur-portable-hero-v2.jpg</image:loc>
+      <image:title>Défroisseur vapeur portable</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/aspirateur-voiture-sans-fil-4-en-1</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/aspirateur-voiture-sans-fil.jpg</image:loc>
+      <image:title>Aspirateur voiture sans fil 4-en-1</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/sac-voyage-pliable-extensible</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/sac-voyage-pliable-extensible-hero.jpg</image:loc>
+      <image:title>Sac de voyage pliable extensible</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/organisateurs-de-voyage-compressibles</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/cubes-rangement-valise.jpg</image:loc>
+      <image:title>Organisateurs de voyage compressibles</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/pese-bagage-numerique</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/pese-bagages-electronique.jpg</image:loc>
+      <image:title>Pèse-bagage numérique</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/ventilateur-cou-rechargeable</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/ventilateur-cou-rechargeable-hero-v2.jpg</image:loc>
+      <image:title>Ventilateur de cou rechargeable</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/robe-fluide-ete</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/robe-fluide-ete.jpg</image:loc>
       <image:title>Robe portefeuille fluide</image:title>
     </image:image>
   </url>
 
   <url>
-    <loc>https://eshopstore.shop/?product=jean-slim-confort</loc>
-    <lastmod>2026-09-09</lastmod>
+    <loc>https://eshopstore.shop/products/t-shirt-oversize-coton</loc>
+    <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.7</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&amp;fit=crop&amp;w=800&amp;q=80</image:loc>
+      <image:loc>https://eshopstore.shop/products/tshirt-oversize-coton.jpg</image:loc>
+      <image:title>T-shirt oversize en coton lourd</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/jean-slim-confort</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/jean-taille-haute-femme.jpg</image:loc>
       <image:title>Jean confort stretch taille haute</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/chemise-lin-homme</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/chemise-lin-homme.jpg</image:loc>
+      <image:title>Chemise casual en lin col mao</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/polo-coton-homme</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/polo-classique-homme.jpg</image:loc>
+      <image:title>Polo classique en coton piqué</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/baskets-casual-respirantes</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/baskets-casual-respirantes.jpg</image:loc>
+      <image:title>Baskets casual respirantes</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/sac-bandouliere-demi-lune</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/sac-bandouliere.jpg</image:loc>
+      <image:title>Sac bandoulière demi-lune</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/ensemble-lounge-confort</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/ensemble-lounge-cotele.jpg</image:loc>
+      <image:title>Ensemble détente en coton côtelé</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/organisateur-maquillage</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/organisateur-maquillage.jpg</image:loc>
+      <image:title>Organisateur maquillage rotatif 360°</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/brosse-nettoyante-visage</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/brosse-nettoyante-visage.jpg</image:loc>
+      <image:title>Brosse nettoyante visage sonique</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/support-ordinateur-portable</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/support-ordinateur-portable.jpg</image:loc>
+      <image:title>Support PC aluminium réglable</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/hub-usb-c-7en1</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/hub-usb-c-7en1.jpg</image:loc>
+      <image:title>Hub USB-C 7-en-1 multifonction</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/ecouteurs-bluetooth-pro</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/ecouteurs-bluetooth-pro.jpg</image:loc>
+      <image:title>Écouteurs sans fil réduction de bruit</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/organisateur-cables</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/organisateur-cables-hero.jpg</image:loc>
+      <image:title>Organisateur de câbles magnétique</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/repose-pieds-ergonomique</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/repose-pieds-ergonomique.jpg</image:loc>
+      <image:title>Repose-pieds ergonomique bureau</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/doublures-silicone-airfryer</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/doublures-silicone-airfryer.jpg</image:loc>
+      <image:title>Moules silicone pour Air Fryer (x2)</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/pulverisateur-huile</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/pulverisateur-huile.jpg</image:loc>
+      <image:title>Pulvérisateur d'huile en verre</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/accessoires-airfryer</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/accessoires-airfryer.jpg</image:loc>
+      <image:title>Kit d'accessoires Air Fryer (8 pièces)</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/organisateur-sous-evier</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/organisateur-sous-evier.jpg</image:loc>
+      <image:title>Rangement sous-évier coulissant</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/brosse-anti-poils</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/brosse-anti-poils.jpg</image:loc>
+      <image:title>Brosse anti-poils autonettoyante</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/nettoyeur-pattes-chiens</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/nettoyeur-pattes-chiens.jpg</image:loc>
+      <image:title>Nettoyeur de pattes en silicone</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/gourde-portable-chiens</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/gourde-portable-chiens.jpg</image:loc>
+      <image:title>Gourde portable pour chien étanche</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/gamelle-pliable</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/gamelle-pliable.jpg</image:loc>
+      <image:title>Gamelle pliable en silicone avec mousqueton</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/housse-siege-animaux</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/housse-siege-animaux.jpg</image:loc>
+      <image:title>Housse de protection banquette auto</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/bandeaux-fitness</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/bandes-resistance.jpg</image:loc>
+      <image:title>Bandes de résistance en tissu (Lot de 3)</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/ceinture-course</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/ceinture-course.jpg</image:loc>
+      <image:title>Ceinture running sans rebond</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/sac-sport-compact</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/sac-sport-compact-hero.jpg</image:loc>
+      <image:title>Sac de sport compartiment chaussures</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/bouteille-eau-pliable</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/bouteille-eau-pliable.jpg</image:loc>
+      <image:title>Gourde pliable en silicone 600 ml</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/sacoche-velo</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/sacoche-velo.jpg</image:loc>
+      <image:title>Sacoche de cadre vélo tactile étanche</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/organisateur-coffre</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/organisateur-coffre.jpg</image:loc>
+      <image:title>Organisateur de coffre pliable renforcé</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/organisateur-entre-sieges</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/organisateur-entre-sieges.jpg</image:loc>
+      <image:title>Organisateurs interstice sièges auto (Paire)</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/camera-surveillance-wifi</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/camera-surveillance-wifi.jpg</image:loc>
+      <image:title>Caméra WiFi motorisée 360° intérieure/extérieure</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/sonnette-video-connectee</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/sonnette-video-connectee.jpg</image:loc>
+      <image:title>Sonnette vidéo connectée HD sans fil</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/prise-connectee-wifi</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/prise-connectee-wifi.jpg</image:loc>
+      <image:title>Prise connectée WiFi avec mesure d'énergie</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/detecteur-mouvement-connecte</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/detecteur-mouvement-connecte.jpg</image:loc>
+      <image:title>Détecteur de mouvement sans fil WiFi</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/trousse-toilette-suspendue</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/trousse-toilette-suspendue.jpg</image:loc>
+      <image:title>Trousse de toilette suspendue dépliable</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/oreiller-voyage-memoire</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/oreiller-voyage-memoire.jpg</image:loc>
+      <image:title>Oreiller de voyage ergonomique à mémoire de forme</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/organisateur-bureau</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/organisateur-bureau.jpg</image:loc>
+      <image:title>Organisateur de bureau rotatif 360°</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/montre-quartz-minimaliste</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/montre-quartz-minimaliste.jpg</image:loc>
+      <image:title>Montre quartz minimaliste unisexe</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/parapluie-compact</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/parapluie-compact-hero.jpg</image:loc>
+      <image:title>Parapluie pliant ultra-compact coupe-vent</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/chargeur-sans-fil-induction</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/chargeur-sans-fil-induction.jpg</image:loc>
+      <image:title>Chargeur sans fil rapide induction 15W</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/mini-microphone-sans-fil</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/mini-microphone-sans-fil-hero.jpg</image:loc>
+      <image:title>Mini microphone cravate sans fil pour smartphone</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/support-telephone-bureau-pliable</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/support-telephone-bureau-pliable.jpg</image:loc>
+      <image:title>Support téléphone pliable réglable en aluminium</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/tapis-souris-xxl-ergonomique</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/tapis-souris-xxl-ergonomique-setup.jpg</image:loc>
+      <image:title>Tapis de souris XXL en cuir PU imperméable</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/souris-sans-fil-ergonomique</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/souris-sans-fil-ergonomique.jpg</image:loc>
+      <image:title>Souris ergonomique sans fil silencieuse 2.4G &amp; Bluetooth</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/lampe-led-bureau-tactile</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/lampe-led-bureau-tactile-hero.jpg</image:loc>
+      <image:title>Lampe LED de bureau tactile avec variateur et port USB</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/webcam-full-hd-1080p</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/webcam-full-hd-1080p.jpg</image:loc>
+      <image:title>Webcam USB Full HD 1080p avec cache confidentialité et micro</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/bandeau-spa-velours</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/bandeau-spa-velours-hero.jpg</image:loc>
+      <image:title>Bandeau spa en velours éponge pour soins et maquillage</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/miroir-led-tactile</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/miroir-led-tactile-hero.jpg</image:loc>
+      <image:title>Miroir de maquillage LED lumineux tactile avec variateur</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/gua-sha-quartz-rose</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/gua-sha-quartz-rose.jpg</image:loc>
+      <image:title>Gua sha en quartz rose naturel pour massage facial</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/trousse-maquillage-voyage</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/trousse-maquillage-voyage-open.jpg</image:loc>
+      <image:title>Trousse de maquillage compartimentée grand format</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/bonnet-satin-cheveux</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/bonnet-satin-cheveux.jpg</image:loc>
+      <image:title>Bonnet de nuit en satin double épaisseur pour cheveux</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/kit-pinceaux-maquillage</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/kit-pinceaux-maquillage.jpg</image:loc>
+      <image:title>Kit de 8 pinceaux de maquillage essentiels avec étui</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/vaporisateur-parfum-rechargeable</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/vaporisateur-parfum-rechargeable-hero.jpg</image:loc>
+      <image:title>Mini vaporisateur de parfum rechargeable de poche 5ml</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/brosse-demelante-anti-casse</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/brosse-demelante-anti-casse.jpg</image:loc>
+      <image:title>Brosse démêlante flexible anti-casse pour cheveux</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/robe-longue-boheme</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/robe-longue-boheme.jpg</image:loc>
+      <image:title>Robe longue fluide ceinturée</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/pantalon-large-fluide</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/pantalon-large-fluide.jpg</image:loc>
+      <image:title>Pantalon fluide taille haute jambe large</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/legging-sport-gainant</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/legging-sport-gainant.jpg</image:loc>
+      <image:title>Legging de sport gainant taille haute sans couture</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/t-shirt-classique-homme</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/t-shirt-classique-homme-hero.jpg</image:loc>
+      <image:title>T-shirt classique col rond en coton bio peigné</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/pantalon-chino-stretch</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/pantalon-chino-stretch.jpg</image:loc>
+      <image:title>Pantalon chino casual stretch coupe droite ajustée</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/pantalon-cargo-homme</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/pantalon-cargo-homme.jpg</image:loc>
+      <image:title>Pantalon cargo casual avec poches latérales</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/sweat-capuche-confort</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/sweat-capuche-confort.jpg</image:loc>
+      <image:title>Sweat à capuche confort molletonné épais</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/sandales-cuir-plates</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/sandales-cuir-plates.jpg</image:loc>
+      <image:title>Sandales plates à brides croisées en cuir souple</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/chaussures-marche-legeres</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/chaussures-marche-legeres.jpg</image:loc>
+      <image:title>Chaussures de marche respirantes semelle amortissante</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/sac-banane-multipoche</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/sac-banane.jpg</image:loc>
+      <image:title>Sac banane bandoulière multipoche déperlant</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/sac-a-dos-urbain-pc</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/sac-a-dos-urbain.jpg</image:loc>
+      <image:title>Sac à dos urbain antivol pour ordinateur 15.6 pouces</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/separateurs-tiroirs-modulables</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/separateurs-tiroirs-modulables.jpg</image:loc>
+      <image:title>Séparateurs de tiroirs modulables extensibles (Lot de 4)</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/range-epices-rotatif</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/range-epices-rotatif.jpg</image:loc>
+      <image:title>Support à épices rotatif 360° pour plan de travail</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/distributeur-savon-automatique</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/distributeur-savon-automatique.jpg</image:loc>
+      <image:title>Distributeur de savon automatique sans contact à capteur infrarouge</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/porte-eponge-evier-inox</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/porte-eponge-evier-inox.jpg</image:loc>
+      <image:title>Support d'évier télescopique avec porte-éponge et égouttoir</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/boites-hermetiques-lot4</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/boites-hermetiques-lot4-hero.jpg</image:loc>
+      <image:title>Lot de 4 boîtes alimentaires hermétiques avec couvercles à clips</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/balle-interactive-chat</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/balle-interactive-chat.jpg</image:loc>
+      <image:title>Balle interactive lumineuse automatique 360° pour chat</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/jouet-distributeur-friandises</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/jouet-distributeur-friandises-hero.jpg</image:loc>
+      <image:title>Balle distributrice de friandises anti-glouton pour chien</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/ceinture-securite-chien-auto</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/ceinture-securite-chien-auto.jpg</image:loc>
+      <image:title>Ceinture de sécurité auto élastique avec amortisseur pour chien</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/tapis-gamelle-silicone</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/tapis-gamelle-silicone.jpg</image:loc>
+      <image:title>Tapis de gamelle en silicone étanche avec rebord anti-débordement</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/coupe-griffes-led-animaux</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/coupe-griffes-led-animaux.jpg</image:loc>
+      <image:title>Coupe-griffes professionnel pour animaux avec éclairage LED</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/distributeur-sacs-dejections</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/distributeur-sacs-dejections-hero.jpg</image:loc>
+      <image:title>Distributeur de sacs à déjections avec mousqueton + 6 rouleaux biodégradables</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/chargeur-voiture-usb-c-60w</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/chargeur-voiture-usb-c.jpg</image:loc>
+      <image:title>Chargeur allume-cigare USB-C 60W double port charge rapide</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/chiffons-microfibres-auto-lot3</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/chiffons-microfibres-auto-lot3.jpg</image:loc>
+      <image:title>Chiffons microfibres haute densité 800 GSM pour lustrage auto (Lot de 3)</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/mini-poubelle-voiture-etanche</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/mini-poubelle-voiture-etanche-hero.jpg</image:loc>
+      <image:title>Mini poubelle de voiture étanche avec couvercle à clapet</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/organisateur-dossier-siege-auto</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/organisateur-dossier-siege-auto-hero.jpg</image:loc>
+      <image:title>Organisateur dossier de siège auto avec support tablette tactile</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/pare-soleil-retractable-parebrise</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/pare-soleil-retractable-parebrise-installed.jpg</image:loc>
+      <image:title>Pare-soleil rétractable pliable parapluie pour pare-brise</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/tapis-yoga-antiderapant-tpe</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/tapis-yoga-antiderapant-tpe.jpg</image:loc>
+      <image:title>Tapis de yoga écologique TPE antidérapant avec lignes d'alignement</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/rouleau-massage-mousse-muscle</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/rouleau-mousse.jpg</image:loc>
+      <image:title>Rouleau de massage musculaire en mousse haute densité (Foam roller)</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/corde-a-sauter-roulements-acier</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/corde-a-sauter.jpg</image:loc>
+      <image:title>Corde à sauter de vitesse réglable avec roulements à billes</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/gants-fitness-respirants</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/gants-fitness-respirants-hero.jpg</image:loc>
+      <image:title>Gants d'entraînement fitness respirants avec protège-poignets</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/shaker-sport-inox</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/shaker-sport-inox.jpg</image:loc>
+      <image:title>Shaker sport étanche 700ml avec bille mélangeuse en acier</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/etiquettes-bagages-cuir-lot2</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/etiquettes-bagages-cuir.jpg</image:loc>
+      <image:title>Étiquettes de bagage en cuir avec rabat de confidentialité (Lot de 2)</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/organisateur-electronique-voyage</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/organisateur-electronique-voyage.jpg</image:loc>
+      <image:title>Pochette organisatrice de câbles et accessoires électroniques de voyage</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/masque-sommeil-3d-occultant</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/masque-sommeil-3d-occultant.jpg</image:loc>
+      <image:title>Masque de sommeil 3D occultant à mémoire de forme</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/ampoule-connectee-wifi-rgb</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/ampoule-connectee-wifi-rgb.jpg</image:loc>
+      <image:title>Ampoule connectée WiFi E27 RGB + Blanc chaud/froid</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/detecteur-ouverture-porte-fenetre</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/detecteur-ouverture-porte-fenetre.jpg</image:loc>
+      <image:title>Capteur d'ouverture porte et fenêtre sans fil connecté WiFi</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/mini-camera-surveillance-aimant</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/mini-camera-surveillance-aimant.jpg</image:loc>
+      <image:title>Mini caméra de surveillance magnétique HD 1080p avec vision nocturne</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/porte-cartes-aluminium-anti-rfid</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/porte-cartes-aluminium-anti-rfid.jpg</image:loc>
+      <image:title>Porte-cartes automatique en aluminium avec protection anti-RFID</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/portefeuille-compact-cuir</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/portefeuille-cuir.jpg</image:loc>
+      <image:title>Portefeuille compact en cuir véritable avec pince à billets</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/lunettes-soleil-polarisees-classiques</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/lunettes-soleil-polarisees-classiques.jpg</image:loc>
+      <image:title>Lunettes de soleil polarisées monture classique protection UV400</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/ceinture-cuir-automatique</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/ceinture-cuir-automatique.jpg</image:loc>
+      <image:title>Ceinture en cuir véritable avec boucle automatique sans trous</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/bracelet-jonc-acier-inoxydable</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/bracelet-jonc-acier-inoxydable-hero.jpg</image:loc>
+      <image:title>Bracelet jonc ouvert minimaliste en acier inoxydable</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/chargeur-magnetique-sans-fil-3-en-1</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/chargeur-magnetique-3-en-1-hero.jpg</image:loc>
+      <image:title>Chargeur Magnétique Sans Fil 3-en-1 Pliable</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/bouteille-eau-intelligente-temperature</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/bouteille-eau-intelligente-hero.jpg</image:loc>
+      <image:title>Bouteille d'Eau Intelligente avec Affichage Température</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/aspirateur-bureau-compact-sans-fil</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/aspirateur-bureau-compact-hero.jpg</image:loc>
+      <image:title>Aspirateur de Bureau Compact Sans Fil</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/mini-compresseur-air-portatif</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/unsplash_11.jpg</image:loc>
+      <image:title>Mini Compresseur d'Air Portatif Rechargeable</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/reveil-lumineux-simulateur-aube</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/reveil-lumineux-simulateur-aube-hero.jpg</image:loc>
+      <image:title>Réveil Lumineux Simulateur d'Aube</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/acer-aspire-5</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/acer-aspire-5.png</image:loc>
+      <image:title>Acer Aspire 5</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/amazon-fire-tv-stick-4k</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/amazon-fire-tv-stick-4k.png</image:loc>
+      <image:title>Amazon Fire Tv Stick 4k</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/anker-power-station</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/anker-power-station.png</image:loc>
+      <image:title>Anker Power Station</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/apple-airpods-pro</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/apple-airpods-pro.png</image:loc>
+      <image:title>Apple Airpods Pro</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/apple-ipad-air</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/apple-ipad-air.png</image:loc>
+      <image:title>Apple Ipad Air</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/apple-iphone-17-pro</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/apple-iphone-17-pro.png</image:loc>
+      <image:title>Apple Iphone 17 Pro</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/apple-iphone-17</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/apple-iphone-17.png</image:loc>
+      <image:title>Apple Iphone 17</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/apple-macbook-air</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/apple-macbook-air.png</image:loc>
+      <image:title>Apple Macbook Air</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/asus-zenbook-14</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/asus-zenbook-14.png</image:loc>
+      <image:title>Asus Zenbook 14</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/awol-vision-4k-laser-projector</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/awol-vision-4k-laser-projector.png</image:loc>
+      <image:title>Awol Vision 4k Laser Projector</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/bluetooth-tracker</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/bluetooth-tracker.png</image:loc>
+      <image:title>Bluetooth Tracker</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/bluetti-portable-power-station</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/bluetti-portable-power-station.png</image:loc>
+      <image:title>Bluetti Portable Power Station</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/bose-quietcomfort-headphones</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/bose-quietcomfort-headphones.png</image:loc>
+      <image:title>Bose Quietcomfort Headphones</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/braun-electric-shaver</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/braun-electric-shaver.png</image:loc>
+      <image:title>Braun Electric Shaver</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/city-electric-bicycle</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/city-electric-bicycle.png</image:loc>
+      <image:title>City Electric Bicycle</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/dell-ultrasharp-monitor</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/dell-ultrasharp-monitor.png</image:loc>
+      <image:title>Dell Ultrasharp Monitor</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/e-bike-charger</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/e-bike-charger.png</image:loc>
+      <image:title>E Bike Charger</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/e-scooter-helmet</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/e-scooter-helmet.png</image:loc>
+      <image:title>E Scooter Helmet</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/ecoflow-portable-power-station</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/ecoflow-portable-power-station.png</image:loc>
+      <image:title>Ecoflow Portable Power Station</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/electric-moped</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/electric-moped.png</image:loc>
+      <image:title>Electric Moped</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/electric-motorcycle</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/electric-motorcycle.png</image:loc>
+      <image:title>Electric Motorcycle</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/external-ssd</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/external-ssd.png</image:loc>
+      <image:title>External Ssd</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/fat-tire-e-bike</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/fat-tire-e-bike.png</image:loc>
+      <image:title>Fat Tire E Bike</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/folding-electric-bicycle</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/folding-electric-bicycle.png</image:loc>
+      <image:title>Folding Electric Bicycle</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/gan-fast-charger</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/gan-fast-charger.png</image:loc>
+      <image:title>Gan Fast Charger</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/google-nest-camera</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/google-nest-camera.png</image:loc>
+      <image:title>Google Nest Camera</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/google-pixel-10</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/google-pixel-10.png</image:loc>
+      <image:title>Google Pixel 10</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/google-pixel-11-pro</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/google-pixel-11-pro.png</image:loc>
+      <image:title>Google Pixel 11 Pro</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/google-pixel-11</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/google-pixel-11.png</image:loc>
+      <image:title>Google Pixel 11</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/google-tv-streamer</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/google-tv-streamer.png</image:loc>
+      <image:title>Google Tv Streamer</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/hair-dryer</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/hair-dryer.png</image:loc>
+      <image:title>Hair Dryer</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/hdmi-cable</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/hdmi-cable.png</image:loc>
+      <image:title>Hdmi Cable</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/high-capacity-power-bank</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/high-capacity-power-bank.png</image:loc>
+      <image:title>High Capacity Power Bank</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/hp-pavilion-15</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/hp-pavilion-15.png</image:loc>
+      <image:title>Hp Pavilion 15</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/jbl-bluetooth-speaker</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/jbl-bluetooth-speaker.png</image:loc>
+      <image:title>Jbl Bluetooth Speaker</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/laptop-stand</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/laptop-stand.png</image:loc>
+      <image:title>Laptop Stand</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/lenovo-thinkpad-e14</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/lenovo-thinkpad-e14.png</image:loc>
+      <image:title>Lenovo Thinkpad E14</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/lg-oled-55-tv</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/lg-oled-55-tv.png</image:loc>
+      <image:title>Lg Oled 55 Tv</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/lg-ultragear-gaming-monitor</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/lg-ultragear-gaming-monitor.png</image:loc>
+      <image:title>Lg Ultragear Gaming Monitor</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/magsafe-charger</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/magsafe-charger.png</image:loc>
+      <image:title>Magsafe Charger</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/marshall-bluetooth-speaker</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/marshall-bluetooth-speaker.png</image:loc>
+      <image:title>Marshall Bluetooth Speaker</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/mechanical-keyboard</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/mechanical-keyboard.png</image:loc>
+      <image:title>Mechanical Keyboard</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/mesh-wi-fi-system</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/mesh-wi-fi-system.png</image:loc>
+      <image:title>Mesh Wi Fi System</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/navee-xt5-ultra-electric-scooter</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/navee-xt5-ultra-electric-scooter.png</image:loc>
+      <image:title>Navee Xt5 Ultra Electric Scooter</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/oral-b-electric-toothbrush</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/oral-b-electric-toothbrush.png</image:loc>
+      <image:title>Oral B Electric Toothbrush</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/philips-hair-clipper</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/philips-hair-clipper.png</image:loc>
+      <image:title>Philips Hair Clipper</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/philips-oneblade</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/philips-oneblade.png</image:loc>
+      <image:title>Philips Oneblade</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/phone-case</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/phone-case.png</image:loc>
+      <image:title>Phone Case</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/premium-long-range-e-scooter</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/premium-long-range-e-scooter.png</image:loc>
+      <image:title>Premium Long Range E Scooter</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/replacement-e-scooter-battery</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/replacement-e-scooter-battery.png</image:loc>
+      <image:title>Replacement E Scooter Battery</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/ring-video-doorbell</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/ring-video-doorbell.png</image:loc>
+      <image:title>Ring Video Doorbell</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/samsung-55-qled-tv</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/samsung-55-qled-tv.png</image:loc>
+      <image:title>Samsung 55 Qled Tv</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/samsung-freestyle-projector</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/samsung-freestyle-projector.png</image:loc>
+      <image:title>Samsung Freestyle Projector</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/samsung-galaxy-a56</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/samsung-galaxy-a56.png</image:loc>
+      <image:title>Samsung Galaxy A56</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/samsung-galaxy-book</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/samsung-galaxy-book.png</image:loc>
+      <image:title>Samsung Galaxy Book</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/samsung-galaxy-buds</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/samsung-galaxy-buds.png</image:loc>
+      <image:title>Samsung Galaxy Buds</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/samsung-galaxy-s26-ultra</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/samsung-galaxy-s26-ultra.png</image:loc>
+      <image:title>Samsung Galaxy S26 Ultra</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/samsung-galaxy-s26</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/samsung-galaxy-s26.png</image:loc>
+      <image:title>Samsung Galaxy S26</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/samsung-galaxy-tab-s10</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/samsung-galaxy-tab-s10.png</image:loc>
+      <image:title>Samsung Galaxy Tab S10</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/sd-card</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/sd-card.png</image:loc>
+      <image:title>Sd Card</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/segway-ninebot-electric-scooter</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/segway-ninebot-electric-scooter.png</image:loc>
+      <image:title>Segway Ninebot Electric Scooter</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/smart-body-scale</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/smart-body-scale.png</image:loc>
+      <image:title>Smart Body Scale</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/smart-door-lock</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/smart-door-lock.png</image:loc>
+      <image:title>Smart Door Lock</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/smart-led-bulb-set</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/smart-led-bulb-set.png</image:loc>
+      <image:title>Smart Led Bulb Set</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/smart-plug</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/smart-plug.png</image:loc>
+      <image:title>Smart Plug</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/solar-panel-kit</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/solar-panel-kit.png</image:loc>
+      <image:title>Solar Panel Kit</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/sony-bravia-4k-tv</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/sony-bravia-4k-tv.png</image:loc>
+      <image:title>Sony Bravia 4k Tv</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/sony-wh-1000xm-headphones</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/sony-wh-1000xm-headphones.png</image:loc>
+      <image:title>Sony Wh 1000xm Headphones</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/soundbar-with-subwoofer</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/soundbar-with-subwoofer.png</image:loc>
+      <image:title>Soundbar With Subwoofer</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/tempered-glass-screen-protector</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/tempered-glass-screen-protector.png</image:loc>
+      <image:title>Tempered Glass Screen Protector</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/tp-link-smart-security-camera</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/tp-link-smart-security-camera.png</image:loc>
+      <image:title>Tp Link Smart Security Camera</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/usb-c-cable</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/usb-c-cable.png</image:loc>
+      <image:title>Usb C Cable</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/usb-c-laptop-charger</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/usb-c-laptop-charger.png</image:loc>
+      <image:title>Usb C Laptop Charger</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/usb-c-to-hdmi-adapter</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/usb-c-to-hdmi-adapter.png</image:loc>
+      <image:title>Usb C To Hdmi Adapter</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/usb-flash-drive</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/usb-flash-drive.png</image:loc>
+      <image:title>Usb Flash Drive</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/wi-fi-6-router</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/wi-fi-6-router.png</image:loc>
+      <image:title>Wi Fi 6 Router</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/wireless-charger</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/wireless-charger.png</image:loc>
+      <image:title>Wireless Charger</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/wireless-mouse</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/wireless-mouse.png</image:loc>
+      <image:title>Wireless Mouse</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/xgimi-horizon-projector</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/xgimi-horizon-projector.png</image:loc>
+      <image:title>Xgimi Horizon Projector</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://eshopstore.shop/products/xiaomi-electric-scooter</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://eshopstore.shop/products/xiaomi-electric-scooter.png</image:loc>
+      <image:title>Xiaomi Electric Scooter</image:title>
     </image:image>
   </url>
 </urlset>

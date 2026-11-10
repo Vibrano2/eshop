@@ -1,9 +1,24 @@
 import React, { useState, useEffect } from 'react';
 import { ShieldCheck, Cookie, Settings, Check, X, Info, ExternalLink } from 'lucide-react';
+import { TRANSLATIONS } from '../data/translations';
 
 const STORAGE_KEY = 'eshop_cookie_consent';
 
-export default function CookieBanner({ onOpenPrivacyPolicy }) {
+const updateGoogleConsent = (prefs) => {
+  if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+    window.gtag('consent', 'update', {
+      analytics_storage: prefs.analytics ? 'granted' : 'denied',
+      ad_storage: prefs.marketing ? 'granted' : 'denied',
+      ad_user_data: prefs.marketing ? 'granted' : 'denied',
+      ad_personalization: prefs.marketing ? 'granted' : 'denied'
+    });
+  }
+};
+
+export default function CookieBanner({ onOpenPrivacyPolicy, lang = 'de' }) {
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
+  const tck = t.cookie || {};
+
   const [hasConsented, setHasConsented] = useState(true); // default true to avoid flash
   const [showPreferences, setShowPreferences] = useState(false);
   const [preferences, setPreferences] = useState({
@@ -20,11 +35,13 @@ export default function CookieBanner({ onOpenPrivacyPolicy }) {
       } else {
         const parsed = JSON.parse(saved);
         if (parsed && typeof parsed === 'object') {
-          setPreferences({
+          const loadedPrefs = {
             essential: true,
             analytics: Boolean(parsed.analytics),
             marketing: Boolean(parsed.marketing)
-          });
+          };
+          setPreferences(loadedPrefs);
+          updateGoogleConsent(loadedPrefs);
         }
       }
     } catch {
@@ -54,6 +71,7 @@ export default function CookieBanner({ onOpenPrivacyPolicy }) {
       console.warn('Cookie consent localStorage error:', e);
     }
     setPreferences(payload);
+    updateGoogleConsent(payload);
     setHasConsented(true);
     setShowPreferences(false);
   };
@@ -81,7 +99,7 @@ export default function CookieBanner({ onOpenPrivacyPolicy }) {
       {!hasConsented && !showPreferences && (
         <aside
           role="region"
-          aria-label="Consentement aux cookies et respect de la vie privée"
+          aria-label={tck.title || 'Cookies & Privacy'}
           className="cookie-consent-banner"
         >
           <div className="cookie-banner-container">
@@ -91,10 +109,14 @@ export default function CookieBanner({ onOpenPrivacyPolicy }) {
               </div>
               <div className="cookie-banner-text">
                 <h4 className="cookie-banner-title">
-                  Respect de votre vie privée & Cookies UE
+                  {tck.title || (lang === 'fr' ? 'Respect de votre vie privée & Cookies UE' : lang === 'en' ? 'Your Privacy & EU Cookies' : 'Ihre Privatsphäre & EU-Cookies')}
                 </h4>
                 <p className="cookie-banner-desc">
-                  Conformément au <strong>RGPD</strong> et à la directive européenne ePrivacy, nous utilisons des cookies pour sécuriser votre navigation, mesurer anonymement l'audience et personnaliser nos services. Vous pouvez personnaliser vos choix ou retirer votre consentement à tout instant.
+                  {tck.text || (lang === 'fr'
+                    ? "Conformément au RGPD et à la directive européenne ePrivacy, nous utilisons des cookies pour sécuriser votre navigation, mesurer anonymement l'audience et personnaliser nos services."
+                    : lang === 'en'
+                    ? 'In accordance with EU GDPR and ePrivacy guidelines, we use cookies to ensure security, anonymously analyze traffic, and improve your experience.'
+                    : 'Gemäß der europäischen DSGVO und ePrivacy-Richtlinie nutzen wir Cookies für sichere Abläufe, anonyme Reichweitenmessung und ein besseres Einkaufserlebnis.')}
                 </p>
                 <div className="cookie-banner-links">
                   {onOpenPrivacyPolicy && (
@@ -104,7 +126,7 @@ export default function CookieBanner({ onOpenPrivacyPolicy }) {
                       className="cookie-banner-link-btn"
                     >
                       <Info size={13} />
-                      <span>Lire notre Politique de Confidentialité</span>
+                      <span>{lang === 'fr' ? 'Lire notre Politique de Confidentialité' : lang === 'en' ? 'Read our Privacy Policy' : 'Datenschutzerklärung lesen'}</span>
                     </button>
                   )}
                 </div>
@@ -116,27 +138,27 @@ export default function CookieBanner({ onOpenPrivacyPolicy }) {
                 type="button"
                 onClick={handleDeclineAll}
                 className="cookie-btn cookie-btn-refuse"
-                title="Continuer sans accepter les cookies non essentiels"
+                title={tck.rejectAll || 'Decline'}
               >
-                Continuer sans accepter
+                {tck.rejectAll || (lang === 'fr' ? 'Continuer sans accepter' : lang === 'en' ? 'Decline Non-Essential' : 'Nur notwendige')}
               </button>
               <button
                 type="button"
                 onClick={() => setShowPreferences(true)}
                 className="cookie-btn cookie-btn-customize"
-                title="Personnaliser mes choix par finalité"
+                title={tck.customize || 'Customize'}
               >
                 <Settings size={15} />
-                <span>Personnaliser</span>
+                <span>{tck.customize || (lang === 'fr' ? 'Personnaliser' : lang === 'en' ? 'Customize' : 'Einstellungen')}</span>
               </button>
               <button
                 type="button"
                 onClick={handleAcceptAll}
                 className="cookie-btn cookie-btn-accept"
-                title="Accepter tous les cookies"
+                title={tck.acceptAll || 'Accept All'}
               >
                 <Check size={16} />
-                <span>Tout accepter</span>
+                <span>{tck.acceptAll || (lang === 'fr' ? 'Tout accepter' : lang === 'en' ? 'Accept All' : 'Alle akzeptieren')}</span>
               </button>
             </div>
           </div>
@@ -166,10 +188,10 @@ export default function CookieBanner({ onOpenPrivacyPolicy }) {
                 </div>
                 <div>
                   <h3 className="cookie-modal-title">
-                    Centre de Préférences de Confidentialité
+                    {lang === 'fr' ? 'Centre de Préférences de Confidentialité' : lang === 'en' ? 'Privacy Preference Center' : 'Datenschutz-Präferenzen'}
                   </h3>
                   <span className="cookie-modal-subtitle">
-                    Conformité européenne RGPD 2016/679
+                    {lang === 'fr' ? 'Conformité européenne RGPD 2016/679' : lang === 'en' ? 'European GDPR Compliance 2016/679' : 'EU-DSGVO Konformität 2016/679'}
                   </span>
                 </div>
               </div>
@@ -188,7 +210,11 @@ export default function CookieBanner({ onOpenPrivacyPolicy }) {
             {/* Modal Body */}
             <div className="cookie-modal-body">
               <p className="cookie-modal-intro">
-                Nous accordons une importance primordiale à la protection de vos données personnelles. Vous pouvez ajuster ci-dessous vos préférences pour chaque finalité de traceur.
+                {lang === 'fr'
+                  ? 'Nous accordons une importance primordiale à la protection de vos données personnelles. Vous pouvez ajuster ci-dessous vos préférences pour chaque finalité de traceur.'
+                  : lang === 'en'
+                  ? 'We place utmost importance on protecting your personal data. You can customize your cookie preferences for each category below.'
+                  : 'Der Schutz Ihrer persönlichen Daten hat für uns höchste Priorität. Passen Sie hier Ihre Einstellungen für die verschiedenen Kategorien an.'}
               </p>
 
               <div className="cookie-categories-list">
@@ -197,11 +223,19 @@ export default function CookieBanner({ onOpenPrivacyPolicy }) {
                   <div className="cookie-category-header">
                     <div className="cookie-category-info">
                       <div className="cookie-category-title-row">
-                        <strong className="cookie-category-name">Cookies Essentiels & Techniques</strong>
-                        <span className="cookie-badge-required">Toujours Actifs</span>
+                        <strong className="cookie-category-name">
+                          {lang === 'fr' ? 'Cookies Essentiels & Techniques' : lang === 'en' ? 'Strictly Necessary Cookies' : 'Notwendige Cookies'}
+                        </strong>
+                        <span className="cookie-badge-required">
+                          {lang === 'fr' ? 'Toujours Actifs' : lang === 'en' ? 'Always Active' : 'Immer aktiv'}
+                        </span>
                       </div>
                       <p className="cookie-category-desc">
-                        Indispensables au fonctionnement du site : maintien du panier d'achat, connexion sécurisée à votre compte client, mémorisation de votre devise (€) et sécurité des transactions PCI-DSS.
+                        {lang === 'fr'
+                          ? "Indispensables au fonctionnement du site : maintien du panier d'achat, connexion sécurisée à votre compte client, mémorisation de votre devise (€) et sécurité des transactions PCI-DSS."
+                          : lang === 'en'
+                          ? 'Essential for core functionality: shopping cart persistence, secure customer account login, currency preferences (€), and PCI-DSS payment security.'
+                          : 'Erforderlich für Grundfunktionen: Warenkorbfunktion, sichere Kundenanmeldung, Währungseinstellungen (€) und PCI-DSS-Zahlungssicherheit.'}
                       </p>
                     </div>
                     <div className="cookie-toggle-wrap">
@@ -209,7 +243,7 @@ export default function CookieBanner({ onOpenPrivacyPolicy }) {
                         type="checkbox"
                         checked={true}
                         disabled={true}
-                        aria-label="Cookies essentiels activés par défaut"
+                        aria-label="Required cookies"
                         className="cookie-switch-input"
                       />
                     </div>
@@ -221,11 +255,19 @@ export default function CookieBanner({ onOpenPrivacyPolicy }) {
                   <div className="cookie-category-header">
                     <div className="cookie-category-info">
                       <div className="cookie-category-title-row">
-                        <strong className="cookie-category-name">Mesure d'Audience & Performance</strong>
-                        <span className="cookie-badge-optional">Optionnel</span>
+                        <strong className="cookie-category-name">
+                          {lang === 'fr' ? "Mesure d'Audience & Performance" : lang === 'en' ? 'Performance & Analytics' : 'Statistiken & Performance'}
+                        </strong>
+                        <span className="cookie-badge-optional">
+                          {lang === 'fr' ? 'Optionnel' : lang === 'en' ? 'Optional' : 'Optional'}
+                        </span>
                       </div>
                       <p className="cookie-category-desc">
-                        Permettent d'analyser de manière totalement anonymisée la fréquentation et l'ergonomie des pages afin d'améliorer en permanence la fluidité et les temps de chargement.
+                        {lang === 'fr'
+                          ? "Permettent d'analyser de manière totalement anonymisée la fréquentation et l'ergonomie des pages afin d'améliorer en permanence la fluidité et les temps de chargement."
+                          : lang === 'en'
+                          ? 'Enables anonymous analytics regarding site traffic and usability to continuously improve load times and experience.'
+                          : 'Ermöglicht anonyme Reichweiten- und Leistungsanalysen zur stetigen Verbesserung von Ladezeiten und Bedienbarkeit.'}
                       </p>
                     </div>
                     <label className="cookie-toggle-wrap" style={{ cursor: 'pointer' }}>
@@ -234,7 +276,7 @@ export default function CookieBanner({ onOpenPrivacyPolicy }) {
                         checked={preferences.analytics}
                         onChange={(e) => setPreferences({ ...preferences, analytics: e.target.checked })}
                         className="cookie-switch-input"
-                        aria-label="Activer ou désactiver les cookies d'analyse"
+                        aria-label="Toggle analytics cookies"
                       />
                       <span className="cookie-switch-slider"></span>
                     </label>
@@ -246,11 +288,19 @@ export default function CookieBanner({ onOpenPrivacyPolicy }) {
                   <div className="cookie-category-header">
                     <div className="cookie-category-info">
                       <div className="cookie-category-title-row">
-                        <strong className="cookie-category-name">Personnalisation & Expérience</strong>
-                        <span className="cookie-badge-optional">Optionnel</span>
+                        <strong className="cookie-category-name">
+                          {lang === 'fr' ? 'Personnalisation & Expérience' : lang === 'en' ? 'Personalization & Experience' : 'Personalisierung'}
+                        </strong>
+                        <span className="cookie-badge-optional">
+                          {lang === 'fr' ? 'Optionnel' : lang === 'en' ? 'Optional' : 'Optional'}
+                        </span>
                       </div>
                       <p className="cookie-category-desc">
-                        Mémorisent vos préférences de filtres, les produits consultés récemment et permettent d'afficher des suggestions adaptées à vos besoins réels. Zéro revente de vos données.
+                        {lang === 'fr'
+                          ? "Mémorisent vos préférences de filtres, les produits consultés récemment et permettent d'afficher des suggestions adaptées à vos besoins réels. Zéro revente de vos données."
+                          : lang === 'en'
+                          ? 'Remembers your filter preferences and recently viewed items to present relevant product recommendations. No data sold.'
+                          : 'Speichert Filtereinstellungen und kürzlich angesehene Artikel für passende Produktempfehlungen. Kein Weiterverkauf von Daten.'}
                       </p>
                     </div>
                     <label className="cookie-toggle-wrap" style={{ cursor: 'pointer' }}>
@@ -259,7 +309,7 @@ export default function CookieBanner({ onOpenPrivacyPolicy }) {
                         checked={preferences.marketing}
                         onChange={(e) => setPreferences({ ...preferences, marketing: e.target.checked })}
                         className="cookie-switch-input"
-                        aria-label="Activer ou désactiver les cookies de personnalisation"
+                        aria-label="Toggle marketing cookies"
                       />
                       <span className="cookie-switch-slider"></span>
                     </label>
@@ -281,7 +331,7 @@ export default function CookieBanner({ onOpenPrivacyPolicy }) {
                     className="cookie-banner-link-btn"
                   >
                     <ExternalLink size={13} />
-                    <span>Consulter la Politique de Confidentialité</span>
+                    <span>{lang === 'fr' ? 'Consulter la Politique de Confidentialité' : lang === 'en' ? 'View Privacy Policy' : 'Datenschutzerklärung ansehen'}</span>
                   </button>
                 )}
               </div>
@@ -291,21 +341,21 @@ export default function CookieBanner({ onOpenPrivacyPolicy }) {
                   onClick={handleDeclineAll}
                   className="btn btn-outline btn-sm"
                 >
-                  Tout refuser
+                  {tck.rejectAll || (lang === 'fr' ? 'Tout refuser' : lang === 'en' ? 'Decline All' : 'Nur notwendige')}
                 </button>
                 <button
                   type="button"
                   onClick={handleSavePreferences}
                   className="btn btn-secondary btn-sm"
                 >
-                  Enregistrer mes choix
+                  {tck.save || (lang === 'fr' ? 'Enregistrer mes choix' : lang === 'en' ? 'Save Preferences' : 'Auswahl speichern')}
                 </button>
                 <button
                   type="button"
                   onClick={handleAcceptAll}
                   className="btn btn-primary btn-sm"
                 >
-                  Tout accepter
+                  {tck.acceptAll || (lang === 'fr' ? 'Tout accepter' : lang === 'en' ? 'Accept All' : 'Alle akzeptieren')}
                 </button>
               </div>
             </div>

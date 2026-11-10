@@ -1,37 +1,25 @@
 import React from 'react';
 import { CheckCircle2, ShieldCheck, Truck, Headphones } from 'lucide-react';
+import { TRANSLATIONS } from '../data/translations';
 
-export default function WhyChooseUs({ onOpenReassurance }) {
-  const points = [
-    {
-      icon: CheckCircle2,
-      title: 'Produits soigneusement sélectionnés',
-      desc: 'Chaque gadget est testé et validé pour son utilité réelle, sa durabilité et sa simplicité au quotidien.'
-    },
-    {
-      icon: ShieldCheck,
-      title: 'Paiement sécurisé par Stripe',
-      desc: 'Vos paiements sont traités directement par Stripe avec chiffrement de bout en bout et authentification 3D Secure.'
-    },
-    {
-      icon: Truck,
-      title: 'Livraison fiable depuis l\'UE',
-      desc: 'Nos commandes sont préparées et expédiées rapidement depuis nos centres logistiques européens.'
-    },
-    {
-      icon: Headphones,
-      title: 'Service client réactif 7j/7',
-      desc: 'Une équipe francophone disponible par email pour répondre à toutes vos questions en moins de 24h.'
-    }
-  ];
+export default function WhyChooseUs({ onOpenReassurance, lang = 'de' }) {
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
+  const tw = t.whyChooseUs || {};
+
+  const icons = [CheckCircle2, ShieldCheck, Truck, Headphones];
+  const points = (tw.points || []).map((pt, idx) => ({
+    icon: icons[idx] || CheckCircle2,
+    title: pt.title,
+    desc: pt.desc
+  }));
 
   return (
     <section className="why-choose-section">
       <div className="container">
         <div className="section-header-centered">
-          <h2 className="section-title-modern">Pourquoi nous choisir ?</h2>
+          <h2 className="section-title-modern">{tw.title || 'Warum bei uns bestellen?'}</h2>
           <p className="section-subtitle-modern">
-            Une expérience d'achat transparente, rapide et sans mauvaise surprise.
+            {tw.subtitle || 'Ein transparentes, schnelles und sicheres Einkaufserlebnis ohne Überraschungen.'}
           </p>
         </div>
 
@@ -58,7 +46,7 @@ export default function WhyChooseUs({ onOpenReassurance }) {
               style={{ display: 'inline-flex', gap: '0.4rem' }}
             >
               <ShieldCheck size={16} color="#10b981" />
-              <span>Consulter l'ensemble de nos garanties européennes</span>
+              <span>{tw.guaranteesBtn || 'Alle EU-Garantien & Verbraucherschutz einsehen'}</span>
             </button>
           </div>
         )}

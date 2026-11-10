@@ -31,6 +31,8 @@ import {
 import { apiGetUserOrders, apiUpdateProfile, apiChangePassword, apiResendOrderEmail, apiGetUserReturns } from '../services/api';
 import InvoiceModal from './InvoiceModal';
 import ReturnRequestModal from './ReturnRequestModal';
+import { formatPrice } from '../utils/formatPrice';
+import { TRANSLATIONS } from '../data/translations';
 
 export default function AccountPage({
   currentUser,
@@ -42,8 +44,12 @@ export default function AccountPage({
   onOpenLoyalty,
   onAddToCart,
   onOpenAuth,
-  initialTab = 'orders'
+  initialTab = 'orders',
+  lang = 'de'
 }) {
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
+  const ta = t.account || {};
+
   // Active Tab
   const [activeTab, setActiveTab] = useState(initialTab || 'orders');
 
@@ -450,7 +456,7 @@ export default function AccountPage({
               onClick={() => setActiveTab('orders')}
             >
               <Package size={18} />
-              <span>Mes Commandes & Colis</span>
+              <span>{ta.tabs?.orders || (lang === 'fr' ? 'Mes Commandes & Colis' : lang === 'en' ? 'My Orders & Packages' : 'Meine Bestellungen')}</span>
               <span className="tab-counter-badge">{orders.length}</span>
             </button>
 
@@ -461,7 +467,7 @@ export default function AccountPage({
               onClick={() => setActiveTab('profile')}
             >
               <MapPin size={18} />
-              <span>Coordonnées & Livraison</span>
+              <span>{ta.tabs?.profile || (lang === 'fr' ? 'Coordonnées & Livraison' : lang === 'en' ? 'Profile & Address' : 'Profil & Adressen')}</span>
             </button>
 
             <button
@@ -471,7 +477,7 @@ export default function AccountPage({
               onClick={() => setActiveTab('loyalty')}
             >
               <Gift size={18} />
-              <span>Fidélité & Parrainage</span>
+              <span>{ta.tabs?.loyalty || (lang === 'fr' ? 'Fidélité & Parrainage' : lang === 'en' ? 'Loyalty & Referral' : 'Treueprogramm')}</span>
             </button>
 
             <button
@@ -481,7 +487,7 @@ export default function AccountPage({
               onClick={() => setActiveTab('returns')}
             >
               <RotateCcw size={18} />
-              <span>Retours & SAV</span>
+              <span>{lang === 'fr' ? 'Retours & SAV' : lang === 'en' ? 'Returns & Support' : 'Rücksendungen & Support'}</span>
               {returnsList.length > 0 && (
                 <span className="tab-counter-badge returns-badge">{returnsList.length}</span>
               )}
@@ -494,7 +500,7 @@ export default function AccountPage({
               onClick={() => setActiveTab('security')}
             >
               <Lock size={18} />
-              <span>Sécurité & Compte</span>
+              <span>{ta.tabs?.security || (lang === 'fr' ? 'Sécurité & Compte' : lang === 'en' ? 'Security & Account' : 'Sicherheit')}</span>
             </button>
           </nav>
         </div>
@@ -660,7 +666,7 @@ export default function AccountPage({
                                   <span className="order-item-variant">Option : {item.variant}</span>
                                 )}
                                 <span className="order-item-qty">
-                                  Quantité : <strong>{item.quantity || 1}</strong> × {Number(item.unit_price || item.price || 0).toFixed(2)} €
+                                  Quantité : <strong>{item.quantity || 1}</strong> × {formatPrice(Number(item.unit_price || item.price || 0))}
                                 </span>
                               </div>
                             </div>
@@ -1118,7 +1124,7 @@ export default function AccountPage({
                                 <div className="mini-info">
                                   <span className="mini-title">{it.productName || it.name}</span>
                                   <span className="mini-meta">
-                                    Qté : <strong>{it.quantity}</strong> × {Number(it.unitPrice || it.price || 0).toFixed(2)} €
+                                    Qté : <strong>{it.quantity}</strong> × {formatPrice(Number(it.unitPrice || it.price || 0))}
                                   </span>
                                 </div>
                               </div>

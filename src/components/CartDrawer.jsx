@@ -1,10 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   X,
   Trash2,
   ArrowRight,
   ShieldCheck,
-  Tag,
   ShoppingBag,
   Sparkles,
   Truck,
@@ -12,7 +11,8 @@ import {
   Gift
 } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
-import { PROMO_CODES } from '../data/promoCodes';
+import { formatPrice } from '../utils/formatPrice';
+import { TRANSLATIONS } from '../data/translations';
 
 export default function CartDrawer({
   isOpen,
@@ -30,13 +30,13 @@ export default function CartDrawer({
   onProceedToCheckout,
   onOpenLoyalty,
   onOpenShop,
-  lang = 'fr'
+  lang = 'de'
 }) {
   if (!isOpen) return null;
 
-  const [promoInput, setPromoInput] = useState('');
-  const [localPromoError, setLocalPromoError] = useState('');
-  const [localPromoSuccess, setLocalPromoSuccess] = useState('');
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
+  const tc = t.cartDrawer || {};
+  const tCart = t.cart || {};
 
   // Cart math
   const subtotal = items.reduce((acc, item) => acc + item.price * item.quantity, 0);
@@ -44,14 +44,14 @@ export default function CartDrawer({
   const progressPercent = Math.min(100, Math.max(0, (subtotal / FREE_SHIPPING_THRESHOLD) * 100));
   const remainingForFree = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
   const isFreeDelivery = subtotal >= FREE_SHIPPING_THRESHOLD || isPromoFreeShipping;
-  const shippingFee = isFreeDelivery || subtotal === 0 ? 0.0 : 3.90;
-  const finalTotal = Math.max(0, subtotal - discountAmount + shippingFee);
+  const standardShippingFee = isFreeDelivery ? 0 : 3.90;
+  const finalTotal = Math.max(0, subtotal - discountAmount + standardShippingFee);
 
-  // Dynamic cross-sell bundle & impulse upsell candidate
+  // Dynamic Contextual Upsell Recommendation
   const upsellProduct = React.useMemo(() => {
-    // 1. Prioritize complementary bundle items for products currently in the cart
+    // 1. Cross-sell pair if any in cart has explicit pair
     for (const item of items) {
-      if (item.bundleWith && !items.some((i) => i.id === item.bundleWith)) {
+      if (item.bundleWith) {
         const found = PRODUCTS.find((p) => p.id === item.bundleWith);
         if (found) return found;
       }
@@ -75,42 +75,6 @@ export default function CartDrawer({
 
   const isUpsellInCart = items.some((i) => i.id === upsellProduct?.id);
 
-  const handleApplyPromoSubmit = (e) => {
-    e?.preventDefault();
-    setLocalPromoError('');
-    setLocalPromoSuccess('');
-
-    if (!promoInput.trim()) {
-      setLocalPromoError('Veuillez saisir un code promo.');
-      return;
-    }
-
-    if (onApplyPromo) {
-      const res = onApplyPromo(promoInput.trim());
-      if (res.valid) {
-        setLocalPromoSuccess(res.message);
-        setPromoInput('');
-      } else {
-        setLocalPromoError(res.message);
-      }
-    }
-  };
-
-  const handleQuickApplyPromo = (code) => {
-    setLocalPromoError('');
-    setLocalPromoSuccess('');
-    setPromoInput(code);
-    if (onApplyPromo) {
-      const res = onApplyPromo(code);
-      if (res.valid) {
-        setLocalPromoSuccess(res.message);
-        setPromoInput('');
-      } else {
-        setLocalPromoError(res.message);
-      }
-    }
-  };
-
   return (
     <div className="drawer-backdrop" onClick={onClose}>
       <div className="cart-drawer" onClick={(e) => e.stopPropagation()}>
@@ -118,9 +82,9 @@ export default function CartDrawer({
         <div className="drawer-header">
           <div className="drawer-title">
             <ShoppingBag size={20} color="#1e3a8a" />
-            <span>Votre Panier ({items.reduce((acc, i) => acc + i.quantity, 0)})</span>
+            <span>{tc.title || tCart.title || 'Warenkorb'} ({items.reduce((acc, i) => acc + i.quantity, 0)})</span>
           </div>
-          <button className="icon-btn" onClick={onClose} aria-label="Fermer le panier">
+          <button className="icon-btn" onClick={onClose} aria-label={t.nav?.close || 'Schließen'}>
             <X size={20} />
           </button>
         </div>
@@ -134,11 +98,11 @@ export default function CartDrawer({
                 {isFreeDelivery ? (
                   <span className="shipping-unlocked-banner">
                     <Sparkles size={16} color="#059669" />
-                    <strong>Livraison UE offerte !</strong> Vous économisez 3,90 €
+                    <strong>{tc.freeShippingUnlocked || 'Kostenloser EU-Versand freigeschaltet!'}</strong>
                   </span>
                 ) : (
                   <span>
-                    Plus que <strong>{remainingForFree.toFixed(2)} €</strong> pour la livraison offerte
+                    {tc.freeShippingPrefix || 'Noch'} <strong>{formatPrice(remainingForFree)}</strong> {tc.freeShippingSuffix || 'für kostenlosen Versand'}
                   </span>
                 )}
                 <span className="progress-percent-badge">{Math.round(progressPercent)}%</span>
@@ -156,7 +120,7 @@ export default function CartDrawer({
                 <span className="milestone-label">0 €</span>
                 <span className={`milestone-label ${subtotal >= 20 ? 'passed' : ''}`}>20 €</span>
                 <span className={`milestone-label ${isFreeDelivery ? 'passed' : ''}`}>
-                  <Truck size={12} style={{ display: 'inline', marginRight: 2 }} /> 40 € (Offert)
+                  <Truck size={12} style={{ display: 'inline', marginRight: 2 }} /> 40 € ({tc.free || 'Kostenlos'})
                 </span>
               </div>
             </div>
@@ -169,12 +133,10 @@ export default function CartDrawer({
                 <ShoppingBag size={42} color="#94a3b8" />
               </div>
               <p style={{ fontWeight: 700, fontSize: '1.125rem', color: '#0f172a', marginBottom: '0.5rem' }}>
-                {lang === 'en' ? 'Your cart is empty' : 'Votre panier est vide'}
+                {tc.emptyTitle || tCart.empty || 'Ihr Warenkorb ist leer'}
               </p>
               <p style={{ fontSize: '0.875rem', color: '#64748b', marginBottom: '1.5rem', maxWidth: '280px', margin: '0 auto 1.5rem' }}>
-                {lang === 'en'
-                  ? `Discover our ${PRODUCTS.length} carefully selected items shipped within 24h.`
-                  : `Découvrez nos ${PRODUCTS.length} articles rigoureusement sélectionnés expédiés sous 24h.`}
+                {tc.emptyDesc || 'Entdecken Sie unsere geprüften Artikel mit schnellem EU-Versand.'}
               </p>
               <button
                 className="btn btn-primary btn-sm"
@@ -185,7 +147,7 @@ export default function CartDrawer({
                   }
                 }}
               >
-                {lang === 'en' ? 'Explore catalog' : 'Découvrir le catalogue'}
+                {tc.exploreCatalog || tCart.continueShopping || 'Katalog durchstöbern'}
               </button>
             </div>
           ) : (
@@ -204,13 +166,13 @@ export default function CartDrawer({
                     <div className="cart-item-title">{item.name}</div>
                     {(item.selectedSize || item.selectedColor) && (
                       <div className="cart-item-variant">
-                        {item.selectedSize && <span>Taille : <strong>{item.selectedSize}</strong></span>}
+                        {item.selectedSize && <span>{lang === 'de' ? 'Größe' : lang === 'en' ? 'Size' : 'Taille'} : <strong>{item.selectedSize}</strong></span>}
                         {item.selectedSize && item.selectedColor && <span> • </span>}
-                        {item.selectedColor && <span>Couleur : <strong>{item.selectedColor}</strong></span>}
+                        {item.selectedColor && <span>{lang === 'de' ? 'Farbe' : lang === 'en' ? 'Color' : 'Couleur'} : <strong>{item.selectedColor}</strong></span>}
                       </div>
                     )}
                     <div className="cart-item-price">
-                      {(item.price * item.quantity).toFixed(2)} €
+                      {formatPrice((item.price * item.quantity))}
                     </div>
                     <div className="cart-item-actions">
                       <div className="qty-control">
@@ -218,7 +180,7 @@ export default function CartDrawer({
                           className="qty-btn"
                           onClick={() => onUpdateQty(item.key || item.id, item.quantity - 1)}
                           disabled={item.quantity <= 1}
-                          aria-label="Diminuer la quantité"
+                          aria-label="-"
                         >
                           -
                         </button>
@@ -226,7 +188,7 @@ export default function CartDrawer({
                         <button
                           className="qty-btn"
                           onClick={() => onUpdateQty(item.key || item.id, item.quantity + 1)}
-                          aria-label="Augmenter la quantité"
+                          aria-label="+"
                         >
                           +
                         </button>
@@ -235,11 +197,11 @@ export default function CartDrawer({
                       <button
                         className="remove-btn"
                         onClick={() => onRemoveItem(item.key || item.id)}
-                        title="Supprimer l'article"
-                        aria-label="Supprimer du panier"
+                        title={tc.remove || 'Entfernen'}
+                        aria-label={tc.remove || 'Entfernen'}
                       >
                         <Trash2 size={14} />
-                        <span>Supprimer</span>
+                        <span>{tc.remove || 'Entfernen'}</span>
                       </button>
                     </div>
                   </div>
@@ -259,14 +221,14 @@ export default function CartDrawer({
               <div className="cart-upsell-info" style={{ flex: 1 }}>
                 <div className="cart-upsell-header-badge">
                   {remainingForFree > 0 && remainingForFree <= 15 ? (
-                    <span className="catalyst-badge">⚡ Complétez pour la livraison offerte</span>
+                    <span className="catalyst-badge">⚡ {tc.freeShippingSuffix || 'Artikel für kostenlosen Versand'}</span>
                   ) : (
-                    <h5>OFFRE SPÉCIALE PANIER</h5>
+                    <h5>{tc.upsellSpecial || 'SPEZIALANGEBOT'}</h5>
                   )}
                 </div>
                 <p>{upsellProduct.name}</p>
                 <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#c2410c' }}>
-                  Seulement {upsellProduct.price.toFixed(2)} €
+                  {formatPrice(upsellProduct.price)}
                 </div>
               </div>
               <button
@@ -274,7 +236,7 @@ export default function CartDrawer({
                 onClick={() => onAddToCart(upsellProduct, 1)}
                 style={{ fontSize: '0.75rem', padding: '0.4rem 0.75rem', flexShrink: 0 }}
               >
-                + Ajouter
+                {tc.upsellAdd || '+ Hinzufügen'}
               </button>
             </div>
           )}
@@ -283,103 +245,30 @@ export default function CartDrawer({
         {/* Drawer Footer */}
         {items.length > 0 && (
           <div className="drawer-footer">
-            {/* Promo Code System */}
-            {discountCode ? (
-              <div className="applied-promo-pill">
-                <div className="applied-promo-info">
-                  <Tag size={14} color="#059669" />
-                  <span>
-                    Code <strong>{discountCode}</strong> appliqué{' '}
-                    {discountAmount > 0 && `(-${discountAmount.toFixed(2)} €)`}
-                    {isPromoFreeShipping && '(Livraison offerte)'}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  className="remove-promo-btn"
-                  onClick={onRemovePromo}
-                  title="Retirer le code promo"
-                >
-                  <X size={14} />
-                  <span>Retirer</span>
-                </button>
-              </div>
-            ) : (
-              <div className="promo-input-section">
-                <form onSubmit={handleApplyPromoSubmit} className="cart-promo-form">
-                  <div style={{ position: 'relative', flex: 1 }}>
-                    <input
-                      type="text"
-                      placeholder="Code promo (ex: BIENVENUE10)"
-                      className="cart-promo-input"
-                      value={promoInput}
-                      onChange={(e) => {
-                        setPromoInput(e.target.value);
-                        setLocalPromoError('');
-                      }}
-                    />
-                  </div>
-                  <button type="submit" className="btn btn-outline btn-sm">
-                    Appliquer
-                  </button>
-                </form>
-
-                {/* Promo helper error/success messages */}
-                {localPromoError && (
-                  <div className="promo-message-error">
-                    {localPromoError}
-                  </div>
-                )}
-                {localPromoSuccess && (
-                  <div className="promo-message-success">
-                    {localPromoSuccess}
-                  </div>
-                )}
-
-                {/* Quick Promo Suggestions Pills */}
-                <div className="quick-promo-suggestions">
-                  <span className="suggestions-label">Codes disponibles :</span>
-                  <div className="suggestion-chips-row">
-                    {PROMO_CODES.map((p) => (
-                      <button
-                        key={p.code}
-                        type="button"
-                        className="quick-promo-chip"
-                        onClick={() => handleQuickApplyPromo(p.code)}
-                        title={p.description}
-                      >
-                        {p.code} <span className="chip-badge">{p.badge}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
-
             {/* Calculations Breakdown */}
             <div className="cart-summary-breakdown">
               <div className="cart-summary-row">
-                <span>Sous-total articles</span>
-                <span>{subtotal.toFixed(2)} €</span>
+                <span>{tc.itemsSubtotal || tCart.subtotal || 'Zwischensumme'}</span>
+                <span>{formatPrice(subtotal)}</span>
               </div>
 
               {discountAmount > 0 && (
                 <div className="cart-summary-row promo-row">
-                  <span>Remise ({discountCode})</span>
-                  <span>-{discountAmount.toFixed(2)} €</span>
+                  <span>{lang === 'de' ? 'Rabatt' : lang === 'en' ? 'Discount' : 'Remise'} ({discountCode})</span>
+                  <span>-{formatPrice(discountAmount)}</span>
                 </div>
               )}
 
               <div className="cart-summary-row">
                 <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                   <Truck size={14} color="#64748b" />
-                  <span>Livraison standard UE</span>
+                  <span>{tc.shippingStandard || tCart.shipping || 'Standardversand EU'}</span>
                 </span>
                 <span>
                   {isFreeDelivery ? (
                     <span className="free-shipping-tag">
                       <span className="old-shipping-price">3.90 €</span>
-                      <strong>OFFERTE</strong>
+                      <strong>{tc.free || tCart.free || 'KOSTENLOS'}</strong>
                     </span>
                   ) : (
                     '3.90 €'
@@ -388,8 +277,8 @@ export default function CartDrawer({
               </div>
 
               <div className="cart-summary-row total">
-                <span>Total TTC</span>
-                <span>{finalTotal.toFixed(2)} €</span>
+                <span>{tc.totalTtc || tCart.total || 'Gesamtsumme inkl. MwSt.'}</span>
+                <span>{formatPrice(finalTotal)}</span>
               </div>
             </div>
 
@@ -398,12 +287,12 @@ export default function CartDrawer({
               className="cart-loyalty-earning-pill"
               onClick={onOpenLoyalty}
               style={{ cursor: onOpenLoyalty ? 'pointer' : 'default' }}
-              title="Club Fidélité & Parrainage"
+              title={t.loyalty?.headerBtn || 'Treueprogramm'}
             >
               <Gift size={14} color="#ec4899" />
               <span>
                 {lang === 'de'
-                  ? `🎁 Bei dieser Bestellung sammeln Sie +${Math.floor(finalTotal)} Treuepunkte !`
+                  ? `🎁 Bei dieser Bestellung sammeln Sie +${Math.floor(finalTotal)} Treuepunkte!`
                   : lang === 'en'
                   ? `🎁 This order earns you +${Math.floor(finalTotal)} loyalty points!`
                   : `🎁 Cette commande vous rapportera +${Math.floor(finalTotal)} points fidélité !`}
@@ -416,16 +305,16 @@ export default function CartDrawer({
               onClick={onProceedToCheckout}
             >
               <ShieldCheck size={18} />
-              <span>Commander en toute sécurité • {finalTotal.toFixed(2)} €</span>
+              <span>{tc.checkoutBtn || tCart.checkoutBtn || 'Sicher zur Kasse gehen'} • {formatPrice(finalTotal)}</span>
               <ArrowRight size={16} />
             </button>
 
             <div className="cart-trust-microcopy">
-              <span>🔒 Paiement SSL 256 bits</span>
+              <span>{tc.sslPill || '🔒 256-Bit SSL-Zahlung'}</span>
               <span>•</span>
-              <span>Expédié sous 24h UE</span>
+              <span>{tc.dispatchPill || 'Versand innerhalb von 24h'}</span>
               <span>•</span>
-              <span>Garantie 2 ans</span>
+              <span>{tc.warrantyPill || '2 Jahre EU-Garantie'}</span>
             </div>
           </div>
         )}

@@ -42,8 +42,13 @@ scripts/temp_images/
 *.db-journal
 
 # Deployment archives
-cpanel-deploy.zip
-temp_cpanel/
+*.zip
+temp_cpanel*/
+
+# Temporary data files & audit lists
+*.csv
+names.txt
+products_list.txt
 
 # Scratch & test scripts
 /*.cjs

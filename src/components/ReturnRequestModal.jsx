@@ -17,6 +17,7 @@ import {
   Check
 } from 'lucide-react';
 import { apiCreateReturnRequest } from '../services/api';
+import { formatPrice } from '../utils/formatPrice';
 
 const RETURN_REASONS = [
   { id: 'satisfaction_30d', label: 'Droit de rétractation légal 30 jours (Satisfait ou remboursé)' },
@@ -225,7 +226,7 @@ export default function ReturnRequestModal({
                         <span className="return-item-title">{item.product_name || item.name}</span>
                         {item.variant && <span className="return-item-variant">Option : {item.variant}</span>}
                         <span className="return-item-unit-price">
-                          Prix unitaire : {Number(item.unit_price || item.price || 0).toFixed(2)} €
+                          Prix unitaire : {formatPrice(Number(item.unit_price || item.price || 0))}
                         </span>
                       </div>
 
@@ -251,7 +252,7 @@ export default function ReturnRequestModal({
 
               <div className="return-summary-preview">
                 <span>Articles sélectionnés : <strong>{selectedList.length}</strong></span>
-                <span>Montant estimé : <strong className="return-amount-highlight">{rawSubtotal.toFixed(2)} €</strong></span>
+                <span>Montant estimé : <strong className="return-amount-highlight">{formatPrice(rawSubtotal)}</strong></span>
               </div>
             </div>
           )}
@@ -329,10 +330,10 @@ export default function ReturnRequestModal({
                     <div className="refund-card-calc">
                       <span>Montant crédité :</span>
                       <strong className="refund-card-total bonus-amount">
-                        {finalRefundAmount.toFixed(2)} €
+                        {formatPrice(finalRefundAmount)}
                       </strong>
                       <span className="bonus-detail">
-                        ({rawSubtotal.toFixed(2)} € + {bonusDiff.toFixed(2)} € offerts)
+                        ({formatPrice(rawSubtotal)} + {formatPrice(bonusDiff)} offerts)
                       </span>
                     </div>
                   </div>
@@ -362,7 +363,7 @@ export default function ReturnRequestModal({
                     <div className="refund-card-calc">
                       <span>Montant remboursé :</span>
                       <strong className="refund-card-total">
-                        {rawSubtotal.toFixed(2)} €
+                        {formatPrice(rawSubtotal)}
                       </strong>
                     </div>
                   </div>
@@ -491,7 +492,7 @@ export default function ReturnRequestModal({
                   <ul className="slip-items">
                     {(createdRma.items || []).map((it, i) => (
                       <li key={i}>
-                        {it.quantity} × {it.productName || it.name} {it.variant ? `(${it.variant})` : ''} — {Number(it.unitPrice || it.price || 0).toFixed(2)} €
+                        {it.quantity} × {it.productName || it.name} {it.variant ? `(${it.variant})` : ''} — {formatPrice(Number(it.unitPrice || it.price || 0))}
                       </li>
                     ))}
                   </ul>

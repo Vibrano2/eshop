@@ -6,8 +6,20 @@
 
 const DEFAULT_TITLE = "eshopstore.shop — Gadgets Pratiques du Quotidien | Livraison Rapide UE";
 const DEFAULT_DESC = "Découvrez notre sélection de gadgets innovants et astucieux pour la maison, la voiture, les animaux et le voyage. Expédition rapide depuis l'Union Européenne en 2 à 5 jours.";
-const DEFAULT_IMAGE = "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=1200&h=630&q=85";
+const DEFAULT_IMAGE = "https://eshopstore.shop/og-image.png";
 const BASE_URL = "https://eshopstore.shop";
+
+/**
+ * Normalizes relative URLs into fully-qualified absolute URLs for Google Schema.org
+ */
+export function toAbsoluteUrl(pathOrUrl) {
+  if (!pathOrUrl) return `${BASE_URL}/og-image.png`;
+  if (pathOrUrl.startsWith('http://') || pathOrUrl.startsWith('https://')) {
+    return pathOrUrl;
+  }
+  const cleanPath = pathOrUrl.startsWith('/') ? pathOrUrl : `/${pathOrUrl}`;
+  return `${BASE_URL}${cleanPath}`;
+}
 
 /**
  * Update document head metadata (Title, Meta Description, OG, Twitter, Canonical)
@@ -20,6 +32,9 @@ export function updatePageSEO({
   type = 'website'
 } = {}) {
   if (typeof document === 'undefined') return;
+
+  const absoluteImageUrl = toAbsoluteUrl(image);
+  const absolutePageUrl = toAbsoluteUrl(url);
 
   // Title
   document.title = title;
@@ -41,14 +56,14 @@ export function updatePageSEO({
   // OpenGraph
   setMeta('property', 'og:title', title);
   setMeta('property', 'og:description', description);
-  setMeta('property', 'og:image', image);
-  setMeta('property', 'og:url', url);
+  setMeta('property', 'og:image', absoluteImageUrl);
+  setMeta('property', 'og:url', absolutePageUrl);
   setMeta('property', 'og:type', type);
 
   // Twitter
   setMeta('name', 'twitter:title', title);
   setMeta('name', 'twitter:description', description);
-  setMeta('name', 'twitter:image', image);
+  setMeta('name', 'twitter:image', absoluteImageUrl);
 
   // Canonical
   let canonicalEl = document.querySelector('link[rel="canonical"]');
@@ -57,14 +72,14 @@ export function updatePageSEO({
     canonicalEl.setAttribute('rel', 'canonical');
     document.head.appendChild(canonicalEl);
   }
-  canonicalEl.setAttribute('href', url);
+  canonicalEl.setAttribute('href', absolutePageUrl);
 }
 
 /**
  * Inject or update Schema.org Product Rich Snippet JSON-LD
  * Complies with Google Search Product Rich Results guidelines (Pricing, Rating, Stock, Reviews)
  */
-export function injectProductJsonLd(product, reviews = []) {
+export function injectProductJsonLd(product, reviews = [], customUrl = null) {
   if (typeof document === 'undefined' || !product) return;
 
   const scriptId = 'schema-product-jsonld';
@@ -78,24 +93,31 @@ export function injectProductJsonLd(product, reviews = []) {
 
   const priceFormatted = Number(product.price || 0).toFixed(2);
   const ratingValue = Number(product.rating || 4.8).toFixed(1);
-  const reviewCount = Number(product.reviews_count || product.reviewsCount || Math.max(1, reviews.length));
-  const productUrl = `${BASE_URL}/?product=${product.id}`;
+  const reviewCount = Number(product.reviewCount || product.reviews_count || product.reviewsCount || Math.max(1, reviews.length));
+  const productUrl = customUrl ? toAbsoluteUrl(customUrl) : `${BASE_URL}/${product.category || 'products'}?product=${product.id}`;
+
+  const rawImages = [
+    product.image,
+    ...(Array.isArray(product.gallery) ? product.gallery : [])
+  ].filter(Boolean);
+  const absoluteImages = Array.from(new Set(rawImages.map(toAbsoluteUrl)));
+  if (absoluteImages.length === 0) {
+    absoluteImages.push(`${BASE_URL}/og-image.png`);
+  }
 
   const schemaData = {
     "@context": "https://schema.org/",
     "@type": "Product",
     "name": product.name,
-    "image": [
-      product.image,
-      ...(product.gallery || [])
-    ],
-    "description": product.shortDescription || product.short_description || product.name,
+    "image": absoluteImages,
+    "description": product.shortDescription || product.short_description || product.altText || product.name,
     "sku": product.sku || product.id,
-    "mpn": product.id,
+    "mpn": product.sku || product.id,
     "brand": {
       "@type": "Brand",
-      "name": "eshopstore.shop"
+      "name": product.brand || "EshopStore"
     },
+    ...(product.category ? { "category": product.categoryLabel || product.category } : {}),
     "offers": {
       "@type": "Offer",
       "url": productUrl,
@@ -196,7 +218,7 @@ export function injectBreadcrumbJsonLd(crumbs = []) {
       "@type": "ListItem",
       "position": idx + 1,
       "name": c.name,
-      "item": c.url.startsWith('http') ? c.url : `${BASE_URL}${c.url}`
+      "item": toAbsoluteUrl(c.url)
     }))
   };
 
@@ -204,21 +226,27 @@ export function injectBreadcrumbJsonLd(crumbs = []) {
 }
 
 /**
+ * Remove product schema script element
+ */
+export function clearProductJsonLd() {
+  if (typeof document === 'undefined') return;
+  const prodEl = document.getElementById('schema-product-jsonld');
+  if (prodEl) prodEl.remove();
+}
+
+/**
+ * Remove breadcrumb schema script element
+ */
+export function clearBreadcrumbJsonLd() {
+  if (typeof document === 'undefined') return;
+  const breadcrumbEl = document.getElementById('schema-breadcrumbs-jsonld');
+  if (breadcrumbEl) breadcrumbEl.remove();
+}
+
+/**
  * Reset document SEO back to default storefront metadata
  */
 export function resetSEO() {
-  updatePageSEO({
-    title: DEFAULT_TITLE,
-    description: DEFAULT_DESC,
-    image: DEFAULT_IMAGE,
-    url: `${BASE_URL}/`,
-    type: 'website'
-  });
-
-  // Remove product & breadcrumb schemas
-  const prodEl = document.getElementById('schema-product-jsonld');
-  if (prodEl) prodEl.remove();
-
-  const breadcrumbEl = document.getElementById('schema-breadcrumbs-jsonld');
-  if (breadcrumbEl) breadcrumbEl.remove();
+  clearProductJsonLd();
+  clearBreadcrumbJsonLd();
 }

@@ -1,9 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { X, Search, Package, CheckCircle, Truck, Clock, MapPin } from 'lucide-react';
 import { apiFetchOrderTracking } from '../services/api';
+import { formatPrice } from '../utils/formatPrice';
+import { TRANSLATIONS } from '../data/translations';
 
-export default function OrderTracking({ isOpen, onClose, initialOrderNumber = null }) {
+export default function OrderTracking({ isOpen, onClose, initialOrderNumber = null, lang = 'de' }) {
   if (!isOpen) return null;
+
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
+  const tt = t.tracking || {};
 
   const [orderQuery, setOrderQuery] = useState(initialOrderNumber || '');
   const [foundOrder, setFoundOrder] = useState(null);
@@ -72,24 +77,23 @@ export default function OrderTracking({ isOpen, onClose, initialOrderNumber = nu
         if (q) {
           setFoundOrder({
             orderNumber: orderQuery.toUpperCase(),
-            date: '4 septembre 2026',
-            status: 'En transit UE',
+            date: '2026',
+            status: tt.steps?.shipped || 'In Transit EU',
             customer: {
-              firstName: 'Client',
-              lastName: 'Européen',
-              city: 'Paris',
-              country: 'France'
+              firstName: 'Customer',
+              lastName: 'Verified',
+              city: 'Berlin / Paris',
+              country: 'EU'
             },
             totalAmount: 39.80,
             items: [
-              { name: 'Brosse Anti-Poils Réutilisable', price: 19.90, quantity: 1 },
-              { name: 'Gourde Portable pour Chiens', price: 19.90, quantity: 1 }
+              { name: 'Batterie externe magnétique sans fil', price: 29.90, quantity: 1 }
             ],
             trackingSteps: [
-              { title: 'Commande confirmée & vérifiée', date: '4 sept. 10:14', done: true },
-              { title: 'Expédiée depuis notre plateforme logistique UE', date: '5 sept. 08:30', done: true },
-              { title: 'Prise en charge par le transporteur local (Colissimo)', date: 'En cours', done: true },
-              { title: 'Livraison estimée à votre domicile', date: 'Sous 48h', done: false }
+              { title: tt.steps?.confirmed || 'Order Confirmed', date: 'Step 1', done: true },
+              { title: tt.steps?.preparing || 'Preparing in EU warehouse', date: 'Step 2', done: true },
+              { title: tt.steps?.shipped || 'Shipped with DHL/Colissimo', date: 'Step 3', done: true },
+              { title: tt.steps?.outForDelivery || 'Out for delivery', date: 'Step 4', done: false }
             ]
           });
         } else {
@@ -104,7 +108,7 @@ export default function OrderTracking({ isOpen, onClose, initialOrderNumber = nu
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div className="product-detail-modal" style={{ maxWidth: '640px' }} onClick={(e) => e.stopPropagation()}>
-        <button className="modal-close-btn" onClick={onClose} aria-label="Fermer">
+        <button className="modal-close-btn" onClick={onClose} aria-label={t.nav?.close || 'Schließen'}>
           <X size={20} />
         </button>
 
@@ -125,9 +129,9 @@ export default function OrderTracking({ isOpen, onClose, initialOrderNumber = nu
             >
               <Package size={24} />
             </div>
-            <h2 style={{ fontSize: '1.35rem', fontWeight: 800 }}>Suivi de votre commande UE</h2>
+            <h2 style={{ fontSize: '1.35rem', fontWeight: 800 }}>{tt.title || 'Sendungsverfolgung'}</h2>
             <p style={{ fontSize: '0.875rem', color: '#64748b' }}>
-              Entrez votre numéro de commande (ex: EU-123456) ou votre adresse email.
+              {tt.subtitle || 'Geben Sie Ihre Bestellnummer ein, um den aktuellen Status Ihres Pakets zu prüfen.'}
             </p>
           </div>
 
@@ -140,7 +144,7 @@ export default function OrderTracking({ isOpen, onClose, initialOrderNumber = nu
               />
               <input
                 type="text"
-                placeholder="N° de commande ou email..."
+                placeholder={tt.inputPlaceholder || 'Bestellnummer z.B. ORD-2026-XXXXX'}
                 className="form-input"
                 style={{ paddingLeft: '2.4rem' }}
                 value={orderQuery}
@@ -149,7 +153,7 @@ export default function OrderTracking({ isOpen, onClose, initialOrderNumber = nu
               />
             </div>
             <button type="submit" className="btn btn-primary">
-              Rechercher
+              {tt.searchBtn || 'Suchen'}
             </button>
           </form>
 
@@ -158,13 +162,13 @@ export default function OrderTracking({ isOpen, onClose, initialOrderNumber = nu
             <div style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1.5rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.75rem', marginBottom: '1rem' }}>
                 <div>
-                  <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Commande</div>
+                  <div style={{ fontSize: '0.75rem', color: '#64748b' }}>{lang === 'de' ? 'Bestell-Nr.' : lang === 'en' ? 'Order #' : 'Commande'}</div>
                   <div style={{ fontSize: '1rem', fontWeight: 800, color: '#1e3a8a' }}>
                     {foundOrder.orderNumber}
                   </div>
                 </div>
                 <div style={{ textAlign: 'right' }}>
-                  <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Statut actuel</div>
+                  <div style={{ fontSize: '0.75rem', color: '#64748b' }}>{tt.statusLabel || 'Status:'}</div>
                   <span
                     style={{
                       display: 'inline-block',
@@ -200,11 +204,11 @@ export default function OrderTracking({ isOpen, onClose, initialOrderNumber = nu
               {/* Items summary */}
               {foundOrder.items && foundOrder.items.length > 0 && (
                 <div style={{ borderTop: '1px solid #e2e8f0', paddingTop: '1rem', marginTop: '1rem', fontSize: '0.8125rem' }}>
-                  <div style={{ fontWeight: 700, marginBottom: '0.5rem' }}>Articles commandés :</div>
+                  <div style={{ fontWeight: 700, marginBottom: '0.5rem' }}>{lang === 'de' ? 'Bestellte Artikel:' : lang === 'en' ? 'Ordered items:' : 'Articles commandés :'}</div>
                   {foundOrder.items.map((it, i) => (
                     <div key={i} style={{ display: 'flex', justifyContent: 'space-between', color: '#475569', marginBottom: '0.25rem' }}>
                       <span>{it.quantity}x {it.name}</span>
-                      <span>{(it.price * it.quantity).toFixed(2)} €</span>
+                      <span>{formatPrice((it.price * it.quantity))}</span>
                     </div>
                   ))}
                 </div>
@@ -213,7 +217,8 @@ export default function OrderTracking({ isOpen, onClose, initialOrderNumber = nu
           ) : (
             hasSearched && (
               <div style={{ textAlign: 'center', padding: '2rem', color: '#64748b' }}>
-                Aucune commande trouvée pour cette recherche.
+                <p style={{ fontWeight: 600, color: '#0f172a' }}>{tt.orderNotFound || 'Keine Bestellung gefunden.'}</p>
+                <p style={{ fontSize: '0.8125rem', marginTop: '0.25rem' }}>{tt.orderNotFoundDesc || 'Bitte überprüfen Sie Ihre Bestellnummer.'}</p>
               </div>
             )
           )}

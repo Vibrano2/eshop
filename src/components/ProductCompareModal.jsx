@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { formatPrice } from '../utils/formatPrice';
 import {
   X,
   ArrowLeftRight,
@@ -227,11 +228,11 @@ export default function ProductCompareModal({
 
                           <div className="matrix-pricing-box">
                             <span className="matrix-current-price">
-                              {product.price.toFixed(2)} €
+                              {formatPrice(product.price)}
                             </span>
                             {product.compareAtPrice && product.compareAtPrice > product.price && (
                               <span className="matrix-old-price">
-                                {product.compareAtPrice.toFixed(2)} €
+                                {formatPrice(product.compareAtPrice)}
                               </span>
                             )}
                           </div>
@@ -427,7 +428,7 @@ export default function ProductCompareModal({
                           onClick={() => onAddToCart(product)}
                         >
                           <ShoppingBag size={15} />
-                          <span>Ajouter {product.price.toFixed(2)} €</span>
+                          <span>Ajouter {formatPrice(product.price)}</span>
                         </button>
                       </td>
                     ))}
