@@ -91,14 +91,16 @@ try {
   const fullStats = fs.statSync(zipFile);
   console.log(`✅ cpanel-deploy.zip created: ${(fullStats.size / (1024 * 1024)).toFixed(2)} MB`);
 
-  // 7. Create lightweight core archive: cpanel-app-core.zip (< 5 MB, code only without heavy product images)
+  // 7. Create lightweight core archive: cpanel-app-core.zip (< 5 MB, code and all static HTML routes without heavy images)
   const coreTemp = path.join(rootDir, 'temp_cpanel_core');
   if (fs.existsSync(coreTemp)) fs.rmSync(coreTemp, { recursive: true, force: true });
   fs.mkdirSync(coreTemp, { recursive: true });
 
   copyDirSync(tempDir, coreTemp, (name, srcPath) => {
-    // Exclude the heavy products images directory
-    if (srcPath.includes(path.join('dist', 'products'))) return false;
+    // Exclude heavy image binaries inside dist/products, but KEEP all HTML route pages and directories!
+    if (srcPath.includes(path.join('dist', 'products')) && /\.(png|jpe?g|webp|gif|avif)$/i.test(name)) {
+      return false;
+    }
     return true;
   });
 

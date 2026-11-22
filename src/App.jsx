@@ -12,19 +12,40 @@ import ReviewsSection from './components/ReviewsSection';
 import NewsletterSection from './components/NewsletterSection';
 import Footer from './components/Footer';
 
-// Code-split Dedicated Views & Heavy Modals
-const CataloguePage = lazy(() => import('./components/CataloguePage'));
-const AdminDashboard = lazy(() => import('./components/AdminDashboard'));
-const AccountPage = lazy(() => import('./components/AccountPage'));
-const OrderTracking = lazy(() => import('./components/OrderTracking'));
-const LegalPagesModal = lazy(() => import('./components/LegalPagesModal'));
-const ReassuranceModal = lazy(() => import('./components/ReassuranceModal'));
-const AboutModal = lazy(() => import('./components/AboutModal'));
-const LoyaltyModal = lazy(() => import('./components/LoyaltyModal'));
-const ProductCompareModal = lazy(() => import('./components/ProductCompareModal'));
-const AbandonedCartModal = lazy(() => import('./components/AbandonedCartModal'));
-const CheckoutModal = lazy(() => import('./components/CheckoutModal'));
-const AuthModal = lazy(() => import('./components/AuthModal'));
+// Safe lazy loader that automatically refreshes once when a chunk update/404 occurs
+function lazyWithRetry(componentImport) {
+  return lazy(async () => {
+    try {
+      return await componentImport();
+    } catch (error) {
+      try {
+        const retryKey = 'eshop_chunk_retry_timestamp';
+        const lastRetry = Number(sessionStorage.getItem(retryKey) || 0);
+        const now = Date.now();
+        if (now - lastRetry > 10000) {
+          sessionStorage.setItem(retryKey, String(now));
+          window.location.reload();
+          return { default: () => null };
+        }
+      } catch {}
+      throw error;
+    }
+  });
+}
+
+// Dedicated Views & Modals (CataloguePage is eager for fast, fail-safe navigation)
+import CataloguePage from './components/CataloguePage';
+const AdminDashboard = lazyWithRetry(() => import('./components/AdminDashboard'));
+const AccountPage = lazyWithRetry(() => import('./components/AccountPage'));
+const OrderTracking = lazyWithRetry(() => import('./components/OrderTracking'));
+const LegalPagesModal = lazyWithRetry(() => import('./components/LegalPagesModal'));
+const ReassuranceModal = lazyWithRetry(() => import('./components/ReassuranceModal'));
+const AboutModal = lazyWithRetry(() => import('./components/AboutModal'));
+const LoyaltyModal = lazyWithRetry(() => import('./components/LoyaltyModal'));
+const ProductCompareModal = lazyWithRetry(() => import('./components/ProductCompareModal'));
+const AbandonedCartModal = lazyWithRetry(() => import('./components/AbandonedCartModal'));
+const CheckoutModal = lazyWithRetry(() => import('./components/CheckoutModal'));
+const AuthModal = lazyWithRetry(() => import('./components/AuthModal'));
 
 // Eager Modals & Core Widgets
 import ProductDetailModal from './components/ProductDetailModal';
@@ -1429,24 +1450,22 @@ export default function App() {
           /* ========================================================
              DEDICATED CATALOGUE / CATEGORY VIEW (/shop, /mode, ...)
              ======================================================== */
-          <Suspense fallback={<div className="container" style={{ padding: '6rem 1rem', textAlign: 'center', color: '#64748b' }}>Chargement du catalogue...</div>}>
-            <CataloguePage
-              products={PRODUCTS}
-              initialCategory={selectedCategory}
-              initialSubcategory={selectedSubcategory}
-              initialSearch={searchQuery}
-              initialSort={catalogueInitialSort}
-              onOpenDetails={handleOpenProduct}
-              onAddToCart={(p, qty, variant) => handleAddToCart(p, qty, variant)}
-              wishlist={wishlist}
-              onToggleWishlist={handleToggleWishlist}
-              onNavigateHome={handleNavigateHome}
-              onSelectCategory={handleOpenShop}
-              compareList={compareList}
-              onToggleCompare={handleToggleCompare}
-              lang={currentLang}
-            />
-          </Suspense>
+          <CataloguePage
+            products={PRODUCTS}
+            initialCategory={selectedCategory}
+            initialSubcategory={selectedSubcategory}
+            initialSearch={searchQuery}
+            initialSort={catalogueInitialSort}
+            onOpenDetails={handleOpenProduct}
+            onAddToCart={(p, qty, variant) => handleAddToCart(p, qty, variant)}
+            wishlist={wishlist}
+            onToggleWishlist={handleToggleWishlist}
+            onNavigateHome={handleNavigateHome}
+            onSelectCategory={handleOpenShop}
+            compareList={compareList}
+            onToggleCompare={handleToggleCompare}
+            lang={currentLang}
+          />
         ) : activeView === '404' ? (
           /* ========================================================
              CUSTOM 404 NOT FOUND VIEW

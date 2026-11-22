@@ -677,9 +677,9 @@ export default function CataloguePage({
                       product={product}
                       onOpenDetails={onOpenDetails}
                       onAddToCart={onAddToCart}
-                      isWishlisted={wishlist.includes(product.id)}
+                      isWishlisted={Array.isArray(wishlist) && wishlist.includes(product.id)}
                       onToggleWishlist={onToggleWishlist}
-                      isCompared={compareList.includes(product.id)}
+                      isCompared={Array.isArray(compareList) && compareList.includes(product.id)}
                       onToggleCompare={onToggleCompare}
                       lang={lang}
                     />
