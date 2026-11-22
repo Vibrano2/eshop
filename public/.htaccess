@@ -17,6 +17,11 @@ DirectoryIndex index.html dist/index.html index.php
   RewriteCond %{REQUEST_URI} ^/api(/|$) [NC]
   RewriteRule ^ - [L]
 
+  # 2.5 Automatically serve WebP image if browser supports it and WebP file exists
+  RewriteCond %{HTTP_ACCEPT} image/webp
+  RewriteCond %{DOCUMENT_ROOT}/$1.webp -f
+  RewriteRule ^(.*)\.(jpe?g|png)$ $1.webp [T=image/webp,L]
+
   # 3. Direct access to existing physical files or directories (assets, images, pre-rendered routes)
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d

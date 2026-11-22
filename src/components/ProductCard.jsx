@@ -51,22 +51,27 @@ export default function ProductCard({
         tabIndex={0}
         onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onOpenDetails?.(product)}
       >
-        <img
-          src={product.image}
-          alt={product.altText || product.name}
-          className={`product-img-element ${product.imageDisplayMode === 'cover' ? 'fit-cover' : 'fit-contain'}`}
-          data-mode={product.imageDisplayMode === 'cover' ? 'cover' : 'contain'}
-          style={product.imageScale && product.imageDisplayMode !== 'cover' ? { transform: `scale(${product.imageScale})` } : undefined}
-          width="400"
-          height="400"
-          loading="lazy"
-          decoding="async"
-          onError={(e) => {
-            if (e.currentTarget.src !== FALLBACK_IMAGE) {
-              e.currentTarget.src = FALLBACK_IMAGE;
-            }
-          }}
-        />
+        <picture style={{ display: 'contents' }}>
+          {product.image && /\.(jpe?g|png)$/i.test(product.image) && (
+            <source srcSet={product.image.replace(/\.(jpe?g|png)$/i, '.webp')} type="image/webp" />
+          )}
+          <img
+            src={product.image}
+            alt={product.altText || product.name}
+            className={`product-img-element ${product.imageDisplayMode === 'cover' ? 'fit-cover' : 'fit-contain'}`}
+            data-mode={product.imageDisplayMode === 'cover' ? 'cover' : 'contain'}
+            style={product.imageScale && product.imageDisplayMode !== 'cover' ? { transform: `scale(${product.imageScale})` } : undefined}
+            width="400"
+            height="400"
+            loading="lazy"
+            decoding="async"
+            onError={(e) => {
+              if (e.currentTarget.src !== FALLBACK_IMAGE) {
+                e.currentTarget.src = FALLBACK_IMAGE;
+              }
+            }}
+          />
+        </picture>
 
         {/* Real data-driven badge */}
         {badgeText && (

@@ -448,14 +448,19 @@ export default function ProductDetailModal({
                 onTouchStart={handleTouchStart}
                 onTouchEnd={handleTouchEnd}
               >
-                <img
-                  src={selectedImage}
-                  alt={product.altText || product.name}
-                  className="pdp-main-image"
-                  onError={(e) => {
-                    e.currentTarget.src = 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80';
-                  }}
-                />
+                <picture style={{ display: 'contents' }}>
+                  {selectedImage && /\.(jpe?g|png)$/i.test(selectedImage) && (
+                    <source srcSet={selectedImage.replace(/\.(jpe?g|png)$/i, '.webp')} type="image/webp" />
+                  )}
+                  <img
+                    src={selectedImage}
+                    alt={product.altText || product.name}
+                    className="pdp-main-image"
+                    onError={(e) => {
+                      e.currentTarget.src = 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80';
+                    }}
+                  />
+                </picture>
 
                 {galleryList.length > 1 && (
                   <>
@@ -516,15 +521,20 @@ export default function ProductDetailModal({
                       onClick={() => setSelectedImage(img)}
                       title={`Afficher photo ${idx + 1}`}
                     >
-                      <img
-                        src={img}
-                        alt={`${product.name} vue ${idx + 1}`}
-                        className="pdp-thumb-img"
-                        loading="lazy"
-                        onError={(e) => {
-                          e.currentTarget.style.display = 'none';
-                        }}
-                      />
+                      <picture style={{ display: 'contents' }}>
+                        {img && /\.(jpe?g|png)$/i.test(img) && (
+                          <source srcSet={img.replace(/\.(jpe?g|png)$/i, '.webp')} type="image/webp" />
+                        )}
+                        <img
+                          src={img}
+                          alt={`${product.name} vue ${idx + 1}`}
+                          className="pdp-thumb-img"
+                          loading="lazy"
+                          onError={(e) => {
+                            e.currentTarget.style.display = 'none';
+                          }}
+                        />
+                      </picture>
                     </button>
                   ))}
                 </div>
