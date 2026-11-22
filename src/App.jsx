@@ -175,6 +175,46 @@ const findProductFromPath = (pathname) => {
   return PRODUCTS.find((p) => (p.slug && p.slug.toLowerCase() === slug) || (p.id && p.id.toLowerCase() === slug)) || null;
 };
 
+// Safe cart migration & hydration helper against authoritative PRODUCTS catalog
+const hydrateAndMigrateCart = (rawList) => {
+  if (!Array.isArray(rawList) || rawList.length === 0) return [];
+  const idMap = new Map(PRODUCTS.map((p) => [p.id, p]));
+  const slugMap = new Map(PRODUCTS.filter((p) => p.slug).map((p) => [p.slug, p]));
+  const skuMap = new Map(PRODUCTS.filter((p) => p.sku).map((p) => [p.sku, p]));
+
+  const migrated = [];
+  for (const item of rawList) {
+    if (!item) continue;
+    const lookupKey = String(item.id || item.key || '').trim();
+    const canonicalProd = idMap.get(lookupKey) || slugMap.get(lookupKey) || skuMap.get(lookupKey);
+
+    if (canonicalProd) {
+      const qty = Math.max(1, Math.min(99, parseInt(item.quantity, 10) || 1));
+      const availableStock = canonicalProd.stock !== undefined ? canonicalProd.stock : 50;
+      if (availableStock <= 0) continue;
+      const clampedQty = Math.min(qty, availableStock);
+
+      const itemKey = item.selectedSize || item.selectedColor
+        ? `${canonicalProd.id}-${item.selectedSize || ''}-${item.selectedColor || ''}`
+        : canonicalProd.id;
+
+      migrated.push({
+        key: itemKey,
+        id: canonicalProd.id, // Authoritative canonical identifier
+        sku: canonicalProd.sku,
+        slug: canonicalProd.slug,
+        name: canonicalProd.name,
+        price: canonicalProd.price,
+        image: canonicalProd.image || item.image || '',
+        selectedSize: item.selectedSize || null,
+        selectedColor: item.selectedColor || null,
+        quantity: clampedQty
+      });
+    }
+  }
+  return migrated;
+};
+
 export default function App() {
   // Navigation / View state initialized from URL pathname if present
   const [activeView, setActiveView] = useState(() => {
@@ -292,6 +332,85 @@ export default function App() {
       return null;
     }
   });
+
+  // Cart state persisted in localStorage with safe catalog migration
+  const [cartItems, setCartItems] = useState(() => {
+    try {
+      const saved = localStorage.getItem('eshop_cart');
+      if (!saved) return [];
+      const parsed = JSON.parse(saved);
+      const migrated = hydrateAndMigrateCart(parsed);
+      if (JSON.stringify(migrated) !== saved) {
+        localStorage.setItem('eshop_cart', JSON.stringify(migrated));
+      }
+      return migrated;
+    } catch {
+      return [];
+    }
+  });
+
+  // Wishlist state persisted in localStorage
+  const [wishlist, setWishlist] = useState(() => {
+    try {
+      const saved = localStorage.getItem('eshop_wishlist');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  // Direct Product Selection Modal
+  const [selectedProduct, setSelectedProduct] = useState(() => {
+    return findProductFromPath(window.location.pathname);
+  });
+
+  // Modals & Drawers States initialized with URL routing support
+  const [isCheckoutOpen, setIsCheckoutOpen] = useState(() => {
+    const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+    return isCheckoutPath(path);
+  });
+  const [checkoutInitialStep, setCheckoutInitialStep] = useState(() => {
+    const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+    return (path === 'payment' || path === 'paiement' || path === 'checkout/payment') ? 2 : 1;
+  });
+  const [isCartOpen, setIsCartOpen] = useState(() => {
+    const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+    return isCartPath(path);
+  });
+  const [isTrackingOpen, setIsTrackingOpen] = useState(() => {
+    const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+    return isTrackingPath(path);
+  });
+  const [trackingOrderNumber, setTrackingOrderNumber] = useState(null);
+  const [isLegalOpen, setIsLegalOpen] = useState(() => {
+    const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+    return isLegalPath(path);
+  });
+  const [legalTab, setLegalTab] = useState(() => {
+    const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+    return LEGAL_PATH_MAP[path] || 'cgv';
+  });
+  const [isAboutOpen, setIsAboutOpen] = useState(() => {
+    const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+    return isAboutPath(path);
+  });
+  const [isReassuranceOpen, setIsReassuranceOpen] = useState(false);
+  const [isLoyaltyOpen, setIsLoyaltyOpen] = useState(false);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [authModalMode, setAuthModalMode] = useState('login');
+  const [accountInitialTab, setAccountInitialTab] = useState('orders');
+
+  // Ref to track underlying page URL before opening modal overlays
+  const previousUrlRef = useRef(
+    isCheckoutPath(window.location.pathname) ||
+    isCartPath(window.location.pathname) ||
+    isTrackingPath(window.location.pathname) ||
+    isLegalPath(window.location.pathname) ||
+    isAboutPath(window.location.pathname) ||
+    findProductFromPath(window.location.pathname)
+      ? '/'
+      : window.location.pathname + window.location.search
+  );
 
   // Keep localStorage synchronized whenever currentUser changes
   useEffect(() => {
@@ -543,122 +662,6 @@ export default function App() {
       window.history.replaceState({}, document.title, window.location.pathname);
     }
   }, []);
-
-  // Safe cart migration & hydration helper against authoritative PRODUCTS catalog
-  const hydrateAndMigrateCart = (rawList) => {
-    if (!Array.isArray(rawList) || rawList.length === 0) return [];
-    const idMap = new Map(PRODUCTS.map((p) => [p.id, p]));
-    const slugMap = new Map(PRODUCTS.filter((p) => p.slug).map((p) => [p.slug, p]));
-    const skuMap = new Map(PRODUCTS.filter((p) => p.sku).map((p) => [p.sku, p]));
-
-    const migrated = [];
-    for (const item of rawList) {
-      if (!item) continue;
-      const lookupKey = String(item.id || item.key || '').trim();
-      const canonicalProd = idMap.get(lookupKey) || slugMap.get(lookupKey) || skuMap.get(lookupKey);
-
-      if (canonicalProd) {
-        const qty = Math.max(1, Math.min(99, parseInt(item.quantity, 10) || 1));
-        const availableStock = canonicalProd.stock !== undefined ? canonicalProd.stock : 50;
-        if (availableStock <= 0) continue;
-        const clampedQty = Math.min(qty, availableStock);
-
-        const itemKey = item.selectedSize || item.selectedColor
-          ? `${canonicalProd.id}-${item.selectedSize || ''}-${item.selectedColor || ''}`
-          : canonicalProd.id;
-
-        migrated.push({
-          key: itemKey,
-          id: canonicalProd.id, // Authoritative canonical identifier
-          sku: canonicalProd.sku,
-          slug: canonicalProd.slug,
-          name: canonicalProd.name,
-          price: canonicalProd.price,
-          image: canonicalProd.image || item.image || '',
-          selectedSize: item.selectedSize || null,
-          selectedColor: item.selectedColor || null,
-          quantity: clampedQty
-        });
-      }
-    }
-    return migrated;
-  };
-
-  // Cart state persisted in localStorage with safe catalog migration
-  const [cartItems, setCartItems] = useState(() => {
-    try {
-      const saved = localStorage.getItem('eshop_cart');
-      if (!saved) return [];
-      const parsed = JSON.parse(saved);
-      const migrated = hydrateAndMigrateCart(parsed);
-      if (JSON.stringify(migrated) !== saved) {
-        localStorage.setItem('eshop_cart', JSON.stringify(migrated));
-      }
-      return migrated;
-    } catch {
-      return [];
-    }
-  });
-
-  // Wishlist state persisted in localStorage
-  const [wishlist, setWishlist] = useState(() => {
-    try {
-      const saved = localStorage.getItem('eshop_wishlist');
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
-
-  // Modals & Drawers States initialized with URL routing support
-  const [isCheckoutOpen, setIsCheckoutOpen] = useState(() => {
-    const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
-    return isCheckoutPath(path);
-  });
-  const [checkoutInitialStep, setCheckoutInitialStep] = useState(() => {
-    const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
-    return (path === 'payment' || path === 'paiement' || path === 'checkout/payment') ? 2 : 1;
-  });
-  const [isCartOpen, setIsCartOpen] = useState(() => {
-    const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
-    return isCartPath(path);
-  });
-  const [selectedProduct, setSelectedProduct] = useState(() => {
-    return findProductFromPath(window.location.pathname);
-  });
-  const [isTrackingOpen, setIsTrackingOpen] = useState(() => {
-    const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
-    return isTrackingPath(path);
-  });
-  const [isLegalOpen, setIsLegalOpen] = useState(() => {
-    const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
-    return isLegalPath(path);
-  });
-  const [legalTab, setLegalTab] = useState(() => {
-    const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
-    return LEGAL_PATH_MAP[path] || 'cgv';
-  });
-  const [isAboutOpen, setIsAboutOpen] = useState(() => {
-    const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
-    return isAboutPath(path);
-  });
-  const [isReassuranceOpen, setIsReassuranceOpen] = useState(false);
-  const [isLoyaltyOpen, setIsLoyaltyOpen] = useState(false);
-  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
-  const [authModalMode, setAuthModalMode] = useState('login');
-  const [accountInitialTab, setAccountInitialTab] = useState('orders');
-
-  // Ref to track underlying page URL before opening modal overlays
-  const previousUrlRef = useRef(
-    isCheckoutPath(window.location.pathname) ||
-    isCartPath(window.location.pathname) ||
-    isTrackingPath(window.location.pathname) ||
-    isLegalPath(window.location.pathname) ||
-    isAboutPath(window.location.pathname) ||
-    findProductFromPath(window.location.pathname)
-      ? '/'
-      : window.location.pathname + window.location.search
-  );
 
   // Product Comparison State (Max 4 items, persisted)
   const [compareList, setCompareList] = useState(() => {
@@ -1255,9 +1258,6 @@ export default function App() {
   const isFreeShipping = cartSubtotal >= 40.0 || isPromoFreeShipping || cartSubtotal === 0;
   const shippingFee = isFreeShipping ? 0.0 : 3.90;
   const finalCheckoutAmount = Math.max(0, cartSubtotal - discountAmount + shippingFee);
-
-  // Active tracking order number if user clicks "Suivre ma commande" from Checkout
-  const [trackingOrderNumber, setTrackingOrderNumber] = useState(null);
 
   const handleOpenTrackingWithOrder = (orderNum) => {
     handleCloseCheckout();
