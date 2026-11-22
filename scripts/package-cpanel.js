@@ -66,9 +66,16 @@ try {
     fs.copyFileSync(path.join(rootDir, 'public', '.htaccess'), path.join(tempDir, '.htaccess'));
   }
 
-  // 3. Copy dist (Frontend build)
+  // 3. Copy dist (Frontend build) both into dist/ and directly into tempDir root for direct web serving
   if (fs.existsSync(path.join(rootDir, 'dist'))) {
     copyDirSync(path.join(rootDir, 'dist'), path.join(tempDir, 'dist'));
+    // Also copy all dist files directly to tempDir root so index.html and assets/ live at document root
+    copyDirSync(path.join(rootDir, 'dist'), tempDir, (name) => {
+      if (['app.js', 'package.json', 'package-lock.json', '.env.example', '.htaccess'].includes(name)) {
+        return false;
+      }
+      return true;
+    });
   }
 
   // 4. Copy server (exclude *.db and *.db-journal)
@@ -97,8 +104,8 @@ try {
   fs.mkdirSync(coreTemp, { recursive: true });
 
   copyDirSync(tempDir, coreTemp, (name, srcPath) => {
-    // Exclude heavy image binaries inside dist/products, but KEEP all HTML route pages and directories!
-    if (srcPath.includes(path.join('dist', 'products')) && /\.(png|jpe?g|webp|gif|avif)$/i.test(name)) {
+    // Exclude heavy image binaries inside products (both in root and in dist/products), but KEEP all HTML route pages and directories!
+    if (srcPath.includes('products') && /\.(png|jpe?g|webp|gif|avif)$/i.test(name)) {
       return false;
     }
     return true;

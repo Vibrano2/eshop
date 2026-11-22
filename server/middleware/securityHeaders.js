@@ -21,7 +21,7 @@ export function securityHeaders(req, res, next) {
   const cspDirectives = [
     "default-src 'self'",
     "script-src 'self' 'unsafe-inline' https://apis.google.com https://*.firebaseapp.com https://js.stripe.com https://www.googletagmanager.com",
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.gstatic.com",
     "font-src 'self' https://fonts.gstatic.com data:",
     "img-src 'self' data: blob: https://images.unsplash.com https://*.unsplash.com https://*.firebasestorage.app https://lh3.googleusercontent.com https://*.stripe.com https://*.google-analytics.com https://*.googletagmanager.com",
     "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://api.stripe.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
