@@ -16,12 +16,18 @@ export default function ChatWidget({
 
   const t = TRANSLATIONS[lang]?.chat || TRANSLATIONS.fr.chat;
 
+  const launcherLabel = lang === 'de' ? 'Hilfe & Chat' : lang === 'en' ? 'Help & Chat' : 'Aide & Chat';
+  const justNowLabel = lang === 'de' ? 'Gerade eben' : lang === 'en' ? 'Just now' : 'À l’instant';
+  const trackOrderBtnLabel = lang === 'de' ? 'Sendungsverfolgung öffnen' : lang === 'en' ? 'Open Order Tracking' : 'Ouvrir le suivi de colis';
+  const guaranteesBtnLabel = lang === 'de' ? 'EU-Garantien ansehen' : lang === 'en' ? 'View EU Guarantees' : 'Consulter les garanties UE';
+  const shopBtnLabel = lang === 'de' ? 'Shop entdecken' : lang === 'en' ? 'Explore Shop' : 'Explorer la boutique';
+
   const initialMessages = [
     {
       id: 1,
       sender: 'bot',
       text: t.welcomeMessage,
-      time: 'À l’instant'
+      time: justNowLabel
     }
   ];
 
@@ -156,7 +162,7 @@ export default function ChatWidget({
             <MessageCircle size={24} color="#ffffff" />
             {hasUnread && <span className="chat-notification-dot" />}
           </div>
-          <span className="chat-launcher-label">Aide & Chat</span>
+          <span className="chat-launcher-label">{launcherLabel}</span>
         </button>
       )}
 
@@ -210,7 +216,7 @@ export default function ChatWidget({
                       }}
                     >
                       <Package size={14} />
-                      <span>Ouvrir le suivi de colis</span>
+                      <span>{trackOrderBtnLabel}</span>
                     </button>
                   )}
                   {msg.actionType === 'reassurance' && onOpenReassurance && (
@@ -222,7 +228,7 @@ export default function ChatWidget({
                       }}
                     >
                       <ShieldCheck size={14} />
-                      <span>Consulter les garanties UE</span>
+                      <span>{guaranteesBtnLabel}</span>
                     </button>
                   )}
                   {msg.actionType === 'shop' && onOpenShop && (
@@ -234,7 +240,7 @@ export default function ChatWidget({
                       }}
                     >
                       <Truck size={14} />
-                      <span>Explorer la boutique</span>
+                      <span>{shopBtnLabel}</span>
                     </button>
                   )}
                 </div>

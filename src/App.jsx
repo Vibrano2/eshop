@@ -70,7 +70,6 @@ import {
 import { PRODUCTS } from './data/products';
 import { MAIN_CATEGORIES, getCategoryById, getCategoryName } from './data/categories';
 import { TRANSLATIONS } from './data/translations';
-import { ShieldCheck } from 'lucide-react';
 import { validatePromoCode } from './data/promoCodes';
 import { INITIAL_LOYALTY_STATE, calculatePointsForAmount } from './data/loyalty';
 import {
@@ -1664,12 +1663,13 @@ export default function App() {
         )}
       </main>
 
-      {/* Footer (4-column structure with 10 categories) */}
+      {/* Footer (5-column Brand & Navigation structure) */}
       <Footer
         onOpenLegal={handleOpenLegal}
         onOpenTracking={() => handleOpenTracking()}
         onSelectCategory={(catId) => handleOpenShop(catId)}
         onOpenAbout={handleOpenAbout}
+        onOpenReassurance={() => setIsReassuranceOpen(true)}
         lang={currentLang}
       />
 
@@ -1888,16 +1888,6 @@ export default function App() {
         onOpenPrivacyPolicy={() => handleOpenLegal('rgpd')}
         lang={currentLang}
       />
-
-      {/* Floating Trust Badge Button */}
-      <button
-        onClick={() => setIsReassuranceOpen(true)}
-        title={t.nav?.guarantees || 'EU-Garantien'}
-        className="floating-trust-pill"
-      >
-        <ShieldCheck size={16} color="#10b981" />
-        <span>{t.nav?.guarantees || 'EU-Garantien'} 🇪🇺</span>
-      </button>
     </div>
   );
 }

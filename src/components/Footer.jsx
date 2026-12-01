@@ -1,68 +1,103 @@
 import React from 'react';
-import { Truck, ShieldCheck, Lock, Globe } from 'lucide-react';
+import { ShieldCheck, Lock, Mail, Truck } from 'lucide-react';
 import { TRANSLATIONS } from '../data/translations';
 import { MAIN_CATEGORIES, getCategoryName } from '../data/categories';
 
-export default function Footer({ onOpenLegal, onOpenTracking, onSelectCategory, onOpenAbout, lang = 'de' }) {
+export default function Footer({ onOpenLegal, onOpenTracking, onSelectCategory, onOpenAbout, onOpenReassurance, lang = 'de' }) {
   const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
   const tf = t.footer || {};
+  const tn = t.nav || {};
+
+  const guaranteesLabel = tn.guarantees || (lang === 'fr' ? 'Garanties UE' : lang === 'en' ? 'EU Guarantees' : 'EU-Garantien');
+  const dispatchLabel = lang === 'fr' ? 'Expédition UE sous 24h' : lang === 'en' ? '24h EU Warehouse Dispatch' : '24h Versand aus EU-Lager';
+  const complianceSummary = lang === 'fr'
+    ? 'Conforme UE • RGPD • Droit de rétractation 14j • Garantie légale 2 ans'
+    : lang === 'en'
+    ? 'EU Compliant • GDPR • 14-Day Statutory Return • 2-Year Warranty'
+    : 'EU-konform • DSGVO • 14 Tage Widerrufsrecht • 2 Jahre Gewährleistung';
 
   return (
     <footer className="site-footer-modern" aria-label={tf.aboutTitle || 'Footer'}>
       <div className="container">
-        {/* Main 4 Columns Structure */}
+        {/* Main 5-Column Brand + Navigation Structure */}
         <div className="footer-columns-grid">
+          {/* Brand Identity Column */}
+          <div className="footer-column footer-brand-column">
+            <div className="footer-brand-mini">
+              <img
+                src="/logo.svg"
+                alt="eshopstore.shop"
+                width="26"
+                height="26"
+                className="footer-brand-logo"
+              />
+              <span>eshopstore.shop</span>
+            </div>
+            <p className="footer-tagline-text">
+              {tf.tagline || 'Your trusted European destination for practical, dependable lifestyle products.'}
+            </p>
+            <div className="footer-meta-list">
+              <a href="mailto:support@eshopstore.shop" className="footer-meta-link">
+                <Mail size={14} />
+                <span>support@eshopstore.shop</span>
+              </a>
+              <div className="footer-meta-item">
+                <Truck size={14} />
+                <span>{dispatchLabel}</span>
+              </div>
+            </div>
+          </div>
+
           {/* Col 1: About */}
           <div className="footer-column">
             <h3 className="footer-column-title">{tf.aboutTitle || 'Über uns'}</h3>
             <ul className="footer-column-links">
               <li>
-                <button onClick={onOpenAbout || (() => onOpenLegal('mentions'))}>
+                <button type="button" onClick={onOpenAbout || (() => onOpenLegal('mentions'))}>
                   {tf.story || 'Unsere Geschichte'}
                 </button>
               </li>
               <li>
-                <button onClick={() => onOpenLegal('mentions')}>{tf.contact || 'Kontakt & Hilfe'}</button>
+                <button type="button" onClick={onOpenReassurance || (() => onOpenLegal('cgv'))}>
+                  {guaranteesLabel}
+                </button>
               </li>
               <li>
-                <button onClick={() => onOpenLegal('mentions')}>{tf.blog || 'Blog & Ratgeber'}</button>
-              </li>
-              <li>
-                <span className="footer-note-text">
-                  {tf.tagline || 'Ihr europäischer Online-Shop für praktische Qualitätsprodukte im Alltag.'}
-                </span>
+                <button type="button" onClick={() => onOpenLegal('mentions')}>
+                  {tf.contact || 'Kontakt & Hilfe'}
+                </button>
               </li>
             </ul>
           </div>
 
-          {/* Col 2: Help */}
+          {/* Col 2: Customer Care */}
           <div className="footer-column">
             <h3 className="footer-column-title">{tf.helpTitle || 'Hilfe & Support'}</h3>
             <ul className="footer-column-links">
               <li>
-                <button onClick={() => onOpenLegal('cgv')}>{tf.faq || 'Häufig gestellte Fragen (FAQ)'}</button>
+                <button type="button" onClick={() => onOpenLegal('cgv')}>{tf.faq || 'FAQ'}</button>
               </li>
               <li>
-                <button onClick={() => onOpenLegal('cgv')}>{tf.deliveryTerms || 'Versand & Lieferzeiten'}</button>
+                <button type="button" onClick={() => onOpenLegal('cgv')}>{tf.deliveryTerms || 'Versand & Lieferzeiten'}</button>
               </li>
               <li>
-                <button onClick={() => onOpenLegal('retractation')}>{tf.returns14d || 'Rückgabe & Widerrufsrecht (14 Tage)'}</button>
+                <button type="button" onClick={() => onOpenLegal('retractation')}>{tf.returns14d || 'Rückgabe & Widerrufsrecht'}</button>
               </li>
               <li>
-                <button onClick={onOpenTracking}>{tf.orderTracking || 'Sendungsverfolgung'}</button>
+                <button type="button" onClick={onOpenTracking}>{tf.orderTracking || 'Sendungsverfolgung'}</button>
               </li>
             </ul>
           </div>
 
-          {/* Col 3: Information */}
+          {/* Col 3: Information & Legal */}
           <div className="footer-column">
             <h3 className="footer-column-title">{tf.infoTitle || 'Rechtliches'}</h3>
             <ul className="footer-column-links">
               <li>
-                <button onClick={() => onOpenLegal('cgv')}>{tf.cgv || 'Allgemeine Geschäftsbedingungen (AGB)'}</button>
+                <button type="button" onClick={() => onOpenLegal('cgv')}>{tf.cgv || 'AGB'}</button>
               </li>
               <li>
-                <button onClick={() => onOpenLegal('rgpd')}>{tf.privacy || 'Datenschutzerklärung'}</button>
+                <button type="button" onClick={() => onOpenLegal('rgpd')}>{tf.privacy || 'Datenschutzerklärung'}</button>
               </li>
               <li>
                 <button
@@ -75,18 +110,18 @@ export default function Footer({ onOpenLegal, onOpenTracking, onSelectCategory, 
                 </button>
               </li>
               <li>
-                <button onClick={() => onOpenLegal('mentions')}>{tf.legal || 'Impressum'}</button>
+                <button type="button" onClick={() => onOpenLegal('mentions')}>{tf.legal || 'Impressum'}</button>
               </li>
             </ul>
           </div>
 
-          {/* Col 4: Categories */}
+          {/* Col 4: Collections */}
           <div className="footer-column">
             <h3 className="footer-column-title">{tf.categoriesTitle || 'Produktwelten'}</h3>
             <ul className="footer-column-links">
               {MAIN_CATEGORIES.map((cat) => (
                 <li key={cat.id}>
-                  <button onClick={() => onSelectCategory(cat.id)}>
+                  <button type="button" onClick={() => onSelectCategory(cat.id)}>
                     {getCategoryName(cat, lang)}
                   </button>
                 </li>
@@ -98,30 +133,29 @@ export default function Footer({ onOpenLegal, onOpenTracking, onSelectCategory, 
         {/* Footer Divider */}
         <div className="footer-divider-line" />
 
-        {/* Footer Bottom Bar: Badges, Payment Icons, Copyright */}
+        {/* Footer Bottom Bar: Copyright & Single-Row Payment Badges */}
         <div className="footer-bottom-flex">
           <div className="footer-legal-copy">
-            <div className="footer-brand-mini">
-              <img
-                src="/logo.svg"
-                alt="EshopStore"
-                style={{ width: '24px', height: '24px', objectFit: 'contain', borderRadius: '4px', verticalAlign: 'middle', marginRight: '6px' }}
-              />
-              <span>EshopStore</span>
-            </div>
             <p className="copyright-text">
-              © {new Date().getFullYear()} eshopstore.shop. {tf.copyright || 'Alle Rechte vorbehalten. Online-Handel konform mit den Richtlinien der Europäischen Union (DSGVO, 14 Tage Widerrufsrecht, 2 Jahre gesetzliche Gewährleistung).'}
+              © {new Date().getFullYear()} <strong>eshopstore.shop</strong> — ESHOP EUROPE COMMERCE SAS. {complianceSummary}
             </p>
           </div>
 
-          {/* Payment Icons */}
-          <div className="footer-payments-wrap">
+          {/* Payment Methods & SSL Seal */}
+          <div className="footer-payments-wrap" aria-label="Accepted payment methods">
+            <span className="payment-ssl-pill">
+              <Lock size={12} />
+              <span>SSL</span>
+            </span>
             <span className="payment-badge-pill">CB</span>
             <span className="payment-badge-pill">VISA</span>
             <span className="payment-badge-pill">MASTERCARD</span>
-            <span className="payment-badge-pill">STRIPE</span>
             <span className="payment-badge-pill">APPLE PAY</span>
             <span className="payment-badge-pill">GOOGLE PAY</span>
+            <span className="payment-badge-pill payment-badge-stripe">
+              <ShieldCheck size={12} />
+              <span>STRIPE</span>
+            </span>
           </div>
         </div>
       </div>
