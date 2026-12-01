@@ -213,6 +213,36 @@ const hydrateAndMigrateCart = (rawList) => {
   return migrated;
 };
 
+const SUPPORTED_LANGS = ['de', 'en', 'fr'];
+
+const detectBrowserLang = () => {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const urlLang = (params.get('lang') || '').toLowerCase().split(/[-_]/)[0];
+    if (SUPPORTED_LANGS.includes(urlLang)) {
+      return urlLang;
+    }
+  } catch {}
+
+  try {
+    const candidates = [];
+    if (Array.isArray(navigator.languages)) {
+      candidates.push(...navigator.languages);
+    }
+    if (navigator.language) candidates.push(navigator.language);
+    if (navigator.userLanguage) candidates.push(navigator.userLanguage);
+
+    for (const locale of candidates) {
+      const base = String(locale || '').toLowerCase().split(/[-_]/)[0];
+      if (SUPPORTED_LANGS.includes(base)) {
+        return base;
+      }
+    }
+  } catch {}
+
+  return 'en';
+};
+
 export default function App() {
   // Navigation / View state initialized from URL pathname if present
   const [activeView, setActiveView] = useState(() => {
@@ -262,22 +292,47 @@ export default function App() {
     return 'featured';
   });
 
-  // Multi-Language State (Default German for Germany, English secondary)
+  // Multi-Language State: respect explicit manual choice or auto-detect from browser
   const [currentLang, setCurrentLang] = useState(() => {
     try {
+      const urlLang = new URLSearchParams(window.location.search).get('lang')?.toLowerCase().split(/[-_]/)[0];
+      if (urlLang && SUPPORTED_LANGS.includes(urlLang)) {
+        return urlLang;
+      }
+      const isManual = localStorage.getItem('eshop_lang_manual') === '1';
       const saved = localStorage.getItem('eshop_lang');
-      if (saved && ['de', 'en', 'fr'].includes(saved)) {
+      if (isManual && saved && SUPPORTED_LANGS.includes(saved)) {
         return saved;
       }
     } catch {}
-    return 'de';
+    return detectBrowserLang();
   });
+
+  const handleSelectLang = (nextLang) => {
+    if (!SUPPORTED_LANGS.includes(nextLang)) return;
+    setCurrentLang(nextLang);
+    try {
+      localStorage.setItem('eshop_lang', nextLang);
+      localStorage.setItem('eshop_lang_manual', '1');
+    } catch {}
+  };
 
   useEffect(() => {
     try {
-      localStorage.setItem('eshop_lang', currentLang);
+      document.documentElement.lang = currentLang;
     } catch {}
   }, [currentLang]);
+
+  useEffect(() => {
+    const handleBrowserLangChange = () => {
+      try {
+        if (localStorage.getItem('eshop_lang_manual') === '1') return;
+      } catch {}
+      setCurrentLang(detectBrowserLang());
+    };
+    window.addEventListener('languagechange', handleBrowserLangChange);
+    return () => window.removeEventListener('languagechange', handleBrowserLangChange);
+  }, []);
 
   // Recently Viewed Products Tracking (persisted across sessions)
   const [recentlyViewedIds, setRecentlyViewedIds] = useState(() => {
@@ -958,36 +1013,38 @@ export default function App() {
   // Cart operations with variant support and canonical ID resolution
   const handleAddToCart = (product, quantity = 1, variant = null) => {
     if (!product) return;
+    const safeQty = Math.max(1, parseInt(quantity, 10) || 1);
     // Resolve canonical product from authoritative catalog
     const canonicalProd = PRODUCTS.find((p) => p.id === product.id || p.slug === product.id || p.sku === product.id) || product;
     const itemKey = variant && (variant.size || variant.color)
       ? `${canonicalProd.id}-${variant.size || ''}-${variant.color || ''}`
       : canonicalProd.id;
 
-    trackAddToCart(canonicalProd, quantity, variant);
+    trackAddToCart(canonicalProd, safeQty, variant);
 
     setCartItems((prev) => {
-      const existingIndex = prev.findIndex((item) => item.key === itemKey || (item.id === canonicalProd.id && !variant && !item.selectedSize));
+      const list = Array.isArray(prev) ? prev : [];
+      const existingIndex = list.findIndex((item) => item.key === itemKey || (item.id === canonicalProd.id && !variant && !item.selectedSize));
       if (existingIndex > -1) {
-        return prev.map((item, idx) =>
+        return list.map((item, idx) =>
           idx === existingIndex
-            ? { ...item, quantity: item.quantity + quantity }
+            ? { ...item, quantity: (Number(item.quantity) || 1) + safeQty }
             : item
         );
       }
       return [
-        ...prev,
+        ...list,
         {
           key: itemKey,
           id: canonicalProd.id, // Permanent canonical ID
           sku: canonicalProd.sku,
           slug: canonicalProd.slug,
           name: canonicalProd.name,
-          price: canonicalProd.price,
+          price: Number(canonicalProd.price) || 0,
           image: canonicalProd.image || product.image || '',
           selectedSize: variant?.size || null,
           selectedColor: variant?.color || null,
-          quantity
+          quantity: safeQty
         }
       ];
     });
@@ -1400,7 +1457,7 @@ export default function App() {
         activeView={activeView}
         selectedCategory={selectedCategory}
         lang={currentLang}
-        setLang={setCurrentLang}
+        setLang={handleSelectLang}
         currentUser={currentUser}
         onOpenAuth={handleOpenAuth}
         onLogout={handleLogout}

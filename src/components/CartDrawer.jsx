@@ -36,11 +36,13 @@ export default function CartDrawer({
   const tc = t.cartDrawer || {};
   const tCart = t.cart || {};
 
+  const safeItems = Array.isArray(items) ? items : [];
+
   // Dynamic Contextual Upsell Recommendation (must run before conditional null return)
   const upsellProduct = React.useMemo(() => {
     // 1. Cross-sell pair if any in cart has explicit pair
-    for (const item of items) {
-      if (item.bundleWith) {
+    for (const item of safeItems) {
+      if (item?.bundleWith) {
         const found = PRODUCTS.find((p) => p.id === item.bundleWith);
         if (found) return found;
       }
@@ -54,26 +56,26 @@ export default function CartDrawer({
       'chiffons-microfibres-auto-lot3'
     ];
     for (const fid of fallbackIds) {
-      if (!items.some((i) => i.id === fid)) {
+      if (!safeItems.some((i) => i?.id === fid)) {
         const found = PRODUCTS.find((p) => p.id === fid);
         if (found) return found;
       }
     }
     return PRODUCTS[0] || null;
-  }, [items]);
+  }, [safeItems]);
 
   if (!isOpen) return null;
 
-  // Cart math
-  const subtotal = items.reduce((acc, item) => acc + item.price * item.quantity, 0);
+  // Cart math (guarded against non-numeric or missing values)
+  const subtotal = safeItems.reduce((acc, item) => acc + (Number(item?.price) || 0) * (Number(item?.quantity) || 1), 0);
   const FREE_SHIPPING_THRESHOLD = 40.0;
   const progressPercent = Math.min(100, Math.max(0, (subtotal / FREE_SHIPPING_THRESHOLD) * 100));
   const remainingForFree = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
   const isFreeDelivery = subtotal >= FREE_SHIPPING_THRESHOLD || isPromoFreeShipping;
   const standardShippingFee = isFreeDelivery ? 0 : 3.90;
-  const finalTotal = Math.max(0, subtotal - discountAmount + standardShippingFee);
+  const finalTotal = Math.max(0, subtotal - (Number(discountAmount) || 0) + standardShippingFee);
 
-  const isUpsellInCart = items.some((i) => i.id === upsellProduct?.id);
+  const isUpsellInCart = safeItems.some((i) => i.id === upsellProduct?.id);
 
   return (
     <div className="drawer-backdrop" onClick={onClose}>
@@ -82,7 +84,7 @@ export default function CartDrawer({
         <div className="drawer-header">
           <div className="drawer-title">
             <ShoppingBag size={20} color="#1e3a8a" />
-            <span>{tc.title || tCart.title || 'Warenkorb'} ({items.reduce((acc, i) => acc + i.quantity, 0)})</span>
+            <span>{tc.title || tCart.title || 'Warenkorb'} ({safeItems.reduce((acc, i) => acc + (Number(i?.quantity) || 1), 0)})</span>
           </div>
           <button className="icon-btn" onClick={onClose} aria-label={t.nav?.close || 'Schließen'}>
             <X size={20} />
@@ -92,7 +94,7 @@ export default function CartDrawer({
         {/* Drawer Body */}
         <div className="drawer-body">
           {/* Interactive Free Shipping Tier Tracker */}
-          {items.length > 0 && (
+          {safeItems.length > 0 && (
             <div className={`shipping-progress-box ${isFreeDelivery ? 'tier-unlocked' : ''}`}>
               <div className="shipping-progress-text">
                 {isFreeDelivery ? (
@@ -127,7 +129,7 @@ export default function CartDrawer({
           )}
 
           {/* Cart Items List */}
-          {items.length === 0 ? (
+          {safeItems.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '3.5rem 1rem', color: '#64748b' }}>
               <div className="empty-cart-circle">
                 <ShoppingBag size={42} color="#94a3b8" />
@@ -152,7 +154,7 @@ export default function CartDrawer({
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              {items.map((item) => (
+              {safeItems.map((item) => (
                 <div key={item.key || item.id} className="cart-item">
                   <img
                     src={item.image}
@@ -211,7 +213,7 @@ export default function CartDrawer({
           )}
 
           {/* 1-Click Upsell Impulse Item with Free Shipping Catalyst */}
-          {items.length > 0 && !isUpsellInCart && upsellProduct && (
+          {safeItems.length > 0 && !isUpsellInCart && upsellProduct && (
             <div className="cart-upsell-card">
               <img
                 src={upsellProduct.image}
@@ -243,7 +245,7 @@ export default function CartDrawer({
         </div>
 
         {/* Drawer Footer */}
-        {items.length > 0 && (
+        {safeItems.length > 0 && (
           <div className="drawer-footer">
             {/* Calculations Breakdown */}
             <div className="cart-summary-breakdown">

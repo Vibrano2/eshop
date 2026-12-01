@@ -3,9 +3,13 @@ import { X, ShieldCheck, FileText, RotateCcw, Building2 } from 'lucide-react';
 import { TRANSLATIONS } from '../data/translations';
 
 export default function LegalPagesModal({ isOpen, onClose, initialTab = 'cgv', lang = 'de' }) {
+  const [activeTab, setActiveTab] = useState(initialTab);
+  React.useEffect(() => {
+    setActiveTab(initialTab);
+  }, [initialTab]);
+
   if (!isOpen) return null;
 
-  const [activeTab, setActiveTab] = useState(initialTab);
   const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
   const tl = t.legal || {};
   const tabs = tl.tabs || {};

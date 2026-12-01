@@ -88,28 +88,26 @@ export default function ProductDetailModal({
   onOpenCompare,
   lang = 'de'
 }) {
-  if (!product) return null;
-
   const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
   const tpd = t.productDetail || {};
   const tp = t.product || {};
 
-  const [selectedImage, setSelectedImage] = useState(product.gallery?.[0] || product.image);
+  const [selectedImage, setSelectedImage] = useState(product?.gallery?.[0] || product?.image || '');
   const [quantity, setQuantity] = useState(1);
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
   const scrollContentRef = React.useRef(null);
 
   React.useEffect(() => {
-    if (scrollContentRef.current) {
+    if (product?.id && scrollContentRef.current) {
       scrollContentRef.current.scrollTop = 0;
     }
   }, [product?.id]);
 
   const galleryList = React.useMemo(() => {
-    if (product.gallery && product.gallery.length > 0) {
+    if (product?.gallery && product.gallery.length > 0) {
       return product.gallery;
     }
-    return [product.image];
+    return product?.image ? [product.image] : [];
   }, [product]);
 
   const currentGalleryIndex = Math.max(0, galleryList.indexOf(selectedImage));
@@ -151,14 +149,15 @@ export default function ProductDetailModal({
   };
 
   // Variant selection states
-  const [selectedSize, setSelectedSize] = useState(product.defaultSize || product.sizes?.[0] || null);
+  const [selectedSize, setSelectedSize] = useState(product?.defaultSize || product?.sizes?.[0] || null);
   const [selectedColor, setSelectedColor] = useState(
-    product.defaultColor || product.colors?.[0]?.name || null
+    product?.defaultColor || product?.colors?.[0]?.name || null
   );
 
   // Reset image and variants when product changes
   useEffect(() => {
-    setSelectedImage(product.gallery?.[0] || product.image);
+    if (!product) return;
+    setSelectedImage(product.gallery?.[0] || product.image || '');
     setSelectedSize(product.defaultSize || product.sizes?.[0] || null);
     setSelectedColor(product.defaultColor || product.colors?.[0]?.name || null);
     setQuantity(1);
@@ -167,8 +166,8 @@ export default function ProductDetailModal({
   // Reviews state
   const [reviews, setReviews] = useState([]);
   const [reviewStats, setReviewStats] = useState({
-    averageRating: product.rating || 4.8,
-    totalReviews: product.reviews_count || product.reviewsCount || 0,
+    averageRating: product?.rating || 4.8,
+    totalReviews: product?.reviews_count || product?.reviewsCount || 0,
     distribution: { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 },
     recommendationRate: 98
   });
@@ -201,12 +200,12 @@ export default function ProductDetailModal({
       const photos = Array.isArray(r.photos)
         ? r.photos
         : (() => {
-            try {
-              return JSON.parse(r.photos_json || '[]');
-            } catch {
-              return [];
-            }
-          })();
+          try {
+            return JSON.parse(r.photos_json || '[]');
+          } catch {
+            return [];
+          }
+        })();
       if (Array.isArray(photos) && photos.length > 0) {
         photos.forEach((photoUrl, pIdx) => {
           list.push({
@@ -322,6 +321,8 @@ export default function ProductDetailModal({
       clearBreadcrumbJsonLd();
     };
   }, [product, reviews, lang]);
+
+  if (!product) return null;
 
   const handleSubmitReview = async (e) => {
     e.preventDefault();
@@ -1320,12 +1321,12 @@ export default function ProductDetailModal({
                       const revPhotos = Array.isArray(rev.photos)
                         ? rev.photos
                         : (() => {
-                            try {
-                              return JSON.parse(rev.photos_json || '[]');
-                            } catch {
-                              return [];
-                            }
-                          })();
+                          try {
+                            return JSON.parse(rev.photos_json || '[]');
+                          } catch {
+                            return [];
+                          }
+                        })();
 
                       return (
                         <div

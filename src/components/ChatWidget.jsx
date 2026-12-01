@@ -9,8 +9,6 @@ export default function ChatWidget({
   onOpenShop,
   onOpenReassurance
 }) {
-  if (isCheckoutOpen) return null;
-
   const [isOpen, setIsOpen] = useState(false);
   const [hasUnread, setHasUnread] = useState(true);
   const [inputText, setInputText] = useState('');
@@ -32,10 +30,12 @@ export default function ChatWidget({
 
   // Auto scroll to bottom
   useEffect(() => {
-    if (isOpen) {
+    if (isOpen && !isCheckoutOpen) {
       messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }
-  }, [messages, isTyping, isOpen]);
+  }, [messages, isTyping, isOpen, isCheckoutOpen]);
+
+  if (isCheckoutOpen) return null;
 
   const handleOpenChat = () => {
     setIsOpen(true);

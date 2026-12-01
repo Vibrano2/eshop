@@ -5,8 +5,6 @@ import { formatPrice } from '../utils/formatPrice';
 import { TRANSLATIONS } from '../data/translations';
 
 export default function OrderTracking({ isOpen, onClose, initialOrderNumber = null, lang = 'de' }) {
-  if (!isOpen) return null;
-
   const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
   const tt = t.tracking || {};
 
@@ -16,6 +14,7 @@ export default function OrderTracking({ isOpen, onClose, initialOrderNumber = nu
 
   // Check recent order from localStorage automatically on open
   useEffect(() => {
+    if (!isOpen) return;
     try {
       const orders = JSON.parse(localStorage.getItem('eshop_orders') || '[]');
       if (initialOrderNumber) {
@@ -36,6 +35,8 @@ export default function OrderTracking({ isOpen, onClose, initialOrderNumber = nu
       console.error(err);
     }
   }, [isOpen, initialOrderNumber]);
+
+  if (!isOpen) return null;
 
   const handleSearch = async (e) => {
     e.preventDefault();

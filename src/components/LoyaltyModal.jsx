@@ -25,12 +25,12 @@ export default function LoyaltyModal({
   onApplyPromoCode,
   lang = 'fr'
 }) {
-  if (!isOpen) return null;
-
   const [activeTab, setActiveTab] = useState('referral'); // 'referral' | 'rewards'
   const [copiedCode, setCopiedCode] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const [copiedCoupon, setCopiedCoupon] = useState(null);
+
+  if (!isOpen) return null;
 
   const t = TRANSLATIONS[lang]?.loyalty || TRANSLATIONS.fr.loyalty;
 
