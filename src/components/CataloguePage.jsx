@@ -15,6 +15,7 @@ import { MAIN_CATEGORIES, getCategoryById, getCategoryName, getSubcategoryName }
 import { TRANSLATIONS } from '../data/translations';
 import { updatePageSEO, injectBreadcrumbJsonLd, clearBreadcrumbJsonLd } from '../services/seo';
 import { isEligibleProduct, compareProductsByNewest } from '../utils/productCatalog';
+import { getProductName, getProductShortDescription } from '../utils/localizeProduct';
 
 const PRODUCTS_PER_PAGE = 24;
 
@@ -37,12 +38,12 @@ export default function CataloguePage({
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [selectedSubcategory, setSelectedSubcategory] = useState(initialSubcategory);
   const [searchQuery, setSearchQuery] = useState(initialSearch);
-  const [selectedBrand, setSelectedBrand] = useState('all');
+  const [minRating, setMinRating] = useState('all');
   const [sortBy, setSortBy] = useState(() => {
     try {
       const urlParams = new URLSearchParams(window.location.search);
       const urlSort = urlParams.get('sort');
-      if (urlSort && ['featured', 'price_asc', 'price_desc', 'newest'].includes(urlSort)) {
+      if (urlSort && ['featured', 'rating', 'price_asc', 'price_desc', 'newest'].includes(urlSort)) {
         return urlSort;
       }
     } catch {}
@@ -57,17 +58,6 @@ export default function CataloguePage({
 
   const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
   const tc = t.catalogue || {};
-
-  // Extract distinct available brands from products
-  const availableBrands = useMemo(() => {
-    const brandsSet = new Set();
-    products.forEach((p) => {
-      if (p.brand && typeof p.brand === 'string' && p.brand.trim()) {
-        brandsSet.add(p.brand.trim());
-      }
-    });
-    return Array.from(brandsSet).sort();
-  }, [products]);
 
   // Sync props from outside
   useEffect(() => {
@@ -152,7 +142,7 @@ export default function CataloguePage({
   const resetAllFilters = () => {
     setSelectedCategory('all');
     setSelectedSubcategory(null);
-    setSelectedBrand('all');
+    setMinRating('all');
     setSearchQuery('');
     setSortBy('featured');
     setPriceFilter('all');
@@ -166,13 +156,13 @@ export default function CataloguePage({
     let count = 0;
     if (selectedCategory !== 'all') count++;
     if (selectedSubcategory) count++;
-    if (selectedBrand !== 'all') count++;
+    if (minRating !== 'all') count++;
     if (priceFilter !== 'all' && priceFilter !== 'custom') count++;
     if (minPrice !== '' || maxPrice !== '') count++;
     if (inStockOnly) count++;
     if (searchQuery.trim()) count++;
     return count;
-  }, [selectedCategory, selectedSubcategory, selectedBrand, priceFilter, minPrice, maxPrice, inStockOnly, searchQuery]);
+  }, [selectedCategory, selectedSubcategory, minRating, priceFilter, minPrice, maxPrice, inStockOnly, searchQuery]);
 
   // Main filter & sort logic
   const filteredProducts = useMemo(() => {
@@ -197,9 +187,10 @@ export default function CataloguePage({
           return false;
         }
 
-        // Brand filter
-        if (selectedBrand !== 'all') {
-          if (!product.brand || product.brand.toLowerCase() !== selectedBrand.toLowerCase()) {
+        // Customer rating filter
+        if (minRating !== 'all') {
+          const threshold = parseFloat(minRating);
+          if ((product.rating || 0) < threshold) {
             return false;
           }
         }
@@ -222,14 +213,13 @@ export default function CataloguePage({
         // Search Query
         if (searchQuery.trim()) {
           const q = searchQuery.toLowerCase().trim();
-          const matchesName = product.name?.toLowerCase().includes(q);
-          const matchesDesc = (product.shortDescription || '').toLowerCase().includes(q);
+          const matchesName = getProductName(product, lang).toLowerCase().includes(q) || (product.name || '').toLowerCase().includes(q);
+          const matchesDesc = getProductShortDescription(product, lang).toLowerCase().includes(q);
           const matchesCat = (product.categoryLabel || product.category || '').toLowerCase().includes(q);
           const matchesSubcat = (product.subcategory || '').toLowerCase().includes(q);
-          const matchesBrand = (product.brand || '').toLowerCase().includes(q);
           const matchesKeywords = product.keywords && product.keywords.some((k) => k.toLowerCase().includes(q));
 
-          if (!matchesName && !matchesDesc && !matchesCat && !matchesSubcat && !matchesBrand && !matchesKeywords) {
+          if (!matchesName && !matchesDesc && !matchesCat && !matchesSubcat && !matchesKeywords) {
             return false;
           }
         }
@@ -237,6 +227,7 @@ export default function CataloguePage({
         return true;
       })
       .sort((a, b) => {
+        if (sortBy === 'rating') return (b.rating || 0) - (a.rating || 0);
         if (sortBy === 'price_asc') return a.price - b.price;
         if (sortBy === 'price_desc') return b.price - a.price;
         if (sortBy === 'newest') return compareProductsByNewest(a, b, products.indexOf(a), products.indexOf(b));
@@ -251,19 +242,20 @@ export default function CataloguePage({
     products,
     selectedCategory,
     selectedSubcategory,
-    selectedBrand,
+    minRating,
     inStockOnly,
     priceFilter,
     minPrice,
     maxPrice,
     searchQuery,
-    sortBy
+    sortBy,
+    lang
   ]);
 
   // Reset to page 1 whenever filter parameters change
   useEffect(() => {
     setCurrentPage(1);
-  }, [selectedCategory, selectedSubcategory, selectedBrand, inStockOnly, priceFilter, minPrice, maxPrice, searchQuery, sortBy]);
+  }, [selectedCategory, selectedSubcategory, minRating, inStockOnly, priceFilter, minPrice, maxPrice, searchQuery, sortBy]);
 
   // Pagination calculation (24 products per page)
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE));
@@ -421,29 +413,27 @@ export default function CataloguePage({
         </div>
       </div>
 
-      {/* 4. Brand Filter */}
-      {availableBrands.length > 0 && (
-        <div className="filter-group">
-          <h4 className="filter-group-title">{tc.brand || 'Marke'}</h4>
-          <div className="filter-category-list" style={{ maxHeight: '180px', overflowY: 'auto' }}>
-            <button
-              className={`filter-category-item ${selectedBrand === 'all' ? 'selected' : ''}`}
-              onClick={() => setSelectedBrand('all')}
-            >
-              <span>{tc.allBrands || 'Alle Marken'}</span>
-            </button>
-            {availableBrands.map((b) => (
-              <button
-                key={b}
-                className={`filter-category-item ${selectedBrand.toLowerCase() === b.toLowerCase() ? 'selected' : ''}`}
-                onClick={() => setSelectedBrand(b)}
-              >
-                <span>{b}</span>
-              </button>
-            ))}
-          </div>
+      {/* 4. Customer Rating Filter */}
+      <div className="filter-group">
+        <h4 className="filter-group-title">{tc.ratingLabel || 'Customer Rating'}</h4>
+        <div className="filter-options-list">
+          {[
+            { id: 'all', label: tc.allRatings || 'All ratings' },
+            { id: '4', label: tc.rating4Plus || '4★ & up' },
+            { id: '4.5', label: tc.rating45Plus || '4.5★ & up' }
+          ].map((opt) => (
+            <label key={opt.id} className="filter-radio-label">
+              <input
+                type="radio"
+                name="ratingFilter"
+                checked={minRating === opt.id}
+                onChange={() => setMinRating(opt.id)}
+              />
+              <span>{opt.label}</span>
+            </label>
+          ))}
         </div>
-      )}
+      </div>
 
       {/* 5. In-Stock Filter */}
       <div className="filter-group">
@@ -511,6 +501,7 @@ export default function CataloguePage({
                 className="catalogue-sort-select"
               >
                 <option value="featured">{tc.sortFeatured || 'Empfohlen'}</option>
+                <option value="rating">{tc.sortRating || 'Highest Rated'}</option>
                 <option value="price_asc">{tc.sortPriceAsc || 'Preis: aufsteigend'}</option>
                 <option value="price_desc">{tc.sortPriceDesc || 'Preis: absteigend'}</option>
                 <option value="newest">{tc.sortNewest || 'Neueste zuerst'}</option>
@@ -623,12 +614,12 @@ export default function CataloguePage({
                       </button>
                     </span>
                   )}
-                  {selectedBrand !== 'all' && (
+                  {minRating !== 'all' && (
                     <span className="filter-chip">
-                      {tc.brand || 'Marke'}: <strong>{selectedBrand}</strong>
+                      {tc.ratingLabel || 'Rating'}: <strong>{minRating}★+</strong>
                       <button
                         type="button"
-                        onClick={() => setSelectedBrand('all')}
+                        onClick={() => setMinRating('all')}
                       >
                         ✕
                       </button>

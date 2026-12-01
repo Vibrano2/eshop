@@ -49,6 +49,8 @@ const AuthModal = lazyWithRetry(() => import('./components/AuthModal'));
 // Eager Modals & Core Widgets
 import ProductDetailModal from './components/ProductDetailModal';
 import CartDrawer from './components/CartDrawer';
+import WishlistModal from './components/WishlistModal';
+import DealOfTheWeek from './components/DealOfTheWeek';
 import ChatWidget from './components/ChatWidget';
 import CompareFloatingBar from './components/CompareFloatingBar';
 import CookieBanner from './components/CookieBanner';
@@ -76,18 +78,24 @@ import {
   isEligibleProduct,
   getNewArrivals,
   getFeaturedProducts,
+  getDealOfTheWeek,
   getRecentlyViewed
 } from './utils/productCatalog';
 
 const VALID_CATEGORY_SLUGS = [
-  'electronics-accessories',
-  'computers-gaming',
+  'pet-care',
+  'car-travel',
   'home-kitchen',
   'beauty-personal-care',
+  'sports-fitness',
+  'smart-accessories',
+  'organizers-storage',
+  // Legacy / alias category routes
+  'electronics-accessories',
+  'computers-gaming',
   'travel-automotive',
   'sports-outdoor',
   'fashion-accessories',
-  // Backwards compatibility aliases
   'tech',
   'technologie',
   'maison',
@@ -100,7 +108,8 @@ const VALID_CATEGORY_SLUGS = [
   'animaux',
   'sport',
   'securite',
-  'accessoires'
+  'accessoires',
+  'rangement'
 ];
 
 const isAdminPath = (pathname) => {
@@ -148,7 +157,15 @@ const LEGAL_PATH_MAP = {
   'returns': 'retractation',
   'retractation': 'retractation',
   'widerruf': 'retractation',
-  'faq': 'cgv'
+  'shipping': 'shipping',
+  'livraison': 'shipping',
+  'versand': 'shipping',
+  'faq': 'faq'
+};
+
+const isWishlistPath = (pathname) => {
+  const clean = (pathname || '').replace(/^\/+|\/+$/g, '').toLowerCase();
+  return clean === 'wishlist' || clean === 'favoris' || clean === 'wunschliste';
 };
 
 const isLegalPath = (pathname) => {
@@ -264,7 +281,7 @@ export default function App() {
     if (VALID_CATEGORY_SLUGS.includes(path) || isProductsPath(path)) {
       return 'shop';
     }
-    if (isCheckoutPath(path) || isCartPath(path) || isTrackingPath(path) || isLegalPath(path) || isAboutPath(path) || findProductFromPath(path)) {
+    if (isCheckoutPath(path) || isCartPath(path) || isTrackingPath(path) || isLegalPath(path) || isAboutPath(path) || isWishlistPath(path) || findProductFromPath(path)) {
       return 'home';
     }
     return '404';
@@ -447,6 +464,7 @@ export default function App() {
     return isAboutPath(path);
   });
   const [isReassuranceOpen, setIsReassuranceOpen] = useState(false);
+  const [isWishlistOpen, setIsWishlistOpen] = useState(() => isWishlistPath(window.location.pathname));
   const [isLoyaltyOpen, setIsLoyaltyOpen] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState('login');
@@ -614,8 +632,8 @@ export default function App() {
       description = selectedProduct.shortDescription || selectedProduct.name;
       canonical = `${DOMAIN}/products/${selectedProduct.slug || selectedProduct.id}`;
     } else if (activeView === 'home') {
-      title = 'eshopstore.shop — Gadgets Pratiques du Quotidien | Livraison Rapide UE';
-      description = 'Découvrez notre sélection de gadgets innovants et astucieux pour la maison, la voiture, les animaux et le voyage. Expédition rapide depuis l\'Union Européenne en 2 à 5 jours.';
+      title = 'eshopstore.shop — Practical Everyday Gadgets | Tracked EU Delivery';
+      description = 'Practical unbranded gadgets for Pet Care, Car & Travel, Home & Kitchen, Beauty, Sports & Storage. Tracked EU delivery in 5 to 9 business days.';
       canonical = `${DOMAIN}/`;
       clearBreadcrumbJsonLd();
     } else if (activeView === 'shop') {
@@ -623,11 +641,11 @@ export default function App() {
         const catObj = getCategoryById(selectedCategory);
         const catName = catObj ? getCategoryName(catObj, currentLang) : selectedCategory;
         title = `${catName} — Gadgets & Accessoires | eshopstore.shop`;
-        description = catObj?.description?.[currentLang] || catObj?.description?.fr || `Découvrez nos meilleurs articles dans la catégorie ${catName}. Expédition rapide UE en 2 à 5 jours.`;
+        description = catObj?.description?.[currentLang] || catObj?.description?.en || `Explore ${catName} essentials with tracked 5 to 9 business day EU delivery.`;
         canonical = `${DOMAIN}/${catObj?.slug || selectedCategory}`;
       } else {
-        title = 'Catalogue Produits & Gadgets Innovants — eshopstore.shop';
-        description = 'Explorez tous nos gadgets et accessoires pratiques du quotidien avec livraison express dans toute l\'Union Européenne.';
+        title = 'All Collections — Practical Everyday Gadgets | eshopstore.shop';
+        description = 'Explore all 7 unbranded collections with tracked European delivery in 5 to 9 business days.';
         canonical = `${DOMAIN}/shop`;
       }
     } else if (activeView === 'account') {
@@ -1401,14 +1419,21 @@ export default function App() {
   }, [selectedProduct?.id]);
 
   // =========================================================================
-  // Homepage Synchronized Product Slices (8 products per section)
-  // Derived directly from the single centralized PRODUCTS catalog
+  // Homepage Synchronized Product Slices (Zero overlap between Best Sellers, Deal, New Arrivals)
   // =========================================================================
   const featuredProducts = getFeaturedProducts(PRODUCTS, 8);
+  const bestSellerIds = featuredProducts.map((p) => p.id);
 
-  const newArrivals = getNewArrivals(PRODUCTS, 8);
+  const dealProduct = getDealOfTheWeek(PRODUCTS, bestSellerIds);
+  const excludedFromNew = dealProduct ? [...bestSellerIds, dealProduct.id] : bestSellerIds;
+
+  const newArrivals = getNewArrivals(PRODUCTS, 4, excludedFromNew);
 
   const recentlyViewedProducts = getRecentlyViewed(PRODUCTS, recentlyViewedIds, 8);
+  const wishlistProducts = useMemo(
+    () => PRODUCTS.filter((p) => wishlist.includes(p.id)),
+    [wishlist]
+  );
 
   const renderProductCard = (product) => (
     <ProductCard
@@ -1442,6 +1467,7 @@ export default function App() {
         cartTotal={cartSubtotal}
         onOpenCart={handleOpenCart}
         wishlistCount={wishlist.length}
+        onOpenWishlist={() => setIsWishlistOpen(true)}
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
         onSelectCategory={handleOpenShop}
@@ -1564,25 +1590,30 @@ export default function App() {
           <>
             {/* 1. Hero Banner */}
             <HeroBanner
-              onExploreProducts={() => handleOpenShop('all')}
-              onExploreNewArrivals={() => handleOpenShop('all', null, 'newest')}
-              onSelectProduct={(id) => {
-                const prod = PRODUCTS.find((p) => p.id === id);
-                if (prod) {
-                  handleTrackRecentlyViewed(prod.id);
-                  setSelectedProduct(prod);
-                }
+              onShopNow={() => handleOpenShop('all')}
+              onExploreFeatured={() => {
+                const el = document.getElementById('best-sellers-section');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+                else handleOpenShop('all');
               }}
+              onOpenProduct={handleOpenProduct}
               lang={currentLang}
             />
 
-            {/* 2. Shop by Category (All 7 Main Categories) */}
+            {/* 2. Trust Strip (Shown ONCE directly below Hero) */}
+            <TrustBar
+              onOpenReassurance={() => setIsReassuranceOpen(true)}
+              onOpenLegalTab={handleOpenLegal}
+              lang={currentLang}
+            />
+
+            {/* 3. Shop by Category (7 consistent collections) */}
             <section className="homepage-section category-discovery-section">
               <div className="container">
                 <SectionHeader
-                  title={ts.shopByCategory || 'Kategorien entdecken'}
-                  subtitle={ts.shopByCategorySub || 'Finden Sie genau das Richtige in unseren 7 Kernbereichen.'}
-                  actionText={ts.viewAll || 'Alle anzeigen'}
+                  title={ts.shopByCategory || 'Shop by Category'}
+                  subtitle={ts.shopByCategorySub || 'Explore practical unbranded gadgets across 7 collections.'}
+                  actionText={ts.viewAll || 'View all'}
                   onAction={() => handleOpenShop('all')}
                 />
 
@@ -1599,13 +1630,13 @@ export default function App() {
               </div>
             </section>
 
-            {/* 3. Featured Products (8 products) */}
-            <section className="homepage-section">
+            {/* 4. Best Sellers (8 curated non-overlapping gadgets) */}
+            <section className="homepage-section" id="best-sellers-section">
               <div className="container">
                 <SectionHeader
-                  title={ts.featuredProducts || 'Empfohlene Produkte'}
-                  subtitle={ts.featuredProductsSub || 'Von Experten geprüfte Auswahl für höchste Ansprüche.'}
-                  actionText={ts.viewAll || 'Alle anzeigen'}
+                  title={ts.featuredProducts || 'Best Sellers'}
+                  subtitle={ts.featuredProductsSub || 'Everyday problem-solvers customers across Europe reorder most.'}
+                  actionText={ts.viewAll || 'View all'}
                   onAction={() => handleOpenShop('all')}
                 />
 
@@ -1615,13 +1646,23 @@ export default function App() {
               </div>
             </section>
 
-            {/* 4. New Arrivals (8 products, sorted newest first) */}
+            {/* 5. Deal of the Week (Single discounted item with Sunday countdown) */}
+            {dealProduct && (
+              <DealOfTheWeek
+                product={dealProduct}
+                onAddToCart={(p, qty) => handleAddToCart(p, qty)}
+                onOpenDetails={handleOpenProduct}
+                lang={currentLang}
+              />
+            )}
+
+            {/* 6. New Arrivals (4 distinct additions) */}
             <section className="homepage-section">
               <div className="container">
                 <SectionHeader
-                  title={ts.newArrivals || 'Neuheiten'}
-                  subtitle={ts.newArrivalsSub || 'Entdecken Sie die neuesten Innovationen im Shop.'}
-                  actionText={ts.viewAll || 'Alle anzeigen'}
+                  title={ts.newArrivals || 'New Arrivals'}
+                  subtitle={ts.newArrivalsSub || 'Fresh practical additions for pets, car, home & travel.'}
+                  actionText={ts.viewAll || 'View all'}
                   onAction={() => handleOpenShop('all', null, 'newest')}
                 />
 
@@ -1631,14 +1672,14 @@ export default function App() {
               </div>
             </section>
 
-            {/* 5. Recently Viewed (Genuinely viewed products only, hidden if no history) */}
+            {/* Recently Viewed (Genuinely viewed products only, hidden if no history) */}
             {recentlyViewedProducts.length > 0 && (
               <section className="homepage-section" id="recently-viewed-section">
                 <div className="container">
                   <SectionHeader
-                    title={ts.recentlyViewed || 'Kürzlich angesehen'}
-                    subtitle={ts.recentlyViewedSub || 'Ihre zuletzt aufgerufenen Artikel.'}
-                    actionText={ts.viewAll || 'Alle anzeigen'}
+                    title={ts.recentlyViewed || 'Recently Viewed'}
+                    subtitle={ts.recentlyViewedSub || 'Items you recently explored.'}
+                    actionText={ts.viewAll || 'View all'}
                     onAction={() => handleOpenShop('all')}
                   />
 
@@ -1649,16 +1690,14 @@ export default function App() {
               </section>
             )}
 
-            {/* 6. Value proposition / trust section */}
-            <TrustBar
-              onOpenReassurance={() => setIsReassuranceOpen(true)}
-              lang={currentLang}
-            />
+            {/* 7. Why Choose Us (4 honest points) */}
             <WhyChooseUs onOpenReassurance={() => setIsReassuranceOpen(true)} lang={currentLang} />
+
+            {/* 8. Customer Reviews */}
             <ReviewsSection lang={currentLang} />
 
-            {/* 7. Newsletter or CTA */}
-            <NewsletterSection lang={currentLang} />
+            {/* 9. Newsletter with GDPR Consent */}
+            <NewsletterSection onOpenLegal={handleOpenLegal} lang={currentLang} />
           </>
         )}
       </main>
@@ -1763,6 +1802,17 @@ export default function App() {
           />
         </Suspense>
       )}
+
+      {/* Wishlist Drawer Modal */}
+      <WishlistModal
+        isOpen={isWishlistOpen}
+        onClose={() => setIsWishlistOpen(false)}
+        items={wishlistProducts}
+        onRemove={handleToggleWishlist}
+        onAddToCart={(prod, qty) => handleAddToCart(prod, qty)}
+        onOpenDetails={handleOpenProduct}
+        lang={currentLang}
+      />
 
       {/* Engagements & Garanties UE Popup Modal */}
       {isReassuranceOpen && (

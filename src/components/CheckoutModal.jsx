@@ -33,9 +33,9 @@ const EU_COUNTRIES_DATA = [
     dialCode: '+33',
     phonePlaceholder: '+33 6 12 34 56 78',
     names: { de: 'Frankreich', en: 'France', fr: 'France (Métropolitaine)' },
-    minDays: 2,
-    maxDays: 3,
-    delays: { de: '2 bis 3 Tage', en: '2 to 3 days', fr: '2 à 3 jours' },
+    minDays: 5,
+    maxDays: 8,
+    delays: { de: '5 bis 8 Werktage', en: '5 to 8 business days', fr: '5 à 8 jours ouvrés' },
     placeholders: {
       firstName: 'Jean',
       lastName: 'Dupont',
@@ -49,9 +49,9 @@ const EU_COUNTRIES_DATA = [
     dialCode: '+32',
     phonePlaceholder: '+32 470 12 34 56',
     names: { de: 'Belgien', en: 'Belgium', fr: 'Belgique' },
-    minDays: 2,
-    maxDays: 4,
-    delays: { de: '2 bis 4 Tage', en: '2 to 4 days', fr: '2 à 4 jours' },
+    minDays: 5,
+    maxDays: 9,
+    delays: { de: '5 bis 9 Werktage', en: '5 to 9 business days', fr: '5 à 9 jours ouvrés' },
     placeholders: {
       firstName: 'Lucas',
       lastName: 'Dubois',
@@ -65,9 +65,9 @@ const EU_COUNTRIES_DATA = [
     dialCode: '+49',
     phonePlaceholder: '+49 170 1234567',
     names: { de: 'Deutschland', en: 'Germany', fr: 'Allemagne (Deutschland)' },
-    minDays: 2,
-    maxDays: 3,
-    delays: { de: '2 bis 3 Tage', en: '2 to 3 days', fr: '2 à 3 jours' },
+    minDays: 5,
+    maxDays: 8,
+    delays: { de: '5 bis 8 Werktage', en: '5 to 8 business days', fr: '5 à 8 jours ouvrés' },
     placeholders: {
       firstName: 'Max',
       lastName: 'Mustermann',
@@ -81,9 +81,9 @@ const EU_COUNTRIES_DATA = [
     dialCode: '+31',
     phonePlaceholder: '+31 6 12345678',
     names: { de: 'Niederlande', en: 'Netherlands', fr: 'Pays-Bas (Nederland)' },
-    minDays: 3,
-    maxDays: 4,
-    delays: { de: '3 bis 4 Tage', en: '3 to 4 days', fr: '3 à 4 jours' },
+    minDays: 5,
+    maxDays: 9,
+    delays: { de: '5 bis 9 Werktage', en: '5 to 9 business days', fr: '5 à 9 jours ouvrés' },
     placeholders: {
       firstName: 'Jan',
       lastName: 'de Vries',
@@ -97,9 +97,9 @@ const EU_COUNTRIES_DATA = [
     dialCode: '+352',
     phonePlaceholder: '+352 621 123 456',
     names: { de: 'Luxemburg', en: 'Luxembourg', fr: 'Luxembourg' },
-    minDays: 2,
-    maxDays: 3,
-    delays: { de: '2 bis 3 Tage', en: '2 to 3 days', fr: '2 à 3 jours' },
+    minDays: 5,
+    maxDays: 8,
+    delays: { de: '5 bis 8 Werktage', en: '5 to 8 business days', fr: '5 à 8 jours ouvrés' },
     placeholders: {
       firstName: 'Pierre',
       lastName: 'Schmit',
@@ -113,9 +113,9 @@ const EU_COUNTRIES_DATA = [
     dialCode: '+34',
     phonePlaceholder: '+34 612 34 56 78',
     names: { de: 'Spanien', en: 'Spain', fr: 'Espagne' },
-    minDays: 3,
-    maxDays: 5,
-    delays: { de: '3 bis 5 Tage', en: '3 to 5 days', fr: '3 à 5 jours' },
+    minDays: 5,
+    maxDays: 9,
+    delays: { de: '5 bis 9 Werktage', en: '5 to 9 business days', fr: '5 à 9 jours ouvrés' },
     placeholders: {
       firstName: 'Carlos',
       lastName: 'García',
@@ -129,9 +129,9 @@ const EU_COUNTRIES_DATA = [
     dialCode: '+39',
     phonePlaceholder: '+39 312 345 6789',
     names: { de: 'Italien', en: 'Italy', fr: 'Italie' },
-    minDays: 3,
-    maxDays: 5,
-    delays: { de: '3 bis 5 Tage', en: '3 to 5 days', fr: '3 à 5 jours' },
+    minDays: 5,
+    maxDays: 9,
+    delays: { de: '5 bis 9 Werktage', en: '5 to 9 business days', fr: '5 à 9 jours ouvrés' },
     placeholders: {
       firstName: 'Marco',
       lastName: 'Rossi',
@@ -145,9 +145,9 @@ const EU_COUNTRIES_DATA = [
     dialCode: '+43',
     phonePlaceholder: '+43 664 1234567',
     names: { de: 'Österreich', en: 'Austria', fr: 'Autriche' },
-    minDays: 2,
-    maxDays: 3,
-    delays: { de: '2 bis 3 Tage', en: '2 to 3 days', fr: '2 à 3 jours' },
+    minDays: 5,
+    maxDays: 9,
+    delays: { de: '5 bis 9 Werktage', en: '5 to 9 business days', fr: '5 à 9 jours ouvrés' },
     placeholders: {
       firstName: 'Lukas',
       lastName: 'Gruber',
@@ -161,9 +161,9 @@ const EU_COUNTRIES_DATA = [
     dialCode: '+41',
     phonePlaceholder: '+41 79 123 45 67',
     names: { de: 'Schweiz', en: 'Switzerland', fr: 'Suisse' },
-    minDays: 3,
-    maxDays: 4,
-    delays: { de: '3 bis 4 Tage', en: '3 to 4 days', fr: '3 à 4 jours' },
+    minDays: 6,
+    maxDays: 9,
+    delays: { de: '6 bis 9 Werktage', en: '6 to 9 business days', fr: '6 à 9 jours ouvrés' },
     placeholders: {
       firstName: 'Thomas',
       lastName: 'Müller',
@@ -177,9 +177,9 @@ const EU_COUNTRIES_DATA = [
     dialCode: '+351',
     phonePlaceholder: '+351 912 345 678',
     names: { de: 'Portugal', en: 'Portugal', fr: 'Portugal' },
-    minDays: 3,
-    maxDays: 5,
-    delays: { de: '3 bis 5 Tage', en: '3 to 5 days', fr: '3 à 5 jours' },
+    minDays: 6,
+    maxDays: 9,
+    delays: { de: '6 bis 9 Werktage', en: '6 to 9 business days', fr: '6 à 9 jours ouvrés' },
     placeholders: {
       firstName: 'João',
       lastName: 'Silva',
@@ -237,6 +237,10 @@ export default function CheckoutModal({
   const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
   const tc = t.checkout || {};
 
+  const [shippingMethod, setShippingMethod] = useState('standard');
+  const effectiveShippingFee = shippingMethod === 'priority' ? 6.9 : (isFreeShipping ? 0 : shippingFee);
+  const effectiveTotal = Math.round(Math.max(0, subtotal - discountAmount + effectiveShippingFee) * 100) / 100;
+
   const EU_COUNTRIES = useMemo(() => {
     return EU_COUNTRIES_DATA.map((c) => ({
       code: c.code,
@@ -254,13 +258,15 @@ export default function CheckoutModal({
     return EU_COUNTRIES.find((c) => c.code === formData.country) || EU_COUNTRIES[0];
   }, [EU_COUNTRIES, formData.country]);
 
-  // Dynamic calculated delivery dates
+  // Dynamic calculated delivery dates based on shipping method
   const deliveryDatesRange = useMemo(() => {
     const now = new Date();
+    const minOffset = shippingMethod === 'priority' ? 3 : selectedCountry.minDays;
+    const maxOffset = shippingMethod === 'priority' ? 5 : selectedCountry.maxDays;
     const startDate = new Date(now);
-    startDate.setDate(now.getDate() + selectedCountry.minDays);
+    startDate.setDate(now.getDate() + minOffset);
     const endDate = new Date(now);
-    endDate.setDate(now.getDate() + selectedCountry.maxDays);
+    endDate.setDate(now.getDate() + maxOffset);
 
     const localeCode = lang === 'en' ? 'en-US' : lang === 'fr' ? 'fr-FR' : 'de-DE';
     const formatOpts = { day: 'numeric', month: 'long' };
@@ -269,7 +275,7 @@ export default function CheckoutModal({
     if (lang === 'en') return `Between ${startStr} and ${endStr}`;
     if (lang === 'fr') return `Entre le ${startStr} et le ${endStr}`;
     return `Zwischen dem ${startStr} und dem ${endStr}`;
-  }, [selectedCountry, lang]);
+  }, [selectedCountry, shippingMethod, lang]);
 
   // Wallet availability reported directly by Stripe SDK (Apple Pay, Google Pay)
   const [stripeWallets, setStripeWallets] = useState({
@@ -304,7 +310,7 @@ export default function CheckoutModal({
           currency: 'eur',
           total: {
             label: 'Commande eshopstore.shop',
-            amount: Math.max(100, Math.round(totalAmount * 100))
+            amount: Math.max(100, Math.round(effectiveTotal * 100))
           },
           requestPayerName: true,
           requestPayerEmail: true
@@ -329,7 +335,7 @@ export default function CheckoutModal({
     return () => {
       isMounted = false;
     };
-  }, [isOpen, selectedCountry?.code, totalAmount]);
+  }, [isOpen, selectedCountry?.code, effectiveTotal]);
 
   // Mount official Stripe Payment Element when entering Step 2
   useEffect(() => {
@@ -355,8 +361,9 @@ export default function CheckoutModal({
           subtotal,
           discountAmount,
           discountCode,
-          shippingFee,
-          totalAmount,
+          shippingMethod,
+          shippingFee: effectiveShippingFee,
+          totalAmount: effectiveTotal,
           countryCode: selectedCountry.code
         };
 
@@ -561,8 +568,9 @@ export default function CheckoutModal({
       subtotal,
       discountAmount,
       discountCode,
-      shippingFee,
-      totalAmount,
+      shippingMethod,
+      shippingFee: effectiveShippingFee,
+      totalAmount: effectiveTotal,
       countryCode: selectedCountry.code
     };
 
@@ -642,8 +650,9 @@ export default function CheckoutModal({
       subtotal,
       discountAmount,
       discountCode,
-      shippingFee,
-      totalAmount,
+      shippingMethod,
+      shippingFee: effectiveShippingFee,
+      totalAmount: effectiveTotal,
       countryCode: selectedCountry.code
     };
 
@@ -954,6 +963,76 @@ export default function CheckoutModal({
                 </div>
               </div>
 
+              {/* Shipping Method Selector */}
+              <div className="form-group" style={{ marginTop: '0.5rem', marginBottom: '0.85rem' }}>
+                <label className="form-label" style={{ display: 'block', marginBottom: '0.5rem' }}>
+                  {tc.shippingMethod || 'Shipping Method'}
+                </label>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.65rem' }}>
+                  <label
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '0.2rem',
+                      padding: '0.7rem 0.85rem',
+                      borderRadius: '10px',
+                      border: shippingMethod === 'standard' ? '2px solid #0f172a' : '1px solid #cbd5e1',
+                      background: shippingMethod === 'standard' ? '#f8fafc' : '#ffffff',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.82rem', fontWeight: 700, color: '#0f172a' }}>
+                      <span>
+                        <input
+                          type="radio"
+                          name="shippingMethod"
+                          value="standard"
+                          checked={shippingMethod === 'standard'}
+                          onChange={() => setShippingMethod('standard')}
+                          style={{ marginRight: '0.4rem' }}
+                        />
+                        {tc.shippingStandardTitle || 'Standard Tracked (5–9d)'}
+                      </span>
+                      <span>{isFreeShipping ? (tc.free || 'Free') : formatPrice(shippingFee)}</span>
+                    </div>
+                    <span style={{ fontSize: '0.72rem', color: '#64748b' }}>
+                      {tc.shippingStandardDesc || 'Tracked EU parcel • Free €40+'}
+                    </span>
+                  </label>
+
+                  <label
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '0.2rem',
+                      padding: '0.7rem 0.85rem',
+                      borderRadius: '10px',
+                      border: shippingMethod === 'priority' ? '2px solid #0f172a' : '1px solid #cbd5e1',
+                      background: shippingMethod === 'priority' ? '#f8fafc' : '#ffffff',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.82rem', fontWeight: 700, color: '#0f172a' }}>
+                      <span>
+                        <input
+                          type="radio"
+                          name="shippingMethod"
+                          value="priority"
+                          checked={shippingMethod === 'priority'}
+                          onChange={() => setShippingMethod('priority')}
+                          style={{ marginRight: '0.4rem' }}
+                        />
+                        {tc.shippingPriorityTitle || 'Priority Tracked (3–5d)'}
+                      </span>
+                      <span>{formatPrice(6.9)}</span>
+                    </div>
+                    <span style={{ fontSize: '0.72rem', color: '#64748b' }}>
+                      {tc.shippingPriorityDesc || 'Expedited handling & tracking'}
+                    </span>
+                  </label>
+                </div>
+              </div>
+
               {/* Dynamic Delivery Date Banner */}
               <div className="checkout-delivery-callout">
                 <div className="delivery-callout-icon">
@@ -962,15 +1041,15 @@ export default function CheckoutModal({
                 <div className="delivery-callout-text">
                   <div className="delivery-date-title">
                     {lang === 'fr' ? (
-                      <>Livraison {isFreeShipping ? 'offerte' : 'standard'} garantie : <strong>{deliveryDatesRange}</strong></>
+                      <>Livraison suivie estimée : <strong>{deliveryDatesRange}</strong></>
                     ) : lang === 'en' ? (
-                      <>{isFreeShipping ? 'Free' : 'Standard'} delivery guaranteed: <strong>{deliveryDatesRange}</strong></>
+                      <>Estimated tracked delivery: <strong>{deliveryDatesRange}</strong></>
                     ) : (
-                      <>{isFreeShipping ? 'Kostenlose' : 'Standard-'}Lieferung garantiert: <strong>{deliveryDatesRange}</strong></>
+                      <>Voraussichtliche Lieferung: <strong>{deliveryDatesRange}</strong></>
                     )}
                   </div>
                   <div className="delivery-date-sub">
-                    {lang === 'fr' ? 'Transporteur : Colissimo / DHL Express Europe • Numéro de suivi fourni' : lang === 'en' ? 'Carrier: DHL Express Europe • Tracking number included' : 'Versandpartner: DHL Express Europe • Sendungsverfolgung inklusive'}
+                    {lang === 'fr' ? 'Numéro de suivi inclus par e-mail' : lang === 'en' ? 'Parcel tracking link emailed upon dispatch' : 'Sendungsverfolgung per E-Mail inklusive'}
                   </div>
                 </div>
               </div>
@@ -987,7 +1066,7 @@ export default function CheckoutModal({
                     <span>{tc.orderSummary || 'Bestellübersicht'} ({items.reduce((acc, i) => acc + i.quantity, 0)} {lang === 'fr' ? 'articles' : lang === 'en' ? 'items' : 'Artikel'})</span>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                    <strong style={{ color: '#0f172a' }}>{formatPrice(totalAmount)}</strong>
+                    <strong style={{ color: '#0f172a' }}>{formatPrice(effectiveTotal)}</strong>
                     {isSummaryExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                   </div>
                 </button>
@@ -1029,10 +1108,10 @@ export default function CheckoutModal({
                       <div className="summary-row">
                         <span>{tc.shipping || 'Versand'}</span>
                         <span>
-                          {isFreeShipping ? (
+                          {effectiveShippingFee === 0 ? (
                             <strong style={{ color: '#059669' }}>{tc.free || 'Kostenlos'}</strong>
                           ) : (
-                            `${formatPrice(shippingFee)}`
+                            `${formatPrice(effectiveShippingFee)}`
                           )}
                         </span>
                       </div>
@@ -1171,7 +1250,7 @@ export default function CheckoutModal({
               </div>
               <div className="recap-total-line">
                 <span>{lang === 'fr' ? 'Montant total à débiter :' : lang === 'en' ? 'Total amount:' : 'Gesamtbetrag:'}</span>
-                <strong className="final-price-tag">{formatPrice(totalAmount)}</strong>
+                <strong className="final-price-tag">{formatPrice(effectiveTotal)}</strong>
               </div>
             </div>
 
@@ -1199,7 +1278,7 @@ export default function CheckoutModal({
                 ) : (
                   <>
                     <ShieldCheck size={18} />
-                    <span>{tc.payBtn || (lang === 'fr' ? `Payer ${formatPrice(totalAmount)} avec Stripe` : lang === 'en' ? `Pay ${formatPrice(totalAmount)} with Stripe` : `Jetzt ${formatPrice(totalAmount)} sicher bezahlen`)}</span>
+                    <span>{lang === 'fr' ? `Payer ${formatPrice(effectiveTotal)} avec Stripe` : lang === 'en' ? `Pay ${formatPrice(effectiveTotal)} with Stripe` : `Jetzt ${formatPrice(effectiveTotal)} sicher bezahlen`}</span>
                   </>
                 )}
               </button>

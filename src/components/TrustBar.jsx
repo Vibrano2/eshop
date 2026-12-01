@@ -1,54 +1,79 @@
 import React from 'react';
-import { Truck, ShieldCheck, RotateCcw, Headphones } from 'lucide-react';
+import { Truck, RotateCcw, Lock, Headphones } from 'lucide-react';
+import { TRANSLATIONS } from '../data/translations';
 
-export default function TrustBar({ onOpenReassurance, lang = 'fr' }) {
-  const itemsByLang = {
-    fr: [
-      { icon: Truck, title: 'Livraison rapide', subtitle: '2 à 5 jours en Europe' },
-      { icon: ShieldCheck, title: 'Paiement sécurisé', subtitle: 'Transactions cryptées SSL' },
-      { icon: RotateCcw, title: 'Retours faciles', subtitle: '14 jours satisfait ou remboursé' },
-      { icon: Headphones, title: 'Assistance client', subtitle: 'Support réactif 7j/7' }
-    ],
-    en: [
-      { icon: Truck, title: 'Fast EU Delivery', subtitle: '2 to 5 days across Europe' },
-      { icon: ShieldCheck, title: '100% Secure Payment', subtitle: 'SSL encrypted transactions' },
-      { icon: RotateCcw, title: 'Easy Returns', subtitle: '14-day money-back guarantee' },
-      { icon: Headphones, title: 'Customer Support', subtitle: 'Responsive 7/7 assistance' }
-    ],
-    de: [
-      { icon: Truck, title: 'Schnelle EU-Lieferung', subtitle: '2 bis 5 Tage in Europa' },
-      { icon: ShieldCheck, title: 'Sichere Bezahlung', subtitle: 'SSL-verschlüsselte Daten' },
-      { icon: RotateCcw, title: 'Einfache Rückgabe', subtitle: '14 Tage Geld-zurück-Garantie' },
-      { icon: Headphones, title: 'Kundenservice', subtitle: 'Reaktionsschneller 7/7 Support' }
-    ]
+export default function TrustBar({ onOpenReassurance, onOpenLegalTab, lang = 'de' }) {
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
+  const tt = t.trust || {};
+
+  const handleOpenPolicy = (tab) => {
+    if (onOpenLegalTab) onOpenLegalTab(tab);
+    else if (onOpenReassurance) onOpenReassurance();
   };
 
-  const items = itemsByLang[lang] || itemsByLang.fr;
-
   return (
-    <section
-      className="trust-bar-compact"
-      aria-label="Engagements et réassurance"
-      onClick={onOpenReassurance}
-      style={{ cursor: onOpenReassurance ? 'pointer' : 'default' }}
-      title="Cliquez pour afficher le détail de nos engagements"
-    >
+    <section className="trust-bar-section" aria-label={t.nav?.guarantees || 'Customer guarantees'}>
       <div className="container">
         <div className="trust-bar-grid">
-          {items.map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <div key={idx} className="trust-bar-item">
-                <div className="trust-bar-icon-wrap">
-                  <Icon size={18} />
-                </div>
-                <div className="trust-bar-content">
-                  <h3 className="trust-bar-title">{item.title}</h3>
-                  <p className="trust-bar-sub">{item.subtitle}</p>
-                </div>
-              </div>
-            );
-          })}
+          <button
+            type="button"
+            className="trust-item-card"
+            onClick={() => handleOpenPolicy('shipping')}
+            title={tt.deliveryTitle}
+          >
+            <div className="trust-icon-wrap">
+              <Truck size={22} color="#1e3a8a" />
+            </div>
+            <div>
+              <h3 className="trust-title">{tt.deliveryTitle || '5–9 Days EU Delivery'}</h3>
+              <p className="trust-desc">{tt.deliveryDesc}</p>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            className="trust-item-card"
+            onClick={() => handleOpenPolicy('retractation')}
+            title={tt.returnsTitle}
+          >
+            <div className="trust-icon-wrap">
+              <RotateCcw size={22} color="#ea580c" />
+            </div>
+            <div>
+              <h3 className="trust-title">{tt.returnsTitle || '14-Day Easy Returns'}</h3>
+              <p className="trust-desc">{tt.returnsDesc}</p>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            className="trust-item-card"
+            onClick={() => handleOpenPolicy('cgv')}
+            title={tt.paymentTitle}
+          >
+            <div className="trust-icon-wrap">
+              <Lock size={22} color="#10b981" />
+            </div>
+            <div>
+              <h3 className="trust-title">{tt.paymentTitle || 'Secure Payment'}</h3>
+              <p className="trust-desc">{tt.paymentDesc}</p>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            className="trust-item-card"
+            onClick={() => handleOpenPolicy('faq')}
+            title={tt.warrantyTitle}
+          >
+            <div className="trust-icon-wrap">
+              <Headphones size={22} color="#2563eb" />
+            </div>
+            <div>
+              <h3 className="trust-title">{tt.warrantyTitle || 'Helpful Support'}</h3>
+              <p className="trust-desc">{tt.warrantyDesc}</p>
+            </div>
+          </button>
         </div>
       </div>
     </section>

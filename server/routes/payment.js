@@ -7,9 +7,9 @@ import { syncCatalog } from '../services/catalogSync.js';
 
 const router = Router();
 
-function getEstimatedDeliveryRange(countryCode) {
+function getEstimatedDeliveryRange(countryCode, shippingMethod = 'standard') {
   const now = new Date();
-  const days = countryCode === 'FR' ? 2 : 4;
+  const days = shippingMethod === 'priority' ? 5 : 8;
   const target = new Date(now.getTime() + days * 24 * 60 * 60 * 1000);
   return target.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 }
@@ -50,7 +50,7 @@ const KNOWN_TEST_CARDS = {
  * Shared helper: validates items, recalculates authoritative total from SQLite DB,
  * validates promo codes and shipping, and creates pending order record in SQLite.
  */
-export function buildAndSavePendingOrder({ items = [], customer = {}, discountCode = '' }) {
+export function buildAndSavePendingOrder({ items = [], customer = {}, discountCode = '', shippingMethod = 'standard' }) {
   if (!Array.isArray(items) || items.length === 0) {
     throw new Error('Panier vide ou invalide.');
   }
@@ -74,7 +74,7 @@ export function buildAndSavePendingOrder({ items = [], customer = {}, discountCo
     if (!dbProd) {
       try {
         const prodCount = db.prepare('SELECT count(*) as count FROM products').get()?.count || 0;
-        if (prodCount < 120) {
+        if (prodCount < 50) {
           syncCatalog({ force: true });
           dbProd = db.prepare('SELECT id, sku, slug, name, price, stock, image, details_json FROM products WHERE id = ? OR slug = ? OR sku = ?').get(cleanLookup, cleanLookup, cleanLookup);
         }
@@ -149,8 +149,9 @@ export function buildAndSavePendingOrder({ items = [], customer = {}, discountCo
   }
 
   // 3. Shipping determination
-  const isFreeShipping = serverSubtotal >= 40.0 || isFreeShippingPromo;
-  const serverShippingFee = isFreeShipping ? 0.0 : 3.90;
+  const normalizedMethod = String(shippingMethod || 'standard').toLowerCase() === 'priority' ? 'priority' : 'standard';
+  const isFreeShipping = normalizedMethod === 'standard' && (serverSubtotal >= 40.0 || isFreeShippingPromo);
+  const serverShippingFee = normalizedMethod === 'priority' ? 6.90 : (isFreeShipping ? 0.0 : 3.90);
   const serverTotalAmount = Math.round(Math.max(0, serverSubtotal - serverDiscountAmount + serverShippingFee) * 100) / 100;
 
   let orderNumber;
@@ -166,8 +167,10 @@ export function buildAndSavePendingOrder({ items = [], customer = {}, discountCo
     orderNumber = `EU-${Date.now().toString().slice(-6)}-${crypto.randomInt(100, 999)}`;
   }
   const countryCode = String(customer.country || customer.countryCode || 'FR').trim().toUpperCase().slice(0, 2);
-  const carrier = countryCode === 'FR' ? 'Colissimo Suivi' : 'DHL Express Europe';
-  const estimatedDelivery = getEstimatedDeliveryRange(countryCode);
+  const carrier = normalizedMethod === 'priority'
+    ? (countryCode === 'FR' ? 'Colissimo Express Suivi' : 'DHL Priority Europe')
+    : (countryCode === 'FR' ? 'Colissimo Suivi' : 'Tracked EU Standard');
+  const estimatedDelivery = getEstimatedDeliveryRange(countryCode, normalizedMethod);
   const createdAt = new Date().toISOString();
 
   const safeCustomer = {
@@ -184,9 +187,9 @@ export function buildAndSavePendingOrder({ items = [], customer = {}, discountCo
   // 4. Save pending order into database
   const trackingSteps = [
     { title: 'Paiement Stripe en cours de validation', date: 'Immédiat', done: false },
-    { title: 'Préparation logistique (Plateforme UE)', date: 'Sous 24h ouvrées', done: false },
-    { title: `Acheminement prioritaire ${carrier}`, date: 'Dans 2 jours', done: false },
-    { title: 'Livraison en boîte aux lettres ou contre signature', date: estimatedDelivery, done: false }
+    { title: 'Préparation de votre commande', date: '1 à 2 jours ouvrés', done: false },
+    { title: `Acheminement suivi ${carrier}`, date: normalizedMethod === 'priority' ? '3 à 5 jours ouvrés' : '5 à 9 jours ouvrés', done: false },
+    { title: 'Livraison à domicile ou point relais', date: estimatedDelivery, done: false }
   ];
 
   db.prepare(`
@@ -238,11 +241,11 @@ router.post('/create-checkout-session', paymentRateLimiter, async (req, res) => 
       return res.status(500).json({ success: false, error: 'Passerelle Stripe non configurée.' });
     }
 
-    const { items = [], customer = {}, discountCode = '' } = req.body;
+    const { items = [], customer = {}, discountCode = '', shippingMethod = 'standard' } = req.body;
 
     let pendingOrder;
     try {
-      pendingOrder = buildAndSavePendingOrder({ items, customer, discountCode });
+      pendingOrder = buildAndSavePendingOrder({ items, customer, discountCode, shippingMethod });
     } catch (valErr) {
       return res.status(400).json({ success: false, error: valErr.message });
     }
@@ -350,9 +353,9 @@ export function processOrderPaymentSuccess(orderNumber, sessionOrPiId = '') {
 
   const trackingSteps = [
     { title: 'Paiement Stripe confirmé avec succès', date: 'Aujourd’hui (Immédiat)', done: true },
-    { title: 'Préparation logistique (Plateforme UE)', date: 'Sous 24h ouvrées', done: true },
-    { title: `Acheminement prioritaire ${order.carrier}`, date: 'Dans 2 jours', done: false },
-    { title: 'Livraison en boîte aux lettres ou contre signature', date: order.estimated_delivery, done: false }
+    { title: 'Préparation de votre commande', date: '1 à 2 jours ouvrés', done: true },
+    { title: `Acheminement suivi ${order.carrier}`, date: '5 à 9 jours ouvrés', done: false },
+    { title: 'Livraison à domicile ou point relais', date: order.estimated_delivery, done: false }
   ];
 
   db.exec('BEGIN IMMEDIATE;');
@@ -484,7 +487,7 @@ router.get('/verify-session', async (req, res) => {
  */
 router.post('/create-intent', paymentRateLimiter, async (req, res) => {
   try {
-    const { items, customer = {}, discountCode = '', amount: legacyAmount, currency = 'eur', cardNumber = '' } = req.body;
+    const { items, customer = {}, discountCode = '', shippingMethod = 'standard', amount: legacyAmount, currency = 'eur', cardNumber = '' } = req.body;
 
     let targetAmount;
     let orderNumber = null;
@@ -494,7 +497,7 @@ router.post('/create-intent', paymentRateLimiter, async (req, res) => {
     if (Array.isArray(items) && items.length > 0) {
       let pendingOrder;
       try {
-        pendingOrder = buildAndSavePendingOrder({ items, customer, discountCode });
+        pendingOrder = buildAndSavePendingOrder({ items, customer, discountCode, shippingMethod });
       } catch (valErr) {
         return res.status(400).json({ success: false, error: valErr.message });
       }

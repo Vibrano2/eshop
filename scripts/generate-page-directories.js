@@ -44,7 +44,9 @@ const routes = [
   { path: 'mentions-legales', title: 'Mentions Légales — eshopstore.shop', desc: 'Mentions légales, éditeur et hébergement de la boutique officielle.' },
   { path: 'confidentialite', title: 'Politique de Confidentialité — eshopstore.shop', desc: 'Protection des données personnelles et conformité RGPD.' },
   { path: 'retours', title: 'Retours & Rétractation — eshopstore.shop', desc: 'Droit de rétractation de 14 jours et procédure de retour simplifié.' },
-  { path: 'faq', title: 'Questions Fréquentes (FAQ) — eshopstore.shop', desc: 'Toutes les réponses à vos questions sur les délais, paiements et garanties.' },
+  { path: 'shipping', title: 'Shipping & Delivery Policy — eshopstore.shop', desc: 'Tracked EU delivery in 5 to 9 business days. Free standard shipping on orders over €40.' },
+  { path: 'wishlist', title: 'Your Wishlist — eshopstore.shop', desc: 'View your saved practical gadgets on eshopstore.shop.' },
+  { path: 'faq', title: 'Frequently Asked Questions (FAQ) — eshopstore.shop', desc: 'Answers about EU delivery times, returns, payments, and product care.' },
 
   // 404 Dedicated Route
   { path: '404', title: 'Page Introuvable (404) — eshopstore.shop', desc: 'La page que vous recherchez n\'existe pas ou a été déplacée. Retrouvez tous nos gadgets pratiques sur notre catalogue officiel.' },

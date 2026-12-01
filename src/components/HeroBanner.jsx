@@ -1,101 +1,91 @@
 import React from 'react';
-import { ArrowRight, Truck, RotateCcw, ShieldCheck, Lock, Sparkles } from 'lucide-react';
+import { ArrowRight, Star } from 'lucide-react';
+import { PRODUCTS } from '../data/products';
 import { TRANSLATIONS } from '../data/translations';
+import { getProductName } from '../utils/localizeProduct';
+import { formatPrice } from '../utils/formatPrice';
 
-export default function HeroBanner({
-  onExploreProducts,
-  onExploreNewArrivals,
-  onSelectProduct,
-  lang = 'de'
-}) {
+export default function HeroBanner({ onShopNow, onExploreFeatured, onOpenProduct, lang = 'de' }) {
   const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
   const th = t.hero || {};
 
+  const featuredHeroProduct =
+    PRODUCTS.find((p) => p.id === 'batterie-externe-compacte-10000') ||
+    PRODUCTS.find((p) => p.isBestSeller) ||
+    PRODUCTS[0];
+
+  const heroTitleProduct = featuredHeroProduct ? getProductName(featuredHeroProduct, lang) : '';
+
   return (
-    <section className="hero-section-modern">
+    <section className="hero-banner-modern">
       <div className="container">
         <div className="hero-grid-modern">
-          {/* Left Column: Headline, Subheadline, CTAs, Trust Badges */}
+          {/* Left Content Column */}
           <div className="hero-content-modern">
             <div className="hero-tag-modern">
-              <Sparkles size={14} color="#ea580c" />
-              <span>{th.tag || 'Offizieller Store — Direkter EU-Versand'}</span>
+              <span>{th.tag || 'Practical Everyday Essentials'}</span>
             </div>
 
             <h1 className="hero-title-modern">
-              {th.title || 'Praktische & innovative Produkte für Ihren Alltag.'}
+              {th.title || 'Practical gadgets that make daily life easier. Delivered across Europe.'}
             </h1>
 
-            <p className="hero-description-modern">
-              {th.subtitle || 'Sorgfältig ausgewählte Gadgets für Elektronik, Computer, Haushalt und Freizeit. Schneller Versand innerhalb der EU.'}
+            <p className="hero-subtitle-modern">
+              {th.subtitle}
             </p>
 
-            <div className="hero-actions-modern">
+            <div className="hero-cta-group">
               <button
-                className="btn btn-primary hero-btn-main"
-                onClick={onExploreProducts}
+                type="button"
+                className="btn-hero-primary"
+                onClick={() => onShopNow?.()}
               >
-                <span>{th.ctaPrimary || 'Katalog entdecken'}</span>
+                <span>{th.ctaShop || th.ctaPrimary || 'Shop Collections'}</span>
                 <ArrowRight size={18} />
               </button>
 
               <button
-                className="btn btn-secondary hero-btn-sub"
-                onClick={onExploreNewArrivals}
+                type="button"
+                className="btn-hero-secondary"
+                onClick={() => onExploreFeatured?.()}
               >
-                <span>{th.ctaSecondary || 'Neuheiten ansehen'}</span>
+                {th.ctaFeatured || th.ctaSecondary || 'Explore Best Sellers'}
               </button>
-            </div>
-
-            {/* Required Trust Badges: Fast EU delivery, 14-day returns, 2-year warranty, secure payment */}
-            <div className="hero-trust-badges-grid">
-              <div className="hero-trust-badge-item">
-                <Truck size={17} color="#ea580c" />
-                <span>{th.trustDelivery || 'Schnelle EU-Lieferung'}</span>
-              </div>
-              <div className="hero-trust-badge-item">
-                <RotateCcw size={17} color="#ea580c" />
-                <span>{th.trustReturns || '14 Tage Rückgaberecht'}</span>
-              </div>
-              <div className="hero-trust-badge-item">
-                <ShieldCheck size={17} color="#ea580c" />
-                <span>{th.trustWarranty || '2 Jahre Garantie'}</span>
-              </div>
-              <div className="hero-trust-badge-item">
-                <Lock size={17} color="#ea580c" />
-                <span>{th.trustPayment || 'Sichere Zahlung'}</span>
-              </div>
             </div>
           </div>
 
-          {/* Right Column: Hero Visual Card with High Quality Featured Scene */}
-          <div className="hero-visual-container">
-            <div className="hero-featured-card">
-              <div className="hero-image-wrap">
-                <img
-                  src="/products/batterie-externe-compacte-10000-hero-v2.jpg"
-                  alt="Magnetic Wireless Power Bank 10000mAh"
-                  className="hero-main-img"
-                  loading="eager"
-                  onError={(e) => {
-                    e.currentTarget.src = 'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=800&q=80';
-                  }}
-                />
-              </div>
+          {/* Right Product Showcase Column */}
+          <div className="hero-visual-modern">
+            <div
+              className="hero-image-card"
+              onClick={() => onOpenProduct && featuredHeroProduct && onOpenProduct(featuredHeroProduct)}
+              style={{ cursor: onOpenProduct ? 'pointer' : 'default' }}
+            >
+              <img
+                src={featuredHeroProduct?.image || '/products/batterie-externe-compacte-10000-hero-v2.jpg'}
+                alt={heroTitleProduct}
+                className="hero-product-img"
+                width="480"
+                height="480"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                onError={(e) => {
+                  e.currentTarget.src = 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80';
+                }}
+              />
 
-              <div className="hero-card-floating-bar">
-                <div className="floating-bar-info">
-                  <span className="floating-title">{th.floatingTitle || 'Magnetische Powerbank 10000mAh'}</span>
-                  <span className="floating-price">{th.floatingPrice || '29,90 € • Direkt ab EU-Lager'}</span>
+              <div className="hero-floating-card">
+                <div className="floating-rating">
+                  <Star size={14} fill="#f59e0b" color="#f59e0b" />
+                  <span>{featuredHeroProduct?.rating?.toFixed(1) || '4.6'}</span>
                 </div>
-
-                <button
-                  className="btn btn-sm btn-primary floating-cta"
-                  onClick={() => onSelectProduct?.('batterie-externe-compacte-10000')}
-                  aria-label={th.floatingCta || 'Ansehen'}
-                >
-                  {th.floatingCta || 'Ansehen'}
-                </button>
+                <div className="floating-details">
+                  <div className="floating-title">{heroTitleProduct}</div>
+                  <div className="floating-price">
+                    {formatPrice(featuredHeroProduct?.price || 29.9)} • {t.product?.deliveryEstimate || 'Delivered in 5 to 9 days'}
+                  </div>
+                </div>
               </div>
             </div>
           </div>

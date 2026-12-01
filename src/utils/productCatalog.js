@@ -58,12 +58,32 @@ export function compareProductsByNewest(a, b, aIdx = 0, bIdx = 0) {
  * Derives the N newest arrivals for the homepage.
  * Automatically synchronizes with shared catalog changes.
  */
-export function getNewArrivals(products, limit = 8) {
+export function getDealOfTheWeek(products, excludeIds = []) {
+  if (!Array.isArray(products)) return null;
+  const excluded = new Set(excludeIds);
+  const eligible = products.filter((p) => isEligibleProduct(p) && !excluded.has(p.id));
+  const explicit = eligible.find((p) => p.isDealOfTheWeek === true && p.compareAtPrice && p.compareAtPrice > p.price);
+  if (explicit) return explicit;
+  return (
+    eligible.find((p) => p.compareAtPrice && p.compareAtPrice > p.price) ||
+    eligible[0] ||
+    null
+  );
+}
+
+export function getNewArrivals(products, limit = 4, excludeIds = []) {
   if (!Array.isArray(products)) return [];
-  const eligible = products.filter(isEligibleProduct);
-  return [...eligible]
-    .sort((a, b) => compareProductsByNewest(a, b, products.indexOf(a), products.indexOf(b)))
-    .slice(0, limit);
+  const excluded = new Set(excludeIds);
+  const eligible = products.filter((p) => isEligibleProduct(p) && !excluded.has(p.id));
+  const explicitNew = eligible.filter((p) => p.isNewArrival === true || p.isNew === true);
+  if (explicitNew.length >= limit) {
+    return explicitNew.slice(0, limit);
+  }
+  const seen = new Set(explicitNew.map((p) => p.id));
+  const rest = [...eligible]
+    .filter((p) => !seen.has(p.id))
+    .sort((a, b) => compareProductsByNewest(a, b, products.indexOf(a), products.indexOf(b)));
+  return [...explicitNew, ...rest].slice(0, limit);
 }
 
 /**

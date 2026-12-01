@@ -1,101 +1,69 @@
 export const MAIN_CATEGORIES = [
   {
-    id: 'electronics-accessories',
-    slug: 'electronics-accessories',
-    aliases: ['tech', 'technologie', 'gadgets'],
+    id: 'pet-care',
+    slug: 'pet-care',
+    aliases: ['animaux', 'pets', 'tierpflege'],
     name: {
-      de: 'Elektronik & Zubehör',
-      en: 'Electronics & Accessories',
-      fr: 'Électronique & Accessoires'
+      en: 'Pet Care',
+      fr: 'Soins Animaux',
+      de: 'Tierpflege'
     },
     description: {
-      de: 'Telefonzubehör, Ladelösungen, Audio & clevere Gadgets.',
-      en: 'Phone accessories, charging, audio & smart gadgets.',
-      fr: 'Accessoires téléphone, charge, audio & gadgets connectés.'
+      en: 'Hair removers, grooming tools, portable water bottles, travel bowls and car safety gear for pets.',
+      fr: 'Brosses anti-poils, outils de toilettage, gourdes, gamelles de voyage et sécurité auto pour animaux.',
+      de: 'Tierhaarentferner, Pflegewerkzeuge, Reisenäpfe, Trinkflaschen und Autosicherheit für Haustiere.'
     },
-    image: '/products/batterie-externe-compacte-10000-hero-v2.jpg',
+    image: '/products/brosse-anti-poils.jpg',
     subcategories: [
       {
-        id: 'phone-accessories',
-        name: {
-          de: 'Handyzubehör',
-          en: 'Phone Accessories',
-          fr: 'Accessoires Téléphone'
-        }
+        id: 'grooming',
+        name: { en: 'Grooming & Hair Removal', fr: 'Toilettage & Anti-poils', de: 'Pflege & Haarentfernung' }
       },
       {
-        id: 'charging',
-        name: {
-          de: 'Laden & Kabel',
-          en: 'Charging & Cables',
-          fr: 'Charge & Câbles'
-        }
+        id: 'feeding-hydration',
+        name: { en: 'Bowls & Hydration', fr: 'Gamelles & Hydratation', de: 'Näpfe & Trinkflaschen' }
       },
       {
-        id: 'audio',
-        name: {
-          de: 'Audio & Kopfhörer',
-          en: 'Audio & Headphones',
-          fr: 'Audio & Écouteurs'
-        }
+        id: 'travel-safety',
+        name: { en: 'Car & Walk Safety', fr: 'Sécurité Auto & Balade', de: 'Auto & Spaziergang' }
       },
       {
-        id: 'smart-gadgets',
-        name: {
-          de: 'Smarte Gadgets',
-          en: 'Smart Gadgets',
-          fr: 'Gadgets Connectés'
-        }
+        id: 'toys-enrichment',
+        name: { en: 'Interactive Toys', fr: 'Jouets Interactifs', de: 'Interaktives Spielzeug' }
       }
     ]
   },
   {
-    id: 'computers-gaming',
-    slug: 'computers-gaming',
-    aliases: ['gaming', 'pc', 'informatique'],
+    id: 'car-travel',
+    slug: 'car-travel',
+    aliases: ['travel-automotive', 'voyage-auto', 'voyage', 'auto'],
     name: {
-      de: 'Computer & Gaming',
-      en: 'Computers & Gaming',
-      fr: 'Informatique & Gaming'
+      en: 'Car & Travel',
+      fr: 'Auto & Voyage',
+      de: 'Auto & Reise'
     },
     description: {
-      de: 'Laptops, Computerzubehör, Peripheriegeräte & Gaming-Ausrüstung.',
-      en: 'Laptops, computer accessories, peripherals & gaming gear.',
-      fr: 'PC portables, accessoires PC, périphériques & matériel gaming.'
+      en: 'Backseat & trunk organizers, travel pillows, car vacuums, mounts and compact travel accessories.',
+      fr: 'Organiseurs de coffre et siège, oreillers de voyage, aspirateurs auto, supports et équipements nomades.',
+      de: 'Sitz- & Kofferraumorganizer, Reisekissen, Autostaubsauger, Halterungen und kompaktes Reisezubehör.'
     },
-    image: '/products/souffleur-air-electrique-rechargeable-hero.jpg',
+    image: '/products/organisateur-dossier-siege-auto-hero.jpg',
     subcategories: [
       {
-        id: 'laptops',
-        name: {
-          de: 'Laptops & Notebooks',
-          en: 'Laptops',
-          fr: 'PC Portables'
-        }
+        id: 'car-organizers',
+        name: { en: 'Seat & Trunk Organizers', fr: 'Organiseurs Auto', de: 'Sitz- & Kofferraumordnung' }
       },
       {
-        id: 'computer-accessories',
-        name: {
-          de: 'PC-Zubehör & Hubs',
-          en: 'Computer Accessories',
-          fr: 'Accessoires PC'
-        }
+        id: 'car-care',
+        name: { en: 'Car Cleaning & Tech', fr: 'Nettoyage & Tech Auto', de: 'Autoreinigung & Technik' }
       },
       {
-        id: 'peripherals',
-        name: {
-          de: 'Peripherie & Tastaturen',
-          en: 'Peripherals',
-          fr: 'Périphériques'
-        }
+        id: 'travel-comfort',
+        name: { en: 'Travel Comfort', fr: 'Confort en Voyage', de: 'Reisekomfort' }
       },
       {
-        id: 'gaming',
-        name: {
-          de: 'Gaming-Ausrüstung',
-          en: 'Gaming Equipment',
-          fr: 'Équipement Gaming'
-        }
+        id: 'luggage-gear',
+        name: { en: 'Bags & Travel Gear', fr: 'Bagagerie & Accessoires', de: 'Taschen & Reiseausrüstung' }
       }
     ]
   },
@@ -104,283 +72,178 @@ export const MAIN_CATEGORIES = [
     slug: 'home-kitchen',
     aliases: ['maison', 'cuisine', 'maison-cuisine'],
     name: {
-      de: 'Haushalt & Küche',
       en: 'Home & Kitchen',
-      fr: 'Maison & Cuisine'
+      fr: 'Maison & Cuisine',
+      de: 'Haushalt & Küche'
     },
     description: {
-      de: 'Küchenhelfer, Kleingeräte, Reinigung, Aufbewahrung & Wohnaccessoires.',
-      en: 'Kitchen tools, small appliances, cleaning, storage & home accessories.',
-      fr: 'Ustensiles de cuisine, petit électroménager, nettoyage, rangement & maison.'
+      en: 'Air fryer accessories, bag sealers, electric cleaning brushes and everyday kitchen & home tools.',
+      fr: 'Accessoires Air Fryer, soude-sachets, brosses nettoyantes électriques et ustensiles du quotidien.',
+      de: 'Heißluftfritteusen-Zubehör, Beutelversiegeler, elektrische Reinigungsbürsten und praktische Küchenhelfer.'
     },
-    image: '/products/brosse-nettoyage-electrique-hero.jpg',
+    image: '/products/accessoires-airfryer.jpg',
     subcategories: [
       {
-        id: 'kitchen-tools',
-        name: {
-          de: 'Küchenhelfer & Utensilien',
-          en: 'Kitchen Tools',
-          fr: 'Ustensiles de cuisine'
-        }
+        id: 'air-fryer-cooking',
+        name: { en: 'Air Fryer & Prep', fr: 'Air Fryer & Préparation', de: 'Airfryer & Zubereitung' }
       },
       {
-        id: 'small-appliances',
-        name: {
-          de: 'Kleingeräte & Mixer',
-          en: 'Small Appliances',
-          fr: 'Petit électroménager'
-        }
+        id: 'kitchen-gadgets',
+        name: { en: 'Portable Kitchen Tools', fr: 'Appareils & Cuisine Nomade', de: 'Mobile Küchengeräte' }
       },
       {
-        id: 'cleaning',
-        name: {
-          de: 'Reinigung & Pflege',
-          en: 'Cleaning',
-          fr: 'Nettoyage & Entretien'
-        }
+        id: 'cleaning-tools',
+        name: { en: 'Cleaning Tools', fr: 'Outils de Nettoyage', de: 'Reinigungswerkzeuge' }
       },
       {
-        id: 'storage',
-        name: {
-          de: 'Aufbewahrung & Ordnung',
-          en: 'Storage',
-          fr: 'Rangement & Organisation'
-        }
-      },
-      {
-        id: 'home-accessories',
-        name: {
-          de: 'Wohnaccessoires',
-          en: 'Home Accessories',
-          fr: 'Accessoires maison'
-        }
+        id: 'home-lighting',
+        name: { en: 'Home Lighting & Utility', fr: 'Éclairage & Maison', de: 'Beleuchtung & Haushalt' }
       }
     ]
   },
   {
     id: 'beauty-personal-care',
     slug: 'beauty-personal-care',
-    aliases: ['beaute', 'lifestyle', 'beaute-lifestyle'],
+    aliases: ['beaute', 'beaute-lifestyle'],
     name: {
-      de: 'Schönheit & Körperpflege',
       en: 'Beauty & Personal Care',
-      fr: 'Beauté & Soins personnels'
+      fr: 'Beauté & Soins',
+      de: 'Schönheit & Pflege'
     },
     description: {
-      de: 'Haarstyling, Pflege, Hautpflege-Tools & persönliche Pflegegeräte.',
-      en: 'Hair styling, grooming, skincare tools & personal care devices.',
-      fr: 'Coiffure, rasage & barbe, soins de la peau et appareils de soin.'
+      en: 'Facial ice rollers, gua sha tools, LED mirrors, scalp massagers and personal skincare gadgets.',
+      fr: 'Rouleaux glace visage, gua sha, miroirs LED, brosses massantes et soins personnels au quotidien.',
+      de: 'Gesichtsroller, Gua-Sha-Steine, LED-Spiegel, Kopfhautmassagegeräte und Hautpflege-Tools.'
     },
     image: '/products/rouleau-glace-visage.jpg',
     subcategories: [
       {
-        id: 'hair-styling',
-        name: {
-          de: 'Haarstyling & Locken',
-          en: 'Hair Styling',
-          fr: 'Coiffure & Boucles'
-        }
-      },
-      {
-        id: 'grooming',
-        name: {
-          de: 'Bart- & Haarpflege',
-          en: 'Grooming',
-          fr: 'Rasage & Barbe'
-        }
-      },
-      {
         id: 'skincare-tools',
-        name: {
-          de: 'Hautpflege-Tools',
-          en: 'Skincare Tools',
-          fr: 'Soins de la peau'
-        }
+        name: { en: 'Facial & Skincare Tools', fr: 'Soins du Visage', de: 'Gesichtspflege-Tools' }
       },
       {
-        id: 'personal-care-devices',
-        name: {
-          de: 'Pflegegeräte & Massage',
-          en: 'Personal Care Devices',
-          fr: 'Appareils de soin'
-        }
+        id: 'hair-care',
+        name: { en: 'Scalp & Hair Care', fr: 'Cuir Chevelu & Coiffure', de: 'Haar- & Kopfhautpflege' }
+      },
+      {
+        id: 'mirrors-grooming',
+        name: { en: 'Mirrors & Garment Care', fr: 'Miroirs & Soins Textiles', de: 'Spiegel & Textilpflege' }
       }
     ]
   },
   {
-    id: 'travel-automotive',
-    slug: 'travel-automotive',
-    aliases: ['voyage-auto', 'voyage', 'auto'],
+    id: 'sports-fitness',
+    slug: 'sports-fitness',
+    aliases: ['sports-outdoor', 'sport', 'fitness'],
     name: {
-      de: 'Reise & Auto',
-      en: 'Travel & Automotive',
-      fr: 'Voyage & Auto'
+      en: 'Sports & Fitness',
+      fr: 'Sport & Fitness',
+      de: 'Sport & Fitness'
     },
     description: {
-      de: 'Reiseorganizer, Gepäckzubehör, Autozubehör & Autoreinigung.',
-      en: 'Travel organizers, luggage accessories, car accessories & car cleaning.',
-      fr: 'Organiseurs de voyage, bagagerie, accessoires auto & nettoyage voiture.'
-    },
-    image: '/products/cubes-rangement-valise.jpg',
-    subcategories: [
-      {
-        id: 'travel-organizers',
-        name: {
-          de: 'Reiseorganizer',
-          en: 'Travel Organizers',
-          fr: 'Organiseurs de voyage'
-        }
-      },
-      {
-        id: 'luggage-accessories',
-        name: {
-          de: 'Koffer- & Reisezubehör',
-          en: 'Luggage Accessories',
-          fr: 'Accessoires bagages'
-        }
-      },
-      {
-        id: 'car-accessories',
-        name: {
-          de: 'Autozubehör & Halterungen',
-          en: 'Car Accessories',
-          fr: 'Accessoires auto'
-        }
-      },
-      {
-        id: 'car-cleaning',
-        name: {
-          de: 'Autoreinigung',
-          en: 'Car Cleaning',
-          fr: 'Nettoyage voiture'
-        }
-      }
-    ]
-  },
-  {
-    id: 'sports-outdoor',
-    slug: 'sports-outdoor',
-    aliases: ['sport', 'outdoor'],
-    name: {
-      de: 'Sport & Outdoor',
-      en: 'Sports & Outdoor',
-      fr: 'Sports & Plein air'
-    },
-    description: {
-      de: 'Fitnesszubehör, Radsport, Outdoor-Ausrüstung & E-Mobilität.',
-      en: 'Fitness accessories, cycling, outdoor equipment & e-mobility.',
-      fr: 'Accessoires fitness, cyclisme, équipement plein air & mobilité.'
+      en: 'Resistance bands, yoga mats, foam rollers, jump ropes, running belts and hydration gear.',
+      fr: 'Bandes de résistance, tapis de yoga, rouleaux de massage, cordes à sauter et hydratation sport.',
+      de: 'Widerstandsbänder, Yogamatten, Faszienrollen, Springseile, Laufgürtel und Trinkflaschen.'
     },
     image: '/products/bandes-resistance.jpg',
     subcategories: [
       {
-        id: 'fitness-accessories',
-        name: {
-          de: 'Fitness & Workout',
-          en: 'Fitness Accessories',
-          fr: 'Accessoires fitness'
-        }
+        id: 'strength-training',
+        name: { en: 'Resistance & Cardio', fr: 'Résistance & Cardio', de: 'Training & Ausdauer' }
       },
       {
-        id: 'cycling',
-        name: {
-          de: 'Radsport & Zubehör',
-          en: 'Cycling',
-          fr: 'Cyclisme'
-        }
+        id: 'recovery-mobility',
+        name: { en: 'Yoga & Muscle Recovery', fr: 'Yoga & Récupération', de: 'Yoga & Regeneration' }
       },
       {
-        id: 'outdoor-equipment',
-        name: {
-          de: 'Outdoor- & Camping-Ausrüstung',
-          en: 'Outdoor Equipment',
-          fr: 'Équipement plein air'
-        }
-      },
-      {
-        id: 'e-mobility',
-        name: {
-          de: 'E-Mobilität',
-          en: 'E-Mobility',
-          fr: 'Mobilité électrique'
-        }
+        id: 'hydration-gear',
+        name: { en: 'Shakers & Outdoor Gear', fr: 'Hydratation & Équipement', de: 'Trinkflaschen & Sportzubehör' }
       }
     ]
   },
   {
-    id: 'fashion-accessories',
-    slug: 'fashion-accessories',
-    aliases: ['mode', 'accessoires'],
+    id: 'smart-accessories',
+    slug: 'smart-accessories',
+    aliases: ['electronics-accessories', 'computers-gaming', 'tech', 'technologie', 'gaming'],
     name: {
-      de: 'Mode & Accessoires',
-      en: 'Fashion & Accessories',
-      fr: 'Mode & Accessoires'
+      en: 'Smart Accessories',
+      fr: 'Accessoires Intelligents',
+      de: 'Smartes Zubehör'
     },
     description: {
-      de: 'Kleidung, Taschen, Uhren & stilvoller Schmuck.',
-      en: 'Clothing, bags, watches & jewelry.',
-      fr: 'Vêtements, sacs, maroquinerie, montres & bijoux.'
+      en: 'Magnetic power banks, GaN fast chargers, USB-C hubs, wireless pads, trackers and desk tech.',
+      fr: 'Batteries magnétiques, chargeurs rapides GaN, hubs USB-C, chargeurs sans fil et tech de bureau.',
+      de: 'Magnetische Powerbanks, GaN-Schnellladegeräte, USB-C-Hubs, kabellose Ladepads und Schreibtisch-Tech.'
     },
-    image: '/products/robe-fluide-ete.jpg',
+    image: '/products/batterie-externe-compacte-10000-hero-v2.jpg',
     subcategories: [
       {
-        id: 'clothing',
-        name: {
-          de: 'Kleidung & Basics',
-          en: 'Clothing',
-          fr: 'Vêtements'
-        }
+        id: 'power-charging',
+        name: { en: 'Power Banks & Fast Charging', fr: 'Batteries & Charge Rapide', de: 'Powerbanks & Ladegeräte' }
       },
       {
-        id: 'bags',
-        name: {
-          de: 'Taschen & Rucksäcke',
-          en: 'Bags',
-          fr: 'Sacs & Maroquinerie'
-        }
+        id: 'desk-tech',
+        name: { en: 'Desk Stands, Hubs & Audio', fr: 'Bureau, Hubs & Audio', de: 'Ständer, Hubs & Audio' }
       },
       {
-        id: 'watches',
-        name: {
-          de: 'Uhren',
-          en: 'Watches',
-          fr: 'Montres'
-        }
+        id: 'smart-gadgets',
+        name: { en: 'Trackers & Smart Home', fr: 'Traceurs & Maison Connectée', de: 'Tracker & Smart Home' }
+      }
+    ]
+  },
+  {
+    id: 'organizers-storage',
+    slug: 'organizers-storage',
+    aliases: ['storage', 'rangement', 'fashion-accessories', 'accessoires'],
+    name: {
+      en: 'Organizers & Storage',
+      fr: 'Rangement & Organisation',
+      de: 'Ordnung & Aufbewahrung'
+    },
+    description: {
+      en: 'Extendable drawer dividers, rotating organizers, airtight kitchen containers and compression cubes.',
+      fr: 'Séparateurs de tiroirs, organiseurs rotatifs, boîtes hermétiques et cubes de compression.',
+      de: 'Ausziehbare Schubladenteiler, Drehorganizer, luftdichte Behälter und Kompressionswürfel.'
+    },
+    image: '/products/separateurs-tiroirs-modulables.jpg',
+    subcategories: [
+      {
+        id: 'drawer-kitchen-storage',
+        name: { en: 'Drawer & Pantry Storage', fr: 'Tiroirs & Cuisine', de: 'Schubladen & Vorrat' }
       },
       {
-        id: 'jewelry',
-        name: {
-          de: 'Schmuck & Accessoires',
-          en: 'Jewelry',
-          fr: 'Bijoux'
-        }
+        id: 'vanity-desk-organizers',
+        name: { en: 'Vanity & Desk Organizers', fr: 'Beauté & Bureau', de: 'Kosmetik & Schreibtisch' }
+      },
+      {
+        id: 'travel-packing-storage',
+        name: { en: 'Packing Cubes & Pouches', fr: 'Cubes & Trousses de Voyage', de: 'Kofferwürfel & Taschen' }
       }
     ]
   }
 ];
 
-export const ALL_CATEGORY_IDS = MAIN_CATEGORIES.map((c) => c.id);
-
-export function getCategoryById(id) {
-  if (!id) return null;
+export function getCategoryById(idOrSlug) {
+  if (!idOrSlug || idOrSlug === 'all') return null;
+  const clean = idOrSlug.toLowerCase().replace(/^\/+|\/+$/g, '');
   return (
-    MAIN_CATEGORIES.find((c) => c.id === id || (c.aliases && c.aliases.includes(id))) ||
-    null
+    MAIN_CATEGORIES.find(
+      (cat) =>
+        cat.id.toLowerCase() === clean ||
+        cat.slug.toLowerCase() === clean ||
+        (cat.aliases && cat.aliases.includes(clean))
+    ) || null
   );
 }
 
-export function getCategoryName(category, lang = 'de') {
-  if (!category) return '';
-  if (typeof category.name === 'object') {
-    return category.name[lang] || category.name.de || category.name.en || category.name.fr || '';
-  }
-  return category.name || '';
+export function getCategoryName(cat, lang = 'en') {
+  if (!cat) return '';
+  if (typeof cat.name === 'string') return cat.name;
+  return cat.name[lang] || cat.name.en || cat.name.fr || cat.name.de || '';
 }
 
-export function getSubcategoryName(subcategory, lang = 'de') {
-  if (!subcategory) return '';
-  if (typeof subcategory.name === 'object') {
-    return subcategory.name[lang] || subcategory.name.de || subcategory.name.en || subcategory.name.fr || '';
-  }
-  return subcategory.name || '';
+export function getSubcategoryName(sub, lang = 'en') {
+  if (!sub) return '';
+  if (typeof sub.name === 'string') return sub.name;
+  return sub.name[lang] || sub.name.en || sub.name.fr || sub.name.de || '';
 }

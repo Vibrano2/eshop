@@ -1,70 +1,110 @@
-import React from 'react';
-import { Star, CheckCircle, ShieldCheck } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Star, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { TESTIMONIALS } from '../data/testimonials';
+import { PRODUCTS } from '../data/products';
 import { TRANSLATIONS } from '../data/translations';
+import { getProductName } from '../utils/localizeProduct';
 
 export default function ReviewsSection({ lang = 'de' }) {
+  const [liveReviews, setLiveReviews] = useState([]);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/reviews/recent')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && data?.success && Array.isArray(data.reviews) && data.reviews.length > 0) {
+          setLiveReviews(data.reviews.slice(0, 3));
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
   const tr = t.reviews || {};
 
+  const itemsToRender = liveReviews.length > 0
+    ? liveReviews.map((rev) => {
+        const prod = PRODUCTS.find((p) => p.id === rev.product_id);
+        return {
+          id: rev.id,
+          name: rev.author_name,
+          location: rev.country_code || 'EU',
+          rating: Number(rev.rating) || 5,
+          verified: Boolean(rev.is_verified_buyer),
+          title: rev.title || '',
+          text: rev.comment,
+          product: prod ? getProductName(prod, lang) : (rev.product_name || '')
+        };
+      })
+    : TESTIMONIALS.slice(0, 3).map((item) => ({
+        id: item.id,
+        name: item.name,
+        location: item.location,
+        rating: item.rating,
+        verified: item.verified,
+        title: item.title?.[lang] || item.title?.en || item.title?.fr,
+        text: item.text?.[lang] || item.text?.en || item.text?.fr,
+        product: typeof item.product === 'object'
+          ? (item.product[lang] || item.product.en || item.product.fr)
+          : item.product
+      }));
+
   return (
-    <section className="reviews-section">
+    <section className="section-pad" style={{ backgroundColor: '#ffffff' }}>
       <div className="container">
-        <div className="section-header-centered">
-          <div className="reviews-badge-trust">
-            <ShieldCheck size={16} color="#10b981" />
-            <span>{tr.badge || 'Avis vérifiés selon les normes de l\'Union Européenne'}</span>
+        <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', backgroundColor: '#ecfdf5', color: '#047857', padding: '0.35rem 0.85rem', borderRadius: '9999px', fontSize: '0.75rem', fontWeight: 700, marginBottom: '0.75rem' }}>
+            <ShieldCheck size={14} />
+            <span>{tr.badge || 'Customer Feedback'}</span>
           </div>
-          <h2 className="section-title-modern">{tr.title || 'Ce que nos clients disent de nous'}</h2>
-          <p className="section-subtitle-modern">
-            {tr.subtitle || 'Note moyenne de 4.8 / 5 basée sur plus de 1 400 commandes livrées.'}
+          <h2 className="section-title" style={{ marginBottom: '0.4rem' }}>
+            {tr.title || 'What European shoppers say'}
+          </h2>
+          <p className="section-subtitle" style={{ maxWidth: '640px', margin: '0 auto' }}>
+            {tr.subtitle || 'Feedback from customers who tried our practical everyday gadgets.'}
           </p>
         </div>
 
-        <div className="reviews-grid-modern">
-          {TESTIMONIALS.slice(0, 3).map((rev) => {
-            const quote = typeof rev.text === 'object'
-              ? (rev.text[lang] || rev.text.de || rev.text.en || rev.text.fr)
-              : rev.text;
-
-            return (
-              <div key={rev.id} className="review-card-modern">
-                <div className="review-card-stars">
-                  {[...Array(5)].map((_, i) => (
-                    <Star
-                      key={i}
-                      size={16}
-                      fill={i < rev.rating ? '#f59e0b' : 'none'}
-                      color="#f59e0b"
-                    />
+        <div className="reviews-grid">
+          {itemsToRender.map((item) => (
+            <article key={item.id} className="review-card">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' }}>
+                <div style={{ display: 'flex', gap: '2px' }}>
+                  {[...Array(item.rating)].map((_, i) => (
+                    <Star key={i} size={14} fill="#f59e0b" color="#f59e0b" />
                   ))}
                 </div>
+                {item.verified && (
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.75rem', color: '#059669', fontWeight: 600 }}>
+                    <CheckCircle2 size={13} />
+                    {tr.verifiedPurchase || 'Verified purchase'}
+                  </span>
+                )}
+              </div>
 
-                <blockquote className="review-card-quote">
-                  « {quote && quote.length > 140 ? `${quote.substring(0, 137)}...` : quote} »
-                </blockquote>
+              {item.title && (
+                <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, marginBottom: '0.4rem', color: '#0f172a' }}>
+                  "{item.title}"
+                </h4>
+              )}
+              <p style={{ fontSize: '0.875rem', color: '#475569', lineHeight: 1.55, marginBottom: '1.25rem', flex: 1 }}>
+                {item.text}
+              </p>
 
-                <div className="review-card-footer">
-                  <img
-                    src={rev.avatar}
-                    alt={rev.name}
-                    className="review-card-avatar"
-                    loading="lazy"
-                    onError={(e) => {
-                      e.currentTarget.src = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&h=120&q=80';
-                    }}
-                  />
-                  <div className="review-card-meta">
-                    <div className="review-card-author">{rev.name}</div>
-                    <div className="review-card-badge">
-                      <CheckCircle size={12} />
-                      <span>{tr.verifiedPurchase || 'Achat vérifié'} • {rev.location}</span>
-                    </div>
-                  </div>
+              <div style={{ borderTop: '1px solid #f1f5f9', paddingTop: '0.85rem' }}>
+                <div style={{ fontWeight: 700, fontSize: '0.8125rem', color: '#0f172a' }}>
+                  {item.name}
+                </div>
+                <div style={{ fontSize: '0.75rem', color: '#64748b' }}>
+                  {item.location}{item.product ? ` • ${item.product}` : ''}
                 </div>
               </div>
-            );
-          })}
+            </article>
+          ))}
         </div>
       </div>
     </section>

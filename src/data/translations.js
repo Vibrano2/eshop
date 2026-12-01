@@ -9,33 +9,46 @@ export const TRANSLATIONS = {
       about: 'Über uns',
       tracking: 'Bestellung verfolgen',
       guarantees: 'EU-Garantien',
-      searchPlaceholder: 'Produkt, Marke oder Kategorie suchen...',
+      searchPlaceholder: 'Produkte oder Kategorien suchen...',
       cart: 'Warenkorb',
       wishlist: 'Wunschliste',
       allCategories: 'Alle Kategorien',
       menu: 'Menü',
       close: 'Schließen',
-      categoriesCount: '7 Produktwelten',
+      categoriesCount: '7 Kollektionen',
       login: 'Anmelden',
       logout: 'Abmelden',
-      account: 'Mein Konto',
-      orders: 'Meine Bestellungen',
-      loyalty: 'Treueprogramm',
-      searchTrends: 'Trend-Suchbegriffe',
-      popularPicks: 'Beliebte Empfehlungen',
-      inStockEU: '✓ Auf Lager EU',
+      account: 'Konto',
+      orders: 'Bestellungen',
+      loyalty: 'Treuepunkte',
+      language: 'Sprache',
+      themeLight: 'Hell',
+      themeDark: 'Dunkel',
+      searchTrends: 'Beliebte Suchen',
+      popularPicks: 'Empfehlungen',
+      inStockEU: '✓ Verfügbar',
       seeAllResults: 'Alle Ergebnisse anzeigen für',
       noResults: 'Keine Produkte gefunden für'
     },
     sections: {
-      shopByCategory: 'Kategorien entdecken',
-      shopByCategorySub: 'Finden Sie genau das Richtige in unseren 7 Kernbereichen',
-      featuredProducts: 'Empfohlene Produkte',
-      featuredProductsSub: 'Von Experten geprüfte Auswahl für höchste Ansprüche',
+      shopByCategory: 'Nach Kategorie shoppen',
+      shopByCategorySub: 'Praktische Alltagslösungen in unseren 7 Kollektionen',
+      featuredProducts: 'Bestseller',
+      featuredProductsSub: 'Beliebte Alltagshelfer, die in Europa besonders gefragt sind',
+      dealOfWeekBadge: 'Angebot der Woche',
+      dealOfWeekTitle: 'Ausgewählter Wochentipp',
+      dealEndsIn: 'Angebot endet am Sonntag in',
+      dealSave: 'Sparen Sie',
+      dealCta: 'Angebot ansehen',
       newArrivals: 'Neuheiten',
-      newArrivalsSub: 'Entdecken Sie die neuesten Innovationen im Shop',
+      newArrivalsSub: 'Aktuelle Neuzugänge für Zuhause, Reise und Alltag',
       recentlyViewed: 'Kürzlich angesehen',
       recentlyViewedSub: 'Ihre zuletzt aufgerufenen Artikel',
+      wishlistTitle: 'Ihre Wunschliste',
+      wishlistEmpty: 'Ihre Wunschliste ist noch leer.',
+      wishlistEmptyDesc: 'Speichern Sie Artikel per Herzsymbol, um sie später schnell wiederzufinden.',
+      wishlistMoveToCart: 'In den Warenkorb',
+      wishlistRemove: 'Entfernen',
       viewAll: 'Alle anzeigen'
     },
     catalogue: {
@@ -60,12 +73,15 @@ export const TRANSLATIONS = {
       allPrices: 'Alle Preise',
       minPrice: 'Min (€)',
       maxPrice: 'Max (€)',
-      brand: 'Marke',
-      allBrands: 'Alle Marken',
+      ratingLabel: 'Mindestbewertung',
+      allRatings: 'Alle Bewertungen',
+      rating4Plus: '4★ und höher',
+      rating45Plus: '4,5★ und höher',
       availability: 'Verfügbarkeit',
-      inStockOnly: 'Nur sofort lieferbar',
+      inStockOnly: 'Nur vorrätige Artikel',
       sortBy: 'Sortieren nach',
       sortFeatured: 'Empfohlen',
+      sortRating: 'Beste Bewertung',
       sortPriceAsc: 'Preis: aufsteigend',
       sortPriceDesc: 'Preis: absteigend',
       sortNewest: 'Neueste zuerst',
@@ -73,85 +89,95 @@ export const TRANSLATIONS = {
       noProductsDesc: 'Versuchen Sie, Ihre Filterkriterien anzupassen.'
     },
     announcement: {
-      freeShipping: 'Kostenloser EU-Versand ab 40€ 🇪🇺 Schnelle Lieferung aus Deutschland & EU',
+      freeShipping: 'Kostenloser Versand ab 40 € in Europa — 14 Tage einfaches Rückgaberecht',
       returns: '14 Tage gesetzliches Rückgaberecht'
     },
     trust: {
-      deliveryTitle: 'Schnelle EU-Lieferung',
-      deliveryDesc: 'Versand innerhalb von 24/48h aus europäischen Lagern',
+      deliveryTitle: 'Lieferung in 5–9 Werktagen',
+      deliveryDesc: 'Sendungsverfolgung in Frankreich, Deutschland, Belgien, Spanien, Italien & Niederlanden',
       paymentTitle: 'Sichere Zahlung',
-      paymentDesc: 'SSL-Verschlüsselung, PayPal, Kreditkarten, Apple Pay & Google Pay',
-      warrantyTitle: '2 Jahre EU-Garantie',
-      warrantyDesc: 'Gesetzliche Gewährleistung und zuverlässiger Kundensupport',
-      returnsTitle: 'Geld-zurück-Garantie',
-      returnsDesc: '14 Tage Bedenkzeit ohne Angabe von Gründen'
+      paymentDesc: 'SSL-Verschlüsselung, Kreditkarte, Apple Pay & Google Pay über Stripe',
+      warrantyTitle: 'Kundenservice',
+      warrantyDesc: 'Hilfe auf Deutsch, Englisch & Französisch unter support@eshopstore.shop',
+      returnsTitle: '14 Tage Rückgaberecht',
+      returnsDesc: 'Einfache Rückgabe gemäß EU-Verbraucherrecht'
     },
     hero: {
-      badge: 'Zertifizierter Europäischer Shop 🇪🇺',
-      tag: 'Offizieller Store — Direkter EU-Versand',
-      title: 'Intelligente Lösungen für Ihren Alltag',
-      subtitle: 'Entdecken Sie hochwertige Elektronik, nützliche Haushaltshelfer und modernes Zubehör – schnell und zuverlässig geliefert.',
-      ctaPrimary: 'Katalog entdecken',
-      ctaSecondary: 'Neuheiten ansehen',
-      ctaShop: 'Katalog entdecken',
-      ctaFeatured: 'Neuheiten ansehen',
-      trustDelivery: 'Schnelle EU-Lieferung',
-      trustReturns: '14 Tage Rückgaberecht',
-      trustWarranty: '2 Jahre Garantie',
-      trustPayment: 'Sichere Zahlung',
-      floatingTitle: 'Magnetische Powerbank 10000mAh',
-      floatingPrice: '29,90 € • Direkt ab EU-Lager',
-      floatingCta: 'Ansehen',
-      stockNotice: 'Geprüfter Lagerbestand in der EU'
+      badge: 'Europäischer Alltagsshop',
+      tag: 'Alltagshelfer für Zuhause, Auto & Haustier',
+      title: 'Praktische Gadgets, die Ihren Alltag leichter machen. Lieferung europaweit.',
+      subtitle: 'Ausgewählte unkomplizierte Helfer für Haustiere, Auto & Reisen, Küche, Pflege, Fitness und Ordnung – transparent geliefert in 5 bis 9 Werktagen.',
+      ctaPrimary: 'Kollektionen entdecken',
+      ctaSecondary: 'Bestseller ansehen',
+      ctaShop: 'Kollektionen entdecken',
+      ctaFeatured: 'Bestseller ansehen',
+      trustDelivery: 'Lieferung 5–9 Werktage',
+      trustReturns: '14 Tage Rückgabe',
+      trustWarranty: 'Support per E-Mail',
+      trustPayment: 'Stripe-Sicherheit',
+      floatingTitle: 'Magnetische Powerbank 10.000mAh',
+      floatingPrice: '29,90 € • Lieferung in 5–9 Tagen',
+      floatingCta: 'Details',
+      stockNotice: 'Transparenter EU-Versand mit Sendungsverfolgung'
     },
     product: {
       addToCart: 'In den Warenkorb',
       buyNow: 'Jetzt kaufen',
-      inStock: 'Auf Lager — versandbereit',
-      freeShippingBadge: 'Kostenloser Versand ab 40€',
+      inStock: 'Auf Lager',
+      lowStock: 'Geringer Bestand',
+      outOfStock: 'Derzeit ausverkauft',
+      deliveryEstimate: 'Lieferung in 5 bis 9 Werktagen',
+      vatIncluded: 'inkl. MwSt.',
+      freeShippingBadge: 'Gratisversand ab 40 €',
       reviews: 'Bewertungen',
       bestSeller: 'Bestseller',
       featured: 'Empfohlen',
       newBadge: 'Neu',
-      promoBadge: 'Angebot'
+      promoBadge: 'Angebot',
+      compareLabel: 'Vergleichen',
+      wishlistLabel: 'Zur Wunschliste',
+      quickView: 'Schnellansicht'
     },
     whyChooseUs: {
-      title: 'Warum bei uns bestellen?',
-      subtitle: 'Ein transparentes, schnelles und sicheres Einkaufserlebnis ohne Überraschungen.',
+      title: 'Warum EshopStore?',
+      subtitle: 'Klare Preise, ehrliche Lieferzeiten und nützliche Alltagsprodukte für Europa.',
       points: [
         {
-          title: 'Sorgfältig ausgewählte Artikel',
-          desc: 'Jedes Produkt wird auf Funktionalität, Haltbarkeit und Alltagstauglichkeit geprüft.'
+          title: 'Praktisch ausgewählt',
+          desc: 'Keine überflüssigen Markennamen – sondern funktionale Gadgets, die im Alltag wirklich helfen.'
         },
         {
-          title: 'Sichere Bezahlung via Stripe',
-          desc: 'Ende-zu-Ende-Verschlüsselung und 3D-Secure-Authentifizierung für maximale Sicherheit.'
+          title: 'Sichere Stripe-Zahlung',
+          desc: 'Verschlüsselte Zahlung per Kreditkarte, Apple Pay oder Google Pay mit 3D Secure.'
         },
         {
-          title: 'Zuverlässiger EU-Versand',
-          desc: 'Schnelle Vorbereitung und Versand direkt aus europäischen Logistikzentren.'
+          title: 'Sendungsverfolgung in die EU',
+          desc: 'Zuverlässige Zustellung in 5 bis 9 Werktagen inkl. Tracking-Link für jede Bestellung.'
         },
         {
-          title: 'Engagierter Kundenservice',
-          desc: 'Unser Support-Team beantwortet Ihre Fragen schnell und unkompliziert per E-Mail.'
+          title: 'Persönlicher Kundensupport',
+          desc: 'Einfache Kontaktaufnahme per E-Mail für Bestellfragen oder Rücksendungen.'
         }
       ],
-      guaranteesBtn: 'Alle EU-Garantien & Verbraucherschutz einsehen'
+      guaranteesBtn: 'Versand, Retouren & Verbraucherrechte ansehen'
     },
     reviews: {
-      badge: 'Verifizierte Bewertungen nach EU-Standards',
-      title: 'Was unsere Kunden sagen',
-      subtitle: 'Durchschnittliche Bewertung von 4.8 / 5 basierend auf über 1.400 Bestellungen.',
+      badge: 'Kundenfeedback aus Europa',
+      title: 'Erfahrungen unserer Käufer',
+      subtitle: 'Echte Rückmeldungen von verifizierten Käufern zu unseren Alltags-Gadgets.',
+      emptyNote: 'Noch wenige öffentliche Bewertungen für dieses Produkt – seien Sie nach Ihrer Bestellung gerne der Erste.',
       verifiedPurchase: 'Verifizierter Kauf'
     },
     newsletter: {
-      title: 'Keine Angebote & Neuheiten verpassen',
-      subtitle: 'Erhalten Sie exklusive Aktionen und Produkthighlights direkt in Ihr Postfach.',
+      title: 'Neuheiten & Wochenangebote erhalten',
+      subtitle: 'Erhalten Sie nützliche Produktempfehlungen und saisonale Aktionen per E-Mail.',
       placeholder: 'Ihre E-Mail-Adresse',
       subscribeBtn: 'Anmelden',
       subscribing: 'Wird eingetragen...',
-      success: 'Vielen Dank für Ihre Anmeldung! Ihr Willkommensgutschein BIENVENUE10 ist aktiv.',
-      trustNotice: 'Kein Spam. Abmeldung jederzeit mit 1 Klick möglich.'
+      gdprConsent: 'Ich bin damit einverstanden, E-Mails zu Neuheiten und Angeboten zu erhalten, und akzeptiere die Datenschutzerklärung (DSGVO).',
+      gdprRequired: 'Bitte bestätigen Sie die DSGVO-Einwilligung, um sich anzumelden.',
+      success: 'Vielen Dank! Ihr Willkommenscode BIENVENUE10 (10 % Rabatt) wurde aktiviert.',
+      trustNotice: 'Kein Spam. Jederzeit mit 1 Klick abbestellbar.'
     },
     footer: {
       aboutTitle: 'Über uns',
@@ -174,20 +200,52 @@ export const TRANSLATIONS = {
     },
     legal: {
       tabs: {
+        faq: 'FAQ',
+        shipping: 'Versand & Lieferung',
         cgv: 'AGB',
         retractation: 'Widerrufsrecht (14 Tage EU)',
         rgpd: 'Datenschutz (DSGVO)',
         mentions: 'Impressum'
       },
       close: 'Schließen',
+      faq: {
+        title: 'Häufig gestellte Fragen (FAQ)',
+        items: [
+          {
+            q: 'Wie lange dauert der Versand innerhalb Europas?',
+            a: 'Bestellungen werden in der Regel innerhalb von 5 bis 9 Werktagen mit Sendungsverfolgung nach Deutschland, Frankreich, Belgien, Spanien, Italien und in die Niederlande geliefert.'
+          },
+          {
+            q: 'Wie hoch sind die Versandkosten?',
+            a: 'Ab 40 € Bestellwert ist der Standardversand kostenlos. Darunter betragen die Versandkosten 3,90 € (oder optional 6,90 € für Prioritätsversand).'
+          },
+          {
+            q: 'Sind die Preise inklusive Mehrwertsteuer (MwSt.)?',
+            a: 'Ja, alle angezeigten Preise in Euro verstehen sich inklusive der geltenden gesetzlichen Mehrwertsteuer.'
+          },
+          {
+            q: 'Wie kann ich einen Artikel zurücksenden?',
+            a: 'Sie haben ab Erhalt der Ware 14 Tage Widerrufsrecht. Schreiben Sie einfach an support@eshopstore.shop mit Ihrer Bestellnummer.'
+          }
+        ]
+      },
+      shipping: {
+        title: 'Versand- & Lieferbedingungen',
+        p1Title: 'Liefergebiete',
+        p1: 'Wir liefern regelmäßig nach Frankreich, Deutschland, Belgien, Spanien, Italien, in die Niederlande sowie in weitere EU-Länder.',
+        p2Title: 'Versandarten & Laufzeiten',
+        p2: 'Standardversand mit Sendungsverfolgung: 5 bis 9 Werktage (kostenlos ab 40 €, sonst 3,90 €). Prioritätsversand mit Sendungsverfolgung: 3 bis 5 Werktage (6,90 €).',
+        p3Title: 'Sendungsverfolgung',
+        p3: 'Sobald Ihre Bestellung versandt wurde, erhalten Sie per E-Mail eine Tracking-Nummer sowie Zugang über „Bestellung verfolgen“.'
+      },
       cgv: {
         title: 'Allgemeine Geschäftsbedingungen (AGB)',
         p1Title: '1. Geltungsbereich',
         p1: 'Diese AGB gelten für alle Bestellungen über den Online-Shop eshopstore.shop mit Lieferung innerhalb der Europäischen Union.',
         p2Title: '2. Preise und Währung',
-        p2: 'Alle angegebenen Preise verstehen sich in Euro (€) inklusive der gesetzlichen Mehrwertsteuer. Kostenfreier Versand ab 40 € Bestellwert.',
+        p2: 'Alle angegebenen Preise verstehen sich in Euro (€) inklusive der gesetzlichen Mehrwertsteuer. Kostenfreier Standardversand ab 40 € Bestellwert.',
         p3Title: '3. Versand und Lieferzeiten',
-        p3: 'Bestellungen werden vorrangig aus europäischen Lagern versandt (Regellaufzeit: 2 bis 5 Werktage). Nach Versand erhalten Sie eine Trackingnummer.',
+        p3: 'Bestellungen werden mit Sendungsverfolgung versandt (Regellaufzeit: 5 bis 9 Werktage in der EU). Nach Versand erhalten Sie eine Trackingnummer.',
         p4Title: '4. Gesetzliche Gewährleistung',
         p4: 'Gemäß europäischem Verbraucherrecht gilt für alle Artikel eine gesetzliche Gewährleistungsfrist von 2 Jahren.'
       },
@@ -196,7 +254,7 @@ export const TRANSLATIONS = {
         p1Title: 'Widerrufsbelehrung',
         p1: 'Sie haben das Recht, binnen 14 Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Frist beginnt mit dem Tag, an dem Sie die Ware in Besitz genommen haben.',
         p2Title: 'Rücksendung',
-        p2: 'Bitte kontaktieren Sie unseren Kundenservice, um ein Retourenlabel und Rücksendehinweise zu erhalten.',
+        p2: 'Bitte kontaktieren Sie unseren Kundenservice unter support@eshopstore.shop, um die Rücksendehinweise zu erhalten.',
         p3Title: 'Rückzahlung',
         p3: 'Wir erstatten alle Zahlungen binnen 14 Tagen ab Eingang der Rücksendung über dieselbe Zahlungsmethode.'
       },
@@ -211,48 +269,47 @@ export const TRANSLATIONS = {
       },
       mentions: {
         title: 'Impressum',
-        p1Title: 'Angaben gemäß E-Commerce-Richtlinie',
-        p1: 'eshopstore.shop — Europäischer Online-Handel. E-Mail: support@eshopstore.shop.',
+        p1Title: 'Betreiberangaben',
+        p1: 'EshopStore (eshopstore.shop) — Europäischer E-Commerce-Versandhandel. Kundensupport: support@eshopstore.shop.',
         p2Title: 'Streitbeilegung',
         p2: 'Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: https://ec.europa.eu/consumers/odr.'
       }
     },
     reassurance: {
-      modalTitle: 'Unsere Garantien & Verbraucherschutz 🇪🇺',
-      modalSubtitle: 'Sicherheit, Transparenz und europäische Qualitätsstandards bei jeder Bestellung.',
+      modalTitle: 'Unsere Kundenversprechen & EU-Rechte',
+      modalSubtitle: 'Transparente Lieferzeiten, sichere Zahlung und gesetzlicher Käuferschutz bei jeder Bestellung.',
       close: 'Schließen',
-      deliveryTitle: 'Schnelle EU-Lieferung',
-      deliverySubtitle: '2 bis 5 Werktage aus europäischen Lagern',
+      deliveryTitle: 'Lieferung in 5–9 Werktagen',
+      deliverySubtitle: 'Sendungsverfolgung europaweit (FR, DE, BE, ES, IT, NL)',
       deliveryDetails: [
-        'Versand innerhalb von 24h an Werktagen (Deutschland & Frankreich)',
-        'Sendungsverfolgung in Echtzeit (DHL, DPD, Colissimo)',
-        'Versandkostenfrei ab 40 € Einkaufswert in ganz Europa',
-        'Sorgfältige Verpackung und Qualitätskontrolle vor dem Versand'
+        'Kostenloser Standardversand ab 40 € Bestellwert (sonst 3,90 €)',
+        'Sendungsverfolgung per Tracking-Link für jede Bestellung',
+        'Sorgfältige Verpackung und Versandbenachrichtigung per E-Mail',
+        'Optionaler Prioritätsversand im Checkout wählbar'
       ],
       paymentTitle: 'Sichere Bezahlung mit Stripe',
       paymentSubtitle: 'Vollständig verschlüsselte Transaktionen mit 3D Secure',
       paymentDetails: [
         'Akzeptierte Karten: Visa, Mastercard, American Express',
         'Express-Checkout: Apple Pay & Google Pay',
-        'Höchste Sicherheitsstufe nach PCI-DSS Standard',
-        'Keine Speicherung Ihrer sensiblen Bankdaten auf unseren Servern'
+        'Zertifizierte Abwicklung nach PCI-DSS Standard',
+        'Keine Speicherung Ihrer Bankdaten auf unseren Servern'
       ],
-      returnsTitle: '14 Tage Geld-zurück-Garantie',
-      returnsSubtitle: 'Gesetzliches europäisches Widerrufsrecht ohne Wenn und Aber',
+      returnsTitle: '14 Tage Rückgaberecht',
+      returnsSubtitle: 'Gesetzliches europäisches Widerrufsrecht ohne Angabe von Gründen',
       returnsDetails: [
-        '14 volle Kalendertage ab Zustellung zur Ansicht',
-        'Einfache Rückabwicklung über unseren Kundensupport',
-        'Vollständige Rückerstattung innerhalb von 14 Tagen',
-        '2 Jahre gesetzliche Gewährleistung auf alle Artikel'
+        '14 volle Kalendertage ab Zustellung zur Prüfung',
+        'Unkomplizierte Abwicklung per E-Mail an support@eshopstore.shop',
+        'Vollständige Rückerstattung nach Rückerhalt über die ursprüngliche Zahlungsart',
+        '2 Jahre gesetzliche Gewährleistung gemäß EU-Recht'
       ],
-      supportTitle: 'Reaktionsschneller Support',
-      supportSubtitle: 'Unser Team antwortet werktags innerhalb von 24 Stunden',
+      supportTitle: 'Persönlicher Support',
+      supportSubtitle: 'Antwort an Werktagen innerhalb von 24 Stunden',
       supportDetails: [
-        'Persönlicher E-Mail-Support bei allen Fragen zur Bestellung',
-        'Hilfe bei Sendungsverfolgung, Retouren und Produktauswahl',
-        'Kundenservice in Deutsch, Englisch und Französisch'
+        'Direkter Kontakt per E-Mail bei Fragen zu Bestellung oder Tracking',
+        'Kundenservice auf Deutsch, Englisch und Französisch'
       ],
-      consultLegal: 'Rechtliche Bestimmungen & AGB einsehen'
+      consultLegal: 'AGB, Versandinfos & Widerrufsrecht öffnen'
     },
     tracking: {
       title: 'Sendungsverfolgung',
@@ -290,7 +347,11 @@ export const TRANSLATIONS = {
       postalCode: 'Postleitzahl',
       country: 'Land',
       shippingMethod: 'Versandart',
-      shippingDesc: 'Standardversand EU mit Sendungsverfolgung (2-5 Werktage)',
+      shippingDesc: 'Standardversand mit Sendungsverfolgung (5–9 Werktage)',
+      shippingStandardTitle: 'Standardversand EU (5–9 Werktage)',
+      shippingStandardDesc: 'Mit Sendungsverfolgung • Kostenlos ab 40 € (sonst 3,90 €)',
+      shippingPriorityTitle: 'Prioritätsversand EU (3–5 Werktage)',
+      shippingPriorityDesc: 'Vorrangige Bearbeitung & Tracking (6,90 €)',
       freeShippingNotice: 'Kostenloser Versand aktiv!',
       orderSummary: 'Bestellübersicht',
       subtotal: 'Zwischensumme',
@@ -355,9 +416,9 @@ export const TRANSLATIONS = {
       color: 'Farbe:',
       size: 'Größe:',
       saveBadge: 'Sie sparen',
-      inStockEU: 'Auf Lager in unseren EU-Lagern — Versandfertig in 24h',
-      expressEU: '2-5 Tage EU-Lieferung',
-      warranty2y: '2 Jahre Garantie',
+      inStockEU: 'Auf Lager — versandbereit',
+      expressEU: '5–9 Werktage EU-Lieferung',
+      warranty2y: '2 Jahre Gewährleistung',
       returns14d: '14 Tage Rückgabe',
       specsTitle: 'Eigenschaften & Spezifikationen',
       reviewsTitle: 'Kundenbewertungen',
@@ -481,33 +542,46 @@ export const TRANSLATIONS = {
       about: 'About Us',
       tracking: 'Track Order',
       guarantees: 'EU Guarantees',
-      searchPlaceholder: 'Search for products, brands, or categories...',
+      searchPlaceholder: 'Search products or collections...',
       cart: 'Cart',
       wishlist: 'Wishlist',
-      allCategories: 'All Categories',
+      allCategories: 'All Collections',
       menu: 'Menu',
       close: 'Close',
-      categoriesCount: '7 Main Categories',
+      categoriesCount: '7 Collections',
       login: 'Sign In',
       logout: 'Log Out',
-      account: 'My Account',
-      orders: 'My Orders',
-      loyalty: 'Loyalty Club',
-      searchTrends: 'Trending Searches',
-      popularPicks: 'Popular Picks',
-      inStockEU: '✓ In EU Stock',
+      account: 'Account',
+      orders: 'Orders',
+      loyalty: 'Loyalty',
+      language: 'Language',
+      themeLight: 'Light',
+      themeDark: 'Dark',
+      searchTrends: 'Popular Searches',
+      popularPicks: 'Popular Gadgets',
+      inStockEU: '✓ In stock',
       seeAllResults: 'See all results for',
       noResults: 'No products found for'
     },
     sections: {
       shopByCategory: 'Shop by Category',
-      shopByCategorySub: 'Find exactly what you need in our 7 dedicated collections',
-      featuredProducts: 'Featured Products',
-      featuredProductsSub: 'Curated products selected for everyday quality and utility',
+      shopByCategorySub: 'Explore practical unbranded gadgets across 7 everyday collections',
+      featuredProducts: 'Best Sellers',
+      featuredProductsSub: 'Everyday problem-solvers customers across Europe reorder most',
+      dealOfWeekBadge: 'Deal of the Week',
+      dealOfWeekTitle: 'Weekly Featured Offer',
+      dealEndsIn: 'Ends Sunday in',
+      dealSave: 'Save',
+      dealCta: 'Shop this offer',
       newArrivals: 'New Arrivals',
-      newArrivalsSub: 'Discover the latest additions to our store catalog',
+      newArrivalsSub: 'Fresh practical additions for pets, car, home & travel',
       recentlyViewed: 'Recently Viewed',
       recentlyViewedSub: 'Items you recently explored',
+      wishlistTitle: 'Your Wishlist',
+      wishlistEmpty: 'Your wishlist is currently empty.',
+      wishlistEmptyDesc: 'Save favorite gadgets using the heart button to compare or buy later.',
+      wishlistMoveToCart: 'Add to Cart',
+      wishlistRemove: 'Remove',
       viewAll: 'View all'
     },
     catalogue: {
@@ -532,12 +606,15 @@ export const TRANSLATIONS = {
       allPrices: 'All Prices',
       minPrice: 'Min (€)',
       maxPrice: 'Max (€)',
-      brand: 'Brand',
-      allBrands: 'All Brands',
+      ratingLabel: 'Customer Rating',
+      allRatings: 'All ratings',
+      rating4Plus: '4★ & up',
+      rating45Plus: '4.5★ & up',
       availability: 'Availability',
       inStockOnly: 'In-stock only',
       sortBy: 'Sort by',
-      sortFeatured: 'Featured',
+      sortFeatured: 'Best Sellers & Featured',
+      sortRating: 'Highest Rated',
       sortPriceAsc: 'Price: low to high',
       sortPriceDesc: 'Price: high to low',
       sortNewest: 'Newest arrivals',
@@ -545,84 +622,94 @@ export const TRANSLATIONS = {
       noProductsDesc: 'Try adjusting your filter criteria.'
     },
     announcement: {
-      freeShipping: 'Free shipping over €40 across Europe 🇪🇺 Fast dispatch from Germany & EU',
-      returns: '14-day statutory return guarantee'
+      freeShipping: 'Free tracked EU delivery on orders over €40 — 14-day easy returns',
+      returns: '14-day EU return right'
     },
     trust: {
-      deliveryTitle: 'Fast EU Delivery',
-      deliveryDesc: 'Shipped within 24/48h from European warehouses',
+      deliveryTitle: '5–9 Days EU Delivery',
+      deliveryDesc: 'Tracked delivery to France, Germany, Belgium, Spain, Italy & the Netherlands',
       paymentTitle: 'Secure Payment',
-      paymentDesc: 'SSL encryption, PayPal, Cards, Apple Pay & Google Pay',
-      warrantyTitle: '2-Year EU Warranty',
-      warrantyDesc: 'Statutory compliance and responsive customer support',
-      returnsTitle: 'Money Back Guarantee',
-      returnsDesc: '14 days return policy with no hassle'
+      paymentDesc: 'SSL encryption, Visa, Mastercard, Apple Pay & Google Pay via Stripe',
+      warrantyTitle: 'Helpful Support',
+      warrantyDesc: 'Real assistance in English, French & German via support@eshopstore.shop',
+      returnsTitle: '14-Day Easy Returns',
+      returnsDesc: 'Statutory EU right of withdrawal with straightforward refunds'
     },
     hero: {
-      badge: 'Certified European Store 🇪🇺',
-      tag: 'Official Store — Direct EU Delivery',
-      title: 'Smart solutions for your daily lifestyle',
-      subtitle: 'Discover dependable electronics, convenient home gadgets and everyday essentials delivered swiftly across Europe.',
-      ctaPrimary: 'Explore Catalog',
-      ctaSecondary: 'New Arrivals',
-      ctaShop: 'Explore Catalog',
-      ctaFeatured: 'New Arrivals',
-      trustDelivery: 'Fast EU Delivery',
+      badge: 'Everyday Gadgets for Europe',
+      tag: 'Practical Everyday Essentials',
+      title: 'Practical gadgets that make daily life easier. Delivered across Europe.',
+      subtitle: 'Curated unbranded tools for Pet Care, Car & Travel, Home & Kitchen, Beauty, Fitness, and Organizers — tracked EU delivery in 5 to 9 business days.',
+      ctaPrimary: 'Shop Collections',
+      ctaSecondary: 'Explore Best Sellers',
+      ctaShop: 'Shop Collections',
+      ctaFeatured: 'Explore Best Sellers',
+      trustDelivery: 'Delivered in 5–9 days',
       trustReturns: '14-Day Returns',
-      trustWarranty: '2-Year Warranty',
-      trustPayment: 'Secure Payment',
-      floatingTitle: 'Magnetic Wireless Power Bank 10000mAh',
-      floatingPrice: '€29.90 • Direct EU Stock',
+      trustWarranty: 'Helpful Support',
+      trustPayment: 'Secure Stripe Checkout',
+      floatingTitle: 'Magnetic Wireless Power Bank 10,000mAh',
+      floatingPrice: '€29.90 • In Stock',
       floatingCta: 'View Item',
-      stockNotice: 'EU warehouse stock confirmed'
+      stockNotice: 'Tracked European delivery in 5 to 9 business days'
     },
     product: {
       addToCart: 'Add to Cart',
       buyNow: 'Buy Now',
-      inStock: 'In stock — ready to ship',
+      inStock: 'In stock',
+      lowStock: 'Low stock',
+      outOfStock: 'Out of stock',
+      deliveryEstimate: 'Delivered in 5 to 9 days',
+      vatIncluded: 'incl. VAT',
       freeShippingBadge: 'Free shipping over €40',
       reviews: 'reviews',
       bestSeller: 'Best Seller',
       featured: 'Featured',
       newBadge: 'New',
-      promoBadge: 'Sale'
+      promoBadge: 'Offer',
+      compareLabel: 'Compare',
+      wishlistLabel: 'Save to wishlist',
+      quickView: 'Quick view'
     },
     whyChooseUs: {
-      title: 'Why Choose Us?',
-      subtitle: 'A transparent, prompt and worry-free shopping experience tailored for Europe.',
+      title: 'Why Shop with EshopStore?',
+      subtitle: 'Clear pricing, honest transit timelines, and useful everyday tools without brand markups.',
       points: [
         {
-          title: 'Carefully Curated Selection',
-          desc: 'Every gadget is tested and vetted for real-world usefulness, durability, and daily ease of use.'
+          title: 'Practical, Unbranded Value',
+          desc: 'We select functional everyday gadgets for home, pet care, car, and travel—without brand-name markups.'
         },
         {
-          title: 'Secure Payment via Stripe',
-          desc: 'End-to-end encryption and 3D Secure authentication ensure absolute transaction safety.'
+          title: 'Encrypted Stripe Checkout',
+          desc: 'All transactions use PCI-DSS compliant SSL encryption with card, Apple Pay, and Google Pay support.'
         },
         {
-          title: 'Reliable EU Dispatch',
-          desc: 'Orders are prepped and shipped directly from certified logistics centers in Europe.'
+          title: '5–9 Day Tracked EU Delivery',
+          desc: 'Every parcel includes tracking to France, Germany, Belgium, Spain, Italy, and the Netherlands.'
         },
         {
-          title: 'Responsive 7/7 Customer Support',
-          desc: 'A dedicated support team ready to assist with any questions in under 24 hours.'
+          title: '14-Day Easy Returns & Support',
+          desc: 'Protected by European consumer withdrawal rules, backed by responsive support at support@eshopstore.shop.'
         }
       ],
-      guaranteesBtn: 'Explore all European guarantees & buyer protections'
+      guaranteesBtn: 'View Shipping, Returns & Consumer Policy'
     },
     reviews: {
-      badge: 'Verified reviews compliant with European Union standards',
-      title: 'What our customers say about us',
-      subtitle: 'Average rating of 4.8 / 5 based on over 1,400 completed deliveries across Europe.',
+      badge: 'Customer Feedback',
+      title: 'What European shoppers say',
+      subtitle: 'Feedback from customers who tried our practical pet, kitchen, car, and storage gadgets.',
+      emptyNote: 'No verified reviews submitted for this product yet.',
       verifiedPurchase: 'Verified purchase'
     },
     newsletter: {
-      title: 'Don’t miss any updates or special offers',
-      subtitle: 'Receive exclusive deals, new arrivals, and expert picks directly in your inbox.',
+      title: 'Weekly offers & practical finds',
+      subtitle: 'Get seasonal promos and helpful new arrivals straight to your inbox.',
       placeholder: 'Your email address',
       subscribeBtn: 'Subscribe',
       subscribing: 'Subscribing...',
-      success: 'Thank you for subscribing! Your welcome discount BIENVENUE10 has been activated.',
+      gdprConsent: 'I agree to receive promotional emails and accept the Privacy Policy (GDPR). Unsubscribe anytime.',
+      gdprRequired: 'Please tick the GDPR consent box to subscribe.',
+      success: 'Thank you for subscribing! Welcome code BIENVENUE10 (10% off) is active.',
       trustNotice: 'No spam. Unsubscribe anytime with 1 click.'
     },
     footer: {
@@ -646,12 +733,44 @@ export const TRANSLATIONS = {
     },
     legal: {
       tabs: {
+        faq: 'FAQ',
+        shipping: 'Shipping & Delivery',
         cgv: 'Terms of Service',
-        retractation: 'Right of Withdrawal (14d EU)',
-        rgpd: 'GDPR Privacy Policy',
+        retractation: 'Returns & Withdrawal (14d)',
+        rgpd: 'Privacy (GDPR)',
         mentions: 'Legal Notice'
       },
       close: 'Close',
+      faq: {
+        title: 'Frequently Asked Questions',
+        items: [
+          {
+            q: 'Which European countries do you deliver to?',
+            a: 'We ship tracked orders across France, Germany, Belgium, Spain, Italy, the Netherlands, and the wider European Union.'
+          },
+          {
+            q: 'How long does shipping take?',
+            a: 'Standard tracked delivery arrives within 5 to 9 business days. Priority tracked delivery (3 to 5 business days) is optional at checkout.'
+          },
+          {
+            q: 'When is shipping free?',
+            a: 'Standard tracked EU shipping is free on all orders of €40 or more (otherwise €3.90).'
+          },
+          {
+            q: 'How do returns and the 14-day withdrawal work?',
+            a: 'You may return any unused item within 14 calendar days of receipt. Email support@eshopstore.shop with your order number to start your return.'
+          }
+        ]
+      },
+      shipping: {
+        title: 'Shipping & Delivery Policy',
+        p1Title: 'Supported Countries',
+        p1: 'We ship across Europe, primarily serving France, Germany, Belgium, Spain, Italy, and the Netherlands.',
+        p2Title: 'Rates & Delivery Estimates',
+        p2: 'Standard Tracked EU Delivery takes 5 to 9 business days (€3.90, free for orders €40+). Priority Tracked EU Delivery takes 3 to 5 business days (€6.90).',
+        p3Title: 'Tracking Notifications',
+        p3: 'As soon as your parcel is dispatched, your tracking link is sent by email and available on our Track Order page.'
+      },
       cgv: {
         title: 'General Terms & Conditions of Sale',
         p1Title: '1. Scope of Application',
@@ -659,16 +778,16 @@ export const TRANSLATIONS = {
         p2Title: '2. Prices & Currency',
         p2: 'All stated prices are in Euros (€) inclusive of VAT. Standard shipping is complimentary on all orders exceeding €40.',
         p3Title: '3. Shipping & Transit Times',
-        p3: 'Parcels are dispatched with priority from logistics centers inside the EU (typical transit: 2 to 5 business days). Tracking is issued upon dispatch.',
+        p3: 'Parcels are shipped with tracking across Europe (typical transit: 5 to 9 business days). Tracking is emailed upon dispatch.',
         p4Title: '4. Statutory Warranty',
         p4: 'In accordance with European legislation, all products benefit from a 2-year statutory conformity warranty.'
       },
       retractation: {
-        title: 'Statutory 14-Day Right of Withdrawal',
+        title: '14-Day Returns & Right of Withdrawal',
         p1Title: 'Withdrawal Terms',
         p1: 'You are entitled to cancel and return your order within 14 calendar days from delivery without giving any reason.',
         p2Title: 'Return Procedure',
-        p2: 'Contact our customer service team to obtain a return authorization and prepaid shipping instructions.',
+        p2: 'Contact our customer service team at support@eshopstore.shop to obtain return instructions.',
         p3Title: 'Refunds',
         p3: 'Full reimbursement is processed within 14 days of receiving your returned goods via the original payment method.'
       },
@@ -683,48 +802,47 @@ export const TRANSLATIONS = {
       },
       mentions: {
         title: 'Legal Notice / Imprint',
-        p1Title: 'Company Details',
-        p1: 'eshopstore.shop — European E-commerce Operations. Support email: support@eshopstore.shop.',
+        p1Title: 'Operator Information',
+        p1: 'EshopStore (eshopstore.shop) — European E-Commerce Operations. Customer Support: support@eshopstore.shop.',
         p2Title: 'Online Dispute Resolution',
         p2: 'The European Commission provides a platform for online dispute resolution (ODR): https://ec.europa.eu/consumers/odr.'
       }
     },
     reassurance: {
-      modalTitle: 'Our European Commitments & Guarantees 🇪🇺',
-      modalSubtitle: 'Security, transparency, and top-tier European consumer protection on every order.',
+      modalTitle: 'Our Shipping, Returns & Consumer Promises',
+      modalSubtitle: 'Transparent delivery times, encrypted Stripe checkout, and statutory EU consumer rights.',
       close: 'Close',
-      deliveryTitle: 'Fast EU Delivery',
-      deliverySubtitle: '2 to 5 business days directly from European warehouses',
+      deliveryTitle: '5–9 Business Days EU Delivery',
+      deliverySubtitle: 'Tracked shipping across FR, DE, BE, ES, IT & NL',
       deliveryDetails: [
-        'Dispatched within 24 business hours from EU logistics hubs',
-        'Real-time tracked parcel shipping (DHL, DPD, Colissimo)',
-        'Free delivery on all orders over €40 across the EU',
-        'Reinforced protective packaging and pre-shipment quality checks'
+        'Free standard shipping on orders of €40+ (€3.90 below €40)',
+        'End-to-end parcel tracking number provided by email',
+        'Optional 3–5 day Priority Tracked shipping available at checkout',
+        'Protective packaging for safe transit across Europe'
       ],
       paymentTitle: 'Stripe Secure Checkout',
       paymentSubtitle: 'Fully encrypted card processing with 3D Secure verification',
       paymentDetails: [
         'Accepted cards: Visa, Mastercard, American Express',
-        'Express mobile checkout: Apple Pay and Google Pay',
-        'Highest PCI-DSS compliant payment processing',
-        'Zero banking credentials stored on our store servers'
+        'Express checkout: Apple Pay & Google Pay',
+        'PCI-DSS compliant encrypted processing',
+        'Zero card details stored on our store servers'
       ],
-      returnsTitle: '14-Day Money Back Guarantee',
-      returnsSubtitle: 'European right of withdrawal with no justification required',
+      returnsTitle: '14-Day Return Right',
+      returnsSubtitle: 'European statutory right of withdrawal',
       returnsDetails: [
-        '14 calendar days from receipt to test and review your items',
-        'Streamlined return process handled by our friendly support team',
-        '100% complete refund processed within 14 days',
-        '2-year legal warranty of conformity on every product'
+        '14 calendar days from receipt to request a return',
+        'Simple email coordination via support@eshopstore.shop',
+        'Full refund processed back to your original payment method',
+        '2-year statutory conformity warranty under EU law'
       ],
-      supportTitle: 'Responsive Customer Care',
-      supportSubtitle: 'Dedicated assistance answering inquiries within 24 hours',
+      supportTitle: 'Responsive Support',
+      supportSubtitle: 'Helpful replies on business days within 24 hours',
       supportDetails: [
-        'Personal email support for order updates and tracking assistance',
-        'Hassle-free advice on product choices and returns',
-        'Support available in English, French, and German'
+        'Direct email support for order updates and tracking help',
+        'Assistance available in English, French, and German'
       ],
-      consultLegal: 'Consult full legal terms & conditions'
+      consultLegal: 'Read Full Shipping, Returns & Legal Policies'
     },
     tracking: {
       title: 'Track Your Package',
@@ -762,7 +880,11 @@ export const TRANSLATIONS = {
       postalCode: 'Postal Code',
       country: 'Country',
       shippingMethod: 'Shipping Method',
-      shippingDesc: 'Standard Tracked EU Delivery (2-5 business days)',
+      shippingDesc: 'Standard Tracked EU Delivery (5–9 business days)',
+      shippingStandardTitle: 'Standard Tracked EU Delivery (5–9 business days)',
+      shippingStandardDesc: 'Full parcel tracking • Free on €40+ (€3.90 otherwise)',
+      shippingPriorityTitle: 'Priority Tracked EU Delivery (3–5 business days)',
+      shippingPriorityDesc: 'Expedited handling & tracking (€6.90)',
       freeShippingNotice: 'Free shipping unlocked!',
       orderSummary: 'Order Summary',
       subtotal: 'Subtotal',
@@ -827,9 +949,9 @@ export const TRANSLATIONS = {
       color: 'Color:',
       size: 'Size:',
       saveBadge: 'Save',
-      inStockEU: 'In stock in EU warehouses — Dispatched within 24h',
-      expressEU: '2-5 days EU Delivery',
-      warranty2y: '2-Year Warranty',
+      inStockEU: 'In stock — tracked EU delivery',
+      expressEU: 'Delivered in 5–9 business days',
+      warranty2y: '2-Year EU Warranty',
       returns14d: '14-Day Returns',
       specsTitle: 'Specifications & Features',
       reviewsTitle: 'Verified Customer Reviews',
@@ -953,33 +1075,46 @@ export const TRANSLATIONS = {
       about: 'À propos',
       tracking: 'Suivi de colis',
       guarantees: 'Garanties UE',
-      searchPlaceholder: 'Rechercher un produit, une marque, une catégorie...',
+      searchPlaceholder: 'Rechercher un produit ou une collection...',
       cart: 'Panier',
       wishlist: 'Favoris',
-      allCategories: 'Toutes les catégories',
+      allCategories: 'Toutes les collections',
       menu: 'Menu',
       close: 'Fermer',
-      categoriesCount: '7 univers',
+      categoriesCount: '7 collections',
       login: 'Connexion',
-      logout: 'Se déconnecter',
+      logout: 'Déconnexion',
       account: 'Mon Compte',
-      orders: 'Mes Commandes',
-      loyalty: 'Fidélité & Parrainage',
-      searchTrends: 'Recherches tendances',
-      popularPicks: 'Coups de cœur du moment',
-      inStockEU: '✓ En stock UE',
+      orders: 'Commandes',
+      loyalty: 'Fidélité',
+      language: 'Langue',
+      themeLight: 'Clair',
+      themeDark: 'Sombre',
+      searchTrends: 'Recherches populaires',
+      popularPicks: 'Articles appréciés',
+      inStockEU: '✓ En stock',
       seeAllResults: 'Voir tous les résultats pour',
-      noResults: 'Aucun produit direct pour'
+      noResults: 'Aucun produit trouvé pour'
     },
     sections: {
       shopByCategory: 'Acheter par catégorie',
-      shopByCategorySub: 'Trouvez facilement vos produits parmi nos 7 univers dédiés',
-      featuredProducts: 'Produits en vedette',
-      featuredProductsSub: 'Sélection rigoureuse pour votre confort et quotidien',
+      shopByCategorySub: 'Des accessoires pratiques sans surcoût de marque dans 7 univers',
+      featuredProducts: 'Meilleures ventes',
+      featuredProductsSub: 'Les essentiels du quotidien les plus appréciés en Europe',
+      dealOfWeekBadge: 'Offre de la semaine',
+      dealOfWeekTitle: 'Sélection à prix réduit',
+      dealEndsIn: 'Se termine dimanche dans',
+      dealSave: 'Économisez',
+      dealCta: 'Voir l’offre',
       newArrivals: 'Nouveautés',
-      newArrivalsSub: 'Découvrez nos dernières arrivées en stock',
+      newArrivalsSub: 'Nos nouveautés utiles pour la maison, l’auto, le sport et vos animaux',
       recentlyViewed: 'Récemment consultés',
       recentlyViewedSub: 'Vos articles récemment découverts',
+      wishlistTitle: 'Votre liste d’envies',
+      wishlistEmpty: 'Votre liste d’envies est vide pour le moment.',
+      wishlistEmptyDesc: 'Ajoutez vos articles favoris via le cœur pour les retrouver ou comparer plus tard.',
+      wishlistMoveToCart: 'Ajouter au panier',
+      wishlistRemove: 'Retirer',
       viewAll: 'Tout voir'
     },
     catalogue: {
@@ -1004,12 +1139,15 @@ export const TRANSLATIONS = {
       allPrices: 'Tous les prix',
       minPrice: 'Min (€)',
       maxPrice: 'Max (€)',
-      brand: 'Marque',
-      allBrands: 'Toutes les marques',
+      ratingLabel: 'Note clients',
+      allRatings: 'Toutes les notes',
+      rating4Plus: '4★ et plus',
+      rating45Plus: '4,5★ et plus',
       availability: 'Disponibilité',
       inStockOnly: 'En stock uniquement',
       sortBy: 'Trier par',
-      sortFeatured: 'En vedette',
+      sortFeatured: 'Meilleures ventes & sélection',
+      sortRating: 'Les mieux notés',
       sortPriceAsc: 'Prix : croissant',
       sortPriceDesc: 'Prix : décroissant',
       sortNewest: 'Nouveautés',
@@ -1017,84 +1155,94 @@ export const TRANSLATIONS = {
       noProductsDesc: 'Essayez de modifier vos critères de filtrage.'
     },
     announcement: {
-      freeShipping: 'Livraison offerte dès 40€ en Europe 🇪🇺 Expédition rapide depuis l’UE',
+      freeShipping: 'Livraison suivie offerte dès 40 € en Europe — Retours simples sous 14 jours',
       returns: 'Retours garantis 14 jours'
     },
     trust: {
-      deliveryTitle: 'Livraison Rapide UE',
-      deliveryDesc: 'Expédié sous 24/48h depuis nos entrepôts européens',
+      deliveryTitle: 'Livraison UE 5 à 9 jours',
+      deliveryDesc: 'Livraison suivie en France, Allemagne, Belgique, Espagne, Italie & Pays-Bas',
       paymentTitle: 'Paiement Sécurisé',
-      paymentDesc: 'CB, Visa, Mastercard, Apple Pay & Google Pay',
-      warrantyTitle: 'Garantie Légale 2 Ans',
-      warrantyDesc: 'Conformité européenne et assistance réactive 7j/7',
-      returnsTitle: 'Satisfait ou Remboursé',
-      returnsDesc: "14 jours pour changer d'avis sans motif"
+      paymentDesc: 'Chiffrement SSL, CB, Visa, Mastercard, Apple Pay & Google Pay via Stripe',
+      warrantyTitle: 'Support Client Réactif',
+      warrantyDesc: 'Assistance dédiée par e-mail sur support@eshopstore.shop',
+      returnsTitle: 'Retours 14 Jours',
+      returnsDesc: 'Droit de rétractation européen de 14 jours sans complication'
     },
     hero: {
-      badge: 'Boutique Certifiée Union Européenne 🇪🇺',
-      tag: 'Store Officiel — Expédition Directe UE',
-      title: 'Des objets astucieux qui simplifient votre quotidien',
-      subtitle: 'Sélection rigoureuse pour la maison, le bureau, l’auto, les voyages et le bien-être. Expédié rapidement depuis l’UE.',
-      ctaPrimary: 'Découvrir la boutique',
-      ctaSecondary: 'Nouveautés en stock',
-      ctaShop: 'Découvrir la boutique',
-      ctaFeatured: 'Produits en vedette',
-      trustDelivery: 'Livraison Rapide UE',
-      trustReturns: 'Retours 14 Jours',
-      trustWarranty: 'Garantie 2 Ans',
-      trustPayment: 'Paiement Sécurisé',
-      floatingTitle: 'Batterie externe magnétique 10000mAh',
-      floatingPrice: '29,90 € • En stock UE',
-      floatingCta: 'Découvrir',
-      stockNotice: 'Stock garanti en entrepôt UE'
+      badge: 'Boutique pratique européenne',
+      tag: 'Accessoires astucieux du quotidien',
+      title: 'Des gadgets pratiques qui facilitent votre quotidien. Livrés partout en Europe.',
+      subtitle: 'Produits utiles et sans surcoût de marque pour vos animaux, la voiture, les voyages, la cuisine, la beauté et le rangement — livraison suivie en 5 à 9 jours ouvrés.',
+      ctaPrimary: 'Explorer les collections',
+      ctaSecondary: 'Meilleures ventes',
+      ctaShop: 'Explorer les collections',
+      ctaFeatured: 'Meilleures ventes',
+      trustDelivery: 'Livraison 5–9 jours',
+      trustReturns: 'Retours 14 jours',
+      trustWarranty: 'Support réactif',
+      trustPayment: 'Paiement Stripe sécurisé',
+      floatingTitle: 'Batterie externe magnétique 10 000 mAh',
+      floatingPrice: '29,90 € • En stock',
+      floatingCta: 'Voir l’article',
+      stockNotice: 'Livraison suivie en Europe sous 5 à 9 jours ouvrés'
     },
     product: {
       addToCart: 'Ajouter au panier',
       buyNow: 'Acheter maintenant',
-      inStock: 'En stock — expédié en 24h',
-      freeShippingBadge: 'Livraison offerte dès 40€',
+      inStock: 'En stock',
+      lowStock: 'Stock limité',
+      outOfStock: 'Rupture temporaire',
+      deliveryEstimate: 'Livré en 5 à 9 jours',
+      vatIncluded: 'TTC',
+      freeShippingBadge: 'Livraison offerte dès 40 €',
       reviews: 'avis',
-      bestSeller: 'Bestseller',
+      bestSeller: 'Meilleure vente',
       featured: 'En vedette',
       newBadge: 'Nouveau',
-      promoBadge: 'Promo'
+      promoBadge: 'Offre',
+      compareLabel: 'Comparer',
+      wishlistLabel: 'Ajouter aux favoris',
+      quickView: 'Aperçu rapide'
     },
     whyChooseUs: {
-      title: 'Pourquoi nous choisir ?',
-      subtitle: "Une expérience d'achat transparente, rapide et sans mauvaise surprise.",
+      title: 'Pourquoi commander chez EshopStore ?',
+      subtitle: 'Des prix transparents, des délais annoncés honnêtement et des objets pratiques pour l’Europe.',
       points: [
         {
-          title: 'Produits soigneusement sélectionnés',
-          desc: 'Chaque gadget est testé et validé pour son utilité réelle, sa durabilité et sa simplicité au quotidien.'
+          title: 'Utiles, fiables & sans surcoût',
+          desc: 'Des accessoires fonctionnels sélectionnés pour la maison, l’auto, vos animaux et le rangement, sans marge de marque superflue.'
         },
         {
-          title: 'Paiement sécurisé par Stripe',
-          desc: 'Vos paiements sont traités directement par Stripe avec chiffrement de bout en bout et authentification 3D Secure.'
+          title: 'Paiement chiffré Stripe',
+          desc: 'Transactions sécurisées par chiffrement SSL, carte bancaire, Apple Pay et Google Pay avec 3D Secure.'
         },
         {
-          title: 'Livraison fiable depuis l’UE',
-          desc: 'Nos commandes sont préparées et expédiées rapidement depuis nos centres logistiques européens.'
+          title: 'Livraison suivie UE (5 à 9 jours)',
+          desc: 'Chaque colis inclut un suivi vers la France, la Belgique, l’Allemagne, l’Espagne, l’Italie et les Pays-Bas.'
         },
         {
-          title: 'Service client réactif 7j/7',
-          desc: 'Une équipe attentive disponible par email pour répondre à toutes vos questions en moins de 24h.'
+          title: 'Retours 14 jours & support client',
+          desc: 'Droit de rétractation européen de 14 jours et équipe disponible par e-mail sur support@eshopstore.shop.'
         }
       ],
-      guaranteesBtn: 'Consulter l’ensemble de nos garanties européennes'
+      guaranteesBtn: 'Voir nos conditions de livraison, retours & mentions légales'
     },
     reviews: {
-      badge: 'Avis vérifiés selon les normes de l’Union Européenne',
-      title: 'Ce que nos clients disent de nous',
-      subtitle: 'Note moyenne de 4.8 / 5 basée sur plus de 1 400 commandes livrées.',
+      badge: 'Retours d’expérience',
+      title: 'Avis de nos clients européens',
+      subtitle: 'Retours authentiques sur nos accessoires pratiques pour animaux, cuisine, voiture et rangement.',
+      emptyNote: 'Aucun avis vérifié déposé sur cet article pour le moment.',
       verifiedPurchase: 'Achat vérifié'
     },
     newsletter: {
-      title: 'Ne manquez aucune nouveauté',
-      subtitle: 'Recevez nos offres, nouveautés et sélections directement par e-mail.',
+      title: 'Offres hebdomadaires & nouveautés',
+      subtitle: 'Recevez nos offres de saison et trouvailles utiles directement par e-mail.',
       placeholder: 'Votre adresse e-mail',
       subscribeBtn: "S'inscrire",
       subscribing: 'Inscription en cours...',
-      success: 'Merci pour votre inscription ! Votre code de bienvenue BIENVENUE10 est activé.',
+      gdprConsent: 'J’accepte de recevoir des offres commerciales par e-mail et j’accepte la Politique de confidentialité (RGPD). Désinscription en 1 clic.',
+      gdprRequired: 'Veuillez cocher la case de consentement RGPD pour vous inscrire.',
+      success: 'Merci pour votre inscription ! Votre code BIENVENUE10 (-10 %) est activé.',
       trustNotice: 'Pas de spam. Désinscription possible à tout moment en 1 clic.'
     },
     footer: {
@@ -1118,29 +1266,61 @@ export const TRANSLATIONS = {
     },
     legal: {
       tabs: {
+        faq: 'FAQ',
+        shipping: 'Livraison',
         cgv: 'CGV',
-        retractation: 'Droit de Rétractation (14j UE)',
-        rgpd: 'Politique RGPD',
+        retractation: 'Retours & Rétractation (14j)',
+        rgpd: 'Confidentialité (RGPD)',
         mentions: 'Mentions Légales'
       },
       close: 'Fermer',
+      faq: {
+        title: 'Foire Aux Questions (FAQ)',
+        items: [
+          {
+            q: 'Dans quels pays livrez-vous ?',
+            a: 'Nous expédions avec suivi en France, Belgique, Allemagne, Espagne, Italie, Pays-Bas et dans l’ensemble de l’Union Européenne.'
+          },
+          {
+            q: 'Quels sont les délais de livraison ?',
+            a: 'La livraison standard suivie intervient sous 5 à 9 jours ouvrés. Une option prioritaire suivie (3 à 5 jours ouvrés) est proposée lors de la commande.'
+          },
+          {
+            q: 'Quand la livraison est-elle gratuite ?',
+            a: 'La livraison standard suivie UE est offerte dès 40 € d’achat (sinon 3,90 €).'
+          },
+          {
+            q: 'Comment effectuer un retour sous 14 jours ?',
+            a: 'Vous disposez de 14 jours calendaires après réception pour demander un retour par e-mail à support@eshopstore.shop avec votre numéro de commande.'
+          }
+        ]
+      },
+      shipping: {
+        title: 'Politique de Livraison & Expédition',
+        p1Title: 'Zones desservies',
+        p1: 'Nous livrons en France, Allemagne, Belgique, Espagne, Italie, Pays-Bas et dans les autres pays de l’UE.',
+        p2Title: 'Tarifs & Délais estimés',
+        p2: 'Livraison Standard Suivie UE : 5 à 9 jours ouvrés (3,90 €, offerte dès 40 €). Livraison Prioritaire Suivie UE : 3 à 5 jours ouvrés (6,90 €).',
+        p3Title: 'Suivi de colis',
+        p3: 'Dès l’expédition de votre commande, un numéro de suivi vous est envoyé par e-mail et reste consultable via « Suivi de colis ».'
+      },
       cgv: {
         title: 'Conditions Générales de Vente (CGV)',
         p1Title: "1. Champ d'application",
         p1: 'Les présentes CGV s’appliquent à toutes les commandes passées sur la boutique en ligne eshopstore.shop desservant les pays de l’Union Européenne.',
         p2Title: '2. Prix et Devises',
-        p2: 'Tous les prix affichés sont en Euros (€) Toutes Taxes Comprises (TTC). Les frais de livraison sont offerts dès 40 € de commande.',
+        p2: 'Tous les prix affichés sont en Euros (€) Toutes Taxes Comprises (TTC). La livraison standard est offerte dès 40 € de commande.',
         p3Title: '3. Livraison et Délais',
-        p3: 'Nos colis sont expédiés en priorité depuis des centres logistiques situés dans l’UE (délais moyens constatés : 2 à 5 jours ouvrés). Un numéro de suivi vous est automatiquement communiqué dès expédition.',
+        p3: 'Nos colis sont expédiés avec suivi en Europe (délais moyens constatés : 5 à 9 jours ouvrés). Un numéro de suivi vous est automatiquement communiqué dès expédition.',
         p4Title: '4. Garantie Légale de Conformité',
         p4: 'Conformément à la législation européenne, tous nos produits bénéficient de la garantie légale de conformité de 2 ans.'
       },
       retractation: {
-        title: 'Droit de Rétractation Légale (14 Jours)',
+        title: 'Retours & Droit de Rétractation (14 Jours)',
         p1Title: 'Modalités de rétractation',
         p1: 'Vous disposez d’un délai de rétractation de 14 jours calendaires à compter de la réception de votre colis pour changer d’avis, sans motif requis.',
         p2Title: 'Procédure de retour',
-        p2: 'Contactez notre service client pour recevoir votre étiquette et les instructions de retour sécurisées.',
+        p2: 'Contactez notre service client sur support@eshopstore.shop pour recevoir les instructions de retour.',
         p3Title: 'Remboursement',
         p3: 'Le remboursement intégral est émis sous 14 jours suivant la réception de l’article par le moyen de paiement utilisé.'
       },
@@ -1156,47 +1336,46 @@ export const TRANSLATIONS = {
       mentions: {
         title: 'Mentions Légales',
         p1Title: 'Édition du site',
-        p1: 'eshopstore.shop — Commerce en ligne européen. Contact : support@eshopstore.shop.',
+        p1: 'EshopStore (eshopstore.shop) — Commerce en ligne européen. Support client : support@eshopstore.shop.',
         p2Title: 'Règlement des litiges',
         p2: 'Plateforme européenne de règlement en ligne des litiges : https://ec.europa.eu/consumers/odr.'
       }
     },
     reassurance: {
-      modalTitle: 'Nos Engagements & Garanties Européennes 🇪🇺',
-      modalSubtitle: 'Sécurité, transparence et respect scrupuleux du droit européen de la consommation.',
+      modalTitle: 'Livraison, Retours & Garanties UE',
+      modalSubtitle: 'Délais clairs, paiement Stripe chiffré et droit de rétractation européen.',
       close: 'Fermer',
-      deliveryTitle: 'Livraison Rapide UE',
-      deliverySubtitle: '2 à 5 jours ouvrés depuis nos entrepôts en Europe',
+      deliveryTitle: 'Livraison UE 5 à 9 jours ouvrés',
+      deliverySubtitle: 'Envoi suivi en FR, DE, BE, ES, IT & NL',
       deliveryDetails: [
-        'Expédition sous 24h ouvrées depuis nos plateformes logistiques UE',
-        'Suivi de colis numéroté en temps réel (Colissimo, DHL Express, DPD)',
-        'Livraison offerte dès 40 € d’achat dans toute l’Union Européenne',
-        'Emballages renforcés et contrôles qualité avant envoi'
+        'Livraison standard suivie offerte dès 40 € (3,90 € en dessous)',
+        'Numéro de suivi envoyé par e-mail dès l’expédition',
+        'Option prioritaire suivie (3 à 5 jours) disponible au paiement',
+        'Emballage protecteur adapté au transport européen'
       ],
       paymentTitle: 'Paiement Sécurisé Stripe',
       paymentSubtitle: 'Transactions cryptées SSL avec authentification 3D Secure',
       paymentDetails: [
         'Cartes bancaires acceptées : CB, Visa, Mastercard, American Express',
         'Paiements express : Apple Pay et Google Pay',
-        'Conformité bancaire maximale aux normes PCI-DSS',
-        'Aucune coordonnée bancaire ne transite ni n’est stockée sur nos serveurs'
+        'Conformité bancaire PCI-DSS',
+        'Aucune coordonnée bancaire conservée sur nos serveurs'
       ],
-      returnsTitle: 'Satisfait ou Remboursé (14 Jours)',
-      returnsSubtitle: 'Droit de rétractation européen garanti sans justification',
+      returnsTitle: 'Retours sous 14 jours',
+      returnsSubtitle: 'Droit de rétractation européen sans justification',
       returnsDetails: [
-        '14 jours francs à compter de la réception pour tester vos articles',
-        'Procédure de retour simple et rapide via notre service client',
-        'Remboursement intégral effectué sous 14 jours par le moyen de paiement initial',
-        'Garantie légale de conformité européenne de 2 ans sur tous les produits'
+        '14 jours calendaires après réception pour demander un retour',
+        'Coordination simple par e-mail sur support@eshopstore.shop',
+        'Remboursement intégral sur le moyen de paiement d’origine',
+        'Garantie légale de conformité européenne de 2 ans'
       ],
-      supportTitle: 'Service Client Réactif',
-      supportSubtitle: 'Une assistance attentive répondant sous 24h ouvrées',
+      supportTitle: 'Support Client Réactif',
+      supportSubtitle: 'Réponse les jours ouvrés sous 24 heures',
       supportDetails: [
-        'Accompagnement par e-mail pour vos suivis de colis et questions techniques',
-        'Conseils personnalisés sur le choix des références',
+        'Assistance directe par e-mail pour vos commandes et suivis',
         'Support disponible en français, anglais et allemand'
       ],
-      consultLegal: 'Consulter l’ensemble de nos conditions légales & CGV'
+      consultLegal: 'Consulter la FAQ, Livraison & Mentions légales'
     },
     tracking: {
       title: 'Suivi de Votre Colis',
@@ -1234,7 +1413,11 @@ export const TRANSLATIONS = {
       postalCode: 'Code postal',
       country: 'Pays',
       shippingMethod: 'Mode de livraison',
-      shippingDesc: 'Livraison standard suivie UE (2 à 5 jours ouvrés)',
+      shippingDesc: 'Livraison standard suivie UE (5 à 9 jours ouvrés)',
+      shippingStandardTitle: 'Livraison Standard Suivie UE (5 à 9 jours ouvrés)',
+      shippingStandardDesc: 'Avec numéro de suivi • Offerte dès 40 € (sinon 3,90 €)',
+      shippingPriorityTitle: 'Livraison Prioritaire Suivie UE (3 à 5 jours ouvrés)',
+      shippingPriorityDesc: 'Traitement prioritaire & suivi (6,90 €)',
       freeShippingNotice: 'Livraison offerte appliquée !',
       orderSummary: 'Récapitulatif de commande',
       subtotal: 'Sous-total',
@@ -1299,10 +1482,10 @@ export const TRANSLATIONS = {
       color: 'Couleur :',
       size: 'Taille :',
       saveBadge: 'Économisez',
-      inStockEU: 'En stock dans nos entrepôts UE — Expédié sous 24h',
-      expressEU: 'Livraison 2-5j UE',
+      inStockEU: 'En stock — livraison suivie en Europe',
+      expressEU: 'Livré en 5 à 9 jours ouvrés',
       warranty2y: 'Garantie 2 ans',
-      returns14d: 'Retours 14j ➔',
+      returns14d: 'Retours 14 jours',
       specsTitle: 'Caractéristiques & Spécifications',
       reviewsTitle: 'Avis clients vérifiés',
       faqTitle: 'Questions fréquentes sur ce produit',

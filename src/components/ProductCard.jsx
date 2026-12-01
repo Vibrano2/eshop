@@ -1,8 +1,9 @@
 import React from 'react';
-import { Star, ShoppingBag, Heart, ArrowLeftRight } from 'lucide-react';
+import { Star, ShoppingBag, Heart, ArrowLeftRight, Eye, Truck } from 'lucide-react';
 import { formatPrice } from '../utils/formatPrice';
 import { TRANSLATIONS } from '../data/translations';
 import { getCategoryById, getCategoryName } from '../data/categories';
+import { getProductName } from '../utils/localizeProduct';
 
 const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80';
 
@@ -17,50 +18,68 @@ export default function ProductCard({
   lang = 'de'
 }) {
   const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
+  const tp = t.product || {};
 
+  const displayName = getProductName(product, lang);
   const catObj = getCategoryById(product.category);
   const localizedCatLabel = catObj ? getCategoryName(catObj, lang) : (product.categoryLabel || product.category);
+
+  const primaryImg = product.image || product.gallery?.[0] || FALLBACK_IMAGE;
+  const secondaryImg = Array.isArray(product.gallery) && product.gallery.length > 1 && product.gallery[1] !== primaryImg
+    ? product.gallery[1]
+    : null;
 
   const discountPercent = product.compareAtPrice && product.compareAtPrice > product.price
     ? Math.round(((product.compareAtPrice - product.price) / product.compareAtPrice) * 100)
     : 0;
 
-  // Real badges only: discount or new arrival verified by data
+  const stockCount = typeof product.stock === 'number' ? product.stock : 35;
+  const isOutOfStock = stockCount <= 0;
+  const isLowStock = stockCount > 0 && stockCount <= 10;
+
+  // Sparse, varied badge selection
   let badgeText = null;
   let badgeClass = 'badge-neutral';
 
   if (discountPercent > 0) {
     badgeText = `-${discountPercent}%`;
     badgeClass = 'badge-offer';
+  } else if (product.isBestSeller) {
+    badgeText = tp.bestSeller || 'Best Seller';
+    badgeClass = 'badge-bestseller';
+  } else if (isLowStock) {
+    badgeText = tp.lowStock || 'Low Stock';
+    badgeClass = 'badge-lowstock';
   } else if (product.isNew) {
-    badgeText = t.product?.newBadge || 'Neu';
+    badgeText = tp.newBadge || 'New';
     badgeClass = 'badge-new';
   }
 
-  // Real rating check: only show if supported by genuine reviewCount > 0
-  const hasRealReviews = typeof product.reviewCount === 'number' && product.reviewCount > 0 && typeof product.rating === 'number' && product.rating > 0;
+  const hasReviews = typeof product.reviewCount === 'number' && product.reviewCount > 0 && typeof product.rating === 'number' && product.rating > 0;
 
   return (
-    <article className="product-card-standardized" aria-label={product.name}>
-      {/* 1:1 Image Container */}
+    <article
+      className={`product-card-standardized ${secondaryImg ? 'has-hover-swap' : ''}`}
+      aria-label={displayName}
+    >
+      {/* 1:1 Clean Uniform Image Container */}
       <div
-        className={`product-img-frame ${product.imageDisplayMode === 'cover' ? 'frame-cover' : 'frame-contain'}`}
-        data-mode={product.imageDisplayMode === 'cover' ? 'cover' : 'contain'}
+        className="product-img-frame frame-contain"
+        data-mode="contain"
         onClick={() => onOpenDetails?.(product)}
         role="button"
         tabIndex={0}
         onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onOpenDetails?.(product)}
       >
         <picture style={{ display: 'contents' }}>
-          {product.image && /\.(jpe?g|png)$/i.test(product.image) && (
-            <source srcSet={product.image.replace(/\.(jpe?g|png)$/i, '.webp')} type="image/webp" />
+          {primaryImg && /\.(jpe?g|png)$/i.test(primaryImg) && (
+            <source srcSet={primaryImg.replace(/\.(jpe?g|png)$/i, '.webp')} type="image/webp" />
           )}
           <img
-            src={product.image}
-            alt={product.altText || product.name}
-            className={`product-img-element ${product.imageDisplayMode === 'cover' ? 'fit-cover' : 'fit-contain'}`}
-            data-mode={product.imageDisplayMode === 'cover' ? 'cover' : 'contain'}
-            style={product.imageScale && product.imageDisplayMode !== 'cover' ? { transform: `scale(${product.imageScale})` } : undefined}
+            src={primaryImg}
+            alt={displayName}
+            className="product-img-element fit-contain product-img-primary"
+            data-mode="contain"
             width="400"
             height="400"
             loading="lazy"
@@ -73,60 +92,86 @@ export default function ProductCard({
           />
         </picture>
 
-        {/* Real data-driven badge */}
+        {secondaryImg && (
+          <img
+            src={secondaryImg}
+            alt=""
+            aria-hidden="true"
+            className="product-img-element fit-contain product-img-secondary"
+            width="400"
+            height="400"
+            loading="lazy"
+            decoding="async"
+            onError={(e) => {
+              e.currentTarget.style.display = 'none';
+            }}
+          />
+        )}
+
         {badgeText && (
           <span className={`product-card-badge ${badgeClass}`}>
             {badgeText}
           </span>
         )}
 
-        {/* Wishlist Button */}
+        {/* Action stack: Wishlist, Compare, Quick View */}
         <button
+          type="button"
           className={`product-wishlist-btn ${isWishlisted ? 'active' : ''}`}
           onClick={(e) => {
             e.stopPropagation();
             onToggleWishlist?.(product.id);
           }}
-          title={isWishlisted ? (t.nav?.wishlist || 'Favorit') : (t.nav?.wishlist || 'Merken')}
-          aria-label={isWishlisted ? 'Favorit' : 'Merken'}
+          title={tp.wishlistLabel || t.nav?.wishlist || 'Wishlist'}
+          aria-label={tp.wishlistLabel || t.nav?.wishlist || 'Wishlist'}
         >
-          <Heart size={16} fill={isWishlisted ? '#ef4444' : 'none'} color={isWishlisted ? '#ef4444' : '#64748b'} />
+          <Heart size={15} fill={isWishlisted ? '#ef4444' : 'none'} color={isWishlisted ? '#ef4444' : '#64748b'} />
         </button>
 
-        {/* Compare Button */}
         {onToggleCompare && (
           <button
+            type="button"
             className={`product-compare-btn ${isCompared ? 'active' : ''}`}
             onClick={(e) => {
               e.stopPropagation();
               onToggleCompare(product.id);
             }}
-            title="Vergleichen"
-            aria-label="Vergleichen"
+            title={tp.compareLabel || 'Compare'}
+            aria-label={tp.compareLabel || 'Compare'}
           >
-            <ArrowLeftRight size={15} color={isCompared ? '#ffffff' : '#64748b'} />
+            <ArrowLeftRight size={14} color={isCompared ? '#ffffff' : '#64748b'} />
           </button>
         )}
+
+        <button
+          type="button"
+          className="product-quickview-btn"
+          onClick={(e) => {
+            e.stopPropagation();
+            onOpenDetails?.(product);
+          }}
+          title={tp.quickView || 'Quick View'}
+          aria-label={tp.quickView || 'Quick View'}
+        >
+          <Eye size={14} />
+        </button>
       </div>
 
       {/* Card Body */}
       <div className="product-card-body">
-        {/* Category Label */}
         <span className="product-card-category">
           {localizedCatLabel}
         </span>
 
-        {/* Product Title */}
         <h3
           className="product-card-title"
           onClick={() => onOpenDetails?.(product)}
-          title={product.name}
+          title={displayName}
         >
-          {product.name}
+          {displayName}
         </h3>
 
-        {/* Real Rating only if supported by real reviews */}
-        {hasRealReviews && (
+        {hasReviews && (
           <div className="product-card-rating">
             <div className="stars-row">
               <Star size={13} fill="#f59e0b" color="#f59e0b" />
@@ -136,25 +181,44 @@ export default function ProductCard({
           </div>
         )}
 
+        {/* Stock & Delivery Info */}
+        <div className="product-card-meta-row">
+          <span className={`product-stock-pill ${isOutOfStock ? 'stock-out' : isLowStock ? 'stock-low' : 'stock-in'}`}>
+            <span className="stock-dot" />
+            {isOutOfStock
+              ? (tp.outOfStock || 'Out of stock')
+              : isLowStock
+                ? (tp.lowStock || 'Low stock')
+                : (tp.inStock || 'In stock')}
+          </span>
+          <span className="product-delivery-line">
+            <Truck size={12} />
+            {tp.deliveryEstimate || 'Delivered in 5 to 9 days'}
+          </span>
+        </div>
+
         {/* Pricing & Add to Cart */}
         <div className="product-card-footer">
           <div className="product-pricing-wrap">
             <span className="product-current-price">{formatPrice(product.price)}</span>
-            {product.compareAtPrice && product.compareAtPrice > product.price && (
-              <span className="product-old-price">
-                {formatPrice(product.compareAtPrice)}
-              </span>
+            {discountPercent > 0 && (
+              <div className="product-old-discount-row">
+                <span className="product-old-price">{formatPrice(product.compareAtPrice)}</span>
+                <span className="product-inline-discount">-{discountPercent}%</span>
+              </div>
             )}
           </div>
 
           <button
+            type="button"
+            disabled={isOutOfStock}
             className="product-quick-add-btn"
             onClick={() => onAddToCart?.(product)}
-            title={t.product?.addToCart || 'In den Warenkorb'}
-            aria-label={`${t.product?.addToCart || 'In den Warenkorb'}: ${product.name}`}
+            title={tp.addToCart || 'Add to Cart'}
+            aria-label={`${tp.addToCart || 'Add to Cart'}: ${displayName}`}
           >
             <ShoppingBag size={15} />
-            <span className="btn-text">{t.product?.addToCart || 'Hinzufügen'}</span>
+            <span className="btn-text">{tp.addToCart || 'Add'}</span>
           </button>
         </div>
       </div>

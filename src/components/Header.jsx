@@ -22,15 +22,17 @@ import {
   Moon
 } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
-import { MAIN_CATEGORIES, getCategoryName, getSubcategoryName } from '../data/categories';
+import { MAIN_CATEGORIES, getCategoryById, getCategoryName, getSubcategoryName } from '../data/categories';
 import { TRANSLATIONS } from '../data/translations';
 import { formatPrice } from '../utils/formatPrice';
+import { getProductName, getProductShortDescription } from '../utils/localizeProduct';
 
 export default function Header({
   cartCount,
   cartTotal,
   onOpenCart,
   wishlistCount,
+  onOpenWishlist,
   searchQuery,
   setSearchQuery,
   onSelectCategory,
@@ -68,19 +70,20 @@ export default function Header({
   const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
   const currentLangObj = TRANSLATIONS[lang] || TRANSLATIONS.de;
 
-  // Search filter across name, category, subcategory, keywords, shortDescription
+  // Search filter across localized name, category, subcategory, keywords, shortDescription
   const suggestions = React.useMemo(() => {
     if (!searchQuery.trim() || searchQuery.length < 2) return [];
     const q = searchQuery.toLowerCase().trim();
     return PRODUCTS.filter((p) => {
-      const nameMatch = p.name.toLowerCase().includes(q);
+      const locName = getProductName(p, lang).toLowerCase();
+      const baseName = (p.name || '').toLowerCase();
       const catMatch = (p.categoryLabel || p.category || '').toLowerCase().includes(q);
       const subcatMatch = (p.subcategory || '').toLowerCase().includes(q);
-      const descMatch = (p.shortDescription || '').toLowerCase().includes(q);
+      const descMatch = getProductShortDescription(p, lang).toLowerCase().includes(q);
       const keywordsMatch = p.keywords && p.keywords.some((k) => k.toLowerCase().includes(q));
-      return nameMatch || catMatch || subcatMatch || descMatch || keywordsMatch;
+      return locName.includes(q) || baseName.includes(q) || catMatch || subcatMatch || descMatch || keywordsMatch;
     }).slice(0, 6);
-  }, [searchQuery]);
+  }, [searchQuery, lang]);
 
   // Close suggestions & lang dropdown when clicking outside
   useEffect(() => {
@@ -144,15 +147,12 @@ export default function Header({
 
   const modeCategory = MAIN_CATEGORIES.find((c) => c.id === 'mode');
 
-  // Search trends and popular picks
-  const SEARCH_TRENDS = [
-    'Airfryer',
-    'Aspirateur sans fil',
-    'Oreiller ergonomique',
-    'Ampoule connectée',
-    'Bandeau spa',
-    'Batterie externe'
-  ];
+  // Localized popular search trends (100% generic unbranded gadgets)
+  const SEARCH_TRENDS = lang === 'fr'
+    ? ['Air Fryer', 'Poils animaux', 'Rangement valise', 'Support voiture', 'Chargeur magnétique', 'Brosse visage']
+    : lang === 'en'
+      ? ['Air Fryer', 'Pet Hair', 'Packing Cubes', 'Car Organizer', 'Power Bank', 'Facial Roller']
+      : ['Heißluftfritteuse', 'Tierhaare', 'Koffer Packwürfel', 'Auto-Organizer', 'Powerbank', 'Gesichtsroller'];
 
   const popularPicks = useMemo(() => {
     return PRODUCTS.filter((p) => p.isBestSeller).slice(0, 3);
@@ -252,34 +252,38 @@ export default function Header({
                       <span>{t.nav?.popularPicks || 'Coups de cœur du moment'}</span>
                     </div>
                     <div className="search-popular-picks">
-                      {popularPicks.map((pick) => (
-                        <div
-                          key={pick.id}
-                          className="suggestion-item suggestion-item-rich"
-                          onClick={() => handleSelectSuggestion(pick)}
-                        >
-                          <img
-                            src={pick.image}
-                            alt={pick.altText || pick.name}
-                            className="suggestion-thumb"
-                            onError={(e) => {
-                              e.currentTarget.src =
-                                'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=100&auto=format&fit=crop&q=80';
-                            }}
-                          />
-                          <div className="suggestion-details">
-                            <span className="suggestion-title">{pick.name}</span>
-                            <div className="suggestion-meta-row">
-                              <span className="suggestion-category">{pick.categoryLabel}</span>
-                              <span className="suggestion-rating">
-                                <Star size={11} fill="#f59e0b" color="#f59e0b" />
-                                <span>{pick.rating}</span>
-                              </span>
+                      {popularPicks.map((pick) => {
+                        const pickName = getProductName(pick, lang);
+                        const pickCat = getCategoryName(getCategoryById(pick.category), lang);
+                        return (
+                          <div
+                            key={pick.id}
+                            className="suggestion-item suggestion-item-rich"
+                            onClick={() => handleSelectSuggestion(pick)}
+                          >
+                            <img
+                              src={pick.image}
+                              alt={pickName}
+                              className="suggestion-thumb"
+                              onError={(e) => {
+                                e.currentTarget.src =
+                                  'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=100&auto=format&fit=crop&q=80';
+                              }}
+                            />
+                            <div className="suggestion-details">
+                              <span className="suggestion-title">{pickName}</span>
+                              <div className="suggestion-meta-row">
+                                <span className="suggestion-category">{pickCat}</span>
+                                <span className="suggestion-rating">
+                                  <Star size={11} fill="#f59e0b" color="#f59e0b" />
+                                  <span>{pick.rating}</span>
+                                </span>
+                              </div>
                             </div>
+                            <span className="suggestion-price">{formatPrice(pick.price)}</span>
                           </div>
-                          <span className="suggestion-price">{formatPrice(pick.price)}</span>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   </div>
                 )}
@@ -288,47 +292,48 @@ export default function Header({
                 {searchQuery && searchQuery.trim().length >= 2 && suggestions.length > 0 && (
                   <>
                     <div className="suggestions-header">
-                      <span>Produits suggérés</span>
-                      <span className="suggestions-count-badge">{suggestions.length} trouvé{suggestions.length > 1 ? 's' : ''}</span>
+                      <span>{t.nav?.popularPicks || 'Suggested Products'}</span>
+                      <span className="suggestions-count-badge">{suggestions.length}</span>
                     </div>
                     <div className="suggestions-list">
-                      {suggestions.map((item) => (
-                        <div
-                          key={item.id}
-                          className="suggestion-item suggestion-item-rich"
-                          onClick={() => handleSelectSuggestion(item)}
-                        >
-                          <img
-                            src={item.image}
-                            alt={item.altText || item.name}
-                            className="suggestion-thumb"
-                            onError={(e) => {
-                              e.currentTarget.src =
-                                'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=100&auto=format&fit=crop&q=80';
-                            }}
-                          />
-                          <div className="suggestion-details">
-                            <span className="suggestion-title">{item.name}</span>
-                            <div className="suggestion-meta-row">
-                              <span className="suggestion-category">
-                                {item.categoryLabel}
-                                {item.subcategory ? ` • ${item.subcategory}` : ''}
-                              </span>
-                              <span className="suggestion-stock-tag">{t.nav?.inStockEU || '✓ En stock UE'}</span>
-                              <span className="suggestion-rating">
-                                <Star size={11} fill="#f59e0b" color="#f59e0b" />
-                                <span>{item.rating}</span>
-                              </span>
+                      {suggestions.map((item) => {
+                        const itemName = getProductName(item, lang);
+                        const itemCat = getCategoryName(getCategoryById(item.category), lang);
+                        return (
+                          <div
+                            key={item.id}
+                            className="suggestion-item suggestion-item-rich"
+                            onClick={() => handleSelectSuggestion(item)}
+                          >
+                            <img
+                              src={item.image}
+                              alt={itemName}
+                              className="suggestion-thumb"
+                              onError={(e) => {
+                                e.currentTarget.src =
+                                  'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=100&auto=format&fit=crop&q=80';
+                              }}
+                            />
+                            <div className="suggestion-details">
+                              <span className="suggestion-title">{itemName}</span>
+                              <div className="suggestion-meta-row">
+                                <span className="suggestion-category">{itemCat}</span>
+                                <span className="suggestion-stock-tag">{t.nav?.inStockEU || '✓ In stock'}</span>
+                                <span className="suggestion-rating">
+                                  <Star size={11} fill="#f59e0b" color="#f59e0b" />
+                                  <span>{item.rating}</span>
+                                </span>
+                              </div>
+                            </div>
+                            <div className="suggestion-price-col">
+                              <span className="suggestion-price">{formatPrice(item.price)}</span>
+                              {item.compareAtPrice && item.compareAtPrice > item.price && (
+                                <span className="suggestion-old-price">{formatPrice(item.compareAtPrice)}</span>
+                              )}
                             </div>
                           </div>
-                          <div className="suggestion-price-col">
-                            <span className="suggestion-price">{formatPrice(item.price)}</span>
-                            {item.compareAtPrice && (
-                              <span className="suggestion-old-price">{formatPrice(item.compareAtPrice)}</span>
-                            )}
-                          </div>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                     <button
                       className="suggestion-see-all"
@@ -369,14 +374,14 @@ export default function Header({
             )}
           </div>
 
-          {/* Header Action Items */}
+          {/* Header Action Items (clean: Language, Account, Wishlist, Cart) */}
           <div className="header-actions-group">
-            {/* Language Selector Dropdown - Desktop only */}
+            {/* Language Selector Dropdown */}
             <div className="header-lang-wrapper header-desktop-control" ref={langMenuRef}>
               <button
                 className="action-pill-lang"
                 onClick={() => setIsLangMenuOpen((prev) => !prev)}
-                title="Changer de langue / Change language / Sprache ändern"
+                title={t.nav?.language || 'Language'}
                 aria-expanded={isLangMenuOpen}
               >
                 <Globe size={15} />
@@ -404,57 +409,13 @@ export default function Header({
               )}
             </div>
 
-            {/* Dark / Light Mode Switcher - Desktop only */}
-            <button
-              type="button"
-              className={`action-pill-theme header-desktop-control ${isDarkMode ? 'dark-active' : 'light-active'}`}
-              onClick={onToggleDarkMode}
-              title={isDarkMode ? 'Passer en mode clair' : 'Passer en mode sombre'}
-              aria-label={isDarkMode ? 'Passer en mode clair' : 'Passer en mode sombre'}
-            >
-              <div className="theme-toggle-track">
-                <div className="theme-toggle-thumb">
-                  {isDarkMode ? <Sun size={13} className="theme-sun-icon" /> : <Moon size={13} className="theme-moon-icon" />}
-                </div>
-              </div>
-              <span className="pill-theme-label">{isDarkMode ? 'Clair' : 'Sombre'}</span>
-            </button>
-
-            {/* EU Guarantees badge - Desktop only */}
-            <button
-              className="action-pill-guarantee header-desktop-control"
-              onClick={onOpenReassurance}
-              title="Garanties & Engagements UE"
-            >
-              <ShieldCheck size={16} color="#10b981" />
-              <span className="pill-text">{t.nav.guarantees || 'Garanties UE'}</span>
-            </button>
-
-            {/* Loyalty & Referral Button - Desktop only */}
-            <button
-              className="action-pill-loyalty header-desktop-control"
-              onClick={onOpenLoyalty}
-              title={t.loyalty?.headerBtn || 'Fidélité & Parrainage'}
-            >
-              <Gift size={15} color="#ec4899" />
-              {currentUser ? (
-                <>
-                  <span className="pill-points-val">{currentUser.loyaltyPoints ?? 0}</span>
-                  <span className="pill-points-unit">{t.loyalty?.pointsSuffix || 'pts'}</span>
-                </>
-              ) : (
-                <span className="pill-points-val">{t.loyalty?.title || 'Fidélité'}</span>
-              )}
-            </button>
-
             {/* User Account / Login Action */}
             {currentUser ? (
               <div className="header-user-wrapper" ref={userMenuRef}>
-                {/* Desktop pill */}
                 <button
                   className="action-pill-user header-desktop-control"
                   onClick={() => setIsUserMenuOpen((prev) => !prev)}
-                  title={`Mon compte (${currentUser.firstName || 'Client'})`}
+                  title={`${t.nav?.account || 'Account'} (${currentUser.firstName || ''})`}
                   aria-expanded={isUserMenuOpen}
                 >
                   <div className="user-avatar-badge">
@@ -464,12 +425,11 @@ export default function Header({
                   <ChevronDown size={12} className={`lang-chevron ${isUserMenuOpen ? 'open' : ''}`} />
                 </button>
 
-                {/* Mobile compact avatar button only (icon only, no name) */}
                 <button
                   className="header-user-mobile-btn"
                   onClick={() => (onOpenAccount ? onOpenAccount() : setIsMobileMenuOpen(true))}
-                  title={`Mon compte (${currentUser.firstName || 'Client'})`}
-                  aria-label="Mon compte"
+                  title={t.nav?.account || 'Account'}
+                  aria-label={t.nav?.account || 'Account'}
                 >
                   <div className="user-avatar-badge mobile-avatar">
                     {currentUser.firstName ? currentUser.firstName.charAt(0).toUpperCase() : 'U'}
@@ -481,10 +441,6 @@ export default function Header({
                     <div className="user-dropdown-header">
                       <div className="user-dropdown-name">{currentUser.firstName} {currentUser.lastName}</div>
                       <div className="user-dropdown-email">{currentUser.email}</div>
-                      <div className="user-dropdown-loyalty">
-                        <Gift size={13} color="#ec4899" />
-                        <span>{currentUser.loyaltyPoints ?? 0} points fidélité</span>
-                      </div>
                     </div>
                     <div className="user-dropdown-divider" />
                     <button
@@ -495,7 +451,7 @@ export default function Header({
                       }}
                     >
                       <User size={16} color="#2563eb" />
-                      <span>{t.nav?.account || 'Mon Compte Client'}</span>
+                      <span>{t.nav?.account || 'Account'}</span>
                     </button>
                     <button
                       className="user-dropdown-item"
@@ -506,7 +462,7 @@ export default function Header({
                       }}
                     >
                       <Package size={16} />
-                      <span>{t.nav?.orders || 'Mes Commandes & Colis'}</span>
+                      <span>{t.nav?.orders || 'Orders'}</span>
                     </button>
                     <button
                       className="user-dropdown-item"
@@ -516,7 +472,7 @@ export default function Header({
                       }}
                     >
                       <Gift size={16} color="#ec4899" />
-                      <span>{t.loyalty?.headerBtn || 'Mon Club Fidélité & Parrainage'}</span>
+                      <span>{t.nav?.loyalty || 'Loyalty'} ({currentUser.loyaltyPoints ?? 0})</span>
                     </button>
                     {currentUser.role === 'admin' && (
                       <button
@@ -527,7 +483,7 @@ export default function Header({
                         }}
                       >
                         <LayoutDashboard size={16} color="#7c3aed" />
-                        <span className="admin-text-highlight">Tableau de Bord Admin</span>
+                        <span className="admin-text-highlight">Admin</span>
                       </button>
                     )}
                     <div className="user-dropdown-divider" />
@@ -539,7 +495,7 @@ export default function Header({
                       }}
                     >
                       <LogOut size={16} />
-                      <span>{t.nav?.logout || 'Se déconnecter'}</span>
+                      <span>{t.nav?.logout || 'Log Out'}</span>
                     </button>
                   </div>
                 )}
@@ -548,31 +504,20 @@ export default function Header({
               <button
                 className="header-icon-action header-desktop-control"
                 onClick={() => onOpenAuth && onOpenAuth('login')}
-                title={t.nav?.login || 'Se connecter / Mon compte'}
-                aria-label={t.nav?.login || 'Se connecter'}
+                title={t.nav?.login || 'Sign In'}
+                aria-label={t.nav?.login || 'Sign In'}
               >
                 <User size={20} />
-                <span className="action-text">{t.nav?.login || 'Connexion'}</span>
+                <span className="action-text">{t.nav?.login || 'Sign In'}</span>
               </button>
             )}
 
-            {/* Order Tracking - Desktop only */}
+            {/* Wishlist */}
             <button
               className="header-icon-action header-desktop-control"
-              onClick={onOpenTracking}
-              title={t.nav?.tracking || 'Suivre ma commande'}
-              aria-label={t.nav?.tracking || 'Suivre ma commande'}
-            >
-              <Package size={20} />
-              <span className="action-text">{t.nav?.tracking || 'Suivi Colis'}</span>
-            </button>
-
-            {/* Wishlist - Desktop only */}
-            <button
-              className="header-icon-action header-desktop-control"
-              onClick={() => (onOpenShop ? onOpenShop('all') : null)}
-              title={`${t.nav?.wishlist || 'Favoris'} (${wishlistCount})`}
-              aria-label={`${t.nav?.wishlist || 'Favoris'} (${wishlistCount})`}
+              onClick={() => (onOpenWishlist ? onOpenWishlist() : onOpenShop?.('all'))}
+              title={`${t.nav?.wishlist || 'Wishlist'} (${wishlistCount})`}
+              aria-label={`${t.nav?.wishlist || 'Wishlist'} (${wishlistCount})`}
             >
               <Heart size={20} />
               {wishlistCount > 0 && (
@@ -584,15 +529,15 @@ export default function Header({
             <button
               className="header-cart-action"
               onClick={onOpenCart}
-              title={t.nav?.cart || 'Voir mon panier'}
-              aria-label={`${t.nav?.cart || 'Panier'} (${cartCount}), ${formatPrice(cartTotal)}`}
+              title={t.nav?.cart || 'Cart'}
+              aria-label={`${t.nav?.cart || 'Cart'} (${cartCount}), ${formatPrice(cartTotal)}`}
             >
               <div className="cart-icon-wrapper">
                 <ShoppingBag size={18} />
                 <span className="cart-badge-count">{cartCount}</span>
               </div>
               <div className="cart-total-info">
-                <span className="cart-label">{t.nav?.cart || 'Panier'}</span>
+                <span className="cart-label">{t.nav?.cart || 'Cart'}</span>
                 <span className="cart-amount">
                   {cartTotal > 0 ? formatPrice(cartTotal) : formatPrice(0)}
                 </span>
@@ -707,11 +652,11 @@ export default function Header({
         <div className="mobile-nav-drawer" onClick={() => setIsMobileMenuOpen(false)}>
           <div className="mobile-nav-panel" onClick={(e) => e.stopPropagation()}>
             <div className="mobile-nav-header">
-              <span className="mobile-nav-title">Menu & Rayons</span>
+              <span className="mobile-nav-title">{t.nav?.menu || 'Menu'}</span>
               <button
                 className="close-drawer-btn"
                 onClick={() => setIsMobileMenuOpen(false)}
-                aria-label="Fermer le menu"
+                aria-label={t.nav?.close || 'Close'}
               >
                 <X size={20} />
               </button>
@@ -731,7 +676,7 @@ export default function Header({
                     <input
                       type="text"
                       className="search-input"
-                      placeholder="Rechercher un produit..."
+                      placeholder={t.nav?.searchPlaceholder || 'Search products...'}
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                     />
@@ -740,7 +685,7 @@ export default function Header({
               </div>
 
               {/* Customer Section */}
-              <div className="mobile-nav-section-title">Espace Client</div>
+              <div className="mobile-nav-section-title">{t.nav?.account || 'Account'}</div>
               <div className="mobile-user-section">
                 {currentUser ? (
                   <div className="mobile-user-card">
@@ -753,10 +698,6 @@ export default function Header({
                         <div className="mobile-user-email">{currentUser.email}</div>
                       </div>
                     </div>
-                    <div className="mobile-user-points">
-                      <Gift size={14} color="#ec4899" />
-                      <span>{currentUser.loyaltyPoints ?? 0} points fidélité</span>
-                    </div>
                     <div className="mobile-user-actions">
                       <button
                         className="mobile-user-btn"
@@ -766,28 +707,17 @@ export default function Header({
                         }}
                       >
                         <User size={15} color="#2563eb" />
-                        <span>Mon compte</span>
+                        <span>{t.nav?.account || 'Account'}</span>
                       </button>
                       <button
                         className="mobile-user-btn"
                         onClick={() => {
                           setIsMobileMenuOpen(false);
-                          if (onOpenAccount) onOpenAccount('orders');
-                          else if (onOpenTracking) onOpenTracking();
+                          if (onOpenWishlist) onOpenWishlist();
                         }}
                       >
-                        <Package size={15} />
-                        <span>Mes commandes</span>
-                      </button>
-                      <button
-                        className="mobile-user-btn"
-                        onClick={() => {
-                          setIsMobileMenuOpen(false);
-                          if (onOpenLoyalty) onOpenLoyalty();
-                        }}
-                      >
-                        <Gift size={15} color="#ec4899" />
-                        <span>Fidélité</span>
+                        <Heart size={15} color="#ef4444" />
+                        <span>{t.nav?.wishlist || 'Wishlist'} ({wishlistCount})</span>
                       </button>
                       <button
                         className="mobile-user-btn"
@@ -797,7 +727,7 @@ export default function Header({
                         }}
                       >
                         <Package size={15} />
-                        <span>Suivi colis</span>
+                        <span>{t.nav?.tracking || 'Track Order'}</span>
                       </button>
                       {currentUser.role === 'admin' && (
                         <button
@@ -819,7 +749,7 @@ export default function Header({
                         }}
                       >
                         <LogOut size={15} />
-                        <span>Déconnexion</span>
+                        <span>{t.nav?.logout || 'Log Out'}</span>
                       </button>
                     </div>
                   </div>
@@ -833,19 +763,18 @@ export default function Header({
                       }}
                     >
                       <User size={18} />
-                      <span>Se connecter / Créer un compte</span>
-                      <span className="mobile-auth-badge">+50 pts</span>
+                      <span>{t.nav?.login || 'Sign In'}</span>
                     </button>
                     <div className="mobile-user-actions" style={{ marginTop: '0.65rem' }}>
                       <button
                         className="mobile-user-btn"
                         onClick={() => {
                           setIsMobileMenuOpen(false);
-                          if (onOpenAuth) onOpenAuth('login');
+                          if (onOpenWishlist) onOpenWishlist();
                         }}
                       >
-                        <User size={15} color="#2563eb" />
-                        <span>Mon compte</span>
+                        <Heart size={15} color="#ef4444" />
+                        <span>{t.nav?.wishlist || 'Wishlist'} ({wishlistCount})</span>
                       </button>
                       <button
                         className="mobile-user-btn"
@@ -855,27 +784,7 @@ export default function Header({
                         }}
                       >
                         <Package size={15} />
-                        <span>Mes commandes</span>
-                      </button>
-                      <button
-                        className="mobile-user-btn"
-                        onClick={() => {
-                          setIsMobileMenuOpen(false);
-                          if (onOpenLoyalty) onOpenLoyalty();
-                        }}
-                      >
-                        <Gift size={15} color="#ec4899" />
-                        <span>Fidélité</span>
-                      </button>
-                      <button
-                        className="mobile-user-btn"
-                        onClick={() => {
-                          setIsMobileMenuOpen(false);
-                          if (onOpenTracking) onOpenTracking();
-                        }}
-                      >
-                        <Package size={15} />
-                        <span>Suivi colis</span>
+                        <span>{t.nav?.tracking || 'Track Order'}</span>
                       </button>
                     </div>
                   </div>
@@ -987,7 +896,7 @@ export default function Header({
               </div>
 
               {/* Mobile Language Switcher */}
-              <div className="mobile-nav-section-title">Langue / Language</div>
+              <div className="mobile-nav-section-title">{t.nav?.language || 'Language'}</div>
               <div className="mobile-lang-row">
                 {Object.values(TRANSLATIONS).map((l) => (
                   <button
@@ -1003,85 +912,8 @@ export default function Header({
                 ))}
               </div>
 
-              {/* Mobile Theme Switcher (Dark / Light) */}
-              <div className="mobile-nav-section-title">Apparence & Thème</div>
-              <div className="mobile-theme-row">
-                <button
-                  type="button"
-                  className={`mobile-theme-pill ${!isDarkMode ? 'active' : ''}`}
-                  onClick={() => isDarkMode && onToggleDarkMode && onToggleDarkMode()}
-                >
-                  <Sun size={15} color="#eab308" />
-                  <span>Mode Clair</span>
-                </button>
-                <button
-                  type="button"
-                  className={`mobile-theme-pill ${isDarkMode ? 'active' : ''}`}
-                  onClick={() => !isDarkMode && onToggleDarkMode && onToggleDarkMode()}
-                >
-                  <Moon size={15} color="#818cf8" />
-                  <span>Mode Sombre</span>
-                </button>
-              </div>
-
-              {/* 10 Main Categories with Expandable Subcategories */}
-              <div className="mobile-nav-section-title">Rayons de la boutique</div>
-              <ul className="mobile-nav-categories-list">
-                {MAIN_CATEGORIES.map((cat) => {
-                  const isExpanded = !!expandedMobileCats[cat.id];
-                  const hasSubcats = cat.subcategories && cat.subcategories.length > 0;
-
-                  return (
-                    <li key={cat.id} className="mobile-cat-item">
-                      <div className="mobile-cat-row">
-                        <button
-                          className="mobile-cat-main-link"
-                          onClick={() => {
-                            onOpenShop(cat.id);
-                            setIsMobileMenuOpen(false);
-                          }}
-                        >
-                          <span>{cat.name}</span>
-                          <span className="mobile-cat-badge">{cat.itemCount}</span>
-                        </button>
-
-                        {hasSubcats && (
-                          <button
-                            className={`mobile-cat-expand-btn ${isExpanded ? 'expanded' : ''}`}
-                            onClick={() => toggleMobileCategory(cat.id)}
-                            aria-label={`Développer ${cat.name}`}
-                          >
-                            <ChevronDown size={18} />
-                          </button>
-                        )}
-                      </div>
-
-                      {/* Subcategories Accordion */}
-                      {hasSubcats && isExpanded && (
-                        <ul className="mobile-subcategories-list">
-                          {cat.subcategories.map((sub) => (
-                            <li key={sub.id}>
-                              <button
-                                className="mobile-sublink-btn"
-                                onClick={() => {
-                                  onOpenShop(cat.id, sub.id);
-                                  setIsMobileMenuOpen(false);
-                                }}
-                              >
-                                <ChevronRight size={14} />
-                                <span>{sub.name}</span>
-                              </button>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-
               {/* Assistance & Guarantees */}
-              <div className="mobile-nav-section-title">Assistance & Garanties</div>
+              <div className="mobile-nav-section-title">{t.nav?.guarantees || 'Shipping & Returns'}</div>
               <ul className="mobile-nav-links">
                 <li>
                   <button
@@ -1091,7 +923,7 @@ export default function Header({
                     }}
                   >
                     <Package size={16} style={{ marginRight: 8 }} />
-                    Suivre mon colis
+                    {t.nav?.tracking || 'Track Order'}
                   </button>
                 </li>
                 <li>
@@ -1102,7 +934,7 @@ export default function Header({
                     }}
                   >
                     <ShieldCheck size={16} style={{ marginRight: 8, color: '#10b981' }} />
-                    Garanties européennes (2 ans)
+                    {t.nav?.guarantees || 'EU Consumer Guarantees'}
                   </button>
                 </li>
               </ul>

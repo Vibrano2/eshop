@@ -54,8 +54,8 @@ export function syncCatalog({ force = false } = {}) {
   const countRow = db.prepare('SELECT count(*) as count FROM products').get();
   const currentCount = countRow ? countRow.count : 0;
 
-  // Sync if database is empty, has fewer products than the catalog, or if forced
-  if (!force && currentCount >= productsList.length) {
+  // Sync if database is empty, size changed (curated/pruned), or forced
+  if (!force && currentCount === productsList.length && productsList.length > 0) {
     return { synced: false, count: currentCount, message: 'Catalog already in sync' };
   }
 
@@ -74,18 +74,29 @@ export function syncCatalog({ force = false } = {}) {
   `);
 
   let syncedProducts = 0;
+  const activeIds = [];
   for (const p of productsList) {
+    activeIds.push(p.id);
     const details = {
       shortDescription: p.shortDescription || '',
+      shortDescriptionI18n: p.shortDescriptionI18n || null,
       shortName: p.shortName || p.name,
+      nameI18n: p.nameI18n || null,
       categoryLabel: p.categoryLabel || p.category,
+      categoryLabelI18n: p.categoryLabelI18n || null,
       badge: p.badge || null,
       isCurated: p.isCurated ?? false,
+      isDealOfTheWeek: Boolean(p.isDealOfTheWeek),
+      isNewArrival: Boolean(p.isNewArrival),
       curatedOrder: p.curatedOrder ?? 999,
+      shippingEU: p.shippingEU || '5-9 business days',
       status: p.status || 'active',
       benefits: p.benefits || p.bulletPoints || [],
+      benefitsI18n: p.benefitsI18n || null,
       specs: p.specs || p.specifications || {},
+      specsI18n: p.specsI18n || null,
       faq: p.faq || [],
+      faqI18n: p.faqI18n || null,
       customerReviews: p.customerReviews || [],
       compareAtPrice: p.compareAtPrice || p.originalPrice || null
     };
@@ -103,13 +114,23 @@ export function syncCatalog({ force = false } = {}) {
       Number(p.rating) || 4.8,
       Number(p.reviewsCount || p.reviewCount) || 120,
       p.image,
-      p.imageDisplayMode || (p.isFashion ? 'cover' : 'contain'),
+      p.imageDisplayMode || 'contain',
       p.isBestSeller ? 1 : 0,
       p.isNew ? 1 : 0,
       p.shortDescription || '',
       JSON.stringify(details)
     );
     syncedProducts++;
+  }
+
+  // Remove stale/branded products no longer in authoritative catalog unless referenced in order_items
+  if (activeIds.length > 0) {
+    const placeholders = activeIds.map(() => '?').join(', ');
+    db.prepare(`
+      DELETE FROM products
+      WHERE id NOT IN (${placeholders})
+        AND id NOT IN (SELECT DISTINCT product_id FROM order_items)
+    `).run(...activeIds);
   }
 
   // 2. Synchronize Promo Codes if empty

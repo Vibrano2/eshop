@@ -32,6 +32,13 @@ import { firebaseSubmitReview } from '../services/firebase';
 import { updatePageSEO, injectProductJsonLd, injectBreadcrumbJsonLd, clearProductJsonLd, clearBreadcrumbJsonLd } from '../services/seo';
 import { formatPrice } from '../utils/formatPrice';
 import { TRANSLATIONS } from '../data/translations';
+import {
+  getProductName,
+  getProductShortDescription,
+  getProductBenefits,
+  getProductSpecs,
+  getProductFaq
+} from '../utils/localizeProduct';
 
 /**
  * Compresses an image file in the browser using HTML5 Canvas
@@ -293,9 +300,11 @@ export default function ProductDetailModal({
     const catName = catObj ? getCategoryName(catObj, lang) : (product.categoryLabel || 'Produits');
     const catSlug = catObj?.slug || product.category || 'products';
 
+    const localizedName = getProductName(product, lang);
+    const localizedDesc = getProductShortDescription(product, lang);
     const priceFormatted = Number(product.price || 0).toFixed(2);
-    const title = `${product.name} • ${priceFormatted} € | eshopstore.shop`;
-    const desc = product.shortDescription || product.short_description || `Achetez ${product.name} à ${priceFormatted} €. Expédition express UE en 2 à 5 jours, garantie légale 2 ans et retours 30 jours.`;
+    const title = `${localizedName} • ${priceFormatted} € | eshopstore.shop`;
+    const desc = localizedDesc || `${localizedName} — ${priceFormatted} €. Tracked EU delivery in 5 to 9 business days and 14-day returns.`;
     const img = product.image;
     const url = `https://eshopstore.shop/products/${product.slug || product.id}`;
 
@@ -313,7 +322,7 @@ export default function ProductDetailModal({
     injectBreadcrumbJsonLd([
       { name: homeLabel, url: '/' },
       { name: catName, url: `/${catSlug}` },
-      { name: product.name, url: `/products/${product.slug || product.id}` }
+      { name: localizedName, url: `/products/${product.slug || product.id}` }
     ]);
 
     return () => {
@@ -582,25 +591,25 @@ export default function ProductDetailModal({
                 )}
               </div>
 
-              <h2 className="pdp-title">{product.name}</h2>
+              <h2 className="pdp-title">{getProductName(product, lang)}</h2>
 
               {/* Pricing */}
               <div className="pdp-price-box" style={{ flexWrap: 'wrap', alignItems: 'baseline', gap: '0.5rem' }}>
                 <span className="pdp-current-price">{formatPrice(product.price)}</span>
-                {product.compareAtPrice && (
+                {product.compareAtPrice && product.compareAtPrice > product.price && (
                   <>
                     <span className="pdp-old-price">{formatPrice(product.compareAtPrice)}</span>
                     <span className="pdp-save-badge">{tpd.saveBadge || 'Save'} -{discountPercent}%</span>
                   </>
                 )}
                 <span style={{ fontSize: '0.8125rem', color: '#64748b', fontWeight: 500 }}>
-                  {lang === 'de' ? 'inkl. MwSt., versandkostenfrei' : lang === 'fr' ? 'TTC (TVA incluse), livraison offerte' : 'Incl. VAT, free delivery'}
+                  {lang === 'de' ? 'inkl. MwSt. • Versandkostenfrei ab 40 €' : lang === 'fr' ? 'TTC (TVA incluse) • Livraison offerte dès 40 €' : 'Incl. VAT • Free EU shipping over €40'}
                 </span>
               </div>
 
               {/* Short Description */}
               <p style={{ fontSize: '0.9375rem', color: '#475569', marginBottom: '1.25rem', lineHeight: 1.5 }}>
-                {product.shortDescription}
+                {getProductShortDescription(product, lang)}
               </p>
 
               {/* FASHION VARIANTS: Colors & Sizes */}
@@ -648,9 +657,9 @@ export default function ProductDetailModal({
               )}
 
               {/* Bullet Benefits */}
-              {product.benefits && (
+              {getProductBenefits(product, lang).length > 0 && (
                 <ul className="pdp-benefits-list">
-                  {product.benefits.map((b, i) => (
+                  {getProductBenefits(product, lang).map((b, i) => (
                     <li key={i} className="pdp-benefit-item">
                       <Check size={16} className="pdp-check-icon" />
                       <span>{b}</span>
@@ -745,27 +754,27 @@ export default function ProductDetailModal({
               >
                 <div>
                   <Truck size={16} style={{ margin: '0 auto 2px', color: '#1e3a8a' }} />
-                  <div style={{ fontWeight: 600 }}>{tpd.expressEU || '2-5 Tage EU-Lieferung'}</div>
+                  <div style={{ fontWeight: 600 }}>{tpd.expressEU || '5–9 days EU delivery'}</div>
                 </div>
                 <div>
                   <ShieldCheck size={16} style={{ margin: '0 auto 2px', color: '#10b981' }} />
-                  <div style={{ fontWeight: 600 }}>{tpd.warranty2y || '2 Jahre Garantie'}</div>
+                  <div style={{ fontWeight: 600 }}>{tpd.warranty2y || '2-Year EU Warranty'}</div>
                 </div>
                 <div>
                   <RotateCcw size={16} style={{ margin: '0 auto 2px', color: '#ea580c' }} />
-                  <div style={{ fontWeight: 600 }}>{tpd.returns14d || '14 Tage Rückgabe ➔'}</div>
+                  <div style={{ fontWeight: 600 }}>{tpd.returns14d || '14-Day Returns'}</div>
                 </div>
               </div>
 
               {/* Specs Table */}
-              {product.specs && (
+              {Object.keys(getProductSpecs(product, lang)).length > 0 && (
                 <div style={{ marginBottom: '1.5rem' }}>
                   <h4 style={{ fontSize: '0.875rem', fontWeight: 700, marginBottom: '0.5rem' }}>
-                    {tpd.specsTitle || 'Eigenschaften & Spezifikationen'}
+                    {tpd.specsTitle || 'Specifications'}
                   </h4>
                   <table style={{ width: '100%', fontSize: '0.8125rem', borderCollapse: 'collapse' }}>
                     <tbody>
-                      {Object.entries(product.specs).map(([key, val]) => (
+                      {Object.entries(getProductSpecs(product, lang)).map(([key, val]) => (
                         <tr key={key} style={{ borderBottom: '1px solid #f1f5f9' }}>
                           <td style={{ padding: '0.4rem 0', color: '#64748b', fontWeight: 500, width: '40%' }}>
                             {key}
@@ -781,12 +790,12 @@ export default function ProductDetailModal({
               )}
 
               {/* Accordion FAQ */}
-              {product.faq && product.faq.length > 0 && (
+              {getProductFaq(product, lang).length > 0 && (
                 <div style={{ marginBottom: '1.5rem' }}>
                   <h4 style={{ fontSize: '0.875rem', fontWeight: 700, marginBottom: '0.5rem' }}>
-                    Questions fréquentes
+                    {tpd.faqTitle || 'Frequently Asked Questions'}
                   </h4>
-                  {product.faq.map((item, idx) => {
+                  {getProductFaq(product, lang).map((item, idx) => {
                     const isOpen = openFaqIndex === idx;
                     return (
                       <div key={idx} className="accordion-item">
@@ -818,14 +827,14 @@ export default function ProductDetailModal({
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
                       <h4 style={{ fontSize: '1rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-                        Avis Clients Vérifiés
+                        {tpd.reviewsTitle || 'Verified Customer Reviews'}
                       </h4>
                       <span style={{ fontSize: '0.75rem', background: '#ecfdf5', color: '#059669', padding: '0.15rem 0.5rem', borderRadius: '9999px', fontWeight: 700 }}>
-                        ✓ Normes UE
+                        ✓ EU
                       </span>
                     </div>
                     <p style={{ fontSize: '0.8125rem', color: '#64748b', margin: 0 }}>
-                      Authenticité certifiée selon le protocole de commande européenne.
+                      {lang === 'de' ? 'Kundenbewertungen direkt aus unserem Shop-System.' : lang === 'fr' ? 'Avis publiés directement par nos acheteurs.' : 'Customer reviews submitted through our store.'}
                     </p>
                   </div>
 
@@ -845,7 +854,7 @@ export default function ProductDetailModal({
                     }}
                   >
                     <Edit3 size={14} />
-                    <span>{showReviewForm ? 'Fermer le formulaire' : 'Donner mon avis'}</span>
+                    <span>{showReviewForm ? (t.nav?.close || 'Close') : (lang === 'de' ? 'Bewertung schreiben' : lang === 'fr' ? 'Donner mon avis' : 'Write a review')}</span>
                   </button>
                 </div>
 
@@ -1479,23 +1488,23 @@ export default function ProductDetailModal({
                       marginBottom: '0.35rem'
                     }}
                   >
-                    🎁 Pack recommandé — Économisez 15%
+                    {lang === 'de' ? 'Häufig zusammen gekauft' : lang === 'fr' ? 'Complément utile' : 'Frequently paired with'}
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                     <img
                       src={bundleProduct.image}
-                      alt={bundleProduct.altText || bundleProduct.name}
-                      style={{ width: 56, height: 56, borderRadius: '8px', objectFit: 'cover' }}
+                      alt={getProductName(bundleProduct, lang)}
+                      style={{ width: 56, height: 56, borderRadius: '8px', objectFit: 'contain', background: '#fff', padding: '4px' }}
                       onError={(e) => {
                         e.currentTarget.src = 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80';
                       }}
                     />
                     <div style={{ flex: 1 }}>
                       <div style={{ fontSize: '0.8125rem', fontWeight: 700 }}>
-                        + {bundleProduct.name}
+                        + {getProductName(bundleProduct, lang)}
                       </div>
                       <div style={{ fontSize: '0.75rem', color: '#9a3412' }}>
-                        Combiné parfait pour seulement <strong>{formatPrice(bundleProduct.price)}</strong>
+                        <strong>{formatPrice(bundleProduct.price)}</strong>
                       </div>
                     </div>
                     <button
@@ -1503,12 +1512,28 @@ export default function ProductDetailModal({
                       onClick={() => onAddToCart(bundleProduct, 1)}
                     >
                       <Plus size={14} />
-                      Ajouter
+                      {tp.addToCart || 'Add'}
                     </button>
                   </div>
                 </div>
               )}
             </div>
+          </div>
+
+          {/* Sticky Mobile Add-to-Cart Bar */}
+          <div className="pdp-mobile-sticky-bar">
+            <div className="pdp-mobile-sticky-info">
+              <div className="pdp-mobile-sticky-name">{getProductName(product, lang)}</div>
+              <div className="pdp-mobile-sticky-price">{formatPrice(product.price)}</div>
+            </div>
+            <button
+              type="button"
+              className="btn btn-primary pdp-mobile-sticky-btn"
+              onClick={handleAddToCartWithVariants}
+            >
+              <ShoppingBag size={16} />
+              <span>{tpd.addToCart || tp.addToCart || 'Add to Cart'}</span>
+            </button>
           </div>
         </div>
       </div>

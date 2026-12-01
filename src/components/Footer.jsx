@@ -9,7 +9,7 @@ export default function Footer({ onOpenLegal, onOpenTracking, onSelectCategory, 
   const tn = t.nav || {};
 
   const guaranteesLabel = tn.guarantees || (lang === 'fr' ? 'Garanties UE' : lang === 'en' ? 'EU Guarantees' : 'EU-Garantien');
-  const dispatchLabel = lang === 'fr' ? 'Expédition UE sous 24h' : lang === 'en' ? '24h EU Warehouse Dispatch' : '24h Versand aus EU-Lager';
+  const dispatchLabel = lang === 'fr' ? 'Livraison suivie UE en 5 à 9 jours ouvrés' : lang === 'en' ? 'Tracked EU delivery in 5–9 business days' : 'Versand in 5–9 Werktagen europaweit';
   const complianceSummary = lang === 'fr'
     ? 'Conforme UE • RGPD • Droit de rétractation 14j • Garantie légale 2 ans'
     : lang === 'en'
@@ -75,10 +75,10 @@ export default function Footer({ onOpenLegal, onOpenTracking, onSelectCategory, 
             <h3 className="footer-column-title">{tf.helpTitle || 'Hilfe & Support'}</h3>
             <ul className="footer-column-links">
               <li>
-                <button type="button" onClick={() => onOpenLegal('cgv')}>{tf.faq || 'FAQ'}</button>
+                <button type="button" onClick={() => onOpenLegal('faq')}>{tf.faq || 'FAQ'}</button>
               </li>
               <li>
-                <button type="button" onClick={() => onOpenLegal('cgv')}>{tf.deliveryTerms || 'Versand & Lieferzeiten'}</button>
+                <button type="button" onClick={() => onOpenLegal('shipping')}>{tf.deliveryTerms || 'Shipping & Delivery'}</button>
               </li>
               <li>
                 <button type="button" onClick={() => onOpenLegal('retractation')}>{tf.returns14d || 'Rückgabe & Widerrufsrecht'}</button>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, ShieldCheck, FileText, RotateCcw, Building2 } from 'lucide-react';
+import { X, ShieldCheck, FileText, RotateCcw, Building2, HelpCircle, Truck } from 'lucide-react';
 import { TRANSLATIONS } from '../data/translations';
 
 export default function LegalPagesModal({ isOpen, onClose, initialTab = 'cgv', lang = 'de' }) {
@@ -14,149 +14,142 @@ export default function LegalPagesModal({ isOpen, onClose, initialTab = 'cgv', l
   const tl = t.legal || {};
   const tabs = tl.tabs || {};
 
+  const faqItems = tl.faq?.items || [];
+
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="product-detail-modal" style={{ maxWidth: '780px' }} onClick={(e) => e.stopPropagation()}>
-        <button className="modal-close-btn" onClick={onClose} aria-label={tl.close || 'Schließen'}>
+      <div className="product-detail-modal" style={{ maxWidth: '820px' }} onClick={(e) => e.stopPropagation()}>
+        <button className="modal-close-btn" onClick={onClose} aria-label={tl.close || 'Close'}>
           <X size={20} />
         </button>
 
         <div className="modal-scroll-content">
-          <div style={{ display: 'flex', gap: '0.5rem', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.75rem', marginBottom: '1.5rem', overflowX: 'auto' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.75rem', marginBottom: '1.5rem' }}>
             <button
-              className={`category-tab ${activeTab === 'cgv' ? 'active' : ''}`}
-              onClick={() => setActiveTab('cgv')}
+              className={`category-tab ${activeTab === 'faq' ? 'active' : ''}`}
+              onClick={() => setActiveTab('faq')}
             >
-              <FileText size={14} />
-              <span>{tabs.cgv || 'AGB'}</span>
+              <HelpCircle size={14} />
+              <span>{tabs.faq || 'FAQ'}</span>
+            </button>
+            <button
+              className={`category-tab ${activeTab === 'shipping' ? 'active' : ''}`}
+              onClick={() => setActiveTab('shipping')}
+            >
+              <Truck size={14} />
+              <span>{tabs.shipping || 'Shipping'}</span>
             </button>
             <button
               className={`category-tab ${activeTab === 'retractation' ? 'active' : ''}`}
               onClick={() => setActiveTab('retractation')}
             >
               <RotateCcw size={14} />
-              <span>{tabs.retractation || 'Widerrufsrecht (14d)'}</span>
+              <span>{tabs.retractation || 'Returns (14d)'}</span>
+            </button>
+            <button
+              className={`category-tab ${activeTab === 'cgv' ? 'active' : ''}`}
+              onClick={() => setActiveTab('cgv')}
+            >
+              <FileText size={14} />
+              <span>{tabs.cgv || 'Terms'}</span>
             </button>
             <button
               className={`category-tab ${activeTab === 'rgpd' ? 'active' : ''}`}
               onClick={() => setActiveTab('rgpd')}
             >
               <ShieldCheck size={14} />
-              <span>{tabs.rgpd || 'Datenschutz (DSGVO)'}</span>
+              <span>{tabs.rgpd || 'Privacy (GDPR)'}</span>
             </button>
             <button
               className={`category-tab ${activeTab === 'mentions' ? 'active' : ''}`}
               onClick={() => setActiveTab('mentions')}
             >
               <Building2 size={14} />
-              <span>{tabs.mentions || 'Impressum'}</span>
+              <span>{tabs.mentions || 'Legal Notice'}</span>
             </button>
           </div>
 
-          {/* TAB 1: CGV */}
-          {activeTab === 'cgv' && (
-            <div style={{ fontSize: '0.875rem', color: '#334155', lineHeight: 1.6 }}>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', marginBottom: '1rem' }}>
-                {tl.cgv?.title || 'Allgemeine Geschäftsbedingungen (AGB)'}
-              </h3>
-              <p><strong>{tl.cgv?.p1Title || '1. Geltungsbereich'}</strong> : {tl.cgv?.p1}</p>
-              <p style={{ marginTop: '0.75rem' }}><strong>{tl.cgv?.p2Title || '2. Preise und Währung'}</strong> : {tl.cgv?.p2}</p>
-              <p style={{ marginTop: '0.75rem' }}><strong>{tl.cgv?.p3Title || '3. Versand und Lieferzeiten'}</strong> : {tl.cgv?.p3}</p>
-              <p style={{ marginTop: '0.75rem' }}><strong>{tl.cgv?.p4Title || '4. Gesetzliche Gewährleistung'}</strong> : {tl.cgv?.p4}</p>
+          {activeTab === 'faq' && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', fontSize: '0.875rem', color: '#334155', lineHeight: 1.6 }}>
+              <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a', margin: 0 }}>
+                {tl.faq?.title || 'Frequently Asked Questions'}
+              </h2>
+              {faqItems.map((item, i) => (
+                <div key={i} style={{ padding: '0.85rem 1rem', background: '#f8fafc', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                  <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a', margin: '0 0 0.35rem' }}>{item.q}</h4>
+                  <p style={{ margin: 0 }}>{item.a}</p>
+                </div>
+              ))}
             </div>
           )}
 
-          {/* TAB 2: RETRACTATION */}
+          {activeTab === 'shipping' && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', fontSize: '0.875rem', color: '#334155', lineHeight: 1.6 }}>
+              <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a' }}>
+                {tl.shipping?.title || 'Shipping & Delivery Policy'}
+              </h2>
+              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.shipping?.p1Title}</h4>
+              <p>{tl.shipping?.p1}</p>
+              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.shipping?.p2Title}</h4>
+              <p>{tl.shipping?.p2}</p>
+              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.shipping?.p3Title}</h4>
+              <p>{tl.shipping?.p3}</p>
+            </div>
+          )}
+
+          {activeTab === 'cgv' && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', fontSize: '0.875rem', color: '#334155', lineHeight: 1.6 }}>
+              <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a' }}>
+                {tl.cgv?.title || 'Terms & Conditions'}
+              </h2>
+              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.cgv?.p1Title}</h4>
+              <p>{tl.cgv?.p1}</p>
+              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.cgv?.p2Title}</h4>
+              <p>{tl.cgv?.p2}</p>
+              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.cgv?.p3Title}</h4>
+              <p>{tl.cgv?.p3}</p>
+              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.cgv?.p4Title}</h4>
+              <p>{tl.cgv?.p4}</p>
+            </div>
+          )}
+
           {activeTab === 'retractation' && (
-            <div style={{ fontSize: '0.875rem', color: '#334155', lineHeight: 1.6 }}>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', marginBottom: '1rem' }}>
-                {tl.retractation?.title || 'Widerrufsrecht (14 Tage)'}
-              </h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', fontSize: '0.875rem', color: '#334155', lineHeight: 1.6 }}>
+              <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a' }}>
+                {tl.retractation?.title || '14-Day Right of Withdrawal'}
+              </h2>
+              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.retractation?.p1Title}</h4>
               <p>{tl.retractation?.p1}</p>
-              
-              <div style={{ backgroundColor: '#f1f5f9', padding: '1rem', borderRadius: '8px', margin: '1.25rem 0' }}>
-                <h4 style={{ fontWeight: 700, marginBottom: '0.5rem' }}>{lang === 'de' ? 'Muster-Widerrufsformular:' : lang === 'en' ? 'Model Withdrawal Form:' : 'Modèle de formulaire de rétractation :'}</h4>
-                <p style={{ fontSize: '0.8125rem', fontFamily: 'monospace' }}>
-                  {lang === 'de' ? (
-                    <>
-                      An: Kundenservice eshopstore.shop (support@eshopstore.shop):<br />
-                      Hiermit widerrufe(n) ich/wir den von mir/uns abgeschlossenen Vertrag über den Kauf der folgenden Waren:<br />
-                      - Bestellnummer: [ORD-XXXXX]<br />
-                      - Erhalten am: [Datum]<br />
-                      - Name des Verbrauchers: [Ihr Name]<br />
-                      - Anschrift: [Ihre Adresse]
-                    </>
-                  ) : lang === 'en' ? (
-                    <>
-                      To: Customer Care eshopstore.shop (support@eshopstore.shop):<br />
-                      I hereby give notice that I withdraw from my contract of sale of the following goods:<br />
-                      - Order number: [ORD-XXXXX]<br />
-                      - Received on: [Date]<br />
-                      - Consumer name: [Your Name]<br />
-                      - Address: [Your Address]
-                    </>
-                  ) : (
-                    <>
-                      À l'attention du Service Client eshopstore.shop (support@eshopstore.shop) :<br />
-                      Je vous notifie par la présente ma rétractation du contrat portant sur la vente du bien ci-dessous :<br />
-                      - Numéro de commande : [ORD-XXXXX]<br />
-                      - Reçue le : [Date]<br />
-                      - Nom du consommateur : [Votre nom]<br />
-                      - Adresse : [Votre adresse]
-                    </>
-                  )}
-                </p>
-              </div>
+              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.retractation?.p2Title}</h4>
+              <p>{tl.retractation?.p2}</p>
+              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.retractation?.p3Title}</h4>
               <p>{tl.retractation?.p3}</p>
             </div>
           )}
 
-          {/* TAB 3: RGPD */}
           {activeTab === 'rgpd' && (
-            <div style={{ fontSize: '0.875rem', color: '#334155', lineHeight: 1.6 }}>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.5rem' }}>
-                {tl.rgpd?.title || 'Datenschutzerklärung (DSGVO)'}
-              </h3>
-              <p style={{ color: '#64748b', fontSize: '0.8125rem', marginBottom: '1.25rem' }}>
-                {lang === 'de' ? 'Konform mit der europäischen DSGVO (EU 2016/679).' : lang === 'en' ? 'Compliant with the European GDPR (EU 2016/679).' : 'Conforme au Règlement Européen (UE) 2016/679 (RGPD).'}
-              </p>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                <div>
-                  <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#1e293b', marginBottom: '0.35rem' }}>
-                    {tl.rgpd?.p1Title || '1. Datenverarbeitung'}
-                  </h4>
-                  <p>{tl.rgpd?.p1}</p>
-                </div>
-
-                <div>
-                  <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#1e293b', marginBottom: '0.35rem' }}>
-                    {tl.rgpd?.p2Title || '2. Ihre Rechte'}
-                  </h4>
-                  <p>{tl.rgpd?.p2}</p>
-                </div>
-
-                <div>
-                  <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#1e293b', marginBottom: '0.35rem' }}>
-                    {tl.rgpd?.p3Title || '3. Zahlungsabwicklung'}
-                  </h4>
-                  <p>{tl.rgpd?.p3}</p>
-                </div>
-              </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', fontSize: '0.875rem', color: '#334155', lineHeight: 1.6 }}>
+              <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a' }}>
+                {tl.rgpd?.title || 'Privacy Policy & GDPR'}
+              </h2>
+              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.rgpd?.p1Title}</h4>
+              <p>{tl.rgpd?.p1}</p>
+              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.rgpd?.p2Title}</h4>
+              <p>{tl.rgpd?.p2}</p>
+              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.rgpd?.p3Title}</h4>
+              <p>{tl.rgpd?.p3}</p>
             </div>
           )}
 
-          {/* TAB 4: MENTIONS LEGALES */}
           {activeTab === 'mentions' && (
-            <div style={{ fontSize: '0.875rem', color: '#334155', lineHeight: 1.6 }}>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', marginBottom: '1rem' }}>
-                {tl.mentions?.title || 'Impressum'}
-              </h3>
-              <p>
-                <strong>{tl.mentions?.p1Title || 'Betreiber'} :</strong> {tl.mentions?.p1}<br />
-                <strong>Support :</strong> support@eshopstore.shop<br />
-                <strong>{tl.mentions?.p2Title || 'Streitbeilegung'} :</strong> {tl.mentions?.p2}
-              </p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', fontSize: '0.875rem', color: '#334155', lineHeight: 1.6 }}>
+              <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a' }}>
+                {tl.mentions?.title || 'Legal Notice / Imprint'}
+              </h2>
+              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.mentions?.p1Title}</h4>
+              <p>{tl.mentions?.p1}</p>
+              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.mentions?.p2Title}</h4>
+              <p>{tl.mentions?.p2}</p>
             </div>
           )}
         </div>
