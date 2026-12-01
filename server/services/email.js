@@ -114,7 +114,7 @@ export function generateOrderEmailHtml(order) {
           <tr>
             <td style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); padding: 32px 28px; text-align: center;">
               <div style="font-size: 26px; font-weight: 800; color: #ffffff; letter-spacing: -0.5px;">
-                ★ eshop<span style="color: #3b82f6;">-store.eu</span>
+                ★ eshop<span style="color: #3b82f6;">store.shop</span>
               </div>
               <p style="margin: 8px 0 0 0; color: #94a3b8; font-size: 13px;">
                 Gadgets Pratiques du Quotidien • Expédition Express Union Européenne

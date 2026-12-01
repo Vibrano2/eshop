@@ -567,7 +567,7 @@ export default function AccountPage({
                       }}
                     >
                       <ExternalLink size={13} />
-                      <span>Voir l'email (Sandbox Ethereal)</span>
+                      <span>Voir l'aperçu de l'email</span>
                     </a>
                   )}
                   <button

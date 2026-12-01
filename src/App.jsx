@@ -6,7 +6,6 @@ import TrustBar from './components/TrustBar';
 import CategoryCard from './components/CategoryCard';
 import SectionHeader from './components/SectionHeader';
 import ProductCard from './components/ProductCard';
-import PromoBanner from './components/PromoBanner';
 import WhyChooseUs from './components/WhyChooseUs';
 import ReviewsSection from './components/ReviewsSection';
 import NewsletterSection from './components/NewsletterSection';
@@ -52,7 +51,6 @@ import ProductDetailModal from './components/ProductDetailModal';
 import CartDrawer from './components/CartDrawer';
 import ChatWidget from './components/ChatWidget';
 import CompareFloatingBar from './components/CompareFloatingBar';
-import LivePurchaseToasts from './components/LivePurchaseToasts';
 import CookieBanner from './components/CookieBanner';
 
 // Services & API
@@ -625,15 +623,15 @@ export default function App() {
     trackPageView(window.location.pathname, title);
   }, [activeView, selectedCategory, currentLang, selectedProduct, isCheckoutOpen, isCartOpen, isTrackingOpen, checkoutInitialStep]);
 
-  // Handle return redirect from Stripe Checkout
+  // Handle return redirect from Stripe Checkout or Payment Element
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const paymentStatus = params.get('payment_status');
-    const sessionId = params.get('session_id');
+    const sessionId = params.get('session_id') || params.get('payment_intent');
     const orderNumber = params.get('order_number') || localStorage.getItem('eshop_pending_order');
 
-    if (paymentStatus === 'success' && sessionId) {
-      apiVerifyCheckoutSession(sessionId).then((res) => {
+    if ((paymentStatus === 'success' || params.get('redirect_status') === 'succeeded') && sessionId) {
+      apiVerifyCheckoutSession(sessionId, orderNumber).then((res) => {
         if (res && res.success && res.paid) {
           // Empty cart upon successful Stripe payment
           setCartItems([]);
@@ -1827,12 +1825,6 @@ export default function App() {
           />
         </Suspense>
       )}
-
-      {/* Social Proof Live Purchase Reassurance Toasts */}
-      <LivePurchaseToasts
-        products={PRODUCTS}
-        onOpenProduct={(prod) => setSelectedProduct(prod)}
-      />
 
       {/* EU GDPR Cookie Consent Banner & Privacy Center */}
       <CookieBanner

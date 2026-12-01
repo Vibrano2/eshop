@@ -32,22 +32,11 @@ export default function CartDrawer({
   onOpenShop,
   lang = 'de'
 }) {
-  if (!isOpen) return null;
-
   const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
   const tc = t.cartDrawer || {};
   const tCart = t.cart || {};
 
-  // Cart math
-  const subtotal = items.reduce((acc, item) => acc + item.price * item.quantity, 0);
-  const FREE_SHIPPING_THRESHOLD = 40.0;
-  const progressPercent = Math.min(100, Math.max(0, (subtotal / FREE_SHIPPING_THRESHOLD) * 100));
-  const remainingForFree = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
-  const isFreeDelivery = subtotal >= FREE_SHIPPING_THRESHOLD || isPromoFreeShipping;
-  const standardShippingFee = isFreeDelivery ? 0 : 3.90;
-  const finalTotal = Math.max(0, subtotal - discountAmount + standardShippingFee);
-
-  // Dynamic Contextual Upsell Recommendation
+  // Dynamic Contextual Upsell Recommendation (must run before conditional null return)
   const upsellProduct = React.useMemo(() => {
     // 1. Cross-sell pair if any in cart has explicit pair
     for (const item of items) {
@@ -72,6 +61,17 @@ export default function CartDrawer({
     }
     return PRODUCTS[0] || null;
   }, [items]);
+
+  if (!isOpen) return null;
+
+  // Cart math
+  const subtotal = items.reduce((acc, item) => acc + item.price * item.quantity, 0);
+  const FREE_SHIPPING_THRESHOLD = 40.0;
+  const progressPercent = Math.min(100, Math.max(0, (subtotal / FREE_SHIPPING_THRESHOLD) * 100));
+  const remainingForFree = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+  const isFreeDelivery = subtotal >= FREE_SHIPPING_THRESHOLD || isPromoFreeShipping;
+  const standardShippingFee = isFreeDelivery ? 0 : 3.90;
+  const finalTotal = Math.max(0, subtotal - discountAmount + standardShippingFee);
 
   const isUpsellInCart = items.some((i) => i.id === upsellProduct?.id);
 

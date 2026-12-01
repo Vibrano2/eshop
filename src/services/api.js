@@ -239,11 +239,13 @@ export async function apiCreateCheckoutSession(payload) {
 }
 
 /**
- * Verify Stripe Checkout Session
+ * Verify Stripe Checkout Session or PaymentIntent
  */
-export async function apiVerifyCheckoutSession(sessionId) {
+export async function apiVerifyCheckoutSession(sessionId, orderNumber = '') {
   try {
-    const res = await fetch(`${API_BASE}/payment/verify-session?sessionId=${encodeURIComponent(sessionId)}`);
+    const query = new URLSearchParams({ sessionId });
+    if (orderNumber) query.set('orderNumber', orderNumber);
+    const res = await fetch(`${API_BASE}/payment/verify-session?${query.toString()}`);
     const data = await res.json();
     return data;
   } catch (err) {

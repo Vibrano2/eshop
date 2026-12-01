@@ -1,8 +1,7 @@
-import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   X,
   CheckCircle2,
-  CreditCard,
   Truck,
   ShieldCheck,
   Lock,
@@ -10,7 +9,6 @@ import {
   ArrowLeft,
   Copy,
   Check,
-  Tag,
   ShoppingBag,
   ChevronDown,
   ChevronUp,
@@ -18,14 +16,11 @@ import {
   Gift,
   UserCheck,
   RefreshCw,
-  Sparkles,
   Mail,
   ExternalLink
 } from 'lucide-react';
 import { loadStripe } from '@stripe/stripe-js';
-import { PROMO_CODES } from '../data/promoCodes';
-import { apiCreateOrder, apiCreateCheckoutSession, apiCreatePaymentIntent } from '../services/api';
-import { firebaseCreateOrder } from '../services/firebase';
+import { apiCreateCheckoutSession, apiCreatePaymentIntent } from '../services/api';
 import { formatPrice } from '../utils/formatPrice';
 import { TRANSLATIONS } from '../data/translations';
 
@@ -207,15 +202,10 @@ export default function CheckoutModal({
   totalAmount = 0,
   discountCode = '',
   discountAmount = 0,
-  onApplyPromo,
-  onRemovePromo,
-  onOrderSuccess,
   onOpenTracking,
   currentUser = null,
   lang = 'de'
 }) {
-  if (!isOpen) return null;
-
   const [step, setStep] = useState(initialStep || 1);
 
   // Sync step if initialStep prop changes from parent
@@ -227,10 +217,11 @@ export default function CheckoutModal({
 
   // Synchronize step changes to parent (and URL history)
   useEffect(() => {
-    if (onStepChange) {
+    if (isOpen && onStepChange) {
       onStepChange(step);
     }
-  }, [step, onStepChange]);
+  }, [isOpen, step, onStepChange]);
+
   const [formData, setFormData] = useState({
     email: currentUser?.email || '',
     firstName: currentUser?.firstName || '',
@@ -287,22 +278,22 @@ export default function CheckoutModal({
   });
 
   // Stripe Payment Element integration state
+  const paymentMountRef = useRef(null);
   const [paymentIntentData, setPaymentIntentData] = useState(null);
   const [isInitializingStripe, setIsInitializingStripe] = useState(false);
   const [elementsInstance, setElementsInstance] = useState(null);
-  const [isElementMounted, setIsElementMounted] = useState(false);
 
   // Form, promo, order & UI states
   const [formErrors, setFormErrors] = useState({});
   const [isSummaryExpanded, setIsSummaryExpanded] = useState(false);
-  const [createdOrder, setCreatedOrder] = useState(null);
+  const [createdOrder] = useState(null);
   const [isCopied, setIsCopied] = useState(false);
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
   const [paymentError, setPaymentError] = useState('');
 
   // Ask Stripe if Apple Pay / Google Pay are actually available for this device, merchant & currency
-  React.useEffect(() => {
-    if (!stripePromise) return;
+  useEffect(() => {
+    if (!isOpen || !stripePromise) return;
     let isMounted = true;
 
     stripePromise.then(async (stripe) => {
@@ -312,7 +303,7 @@ export default function CheckoutModal({
           country: selectedCountry?.code || 'FR',
           currency: 'eur',
           total: {
-            label: 'Commande eShopStore',
+            label: 'Commande eshopstore.shop',
             amount: Math.max(100, Math.round(totalAmount * 100))
           },
           requestPayerName: true,
@@ -338,12 +329,20 @@ export default function CheckoutModal({
     return () => {
       isMounted = false;
     };
-  }, [selectedCountry?.code, totalAmount]);
+  }, [isOpen, selectedCountry?.code, totalAmount]);
 
   // Mount official Stripe Payment Element when entering Step 2
-  React.useEffect(() => {
-    if (step !== 2) return;
+  useEffect(() => {
+    if (!isOpen || step !== 2) return;
+
+    // Require shipping address & email before creating PaymentIntent (prevents blank /payment direct-entry error)
+    if (!formData.email.trim() || !formData.address.trim()) {
+      setStep(1);
+      return;
+    }
+
     let isCancelled = false;
+    let mountedPaymentElement = null;
 
     async function initStripeElements() {
       setIsInitializingStripe(true);
@@ -364,67 +363,63 @@ export default function CheckoutModal({
         const res = await apiCreatePaymentIntent(orderPayload);
         if (isCancelled) return;
 
-        if (res && res.success && res.clientSecret) {
-          setPaymentIntentData(res);
-          const stripe = await stripePromise;
-          if (!stripe) {
-            setIsInitializingStripe(false);
-            return;
+        if (!res || !res.success || !res.clientSecret) {
+          if (res?.error) {
+            setPaymentError(res.error);
           }
-
-          const elements = stripe.elements({
-            clientSecret: res.clientSecret,
-            appearance: {
-              theme: 'flat',
-              variables: {
-                colorPrimary: '#1e3a8a',
-                colorBackground: '#ffffff',
-                colorText: '#0f172a',
-                colorDanger: '#ef4444',
-                fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-                borderRadius: '8px'
-              }
-            }
-          });
-
-          const paymentElement = elements.create('payment', {
-            layout: 'tabs',
-            fields: {
-              billingDetails: {
-                name: 'auto',
-                email: 'auto'
-              }
-            }
-          });
-
-          setTimeout(() => {
-            if (isCancelled) return;
-            const mountPoint = document.getElementById('stripe-payment-element-mount');
-            if (mountPoint) {
-              mountPoint.innerHTML = '';
-              paymentElement.mount(mountPoint);
-              paymentElement.on('ready', () => {
-                if (!isCancelled) {
-                  setIsElementMounted(true);
-                  setIsInitializingStripe(false);
-                }
-              });
-              paymentElement.on('change', (ev) => {
-                if (ev.error) {
-                  setPaymentError(ev.error.message);
-                } else {
-                  setPaymentError('');
-                }
-              });
-              setElementsInstance(elements);
-            } else {
-              setIsInitializingStripe(false);
-            }
-          }, 80);
-        } else {
           setIsInitializingStripe(false);
-          // Keep checkout redirect option available
+          return;
         }
+
+        setPaymentIntentData(res);
+        const stripe = await stripePromise;
+        if (isCancelled) return;
+
+        if (!stripe || !paymentMountRef.current) {
+          setIsInitializingStripe(false);
+          return;
+        }
+
+        const elements = stripe.elements({
+          clientSecret: res.clientSecret,
+          appearance: {
+            theme: 'flat',
+            variables: {
+              colorPrimary: '#1e3a8a',
+              colorBackground: '#ffffff',
+              colorText: '#0f172a',
+              colorDanger: '#ef4444',
+              fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+              borderRadius: '8px'
+            }
+          }
+        });
+
+        mountedPaymentElement = elements.create('payment', {
+          layout: 'tabs',
+          fields: {
+            billingDetails: {
+              name: 'auto',
+              email: 'auto'
+            }
+          }
+        });
+
+        paymentMountRef.current.innerHTML = '';
+        mountedPaymentElement.mount(paymentMountRef.current);
+        mountedPaymentElement.on('ready', () => {
+          if (!isCancelled) {
+            setIsInitializingStripe(false);
+          }
+        });
+        mountedPaymentElement.on('change', (ev) => {
+          if (ev.error) {
+            setPaymentError(ev.error.message);
+          } else {
+            setPaymentError('');
+          }
+        });
+        setElementsInstance(elements);
       } catch (err) {
         if (!isCancelled) {
           console.error('Error mounting Stripe Payment Element:', err);
@@ -437,11 +432,16 @@ export default function CheckoutModal({
 
     return () => {
       isCancelled = true;
+      if (mountedPaymentElement) {
+        try {
+          mountedPaymentElement.unmount();
+        } catch {}
+      }
     };
-  }, [step]);
+  }, [isOpen, step]);
 
   // Re-sync with currentUser if modal opened while already logged in or state updated
-  React.useEffect(() => {
+  useEffect(() => {
     if (currentUser) {
       setFormData((prev) => ({
         ...prev,
@@ -456,6 +456,8 @@ export default function CheckoutModal({
       }));
     }
   }, [currentUser]);
+
+  if (!isOpen) return null;
 
 
   const handleInputChange = (e) => {
@@ -479,28 +481,61 @@ export default function CheckoutModal({
 
   const validateShippingForm = () => {
     const errors = {};
+    const msg = lang === 'fr'
+      ? {
+          emailRequired: 'Veuillez saisir votre adresse email.',
+          emailInvalid: 'Veuillez saisir une adresse email valide.',
+          firstName: 'Veuillez renseigner votre prénom.',
+          lastName: 'Veuillez renseigner votre nom.',
+          address: 'Veuillez renseigner votre adresse de livraison.',
+          postalRequired: 'Veuillez renseigner votre code postal.',
+          postalShort: 'Code postal trop court.',
+          city: 'Veuillez renseigner votre ville.'
+        }
+      : lang === 'en'
+      ? {
+          emailRequired: 'Please enter your email address.',
+          emailInvalid: 'Please enter a valid email address.',
+          firstName: 'Please enter your first name.',
+          lastName: 'Please enter your last name.',
+          address: 'Please enter your shipping address.',
+          postalRequired: 'Please enter your postal code.',
+          postalShort: 'Postal code is too short.',
+          city: 'Please enter your city.'
+        }
+      : {
+          emailRequired: 'Bitte geben Sie Ihre E-Mail-Adresse ein.',
+          emailInvalid: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+          firstName: 'Bitte geben Sie Ihren Vornamen ein.',
+          lastName: 'Bitte geben Sie Ihren Nachnamen ein.',
+          address: 'Bitte geben Sie Ihre Lieferadresse ein.',
+          postalRequired: 'Bitte geben Sie Ihre Postleitzahl ein.',
+          postalShort: 'Postleitzahl ist zu kurz.',
+          city: 'Bitte geben Sie Ihre Stadt ein.'
+        };
+
     if (!formData.email.trim()) {
-      errors.email = 'Veuillez saisir votre adresse email.';
+      errors.email = msg.emailRequired;
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
-      errors.email = 'Veuillez saisir une adresse email valide.';
+      errors.email = msg.emailInvalid;
     }
 
     if (!formData.firstName.trim()) {
-      errors.firstName = 'Veuillez renseigner votre prénom.';
+      errors.firstName = msg.firstName;
     }
     if (!formData.lastName.trim()) {
-      errors.lastName = 'Veuillez renseigner votre nom.';
+      errors.lastName = msg.lastName;
     }
     if (!formData.address.trim()) {
-      errors.address = 'Veuillez renseigner votre adresse de livraison.';
+      errors.address = msg.address;
     }
     if (!formData.postalCode.trim()) {
-      errors.postalCode = 'Veuillez renseigner votre code postal.';
+      errors.postalCode = msg.postalRequired;
     } else if (formData.postalCode.trim().length < 4) {
-      errors.postalCode = 'Code postal trop court.';
+      errors.postalCode = msg.postalShort;
     }
     if (!formData.city.trim()) {
-      errors.city = 'Veuillez renseigner votre ville.';
+      errors.city = msg.city;
     }
 
     setFormErrors(errors);
@@ -626,80 +661,6 @@ export default function CheckoutModal({
       setPaymentError('Erreur de connexion avec Stripe.');
       setIsProcessingPayment(false);
     }
-  };
-
-  const finalizeOrder = async (orderPayload, authInfo = null) => {
-    let newOrder;
-    try {
-      const apiRes = await apiCreateOrder({
-        ...orderPayload,
-        paymentMethod: formData.paymentMethod,
-        threeDsVerified: Boolean(authInfo)
-      });
-      if (apiRes && apiRes.success && apiRes.order) {
-        newOrder = apiRes.order;
-      }
-    } catch (err) {
-      console.warn('Backend order call failed, using local order:', err);
-    }
-
-    if (!newOrder) {
-      // Fallback local order
-      const orderNumber = `EU-${Math.floor(100000 + Math.random() * 900000)}`;
-      newOrder = {
-        orderNumber,
-        date: new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' }),
-        items: [...items],
-        customer: { ...formData },
-        subtotal,
-        discountAmount,
-        discountCode,
-        shippingFee,
-        totalAmount,
-        estimatedDelivery: deliveryDatesRange,
-        carrier: selectedCountry.code === 'FR' ? 'Colissimo Suivi' : 'DHL Express Europe',
-        status: 'Confirmée & en préparation',
-        threeDsVerified: Boolean(authInfo),
-        trackingSteps: [
-          { title: 'Commande validée & sécurisée (3D Secure v2)', date: "Aujourd'hui (Immédiat)", done: true },
-          { title: 'Préparation du colis (Plateforme Logistique UE)', date: 'Sous 24h ouvrées', done: true },
-          { title: `Prise en charge ${selectedCountry.code === 'FR' ? 'Colissimo' : 'DHL'}`, date: 'Dans 2 jours', done: false },
-          { title: 'Remise en boîte aux lettres ou contre signature', date: deliveryDatesRange, done: false }
-        ]
-      };
-    }
-
-    // Save to local storage for persistence across visits
-    try {
-      const existing = JSON.parse(localStorage.getItem('eshop_orders') || '[]');
-      existing.unshift(newOrder);
-      localStorage.setItem('eshop_orders', JSON.stringify(existing));
-    } catch (err) {
-      console.error(err);
-    }
-
-    // Synchronize order with Cloud Firestore
-    try {
-      firebaseCreateOrder({
-        orderNumber: newOrder.orderNumber,
-        customer_email: formData.email,
-        customer_name: `${formData.firstName || ''} ${formData.lastName || ''}`.trim(),
-        items_count: items.length,
-        total_amount: totalAmount,
-        currency: 'EUR',
-        payment_method: formData.paymentMethod,
-        carrier: newOrder.carrier,
-        delivery_dates: deliveryDatesRange,
-        status: 'confirmed'
-      });
-    } catch (fbErr) {
-      console.warn('[Firestore] Sync order failed:', fbErr.message);
-    }
-
-    setCreatedOrder(newOrder);
-    setStep(3);
-    setIsProcessingPayment(false);
-    if (onOrderSuccess) onOrderSuccess(newOrder);
   };
 
   const copyOrderNumber = () => {
@@ -1172,7 +1133,7 @@ export default function CheckoutModal({
                 </div>
               )}
 
-              <div id="stripe-payment-element-mount" style={{ minHeight: isInitializingStripe ? '0px' : '150px' }} />
+              <div ref={paymentMountRef} id="stripe-payment-element-mount" style={{ minHeight: isInitializingStripe ? '0px' : '150px' }} />
 
               <div style={{ textAlign: 'center', marginTop: '0.85rem', paddingTop: '0.65rem', borderTop: '1px dashed #e2e8f0' }}>
                 <button
@@ -1365,7 +1326,7 @@ export default function CheckoutModal({
                     }}
                   >
                     <ExternalLink size={14} />
-                    <span>👁️ {lang === 'fr' ? "Ouvrir l'aperçu web de l'email (Sandbox Ethereal)" : lang === 'en' ? 'Open email preview (Sandbox Ethereal)' : 'E-Mail-Vorschau öffnen (Sandbox Ethereal)'}</span>
+                    <span>{lang === 'fr' ? "Voir l'aperçu de l'email" : lang === 'en' ? 'View email receipt' : 'E-Mail-Beleg ansehen'}</span>
                   </a>
                 </div>
               )}

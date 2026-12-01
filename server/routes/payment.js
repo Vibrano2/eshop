@@ -412,11 +412,11 @@ export function processOrderPaymentFailure(orderNumber, failureReason = '') {
 
 /**
  * GET /api/payment/verify-session?sessionId=...
- * Verify completed payment with Stripe, update database and send email
+ * Verify completed Stripe Checkout Session (cs_...) or PaymentIntent (pi_...), update database and send email
  */
 router.get('/verify-session', async (req, res) => {
   try {
-    const { sessionId } = req.query;
+    const { sessionId, orderNumber: queryOrderNumber } = req.query;
     if (!sessionId) {
       return res.status(400).json({ success: false, error: 'Identifiant de session manquant.' });
     }
@@ -426,17 +426,27 @@ router.get('/verify-session', async (req, res) => {
       return res.status(500).json({ success: false, error: 'Stripe non configuré.' });
     }
 
-    const response = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`, {
+    const cleanId = String(sessionId).trim();
+    const isPaymentIntent = cleanId.startsWith('pi_');
+    const stripeEndpoint = isPaymentIntent
+      ? `https://api.stripe.com/v1/payment_intents/${encodeURIComponent(cleanId)}`
+      : `https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(cleanId)}`;
+
+    const response = await fetch(stripeEndpoint, {
       headers: { Authorization: `Bearer ${stripeSecret}` }
     });
-    const session = await response.json();
+    const stripeObj = await response.json();
 
-    if (session.error) {
-      return res.status(400).json({ success: false, error: session.error.message });
+    if (stripeObj.error) {
+      return res.status(400).json({ success: false, error: stripeObj.error.message });
     }
 
-    const isPaid = session.payment_status === 'paid';
-    const orderNumber = session.client_reference_id || session.metadata?.orderNumber;
+    const isPaid = isPaymentIntent
+      ? stripeObj.status === 'succeeded'
+      : stripeObj.payment_status === 'paid';
+    const orderNumber = isPaymentIntent
+      ? (stripeObj.metadata?.orderNumber || queryOrderNumber)
+      : (stripeObj.client_reference_id || stripeObj.metadata?.orderNumber || queryOrderNumber);
 
     if (!orderNumber) {
       return res.status(404).json({ success: false, error: 'Commande introuvable pour cette session.' });
@@ -448,7 +458,7 @@ router.get('/verify-session', async (req, res) => {
     }
 
     if (isPaid) {
-      processOrderPaymentSuccess(orderNumber, session.id);
+      processOrderPaymentSuccess(orderNumber, stripeObj.id);
     }
 
     const updatedOrder = db.prepare('SELECT * FROM orders WHERE order_number = ?').get(orderNumber);
@@ -546,7 +556,7 @@ router.post('/create-intent', paymentRateLimiter, async (req, res) => {
     const cleanCard = (cardNumber || '').replace(/\s+/g, '');
     const cardProfile = KNOWN_TEST_CARDS[cleanCard] || {
       brand: cleanCard.startsWith('4') ? 'visa' : cleanCard.startsWith('5') ? 'mastercard' : 'cb',
-      requires3DS: amount >= 30,
+      requires3DS: targetAmount >= 30,
       shouldSucceed: true,
       bankName: 'Banque Émettrice UE'
     };
@@ -567,7 +577,7 @@ router.post('/create-intent', paymentRateLimiter, async (req, res) => {
       paymentIntent: {
         id: paymentIntentId,
         clientSecret,
-        amount: Math.round(amount * 100),
+        amount: Math.round(targetAmount * 100),
         currency: currency.toLowerCase(),
         status: cardProfile.requires3DS ? 'requires_action' : 'requires_confirmation',
         requires3DS: cardProfile.requires3DS,
