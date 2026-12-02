@@ -8,13 +8,15 @@ export default function Footer({ onOpenLegal, onOpenTracking, onSelectCategory, 
   const tf = t.footer || {};
   const tn = t.nav || {};
 
-  const guaranteesLabel = tn.guarantees || (lang === 'fr' ? 'Garanties UE' : lang === 'en' ? 'EU Guarantees' : 'EU-Garantien');
-  const dispatchLabel = lang === 'fr' ? 'Livraison suivie UE en 5 à 9 jours ouvrés' : lang === 'en' ? 'Tracked EU delivery in 5–9 business days' : 'Versand in 5–9 Werktagen europaweit';
+  const guaranteesLabel = tn.guarantees || (lang === 'fr' ? 'Garanties UE' : lang === 'es' ? 'Garantías UE' : lang === 'en' ? 'EU Guarantees' : 'EU-Garantien');
+  const dispatchLabel = lang === 'fr' ? 'Livraison suivie UE en 5 à 9 jours ouvrés' : lang === 'es' ? 'Envío UE con seguimiento en 5–9 días' : lang === 'en' ? 'Tracked EU delivery in 5–9 business days' : 'Versand in 5–9 Werktagen europaweit';
   const complianceSummary = lang === 'fr'
     ? 'Conforme UE • RGPD • Droit de rétractation 14j • Garantie légale 2 ans'
-    : lang === 'en'
-    ? 'EU Compliant • GDPR • 14-Day Statutory Return • 2-Year Warranty'
-    : 'EU-konform • DSGVO • 14 Tage Widerrufsrecht • 2 Jahre Gewährleistung';
+    : lang === 'es'
+      ? 'Conforme UE • RGPD • Devolución 14 días • Garantía 2 años'
+      : lang === 'en'
+        ? 'EU Compliant • GDPR • 14-Day Statutory Return • 2-Year Warranty'
+        : 'EU-konform • DSGVO • 14 Tage Widerrufsrecht • 2 Jahre Gewährleistung';
 
   return (
     <footer className="site-footer-modern" aria-label={tf.aboutTitle || 'Footer'}>

@@ -1,52 +1,52 @@
 import React from 'react';
-import { CheckCircle2, ShieldCheck, Truck, Headphones } from 'lucide-react';
+import { Award, ShieldCheck, Truck, Headphones } from 'lucide-react';
 import { TRANSLATIONS } from '../data/translations';
 
 export default function WhyChooseUs({ onOpenReassurance, lang = 'de' }) {
   const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
   const tw = t.whyChooseUs || {};
+  const points = tw.points || [];
 
-  const icons = [CheckCircle2, ShieldCheck, Truck, Headphones];
-  const points = (tw.points || []).map((pt, idx) => ({
-    icon: icons[idx] || CheckCircle2,
-    title: pt.title,
-    desc: pt.desc
-  }));
+  const icons = [
+    <Award key="award" size={22} color="#2272FF" />,
+    <ShieldCheck key="shield" size={22} color="#2272FF" />,
+    <Truck key="truck" size={22} color="#2272FF" />,
+    <Headphones key="headset" size={22} color="#2272FF" />
+  ];
 
   return (
     <section className="why-choose-section">
       <div className="container">
         <div className="section-header-centered">
-          <h2 className="section-title-modern">{tw.title || 'Warum bei uns bestellen?'}</h2>
-          <p className="section-subtitle-modern">
-            {tw.subtitle || 'Ein transparentes, schnelles und sicheres Einkaufserlebnis ohne Überraschungen.'}
+          <h2 className="section-title" style={{ marginBottom: '0.45rem' }}>
+            {tw.title || 'Why Shop with EshopStore?'}
+          </h2>
+          <p className="section-subtitle" style={{ margin: '0 auto' }}>
+            {tw.subtitle}
           </p>
         </div>
 
         <div className="why-choose-grid">
-          {points.map((pt, idx) => {
-            const Icon = pt.icon;
-            return (
-              <div key={idx} className="why-choose-card">
-                <div className="why-choose-icon-wrap">
-                  <Icon size={24} />
-                </div>
-                <h3 className="why-choose-card-title">{pt.title}</h3>
-                <p className="why-choose-card-desc">{pt.desc}</p>
+          {points.map((pt, idx) => (
+            <div key={idx} className="why-choose-card">
+              <div className="why-choose-icon-wrap">
+                {icons[idx % icons.length]}
               </div>
-            );
-          })}
+              <h3 className="why-choose-card-title">{pt.title}</h3>
+              <p className="why-choose-card-desc">{pt.desc}</p>
+            </div>
+          ))}
         </div>
 
         {onOpenReassurance && (
           <div style={{ textAlign: 'center', marginTop: '2rem' }}>
             <button
+              type="button"
+              className="btn-blue-outline"
               onClick={onOpenReassurance}
-              className="btn btn-outline btn-sm"
-              style={{ display: 'inline-flex', gap: '0.4rem' }}
             >
-              <ShieldCheck size={16} color="#10b981" />
-              <span>{tw.guaranteesBtn || 'Alle EU-Garantien & Verbraucherschutz einsehen'}</span>
+              <ShieldCheck size={16} />
+              <span>{tw.guaranteesBtn || 'View Shipping & Consumer Policy'}</span>
             </button>
           </div>
         )}

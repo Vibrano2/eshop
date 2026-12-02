@@ -1,20 +1,39 @@
-import React from 'react';
-import { ArrowRight, Star } from 'lucide-react';
+import React, { useMemo } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
 import { TRANSLATIONS } from '../data/translations';
 import { getProductName } from '../utils/localizeProduct';
 import { formatPrice } from '../utils/formatPrice';
 
+function renderAccentHeadline(title, lang) {
+  const accentWords = {
+    en: 'Europe',
+    fr: 'Europe',
+    de: 'europaweit',
+    es: 'Europa'
+  };
+  const target = accentWords[lang] || 'Europe';
+  const idx = title.indexOf(target);
+  if (idx === -1) return title;
+  return (
+    <>
+      {title.slice(0, idx)}
+      <span className="hero-title-accent">{target}</span>
+      {title.slice(idx + target.length)}
+    </>
+  );
+}
+
 export default function HeroBanner({ onShopNow, onExploreFeatured, onOpenProduct, lang = 'de' }) {
   const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
   const th = t.hero || {};
 
-  const featuredHeroProduct =
-    PRODUCTS.find((p) => p.id === 'batterie-externe-compacte-10000') ||
-    PRODUCTS.find((p) => p.isBestSeller) ||
-    PRODUCTS[0];
+  const collageProducts = useMemo(() => {
+    const bestSellers = PRODUCTS.filter((p) => p.isBestSeller);
+    return bestSellers.slice(0, 4);
+  }, []);
 
-  const heroTitleProduct = featuredHeroProduct ? getProductName(featuredHeroProduct, lang) : '';
+  const rawTitle = th.title || 'Practical gadgets that make daily life easier. Delivered across Europe.';
 
   return (
     <section className="hero-banner-modern">
@@ -27,7 +46,7 @@ export default function HeroBanner({ onShopNow, onExploreFeatured, onOpenProduct
             </div>
 
             <h1 className="hero-title-modern">
-              {th.title || 'Practical gadgets that make daily life easier. Delivered across Europe.'}
+              {renderAccentHeadline(rawTitle, lang)}
             </h1>
 
             <p className="hero-subtitle-modern">
@@ -54,38 +73,39 @@ export default function HeroBanner({ onShopNow, onExploreFeatured, onOpenProduct
             </div>
           </div>
 
-          {/* Right Product Showcase Column */}
+          {/* Right Product Collage on Bright-Blue Gradient Circle */}
           <div className="hero-visual-modern">
-            <div
-              className="hero-image-card"
-              onClick={() => onOpenProduct && featuredHeroProduct && onOpenProduct(featuredHeroProduct)}
-              style={{ cursor: onOpenProduct ? 'pointer' : 'default' }}
-            >
-              <img
-                src={featuredHeroProduct?.image || '/products/batterie-externe-compacte-10000-hero-v2.jpg'}
-                alt={heroTitleProduct}
-                className="hero-product-img"
-                width="480"
-                height="480"
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-                onError={(e) => {
-                  e.currentTarget.src = 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80';
-                }}
-              />
+            <div className="hero-collage-stage">
+              <div className="hero-deco-shape-1" aria-hidden="true" />
+              <div className="hero-deco-shape-2" aria-hidden="true" />
+              <div className="hero-blue-circle" aria-hidden="true" />
 
-              <div className="hero-floating-card">
-                <div className="floating-rating">
-                  <Star size={14} fill="#f59e0b" color="#f59e0b" />
-                  <span>{featuredHeroProduct?.rating?.toFixed(1) || '4.6'}</span>
-                </div>
-                <div className="floating-details">
-                  <div className="floating-title">{heroTitleProduct}</div>
-                  <div className="floating-price">
-                    {formatPrice(featuredHeroProduct?.price || 29.9)} • {t.product?.deliveryEstimate || 'Delivered in 5 to 9 days'}
-                  </div>
-                </div>
+              <div className="hero-collage-grid">
+                {collageProducts.map((prod) => {
+                  const name = getProductName(prod, lang);
+                  return (
+                    <button
+                      key={prod.id}
+                      type="button"
+                      className="hero-collage-tile"
+                      onClick={() => onOpenProduct?.(prod)}
+                      title={name}
+                    >
+                      <div className="hero-collage-img-wrap">
+                        <img
+                          src={prod.image}
+                          alt={name}
+                          loading="eager"
+                          decoding="async"
+                        />
+                      </div>
+                      <div className="hero-collage-meta">
+                        <span className="hero-collage-name">{name}</span>
+                        <span className="hero-collage-price">{formatPrice(prod.price)}</span>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>

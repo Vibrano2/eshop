@@ -65,12 +65,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Magnetic Wireless Power Bank 10,000mAh",
       "fr": "Batterie externe magnétique sans fil 10 000 mAh",
-      "de": "Magnetische Wireless Powerbank 10.000 mAh"
+      "de": "Magnetische Wireless Powerbank 10.000 mAh",
+      "es": "Batería externa magnética inalámbrica 10.000mAh"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "compareAtPrice": 36.9,
     "isDealOfTheWeek": false,
@@ -79,7 +81,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Snaps onto compatible phones for wireless top-ups plus 20W USB-C wired fast charging.",
       "fr": "Fixation magnétique pratique avec charge sans fil et port USB-C rapide polyvalent.",
-      "de": "Haftet magnetisch am Smartphone für kabelloses Laden plus schnellen USB-C-Anschluss."
+      "de": "Haftet magnetisch am Smartphone für kabelloses Laden plus schnellen USB-C-Anschluss.",
+      "es": "Se acopla magnéticamente al móvil con carga inalámbrica y puerto USB-C rápido de 20W."
     },
     "benefitsI18n": {
       "en": [
@@ -97,6 +100,11 @@ export const PRODUCTS = [
         "Haftet magnetisch am Smartphone für kabelloses Laden plus schnellen USB-C-Anschluss.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Se acopla magnéticamente al móvil con carga inalámbrica y puerto USB-C rápido de 20W.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -120,6 +128,13 @@ export const PRODUCTS = [
         "Stromversorgung": "Sans fil magnétique et filaire USB-C",
         "Anzeige": "Témoins LED de niveau de charge",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Categoría": "Batería externa magnética inalámbrica 10.000mAh",
+        "Conectividad": "Port USB-C",
+        "Alimentación": "Sans fil magnétique et filaire USB-C",
+        "Indicador": "Témoins LED de niveau de charge",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -155,6 +170,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -225,12 +250,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Inkless Pocket Bluetooth Thermal Printer",
       "fr": "Mini imprimante thermique Bluetooth sans encre",
-      "de": "Tintenloser Bluetooth-Mini-Thermodrucker"
+      "de": "Tintenloser Bluetooth-Mini-Thermodrucker",
+      "es": "Miniimpresora térmica portátil Bluetooth sin tinta"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -238,7 +265,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Prints to-do checklists, labels, notes, and receipts from your phone without ink cartridges.",
       "fr": "Imprime notes, listes, étiquettes et mémos depuis votre téléphone sans cartouche d’encre.",
-      "de": "Druckt Notizen, Einkaufslisten und Etiketten ganz ohne Tintenpatronen per App."
+      "de": "Druckt Notizen, Einkaufslisten und Etiketten ganz ohne Tintenpatronen per App.",
+      "es": "Imprime listas, etiquetas y recordatorios desde tu móvil sin cartuchos de tinta."
     },
     "benefitsI18n": {
       "en": [
@@ -256,6 +284,11 @@ export const PRODUCTS = [
         "Druckt Notizen, Einkaufslisten und Etiketten ganz ohne Tintenpatronen per App.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Imprime listas, etiquetas y recordatorios desde tu móvil sin cartuchos de tinta.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -279,6 +312,13 @@ export const PRODUCTS = [
         "Connectivité": "Bluetooth 5.0 + USB-C",
         "Akkulaufzeit": "Jusqu'à 8 rouleaux par charge",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Technologie": "Impression thermique directe sans encre",
+        "Résolution": "203 DPI",
+        "Connectivité": "Bluetooth 5.0 + USB-C",
+        "Autonomía": "Jusqu'à 8 rouleaux par charge",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -314,6 +354,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -382,12 +432,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Cordless Compressed Air Duster Blower",
       "fr": "Souffleur d’air comprimé électrique USB-C",
-      "de": "Kabelloser Druckluft-Staubbläser"
+      "de": "Kabelloser Druckluft-Staubbläser",
+      "es": "Soplador de aire comprimido inalámbrico USB-C"
     },
     "categoryLabelI18n": {
       "en": "Home & Kitchen",
       "fr": "Maison & Cuisine",
-      "de": "Haus & Küche"
+      "de": "Haus & Küche",
+      "es": "Hogar y Cocina"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -395,7 +447,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Reusable high-velocity blower clears dust from keyboards, vents, lenses, and drawers.",
       "fr": "Remplace les bombes à air jetables pour dépoussiérer claviers, tiroirs et grilles d’aération.",
-      "de": "Wiederverwendbare Alternative zu Druckluftdosen für Tastaturen, Lüfter und Schubladen."
+      "de": "Wiederverwendbare Alternative zu Druckluftdosen für Tastaturen, Lüfter und Schubladen.",
+      "es": "Alternativa reutilizable para limpiar polvo de teclados, ranuras, lentes y cajones."
     },
     "benefitsI18n": {
       "en": [
@@ -413,6 +466,11 @@ export const PRODUCTS = [
         "Wiederverwendbare Alternative zu Druckluftdosen für Tastaturen, Lüfter und Schubladen.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Alternativa reutilizable para limpiar polvo de teclados, ranuras, lentes y cajones.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -433,6 +491,12 @@ export const PRODUCTS = [
         "Akkulaufzeit": "35 à 50 minutes en continu",
         "Moteur": "Turbine haute vitesse réglable (3 modes)",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Batterie": "6 000 mAh Li-ion rechargeable USB-C",
+        "Autonomía": "35 à 50 minutes en continu",
+        "Moteur": "Turbine haute vitesse réglable (3 modes)",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -468,6 +532,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -536,12 +610,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Magnetic Car Dashboard Phone Mount",
       "fr": "Support téléphone magnétique pour voiture",
-      "de": "Magnetische Kfz-Handyhalterung"
+      "de": "Magnetische Kfz-Handyhalterung",
+      "es": "Soporte magnético de móvil para coche"
     },
     "categoryLabelI18n": {
       "en": "Car & Travel",
       "fr": "Auto & Voyage",
-      "de": "Auto & Reise"
+      "de": "Auto & Reise",
+      "es": "Coche y Viajes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -549,7 +625,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Compact metallic grip keeps your smartphone steady on rough roads with one-hand placement.",
       "fr": "Maintien magnétique puissant sur tableau de bord ou grille d’aération à une main.",
-      "de": "Starker Magnethalter für Armaturenbrett oder Lüftungsschlitze mit Einhand-Bedienung."
+      "de": "Starker Magnethalter für Armaturenbrett oder Lüftungsschlitze mit Einhand-Bedienung.",
+      "es": "Fijación metálica compacta para salpicadero o rejilla con colocación rápida a una mano."
     },
     "benefitsI18n": {
       "en": [
@@ -567,6 +644,11 @@ export const PRODUCTS = [
         "Starker Magnethalter für Armaturenbrett oder Lüftungsschlitze mit Einhand-Bedienung.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Fijación metálica compacta para salpicadero o rejilla con colocación rápida a una mano.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -587,6 +669,12 @@ export const PRODUCTS = [
         "Aimants": "6 x Néodyme N52 haute puissance",
         "Kompatibilität": "Tous smartphones avec anneau ou coque Magnetic Snap",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Fixation": "Pince silicone renforcée pour grille d'aération",
+        "Aimants": "6 x Néodyme N52 haute puissance",
+        "Compatibilidad": "Tous smartphones avec anneau ou coque Magnetic Snap",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -622,6 +710,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -690,12 +788,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "65W 3-Port GaN USB-C Fast Wall Charger",
       "fr": "Chargeur rapide GaN 65W multiport USB-C",
-      "de": "65W 3-Port GaN USB-C Schnellladegerät"
+      "de": "65W 3-Port GaN USB-C Schnellladegerät",
+      "es": "Cargador de pared GaN 65W con 3 puertos USB-C"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "compareAtPrice": 36.9,
     "isDealOfTheWeek": false,
@@ -704,7 +804,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Compact GaN adapter powers a USB-C laptop, tablet, and smartphone from a single EU outlet.",
       "fr": "Alimente simultanément ordinateur USB-C, tablette et smartphone depuis une seule prise.",
-      "de": "Lädt USB-C-Laptop, Tablet und Smartphone gleichzeitig kompakt über eine Steckdose."
+      "de": "Lädt USB-C-Laptop, Tablet und Smartphone gleichzeitig kompakt über eine Steckdose.",
+      "es": "Alimenta portátil USB-C, tablet y móvil a la vez desde un solo enchufe europeo."
     },
     "benefitsI18n": {
       "en": [
@@ -722,6 +823,11 @@ export const PRODUCTS = [
         "Lädt USB-C-Laptop, Tablet und Smartphone gleichzeitig kompakt über eine Steckdose.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Alimenta portátil USB-C, tablet y móvil a la vez desde un solo enchufe europeo.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -742,6 +848,12 @@ export const PRODUCTS = [
         "Ports": "2x USB-C + 1x USB-A",
         "Protections": "Anti-surtension, anti-surchauffe et court-circuit",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Puissance max": "65W Power Delivery 3.0 / PPS",
+        "Ports": "2x USB-C + 1x USB-A",
+        "Protections": "Anti-surtension, anti-surchauffe et court-circuit",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -777,6 +889,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -845,12 +967,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Rechargeable Mini Bag Sealer & Cutter",
       "fr": "Mini thermoscelleuse coupe-sachets rechargeable",
-      "de": "Wiederverwendbarer Mini-Folienschweißer"
+      "de": "Wiederverwendbarer Mini-Folienschweißer",
+      "es": "Miniselladora térmica USB-C con cuchilla"
     },
     "categoryLabelI18n": {
       "en": "Home & Kitchen",
       "fr": "Maison & Cuisine",
-      "de": "Haus & Küche"
+      "de": "Haus & Küche",
+      "es": "Hogar y Cocina"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -858,7 +982,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Dual-side magnetic gadget heat-seals snack bags airtight and includes a concealed blade.",
       "fr": "Scelle hermétiquement vos paquets entamés et intègre une lame rétractable aimantée.",
-      "de": "Verschweißt angebrochene Beutel luftdicht und besitzt einen integrierten Sicherheitsschneider."
+      "de": "Verschweißt angebrochene Beutel luftdicht und besitzt einen integrierten Sicherheitsschneider.",
+      "es": "Sella herméticamente bolsas de snacks abiertas e incluye cuchilla retráctil magnética."
     },
     "benefitsI18n": {
       "en": [
@@ -876,6 +1001,11 @@ export const PRODUCTS = [
         "Verschweißt angebrochene Beutel luftdicht und besitzt einen integrierten Sicherheitsschneider.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Sella herméticamente bolsas de snacks abiertas e incluye cuchilla retráctil magnética.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -896,6 +1026,12 @@ export const PRODUCTS = [
         "Alimentation": "Batterie rechargeable USB-C",
         "Matériaux": "ABS résistant à la chaleur",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Categoría": "Miniselladora térmica USB-C con cuchilla",
+        "Alimentation": "Batterie rechargeable USB-C",
+        "Matériaux": "ABS résistant à la chaleur",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -931,6 +1067,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -999,12 +1145,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "USB-C Portable Cordless Smoothie Blender",
       "fr": "Blender portable rechargeable USB-C",
-      "de": "Tragbarer USB-C Akku-Standmixer"
+      "de": "Tragbarer USB-C Akku-Standmixer",
+      "es": "Batidora portátil inalámbrica recargable USB-C"
     },
     "categoryLabelI18n": {
       "en": "Home & Kitchen",
       "fr": "Maison & Cuisine",
-      "de": "Haus & Küche"
+      "de": "Haus & Küche",
+      "es": "Hogar y Cocina"
     },
     "compareAtPrice": 39.9,
     "isDealOfTheWeek": false,
@@ -1013,7 +1161,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Six stainless blades blend protein shakes and fruit smoothies anywhere in 40 seconds.",
       "fr": "Six lames inox pour préparer smoothies et milkshakes en 40 secondes à la maison ou au sport.",
-      "de": "Sechs Edelstahlklingen mixen Smoothies und Shakes in 40 Sekunden zu Hause oder unterwegs."
+      "de": "Sechs Edelstahlklingen mixen Smoothies und Shakes in 40 Sekunden zu Hause oder unterwegs.",
+      "es": "Seis cuchillas de acero inoxidable para batidos y smoothies en 40 segundos en cualquier lugar."
     },
     "benefitsI18n": {
       "en": [
@@ -1031,6 +1180,11 @@ export const PRODUCTS = [
         "Sechs Edelstahlklingen mixen Smoothies und Shakes in 40 Sekunden zu Hause oder unterwegs.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Seis cuchillas de acero inoxidable para batidos y smoothies en 40 segundos en cualquier lugar.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -1051,6 +1205,12 @@ export const PRODUCTS = [
         "Lames": "6 lames crantées acier inoxydable 304",
         "Batterie": "4 000 mAh (15 à 20 mixages par charge)",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Capacidad": "450 ml sans BPA",
+        "Lames": "6 lames crantées acier inoxydable 304",
+        "Batterie": "4 000 mAh (15 à 20 mixages par charge)",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -1086,6 +1246,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -1154,12 +1324,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Electric Heated Travel Lunch Box (12V/24V/220V)",
       "fr": "Lunch box électrique chauffante 12V/24V/220V",
-      "de": "Elektrische Wärme-Lunchbox (12V/24V/220V)"
+      "de": "Elektrische Wärme-Lunchbox (12V/24V/220V)",
+      "es": "Fiambrera eléctrica calentadora (12V/24V/220V)"
     },
     "categoryLabelI18n": {
       "en": "Car & Travel",
       "fr": "Auto & Voyage",
-      "de": "Auto & Reise"
+      "de": "Auto & Reise",
+      "es": "Coche y Viajes"
     },
     "compareAtPrice": 44.9,
     "isDealOfTheWeek": false,
@@ -1168,7 +1340,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Heats homemade meals evenly at your desk or inside your vehicle with removable steel tray.",
       "fr": "Réchauffe vos repas maison au bureau comme en voiture grâce à son bac inox amovible.",
-      "de": "Wärmt Mahlzeiten gleichmäßig im Büro oder unterwegs im Auto mit Edelstahlbehälter."
+      "de": "Wärmt Mahlzeiten gleichmäßig im Büro oder unterwegs im Auto mit Edelstahlbehälter.",
+      "es": "Calienta comida casera en la oficina o en el coche con bandeja extraíble de acero inoxidable."
     },
     "benefitsI18n": {
       "en": [
@@ -1186,6 +1359,11 @@ export const PRODUCTS = [
         "Wärmt Mahlzeiten gleichmäßig im Büro oder unterwegs im Auto mit Edelstahlbehälter.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Calienta comida casera en la oficina o en el coche con bandeja extraíble de acero inoxidable.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -1206,6 +1384,12 @@ export const PRODUCTS = [
         "Contenance": "1.5 Litre bol inox",
         "Câbles": "2 câbles inclus (220V UE + 12V voiture)",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Puissance": "60W chauffe rapide",
+        "Contenance": "1.5 Litre bol inox",
+        "Câbles": "2 câbles inclus (220V UE + 12V voiture)",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -1241,6 +1425,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -1309,12 +1503,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Cordless Rotary Electric Spin Scrubber",
       "fr": "Brosse de nettoyage électrique rotative",
-      "de": "Kabellose elektrische Reinigungsbürste"
+      "de": "Kabellose elektrische Reinigungsbürste",
+      "es": "Cepillo eléctrico giratorio inalámbrico"
     },
     "categoryLabelI18n": {
       "en": "Home & Kitchen",
       "fr": "Maison & Cuisine",
-      "de": "Haus & Küche"
+      "de": "Haus & Küche",
+      "es": "Hogar y Cocina"
     },
     "compareAtPrice": 49.9,
     "isDealOfTheWeek": false,
@@ -1323,7 +1519,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Interchangeable brush heads power through bathroom grout, tiles, stove tops, and tubs.",
       "fr": "Embouts interchangeables pour désincruster joints, carrelage, évier et salle de bain sans effort.",
-      "de": "Verschiedene Bürstenköpfe lösen hartnäckige Rückstände an Fliesen, Fugen und Armaturen."
+      "de": "Verschiedene Bürstenköpfe lösen hartnäckige Rückstände an Fliesen, Fugen und Armaturen.",
+      "es": "Cabezales intercambiables para juntas, azulejos, grifos y cocina sin esfuerzo manual."
     },
     "benefitsI18n": {
       "en": [
@@ -1341,6 +1538,11 @@ export const PRODUCTS = [
         "Verschiedene Bürstenköpfe lösen hartnäckige Rückstände an Fliesen, Fugen und Armaturen.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Cabezales intercambiables para juntas, azulejos, grifos y cocina sin esfuerzo manual.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -1361,6 +1563,12 @@ export const PRODUCTS = [
         "Étanchéité": "IPX7 tête étanche",
         "Akkulaufzeit": "90 minutes rechargeable USB-C",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Vitesse": "300 à 400 tr/min",
+        "Étanchéité": "IPX7 tête étanche",
+        "Autonomía": "90 minutes rechargeable USB-C",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -1396,6 +1604,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -1464,12 +1682,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Rechargeable Motion-Sensor Under-Cabinet LED Bar",
       "fr": "Réglette LED rechargeable à détecteur de mouvement",
-      "de": "Wiederverwendbare LED-Unterbauleuchte mit Sensor"
+      "de": "Wiederverwendbare LED-Unterbauleuchte mit Sensor",
+      "es": "Barra LED recargable con sensor de movimiento"
     },
     "categoryLabelI18n": {
       "en": "Home & Kitchen",
       "fr": "Maison & Cuisine",
-      "de": "Haus & Küche"
+      "de": "Haus & Küche",
+      "es": "Hogar y Cocina"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -1477,7 +1697,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Magnetic strip snaps into closets, pantries, or kitchen shelves and lights up automatically.",
       "fr": "Fixation magnétique sans perçage pour éclairer automatiquement placards, cuisines et couloirs.",
-      "de": "Magnetische Lichtleiste schaltet sich in Schränken, Küchen oder Fluren automatisch ein."
+      "de": "Magnetische Lichtleiste schaltet sich in Schränken, Küchen oder Fluren automatisch ein.",
+      "es": "Fijación magnética sin cables para iluminar armarios, despensas o bajo muebles de cocina."
     },
     "benefitsI18n": {
       "en": [
@@ -1495,6 +1716,11 @@ export const PRODUCTS = [
         "Magnetische Lichtleiste schaltet sich in Schränken, Küchen oder Fluren automatisch ein.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Fijación magnética sin cables para iluminar armarios, despensas o bajo muebles de cocina.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -1515,6 +1741,12 @@ export const PRODUCTS = [
         "Teinte": "3 modes d'éclairage (Chaud, Neutre, Froid)",
         "Fixation": "Plaquettes magnétiques adhésives 3M",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Longueur": "30 cm ultra-fine en aluminium",
+        "Teinte": "3 modes d'éclairage (Chaud, Neutre, Froid)",
+        "Fixation": "Plaquettes magnétiques adhésives 3M",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -1550,6 +1782,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -1618,12 +1860,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Rechargeable Electric Fabric Lint Shaver",
       "fr": "Rasoir anti-bouloches électrique rechargeable",
-      "de": "Wiederverwendbarer elektrischer Fusselrasierer"
+      "de": "Wiederverwendbarer elektrischer Fusselrasierer",
+      "es": "Quitapelusas eléctrico recargable con rejilla"
     },
     "categoryLabelI18n": {
       "en": "Home & Kitchen",
       "fr": "Maison & Cuisine",
-      "de": "Haus & Küche"
+      "de": "Haus & Küche",
+      "es": "Hogar y Cocina"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -1631,7 +1875,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Restores wool sweaters, upholstery, and blankets gently using a protective honeycomb mesh.",
       "fr": "Redonne un aspect net aux pulls, manteaux et canapés grâce à sa grille de protection.",
-      "de": "Befreit Pullover, Polster und Decken schonend von Knötchen durch feines Schutzgitter."
+      "de": "Befreit Pullover, Polster und Decken schonend von Knötchen durch feines Schutzgitter.",
+      "es": "Devuelve aspecto limpio a jerséis, abrigos y sofás sin dañar el tejido."
     },
     "benefitsI18n": {
       "en": [
@@ -1649,6 +1894,11 @@ export const PRODUCTS = [
         "Befreit Pullover, Polster und Decken schonend von Knötchen durch feines Schutzgitter.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Devuelve aspecto limpio a jerséis, abrigos y sofás sin dañar el tejido.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -1669,6 +1919,12 @@ export const PRODUCTS = [
         "Alimentation": "Batterie rechargeable USB-C",
         "Sécurité": "Arrêt instantané si la grille est desserrée",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Lames": "6 lames inox affûtées haute précision",
+        "Alimentation": "Batterie rechargeable USB-C",
+        "Sécurité": "Arrêt instantané si la grille est desserrée",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -1704,6 +1960,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -1772,12 +2038,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Reusable Cryo Cooling Facial Ice Roller",
       "fr": "Rouleau de glace apaisant pour le visage",
-      "de": "Kühlender Kryo-Gesichtsroller"
+      "de": "Kühlender Kryo-Gesichtsroller",
+      "es": "Rodillo facial frío reutilizable para piel"
     },
     "categoryLabelI18n": {
       "en": "Beauty & Personal Care",
       "fr": "Beauté & Soins",
-      "de": "Beauty & Pflege"
+      "de": "Beauty & Pflege",
+      "es": "Belleza y Cuidado"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -1785,7 +2053,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Smooth silicone cryo roller depuffs under-eyes and refreshes skin in your morning routine.",
       "fr": "Effet froid ciblé pour décongestionner le contour des yeux et tonifier le visage au réveil.",
-      "de": "Beruhigender Kälte-Effekt reduziert morgendliche Schwellungen und belebt die Haut."
+      "de": "Beruhigender Kälte-Effekt reduziert morgendliche Schwellungen und belebt die Haut.",
+      "es": "Silicona suave refrigerable para descongestionar ojeras y refrescar el rostro cada mañana."
     },
     "benefitsI18n": {
       "en": [
@@ -1803,6 +2072,11 @@ export const PRODUCTS = [
         "Beruhigender Kälte-Effekt reduziert morgendliche Schwellungen und belebt die Haut.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Silicona suave refrigerable para descongestionar ojeras y refrescar el rostro cada mañana.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -1823,6 +2097,12 @@ export const PRODUCTS = [
         "Manche": "Ergonomique antidérapant soft-touch",
         "Entretien": "Lavable à l'eau claire et savon doux",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Tête": "Acier inoxydable rempli de gel cryo longue tenue",
+        "Manche": "Ergonomique antidérapant soft-touch",
+        "Entretien": "Lavable à l'eau claire et savon doux",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -1858,6 +2138,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -1925,12 +2215,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Soft Silicone Scalp Exfoliating Massager Brush",
       "fr": "Brosse de massage cuir chevelu en silicone",
-      "de": "Silikon-Kopfhautmassagebürste"
+      "de": "Silikon-Kopfhautmassagebürste",
+      "es": "Cepillo masajeador de silicona para cuero cabelludo"
     },
     "categoryLabelI18n": {
       "en": "Beauty & Personal Care",
       "fr": "Beauté & Soins",
-      "de": "Beauty & Pflege"
+      "de": "Beauty & Pflege",
+      "es": "Belleza y Cuidado"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -1938,7 +2230,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Flexible tips lather shampoo deeply while giving a relaxing tension-relieving massage.",
       "fr": "Picots souples qui moussent le shampoing en douceur et stimulent le cuir chevelu.",
-      "de": "Flexible Silikonspitzen schäumen Shampoo sanft ein und entspannen die Kopfhaut."
+      "de": "Flexible Silikonspitzen schäumen Shampoo sanft ein und entspannen die Kopfhaut.",
+      "es": "Puntas flexibles que hacen espuma en la ducha y ayudan a relajar tensiones."
     },
     "benefitsI18n": {
       "en": [
@@ -1956,6 +2249,11 @@ export const PRODUCTS = [
         "Flexible Silikonspitzen schäumen Shampoo sanft ein und entspannen die Kopfhaut.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Puntas flexibles que hacen espuma en la ducha y ayudan a relajar tensiones.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -1973,6 +2271,11 @@ export const PRODUCTS = [
         "Matière": "Silicone souple de qualité alimentaire sans BPA",
         "Entretien": "Rinçage facile, sèche rapidement sans moisissure",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Matière": "Silicone souple de qualité alimentaire sans BPA",
+        "Entretien": "Rinçage facile, sèche rapidement sans moisissure",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -2008,6 +2311,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -2075,12 +2388,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Heatless Satin Curling Ribbon Overnight Set",
       "fr": "Kit de boucles sans chaleur en satin",
-      "de": "Hitzeloses Satin-Lockenband Set"
+      "de": "Hitzeloses Satin-Lockenband Set",
+      "es": "Set rizador de satén sin calor nocturno"
     },
     "categoryLabelI18n": {
       "en": "Beauty & Personal Care",
       "fr": "Beauté & Soins",
-      "de": "Beauty & Pflege"
+      "de": "Beauty & Pflege",
+      "es": "Belleza y Cuidado"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -2088,7 +2403,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Create soft natural waves overnight without heat damage using satin-wrapped foam.",
       "fr": "Obtenez de jolies ondulations pendant votre sommeil sans fer chaud ni abîmer les longueurs.",
-      "de": "Für weiche Locken über Nacht ganz ohne schädliche Hitzeeinwirkung."
+      "de": "Für weiche Locken über Nacht ganz ohne schädliche Hitzeeinwirkung.",
+      "es": "Consigue ondas suaves mientras duermes sin planchas calientes ni daño térmico."
     },
     "benefitsI18n": {
       "en": [
@@ -2106,6 +2422,11 @@ export const PRODUCTS = [
         "Für weiche Locken über Nacht ganz ohne schädliche Hitzeeinwirkung.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Consigue ondas suaves mientras duermes sin planchas calientes ni daño térmico.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -2123,6 +2444,11 @@ export const PRODUCTS = [
         "Tissu": "Satin de soie doux haute densité",
         "Rembourrage": "Mousse souple à mémoire de forme ultra-confortable pour dormir",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Tissu": "Satin de soie doux haute densité",
+        "Rembourrage": "Mousse souple à mémoire de forme ultra-confortable pour dormir",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -2158,6 +2484,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -2226,12 +2562,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Fast-Heat Portable Garment Steamer",
       "fr": "Défroisseur vapeur portable à chauffe rapide",
-      "de": "Tragbarer Kleidungs-Dampfglätter"
+      "de": "Tragbarer Kleidungs-Dampfglätter",
+      "es": "Plancha de vapor vertical portátil rápida"
     },
     "categoryLabelI18n": {
       "en": "Home & Kitchen",
       "fr": "Maison & Cuisine",
-      "de": "Haus & Küche"
+      "de": "Haus & Küche",
+      "es": "Hogar y Cocina"
     },
     "compareAtPrice": 44.9,
     "isDealOfTheWeek": false,
@@ -2240,7 +2578,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Smooths creases out of shirts, curtains, and travel outfits in seconds without an ironing board.",
       "fr": "Lisse chemises, voilages et tenues de voyage en quelques secondes sans table à repasser.",
-      "de": "Glättet Hemden, Vorhänge und Reisekleidung schnell ohne schweres Bügelbrett."
+      "de": "Glättet Hemden, Vorhänge und Reisekleidung schnell ohne schweres Bügelbrett.",
+      "es": "Alisa camisas, cortinas y ropa de viaje en segundos sin necesidad de tabla de planchar."
     },
     "benefitsI18n": {
       "en": [
@@ -2258,6 +2597,11 @@ export const PRODUCTS = [
         "Glättet Hemden, Vorhänge und Reisekleidung schnell ohne schweres Bügelbrett.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Alisa camisas, cortinas y ropa de viaje en segundos sin necesidad de tabla de planchar.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -2278,6 +2622,12 @@ export const PRODUCTS = [
         "Réservoir": "150 ml amovible antifuite",
         "Gewicht": "680 g format pliable compact",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Puissance": "1 200W chauffe instantanée",
+        "Réservoir": "150 ml amovible antifuite",
+        "Peso": "680 g format pliable compact",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -2313,6 +2663,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -2381,12 +2741,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "4-in-1 Cordless Handheld Car Vacuum",
       "fr": "Aspirateur voiture sans fil 4-en-1",
-      "de": "Kabelloser 4-in-1 Auto-Handstaubsauger"
+      "de": "Kabelloser 4-in-1 Auto-Handstaubsauger",
+      "es": "Aspirador de mano inalámbrico 4 en 1 para coche"
     },
     "categoryLabelI18n": {
       "en": "Car & Travel",
       "fr": "Auto & Voyage",
-      "de": "Auto & Reise"
+      "de": "Auto & Reise",
+      "es": "Coche y Viajes"
     },
     "compareAtPrice": 49.9,
     "isDealOfTheWeek": false,
@@ -2395,7 +2757,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Compact USB-C rechargeable vacuum with crevice nozzle and brush for seats, mats, and vents.",
       "fr": "Aspirateur compact rechargeable USB-C avec embouts fins pour sièges, tapis et aérations.",
-      "de": "Kompakter USB-C-Akkusauger mit Fugendüse und Bürstenaufsatz für Polster und Fußmatten."
+      "de": "Kompakter USB-C-Akkusauger mit Fugendüse und Bürstenaufsatz für Polster und Fußmatten.",
+      "es": "Aspirador recargable USB-C compacto con boquillas para tapicería, alfombrillas y rejillas."
     },
     "benefitsI18n": {
       "en": [
@@ -2413,6 +2776,11 @@ export const PRODUCTS = [
         "Kompakter USB-C-Akkusauger mit Fugendüse und Bürstenaufsatz für Polster und Fußmatten.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Aspirador recargable USB-C compacto con boquillas para tapicería, alfombrillas y rejillas.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -2433,6 +2801,12 @@ export const PRODUCTS = [
         "Filtre": "HEPA lavable réutilisable",
         "Batterie": "4 000 mAh rechargeable USB-C",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Puissance d'aspiration": "9 000 Pa",
+        "Filtre": "HEPA lavable réutilisable",
+        "Batterie": "4 000 mAh rechargeable USB-C",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -2468,6 +2842,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -2536,12 +2920,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Expandable Foldable Carry-On Weekender Bag",
       "fr": "Sac de voyage pliable extensible cabine",
-      "de": "Erweiterbare faltbare Reisetasche"
+      "de": "Erweiterbare faltbare Reisetasche",
+      "es": "Bolsa de viaje plegable y extensible para cabina"
     },
     "categoryLabelI18n": {
       "en": "Car & Travel",
       "fr": "Auto & Voyage",
-      "de": "Auto & Reise"
+      "de": "Auto & Reise",
+      "es": "Coche y Viajes"
     },
     "compareAtPrice": 34.9,
     "isDealOfTheWeek": false,
@@ -2550,7 +2936,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Water-repellent weekender slides over suitcase handles and zips wider when you pack extra.",
       "fr": "S’accroche à la poignée de valise et s’agrandit grâce à son soufflet inférieur zippé.",
-      "de": "Wasserabweisende Weekender-Tasche mit Trolley-Schlaufe und erweiterbarem Bodenfach."
+      "de": "Wasserabweisende Weekender-Tasche mit Trolley-Schlaufe und erweiterbarem Bodenfach.",
+      "es": "Repelente al agua con banda para asa de maleta y cremallera inferior ampliable."
     },
     "benefitsI18n": {
       "en": [
@@ -2568,6 +2955,11 @@ export const PRODUCTS = [
         "Wasserabweisende Weekender-Tasche mit Trolley-Schlaufe und erweiterbarem Bodenfach.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Repelente al agua con banda para asa de maleta y cremallera inferior ampliable.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -2588,6 +2980,12 @@ export const PRODUCTS = [
         "Tissu": "Tissu Oxford haute densité déperlant et anti-déchirure",
         "Gewicht": "420 g ultra-léger",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Volume": "35 L standard extensible à 50 L",
+        "Tissu": "Tissu Oxford haute densité déperlant et anti-déchirure",
+        "Peso": "420 g ultra-léger",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -2623,6 +3021,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -2690,12 +3098,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Compressible Mesh Packing Cubes Set",
       "fr": "Organisateurs de valise compressibles",
-      "de": "Komprimierbare Koffer-Packwürfel Set"
+      "de": "Komprimierbare Koffer-Packwürfel Set",
+      "es": "Cubos compresibles de malla para maleta"
     },
     "categoryLabelI18n": {
       "en": "Organizers & Storage",
       "fr": "Rangement & Organisation",
-      "de": "Ordnung & Aufbewahrung"
+      "de": "Ordnung & Aufbewahrung",
+      "es": "Organización y Almacenaje"
     },
     "compareAtPrice": 29.9,
     "isDealOfTheWeek": false,
@@ -2704,7 +3114,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Double-zip compression saves suitcase space while separating shirts, pants, and laundry.",
       "fr": "Fermeture de compression double zip pour gagner de la place et trier vos vêtements.",
-      "de": "Platzsparende Kompressionsreißverschlüsse ordnen Kleidung ordentlich im Reisekoffer."
+      "de": "Platzsparende Kompressionsreißverschlüsse ordnen Kleidung ordentlich im Reisekoffer.",
+      "es": "Doble cremallera compresora que ahorra espacio separando camisas y ropa limpia."
     },
     "benefitsI18n": {
       "en": [
@@ -2722,6 +3133,11 @@ export const PRODUCTS = [
         "Platzsparende Kompressionsreißverschlüsse ordnen Kleidung ordentlich im Reisekoffer.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Doble cremallera compresora que ahorra espacio separando camisas y ropa limpia.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -2739,6 +3155,11 @@ export const PRODUCTS = [
         "Contenu": "Lot de 6 organisateurs (XL, L, M, S, sac chaussures, pochette)",
         "Fermetures": "Zips renforcés bidirectionnels anti-coincement",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Contenu": "Lot de 6 organisateurs (XL, L, M, S, sac chaussures, pochette)",
+        "Fermetures": "Zips renforcés bidirectionnels anti-coincement",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -2774,6 +3195,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -2842,12 +3273,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Digital Handheld Luggage Scale (50 kg)",
       "fr": "Pèse-bagage numérique portable 50 kg",
-      "de": "Digitale Kofferwaage bis 50 kg"
+      "de": "Digitale Kofferwaage bis 50 kg",
+      "es": "Báscula digital portátil de equipaje (50 kg)"
     },
     "categoryLabelI18n": {
       "en": "Car & Travel",
       "fr": "Auto & Voyage",
-      "de": "Auto & Reise"
+      "de": "Auto & Reise",
+      "es": "Coche y Viajes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -2855,7 +3288,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Backlit LCD hook scale prevents unexpected airline overweight baggage fees before check-in.",
       "fr": "Écran rétroéclairé et sangle robuste pour peser vos valises avant le départ.",
-      "de": "Beleuchtetes LCD-Display und robuster Gurt vermeiden Übergepäckgebühren am Flughafen."
+      "de": "Beleuchtetes LCD-Display und robuster Gurt vermeiden Übergepäckgebühren am Flughafen.",
+      "es": "Pantalla LCD retroiluminada con correa resistente para evitar recargos por sobrepeso."
     },
     "benefitsI18n": {
       "en": [
@@ -2873,6 +3307,11 @@ export const PRODUCTS = [
         "Beleuchtetes LCD-Display und robuster Gurt vermeiden Übergepäckgebühren am Flughafen.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Pantalla LCD retroiluminada con correa resistente para evitar recargos por sobrepeso.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -2893,6 +3332,12 @@ export const PRODUCTS = [
         "Unités": "kg, lb, g, oz",
         "Poids de l'appareil": "85 g format poche",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Capacidad": "Jusqu'à 50 kg (graduation 10 g)",
+        "Unités": "kg, lb, g, oz",
+        "Poids de l'appareil": "85 g format poche",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -2928,6 +3373,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -2996,12 +3451,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Bladeless USB-C Rechargeable Neck Fan",
       "fr": "Ventilateur de cou sans pales rechargeable",
-      "de": "Klingenloser USB-C Nackenventilator"
+      "de": "Klingenloser USB-C Nackenventilator",
+      "es": "Ventilador de cuello sin aspas recargable USB-C"
     },
     "categoryLabelI18n": {
       "en": "Car & Travel",
       "fr": "Auto & Voyage",
-      "de": "Auto & Reise"
+      "de": "Auto & Reise",
+      "es": "Coche y Viajes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -3009,7 +3466,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Hands-free quiet 3-speed personal cooling for summer commuting, travel, and outdoor chores.",
       "fr": "Fraîcheur mains libres à 3 vitesses silencieuses pour les transports, voyages et chaleurs.",
-      "de": "Freihändige Abkühlung mit 3 leisen Stufen für Pendelfahrten, Reisen und Sommertage."
+      "de": "Freihändige Abkühlung mit 3 leisen Stufen für Pendelfahrten, Reisen und Sommertage.",
+      "es": "Frescor manos libres silencioso con 3 velocidades para verano, transporte y paseos."
     },
     "benefitsI18n": {
       "en": [
@@ -3027,6 +3485,11 @@ export const PRODUCTS = [
         "Freihändige Abkühlung mit 3 leisen Stufen für Pendelfahrten, Reisen und Sommertage.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Frescor manos libres silencioso con 3 velocidades para verano, transporte y paseos.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -3047,6 +3510,12 @@ export const PRODUCTS = [
         "Batterie": "4 000 mAh rechargeable USB-C",
         "Niveau sonore": "Moins de 32 dB silencieux",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Vitesses": "3 niveaux (Douce, Moyenne, Turbo)",
+        "Batterie": "4 000 mAh rechargeable USB-C",
+        "Niveau sonore": "Moins de 32 dB silencieux",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -3082,6 +3551,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -3148,12 +3627,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "360° Rotating Adjustable Vanity Organizer",
       "fr": "Organisateur cosmétiques rotatif 360°",
-      "de": "360° Drehbarer Kosmetik-Organizer"
+      "de": "360° Drehbarer Kosmetik-Organizer",
+      "es": "Organizador giratorio 360° para tocador"
     },
     "categoryLabelI18n": {
       "en": "Organizers & Storage",
       "fr": "Rangement & Organisation",
-      "de": "Ordnung & Aufbewahrung"
+      "de": "Ordnung & Aufbewahrung",
+      "es": "Organización y Almacenaje"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -3161,7 +3642,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Adjustable shelves keep skincare bottles, brushes, and perfumes upright and tidy.",
       "fr": "Plateaux réglables en hauteur pour regrouper soins, pinceaux et flacons sur la coiffeuse.",
-      "de": "Höhenverstellbare Ebenen ordnen Pflegeflaschen, Pinsel und Parfüms griffbereit."
+      "de": "Höhenverstellbare Ebenen ordnen Pflegeflaschen, Pinsel und Parfüms griffbereit.",
+      "es": "Bandejas ajustables en altura para mantener cosméticos, brochas y frascos en orden."
     },
     "benefitsI18n": {
       "en": [
@@ -3179,6 +3661,11 @@ export const PRODUCTS = [
         "Höhenverstellbare Ebenen ordnen Pflegeflaschen, Pinsel und Parfüms griffbereit.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Bandejas ajustables en altura para mantener cosméticos, brochas y frascos en orden.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -3196,6 +3683,11 @@ export const PRODUCTS = [
         "Hauteur": "34 cm",
         "Diamètre": "23 cm",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Hauteur": "34 cm",
+        "Diamètre": "23 cm",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -3231,6 +3723,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -3297,12 +3799,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Waterproof Sonic Silicone Facial Cleansing Brush",
       "fr": "Brosse nettoyante visage sonique en silicone",
-      "de": "Wasserdichte Schall-Gesichtsreinigungsbürste"
+      "de": "Wasserdichte Schall-Gesichtsreinigungsbürste",
+      "es": "Cepillo limpiador facial sónico de silicona"
     },
     "categoryLabelI18n": {
       "en": "Beauty & Personal Care",
       "fr": "Beauté & Soins",
-      "de": "Beauty & Pflege"
+      "de": "Beauty & Pflege",
+      "es": "Belleza y Cuidado"
     },
     "compareAtPrice": 29.9,
     "isDealOfTheWeek": false,
@@ -3311,7 +3815,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Ultra-hygienic silicone bristles gently exfoliate pores and remove daily sunscreen residue.",
       "fr": "Picots en silicone doux et vibrations soniques pour nettoyer les pores en profondeur.",
-      "de": "Weiche Silikonborsten und sanfte Vibrationen reinigen Poren gründlich und hautfreundlich."
+      "de": "Weiche Silikonborsten und sanfte Vibrationen reinigen Poren gründlich und hautfreundlich.",
+      "es": "Cerdas higiénicas impermeables que limpian poros y restos de crema suave y eficazmente."
     },
     "benefitsI18n": {
       "en": [
@@ -3329,6 +3834,11 @@ export const PRODUCTS = [
         "Weiche Silikonborsten und sanfte Vibrationen reinigen Poren gründlich und hautfreundlich.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Cerdas higiénicas impermeables que limpian poros y restos de crema suave y eficazmente.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -3346,6 +3856,11 @@ export const PRODUCTS = [
         "Étanchéité": "IPX7",
         "Batterie": "USB rechargeable (60 jours d'autonomie)",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Étanchéité": "IPX7",
+        "Batterie": "USB rechargeable (60 jours d'autonomie)",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -3381,6 +3896,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -3448,12 +3973,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Foldable Aluminum Ergonomic Laptop Stand",
       "fr": "Support PC portable pliable en aluminium",
-      "de": "Faltbarer Aluminium-Laptopständer"
+      "de": "Faltbarer Aluminium-Laptopständer",
+      "es": "Soporte plegable ergonómico de aluminio para portátil"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -3461,7 +3988,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Elevates laptop screens to eye height while improving airflow underneath.",
       "fr": "Surélève l’écran à hauteur des yeux tout en favorisant la ventilation de l’ordinateur.",
-      "de": "Hebt den Bildschirm auf Augenhöhe und verbessert die Luftzirkulation unter dem Gerät."
+      "de": "Hebt den Bildschirm auf Augenhöhe und verbessert die Luftzirkulation unter dem Gerät.",
+      "es": "Eleva la pantalla a la altura visual mejorando la ventilación inferior."
     },
     "benefitsI18n": {
       "en": [
@@ -3479,6 +4007,11 @@ export const PRODUCTS = [
         "Hebt den Bildschirm auf Augenhöhe und verbessert die Luftzirkulation unter dem Gerät.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Eleva la pantalla a la altura visual mejorando la ventilación inferior.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -3496,6 +4029,11 @@ export const PRODUCTS = [
         "Kompatibilität": "PC et Mac de 10 à 17 pouces",
         "Gewicht": "260 g",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Compatibilidad": "PC et Mac de 10 à 17 pouces",
+        "Peso": "260 g",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -3531,6 +4069,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -3598,12 +4146,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "7-in-1 Aluminum USB-C Multiport Hub",
       "fr": "Hub USB-C 7-en-1 en aluminium",
-      "de": "7-in-1 Aluminium USB-C Multiport-Hub"
+      "de": "7-in-1 Aluminium USB-C Multiport-Hub",
+      "es": "Hub USB-C multipuerto 7 en 1 de aluminio"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "compareAtPrice": 42.9,
     "isDealOfTheWeek": false,
@@ -3612,7 +4162,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Expands one laptop port into 4K HDMI, dual USB-A, SD/microSD slots, and PD pass-through.",
       "fr": "Ajoute sortie HDMI 4K, ports USB 3.0, lecteurs SD/microSD et charge PD en un seul boîtier.",
-      "de": "Erweitert einen USB-C-Port um 4K HDMI, USB-A-Anschlüsse, Kartenleser und Lade-Passthrough."
+      "de": "Erweitert einen USB-C-Port um 4K HDMI, USB-A-Anschlüsse, Kartenleser und Lade-Passthrough.",
+      "es": "Convierte un puerto en HDMI 4K, doble USB 3.0, lectores SD/microSD y carga PD."
     },
     "benefitsI18n": {
       "en": [
@@ -3630,6 +4181,11 @@ export const PRODUCTS = [
         "Erweitert einen USB-C-Port um 4K HDMI, USB-A-Anschlüsse, Kartenleser und Lade-Passthrough.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Convierte un puerto en HDMI 4K, doble USB 3.0, lectores SD/microSD y carga PD.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -3644,6 +4200,10 @@ export const PRODUCTS = [
       "de": {
         "Anschluss": "USB-C vers HDMI, 3x USB 3.0, SD, MicroSD, PD 100W",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Conectividad": "USB-C vers HDMI, 3x USB 3.0, SD, MicroSD, PD 100W",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -3679,6 +4239,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -3746,12 +4316,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Compact ANC Wireless Earbuds with USB-C Case",
       "fr": "Écouteurs sans fil réduction de bruit USB-C",
-      "de": "Kompakte kabellose Kopfhörer mit Geräuschunterdrückung"
+      "de": "Kompakte kabellose Kopfhörer mit Geräuschunterdrückung",
+      "es": "Auriculares inalámbricos ANC con estuche USB-C"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -3759,7 +4331,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Ergonomic wireless earbuds reduce commuter noise with pocket charging case.",
       "fr": "Écouteurs légers avec réduction de bruit et boîtier de charge compact USB-C.",
-      "de": "Leichte In-Ear-Kopfhörer reduzieren Umgebungsgeräusche mit handlichem Ladecase."
+      "de": "Leichte In-Ear-Kopfhörer reduzieren Umgebungsgeräusche mit handlichem Ladecase.",
+      "es": "Diseño ligero con cancelación de ruido y estuche compacto de carga rápida."
     },
     "benefitsI18n": {
       "en": [
@@ -3777,6 +4350,11 @@ export const PRODUCTS = [
         "Leichte In-Ear-Kopfhörer reduzieren Umgebungsgeräusche mit handlichem Ladecase.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Diseño ligero con cancelación de ruido y estuche compacto de carga rápida.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -3794,6 +4372,11 @@ export const PRODUCTS = [
         "Akkulaufzeit": "7h en écoute continue + 21h boîtier",
         "Étanchéité": "IPX5",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Autonomía": "7h en écoute continue + 21h boîtier",
+        "Étanchéité": "IPX5",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -3829,6 +4412,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -3895,12 +4488,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Magnetic Weighted Desk Cable Holders (Set)",
       "fr": "Organisateurs de câbles magnétiques bureau",
-      "de": "Magnetische Schreibtisch-Kabelhalter"
+      "de": "Magnetische Schreibtisch-Kabelhalter",
+      "es": "Sujetacables magnéticos adhesivos (Set)"
     },
     "categoryLabelI18n": {
       "en": "Organizers & Storage",
       "fr": "Rangement & Organisation",
-      "de": "Ordnung & Aufbewahrung"
+      "de": "Ordnung & Aufbewahrung",
+      "es": "Organización y Almacenaje"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -3908,7 +4503,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Stops charging cords from slipping behind desks and nightstands with peel-and-stick pads.",
       "fr": "Maintient vos câbles USB en place sur le bureau ou la table de nuit grâce aux plots aimantés.",
-      "de": "Hält Ladekabel sauber an Schreibtischkante oder Nachttisch fest ohne Herunterrutschen."
+      "de": "Hält Ladekabel sauber an Schreibtischkante oder Nachttisch fest ohne Herunterrutschen.",
+      "es": "Evitan que los cables de carga caigan tras el escritorio o la mesita de noche."
     },
     "benefitsI18n": {
       "en": [
@@ -3926,6 +4522,11 @@ export const PRODUCTS = [
         "Hält Ladekabel sauber an Schreibtischkante oder Nachttisch fest ohne Herunterrutschen.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Evitan que los cables de carga caigan tras el escritorio o la mesita de noche.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -3940,6 +4541,10 @@ export const PRODUCTS = [
       "de": {
         "Contenu": "1 Base aimantée + 5 Clips",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Contenu": "1 Base aimantée + 5 Clips",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -3975,6 +4580,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -4041,12 +4656,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Ergonomic Memory Foam Under-Desk Footrest",
       "fr": "Repose-pieds ergonomique mémoire de forme",
-      "de": "Ergonomische Schreibtisch-Fußstütze"
+      "de": "Ergonomische Schreibtisch-Fußstütze",
+      "es": "Reposapiés ergonómico viscoelástico de escritorio"
     },
     "categoryLabelI18n": {
       "en": "Sports & Fitness",
       "fr": "Sport & Fitness",
-      "de": "Sport & Fitness"
+      "de": "Sport & Fitness",
+      "es": "Deporte y Fitness"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -4054,7 +4671,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Relieves lower-back pressure and improves seated posture during long desk sessions.",
       "fr": "Améliore la posture assise et soulage les jambes durant les journées de télétravail.",
-      "de": "Entlastet Beine und unteren Rücken bei langem Sitzen am Arbeitsplatz."
+      "de": "Entlastet Beine und unteren Rücken bei langem Sitzen am Arbeitsplatz.",
+      "es": "Mejora la postura sentada y alivia presión lumbar durante jornadas de teletrabajo."
     },
     "benefitsI18n": {
       "en": [
@@ -4072,6 +4690,11 @@ export const PRODUCTS = [
         "Entlastet Beine und unteren Rücken bei langem Sitzen am Arbeitsplatz.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Mejora la postura sentada y alivia presión lumbar durante jornadas de teletrabajo.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -4086,6 +4709,10 @@ export const PRODUCTS = [
       "de": {
         "Maße": "44 x 30 x 12 cm",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Dimensiones": "44 x 30 x 12 cm",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -4121,6 +4748,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -4188,12 +4825,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Reusable Silicone Air Fryer Liners (2-Pack)",
       "fr": "Moules en silicone pour Air Fryer (Lot de 2)",
-      "de": "Wiederverwendbare Heißluftfritteusen-Silikonformen (2er-Set)"
+      "de": "Wiederverwendbare Heißluftfritteusen-Silikonformen (2er-Set)",
+      "es": "Moldes de silicona para freidora de aire (Pack 2)"
     },
     "categoryLabelI18n": {
       "en": "Home & Kitchen",
       "fr": "Maison & Cuisine",
-      "de": "Haus & Küche"
+      "de": "Haus & Küche",
+      "es": "Hogar y Cocina"
     },
     "compareAtPrice": 22.9,
     "isDealOfTheWeek": false,
@@ -4202,7 +4841,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Dishwasher-safe food-grade liners catch grease and crumbs to make basket cleanup fast.",
       "fr": "Silicone alimentaire réutilisable et lavable au lave-vaisselle pour garder le panier propre.",
-      "de": "Spülmaschinenfeste Einlagen fangen Fett auf und sparen lästiges Schrubben des Korbs."
+      "de": "Spülmaschinenfeste Einlagen fangen Fett auf und sparen lästiges Schrubben des Korbs.",
+      "es": "Silicona alimentaria apta para lavavajillas que evita ensuciar y raspar la cesta."
     },
     "benefitsI18n": {
       "en": [
@@ -4220,6 +4860,11 @@ export const PRODUCTS = [
         "Spülmaschinenfeste Einlagen fangen Fett auf und sparen lästiges Schrubben des Korbs.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Silicona alimentaria apta para lavavajillas que evita ensuciar y raspar la cesta.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -4234,6 +4879,10 @@ export const PRODUCTS = [
       "de": {
         "Diamètre": "20,5 cm universel (Ninja, standard basket, Cosori, Moulinex)",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Diamètre": "20,5 cm universel (Ninja, standard basket, Cosori, Moulinex)",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -4269,6 +4918,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -4335,12 +4994,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Glass Olive Oil Sprayer Mister Bottle",
       "fr": "Pulvérisateur d’huile en verre",
-      "de": "Glas-Ölsprüher für Küche & Heißluftfritteuse"
+      "de": "Glas-Ölsprüher für Küche & Heißluftfritteuse",
+      "es": "Pulverizador de aceite en vidrio para cocina"
     },
     "categoryLabelI18n": {
       "en": "Home & Kitchen",
       "fr": "Maison & Cuisine",
-      "de": "Haus & Küche"
+      "de": "Haus & Küche",
+      "es": "Hogar y Cocina"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -4348,7 +5009,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Fine even mist coats salads, grill pans, and air fryer baskets using less cooking oil.",
       "fr": "Brume fine et régulière pour doser l’huile sur salades, poêles et cuissons Air Fryer.",
-      "de": "Feiner Sprühnebel dosiert Speiseöl sparsam für Salate, Pfannen und Airfryer-Gerichte."
+      "de": "Feiner Sprühnebel dosiert Speiseöl sparsam für Salate, Pfannen und Airfryer-Gerichte.",
+      "es": "Bruma uniforme para aliñar ensaladas o cocinar con freidora de aire usando menos aceite."
     },
     "benefitsI18n": {
       "en": [
@@ -4366,6 +5028,11 @@ export const PRODUCTS = [
         "Feiner Sprühnebel dosiert Speiseöl sparsam für Salate, Pfannen und Airfryer-Gerichte.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Bruma uniforme para aliñar ensaladas o cocinar con freidora de aire usando menos aceite.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -4380,6 +5047,10 @@ export const PRODUCTS = [
       "de": {
         "Contenance": "200 ml",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Contenance": "200 ml",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -4415,6 +5086,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -4480,12 +5161,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "8-Piece Universal Air Fryer Accessory Kit",
       "fr": "Kit 8 accessoires universels pour Air Fryer",
-      "de": "8-teiliges Heißluftfritteusen-Zubehörset"
+      "de": "8-teiliges Heißluftfritteusen-Zubehörset",
+      "es": "Kit 8 accesorios universales para freidora de aire"
     },
     "categoryLabelI18n": {
       "en": "Home & Kitchen",
       "fr": "Maison & Cuisine",
-      "de": "Haus & Küche"
+      "de": "Haus & Küche",
+      "es": "Hogar y Cocina"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": true,
@@ -4493,7 +5176,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Includes baking barrel, pizza pan, skewer rack, silicone mat, tongs, and parchment liners.",
       "fr": "Comprend moule à gâteau, grille brochettes, tapis silicone et pince pour varier les recettes.",
-      "de": "Enthält Backform, Pizzablech, Grillrost, Zange und Silikonmatte für vielfältige Rezepte."
+      "de": "Enthält Backform, Pizzablech, Grillrost, Zange und Silikonmatte für vielfältige Rezepte.",
+      "es": "Incluye molde de repostería, rejilla, base de silicona, pinzas y accesorios de cocina."
     },
     "benefitsI18n": {
       "en": [
@@ -4511,6 +5195,11 @@ export const PRODUCTS = [
         "Enthält Backform, Pizzablech, Grillrost, Zange und Silikonmatte für vielfältige Rezepte.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Incluye molde de repostería, rejilla, base de silicona, pinzas y accesorios de cocina.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -4525,6 +5214,10 @@ export const PRODUCTS = [
       "de": {
         "Kompatibilität": "Paniers de 4,5L à 7L",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Compatibilidad": "Paniers de 4,5L à 7L",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -4560,6 +5253,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -4624,12 +5327,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "2-Tier Pull-Out Under-Sink Cabinet Organizer",
       "fr": "Rangement coulissant 2 niveaux sous-évier",
-      "de": "Zweistufiger Auszug-Organizer für Unterschränke"
+      "de": "Zweistufiger Auszug-Organizer für Unterschränke",
+      "es": "Organizador extraíble de 2 niveles bajo fregadero"
     },
     "categoryLabelI18n": {
       "en": "Organizers & Storage",
       "fr": "Rangement & Organisation",
-      "de": "Ordnung & Aufbewahrung"
+      "de": "Ordnung & Aufbewahrung",
+      "es": "Organización y Almacenaje"
     },
     "compareAtPrice": 39.9,
     "isDealOfTheWeek": false,
@@ -4638,7 +5343,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Sliding lower drawer makes deep under-sink cleaning bottles and toiletries easy to reach.",
       "fr": "Tiroir inférieur coulissant pour exploiter tout l’espace sous l’évier ou le lavabo.",
-      "de": "Ausziehbare untere Schublade macht Reinigungsmittel im Unterschrank leicht zugänglich."
+      "de": "Ausziehbare untere Schublade macht Reinigungsmittel im Unterschrank leicht zugänglich.",
+      "es": "Cajón inferior deslizante para acceder fácilmente a botellas de limpieza y baño."
     },
     "benefitsI18n": {
       "en": [
@@ -4656,6 +5362,11 @@ export const PRODUCTS = [
         "Ausziehbare untere Schublade macht Reinigungsmittel im Unterschrank leicht zugänglich.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Cajón inferior deslizante para acceder fácilmente a botellas de limpieza y baño.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -4670,6 +5381,10 @@ export const PRODUCTS = [
       "de": {
         "Maße": "40 x 22 x 34 cm",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Dimensiones": "40 x 22 x 34 cm",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -4705,6 +5420,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -4772,12 +5497,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Self-Cleaning Pet Hair Remover Brush",
       "fr": "Brosse anti-poils autonettoyante",
-      "de": "Selbstreinigende Tierhaarbürste"
+      "de": "Selbstreinigende Tierhaarbürste",
+      "es": "Cepillo quitapelos autolimpiable"
     },
     "categoryLabelI18n": {
       "en": "Pet Care",
       "fr": "Animaux",
-      "de": "Haustiere"
+      "de": "Haustiere",
+      "es": "Mascotas"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -4785,7 +5512,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Removes pet hair from sofas, carpets, and car seats with a single push-button release.",
       "fr": "Retire efficacement les poils d’animaux des canapés, tapis et sièges auto avec bouton éjecteur.",
-      "de": "Entfernt Tierhaare mühelos von Sofas, Teppichen und Autositzen per Knopfdruck."
+      "de": "Entfernt Tierhaare mühelos von Sofas, Teppichen und Autositzen per Knopfdruck.",
+      "es": "Retira pelo de mascotas de sofás, alfombras y asientos de coche con botón de vaciado."
     },
     "benefitsI18n": {
       "en": [
@@ -4803,6 +5531,11 @@ export const PRODUCTS = [
         "Entfernt Tierhaare mühelos von Sofas, Teppichen und Autositzen per Knopfdruck.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Retira pelo de mascotas de sofás, alfombras y asientos de coche con botón de vaciado.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -4820,6 +5553,11 @@ export const PRODUCTS = [
         "Maße": "33 x 7.5 x 5 cm",
         "Matière": "ABS renforcé + Microfibres électrostatiques",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Dimensiones": "33 x 7.5 x 5 cm",
+        "Matière": "ABS renforcé + Microfibres électrostatiques",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -4855,6 +5593,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -4920,12 +5668,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Silicone Dog Paw Washer Cup",
       "fr": "Nettoyeur de pattes en silicone",
-      "de": "Silikon-Pfotenreiniger für Hunde"
+      "de": "Silikon-Pfotenreiniger für Hunde",
+      "es": "Limpiador de patas de silicona para perro"
     },
     "categoryLabelI18n": {
       "en": "Pet Care",
       "fr": "Animaux",
-      "de": "Haustiere"
+      "de": "Haustiere",
+      "es": "Mascotas"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -4933,7 +5683,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Soft silicone bristles gently rinse mud and dirt off paws after walks without messing floors.",
       "fr": "Picots souples en silicone pour nettoyer les pattes boueuses après la promenade.",
-      "de": "Weiche Silikonborsten reinigen schlammige Hundepfoten sanft nach dem Spaziergang."
+      "de": "Weiche Silikonborsten reinigen schlammige Hundepfoten sanft nach dem Spaziergang.",
+      "es": "Cerdas suaves de silicona para limpiar barro y suciedad tras el paseo sin manchar el suelo."
     },
     "benefitsI18n": {
       "en": [
@@ -4951,6 +5702,11 @@ export const PRODUCTS = [
         "Weiche Silikonborsten reinigen schlammige Hundepfoten sanft nach dem Spaziergang.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Cerdas suaves de silicona para limpiar barro y suciedad tras el paseo sin manchar el suelo.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -4965,6 +5721,10 @@ export const PRODUCTS = [
       "de": {
         "Matière": "Silicone alimentaire sans BPA",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Matière": "Silicone alimentaire sans BPA",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -5000,6 +5760,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -5066,12 +5836,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Leak-Proof Portable Dog Water Bottle",
       "fr": "Gourde portable étanche pour chien",
-      "de": "Auslaufsichere Reise-Trinkflasche für Hunde"
+      "de": "Auslaufsichere Reise-Trinkflasche für Hunde",
+      "es": "Botella de agua portátil antigoteo para perro"
     },
     "categoryLabelI18n": {
       "en": "Pet Care",
       "fr": "Animaux",
-      "de": "Haustiere"
+      "de": "Haustiere",
+      "es": "Mascotas"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": true,
@@ -5079,7 +5851,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "One-hand dispense trough with lockable valve for walks, hikes, and car journeys.",
       "fr": "Bouton de distribution à une main avec valve anti-fuite pour balades et voyages.",
-      "de": "Einhand-Bedienung mit auslaufsicherem Ventil für Spaziergänge und Autofahrten."
+      "de": "Einhand-Bedienung mit auslaufsicherem Ventil für Spaziergänge und Autofahrten.",
+      "es": "Bebedero integrado con válvula de cierre a una mano ideal para paseos y viajes en coche."
     },
     "benefitsI18n": {
       "en": [
@@ -5097,6 +5870,11 @@ export const PRODUCTS = [
         "Einhand-Bedienung mit auslaufsicherem Ventil für Spaziergänge und Autofahrten.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Bebedero integrado con válvula de cierre a una mano ideal para paseos y viajes en coche.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -5114,6 +5892,11 @@ export const PRODUCTS = [
         "Contenance": "550 ml",
         "Material": "Tritan certifié sans BPA",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Contenance": "550 ml",
+        "Material": "Tritan certifié sans BPA",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -5149,6 +5932,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -5214,12 +6007,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Collapsible Silicone Travel Pet Bowl",
       "fr": "Gamelle pliable en silicone avec mousqueton",
-      "de": "Faltbarer Silikon-Reisenapf mit Karabiner"
+      "de": "Faltbarer Silikon-Reisenapf mit Karabiner",
+      "es": "Comedero portátil plegable de silicona con mosquetón"
     },
     "categoryLabelI18n": {
       "en": "Pet Care",
       "fr": "Animaux",
-      "de": "Haustiere"
+      "de": "Haustiere",
+      "es": "Mascotas"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -5227,7 +6022,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Folds flat to clip onto a leash or backpack for hydration and feeding on the move.",
       "fr": "Se plie à plat et se fixe au sac ou à la laisse pour boire et manger en déplacement.",
-      "de": "Lässt sich flach zusammenfalten und mit dem Karabiner an Leine oder Rucksack befestigen."
+      "de": "Lässt sich flach zusammenfalten und mit dem Karabiner an Leine oder Rucksack befestigen.",
+      "es": "Se pliega plano para enganchar a la mochila o correa en excursiones y trayectos."
     },
     "benefitsI18n": {
       "en": [
@@ -5245,6 +6041,11 @@ export const PRODUCTS = [
         "Lässt sich flach zusammenfalten und mit dem Karabiner an Leine oder Rucksack befestigen.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Se pliega plano para enganchar a la mochila o correa en excursiones y trayectos.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -5262,6 +6063,11 @@ export const PRODUCTS = [
         "Diamètre": "13 cm",
         "Kapazität": "450 ml",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Diamètre": "13 cm",
+        "Capacidad": "450 ml",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -5297,6 +6103,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -5362,12 +6178,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Waterproof Backseat Pet Cover Hammock",
       "fr": "Housse de banquette arrière imperméable pour chien",
-      "de": "Wasserdichte Rücksitz-Schondecke für Hunde"
+      "de": "Wasserdichte Rücksitz-Schondecke für Hunde",
+      "es": "Funda protectora impermeable para asiento trasero"
     },
     "categoryLabelI18n": {
       "en": "Pet Care",
       "fr": "Animaux",
-      "de": "Haustiere"
+      "de": "Haustiere",
+      "es": "Mascotas"
     },
     "compareAtPrice": 49.9,
     "isDealOfTheWeek": false,
@@ -5376,7 +6194,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Quilted, scratch-resistant bench protector that shields car seats from mud and fur.",
       "fr": "Protection matelassée et imperméable pour préserver vos sièges auto des griffes et poils.",
-      "de": "Stepp-Schutzdecke aus kratzfestem Material schützt Autositze vor Schmutz und Haaren."
+      "de": "Stepp-Schutzdecke aus kratzfestem Material schützt Autositze vor Schmutz und Haaren.",
+      "es": "Cubierta acolchada resistente a arañazos que protege la tapicería del coche de barro y pelo."
     },
     "benefitsI18n": {
       "en": [
@@ -5394,6 +6213,11 @@ export const PRODUCTS = [
         "Stepp-Schutzdecke aus kratzfestem Material schützt Autositze vor Schmutz und Haaren.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Cubierta acolchada resistente a arañazos que protege la tapicería del coche de barro y pelo.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -5408,6 +6232,10 @@ export const PRODUCTS = [
       "de": {
         "Maße": "147 x 137 cm (universel)",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Dimensiones": "147 x 137 cm (universel)",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -5443,6 +6271,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -5510,12 +6348,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Non-Slip Fabric Resistance Bands (3-Pack)",
       "fr": "Bandes de résistance en tissu (Lot de 3)",
-      "de": "Rutschfeste Textil-Widerstandsbänder (3er-Set)"
+      "de": "Rutschfeste Textil-Widerstandsbänder (3er-Set)",
+      "es": "Bandas textiles antideslizantes de resistencia (Pack 3)"
     },
     "categoryLabelI18n": {
       "en": "Sports & Fitness",
       "fr": "Sport & Fitness",
-      "de": "Sport & Fitness"
+      "de": "Sport & Fitness",
+      "es": "Deporte y Fitness"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -5523,7 +6363,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Three progressive tension levels stay flat without rolling during home or gym leg workouts.",
       "fr": "Trois niveaux de résistance en textile antidérapant qui ne s’enroulent pas à l’effort.",
-      "de": "Drei progressive Widerstandsstufen aus griffigem Gewebe ohne Aufrollen beim Training."
+      "de": "Drei progressive Widerstandsstufen aus griffigem Gewebe ohne Aufrollen beim Training.",
+      "es": "Tres niveles de tensión que no se enrollan al entrenar piernas o glúteos en casa."
     },
     "benefitsI18n": {
       "en": [
@@ -5541,6 +6382,11 @@ export const PRODUCTS = [
         "Drei progressive Widerstandsstufen aus griffigem Gewebe ohne Aufrollen beim Training.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Tres niveles de tensión que no se enrollan al entrenar piernas o glúteos en casa.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -5558,6 +6404,11 @@ export const PRODUCTS = [
         "Matière": "Coton tressé & latex",
         "Largeur": "8 cm",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Matière": "Coton tressé & latex",
+        "Largeur": "8 cm",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -5593,6 +6444,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -5658,12 +6519,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Bounce-Free Slim Running Waist Belt",
       "fr": "Ceinture de course extensible sans rebond",
-      "de": "Elastische Laufgürteltasche ohne Wackeln"
+      "de": "Elastische Laufgürteltasche ohne Wackeln",
+      "es": "Cinturón ligero antirrebote para running"
     },
     "categoryLabelI18n": {
       "en": "Sports & Fitness",
       "fr": "Sport & Fitness",
-      "de": "Sport & Fitness"
+      "de": "Sport & Fitness",
+      "es": "Deporte y Fitness"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -5671,7 +6534,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Fits large phones, keys, and cards snugly under a t-shirt with reflective safety trim.",
       "fr": "Maintient smartphone, clés et cartes près du corps sans gêner la foulée.",
-      "de": "Hält Smartphone, Schlüssel und Karten eng am Körper ohne Verrutschen beim Laufen."
+      "de": "Hält Smartphone, Schlüssel und Karten eng am Körper ohne Verrutschen beim Laufen.",
+      "es": "Sujeta móviles grandes, llaves y tarjetas pegados al cuerpo con banda reflectante."
     },
     "benefitsI18n": {
       "en": [
@@ -5689,6 +6553,11 @@ export const PRODUCTS = [
         "Hält Smartphone, Schlüssel und Karten eng am Körper ohne Verrutschen beim Laufen.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Sujeta móviles grandes, llaves y tarjetas pegados al cuerpo con banda reflectante.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -5703,6 +6572,10 @@ export const PRODUCTS = [
       "de": {
         "Tour de taille": "65 à 120 cm réglable",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Tour de taille": "65 à 120 cm réglable",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -5738,6 +6611,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -5803,12 +6686,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Compact Gym Duffel with Shoe Compartment",
       "fr": "Sac de sport compact compartiment chaussures",
-      "de": "Kompakte Sporttasche mit Schuhfach"
+      "de": "Kompakte Sporttasche mit Schuhfach",
+      "es": "Bolsa de deporte compacta con zapatero"
     },
     "categoryLabelI18n": {
       "en": "Sports & Fitness",
       "fr": "Sport & Fitness",
-      "de": "Sport & Fitness"
+      "de": "Sport & Fitness",
+      "es": "Deporte y Fitness"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -5816,7 +6701,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Separates sweaty trainers and damp towels from clean clothes in a carry-on-ready shape.",
       "fr": "Sépare vos chaussures et affaires humides du reste de votre équipement.",
-      "de": "Trennt Sportschuhe und feuchte Kleidung sauber in einem eigenen Seitenfach."
+      "de": "Trennt Sportschuhe und feuchte Kleidung sauber in einem eigenen Seitenfach.",
+      "es": "Separa zapatillas y ropa húmeda del resto del equipaje en tamaño práctico de cabina."
     },
     "benefitsI18n": {
       "en": [
@@ -5834,6 +6720,11 @@ export const PRODUCTS = [
         "Trennt Sportschuhe und feuchte Kleidung sauber in einem eigenen Seitenfach.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Separa zapatillas y ropa húmeda del resto del equipaje en tamaño práctico de cabina.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -5851,6 +6742,11 @@ export const PRODUCTS = [
         "Maße": "45 x 25 x 26 cm",
         "Volume": "32 Litres",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Dimensiones": "45 x 25 x 26 cm",
+        "Volume": "32 Litres",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -5886,6 +6782,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -5953,12 +6859,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "600 ml Collapsible BPA-Free Silicone Water Bottle",
       "fr": "Gourde pliable en silicone 600 ml sans BPA",
-      "de": "Faltbare 600 ml Silikon-Trinkflasche BPA-frei"
+      "de": "Faltbare 600 ml Silikon-Trinkflasche BPA-frei",
+      "es": "Botella plegable 600 ml de silicona sin BPA"
     },
     "categoryLabelI18n": {
       "en": "Sports & Fitness",
       "fr": "Sport & Fitness",
-      "de": "Sport & Fitness"
+      "de": "Sport & Fitness",
+      "es": "Deporte y Fitness"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -5966,7 +6874,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Rolls down to pocket size when empty for running, cycling, and day hikes.",
       "fr": "Se replie à vide pour prendre un minimum de place en randonnée ou à la salle.",
-      "de": "Lässt sich leer platzsparend zusammenrollen für Laufen, Wandern und Reisen."
+      "de": "Lässt sich leer platzsparend zusammenrollen für Laufen, Wandern und Reisen.",
+      "es": "Se enrolla al vaciarse para caber en bolsillos al correr, pedalear o hacer senderismo."
     },
     "benefitsI18n": {
       "en": [
@@ -5984,6 +6893,11 @@ export const PRODUCTS = [
         "Lässt sich leer platzsparend zusammenrollen für Laufen, Wandern und Reisen.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Se enrolla al vaciarse para caber en bolsillos al correr, pedalear o hacer senderismo.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -6004,6 +6918,12 @@ export const PRODUCTS = [
         "Dépliée": "22 cm",
         "Kapazität": "600 ml",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Pliée": "7 cm",
+        "Dépliée": "22 cm",
+        "Capacidad": "600 ml",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -6039,6 +6959,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -6104,12 +7034,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Waterproof Touchscreen Bike Frame Bag",
       "fr": "Sacoche de cadre vélo tactile étanche",
-      "de": "Wasserdichte Fahrrad-Rahmentasche mit Touchfenster"
+      "de": "Wasserdichte Fahrrad-Rahmentasche mit Touchfenster",
+      "es": "Bolsa impermeable de cuadro para bici con táctil"
     },
     "categoryLabelI18n": {
       "en": "Sports & Fitness",
       "fr": "Sport & Fitness",
-      "de": "Sport & Fitness"
+      "de": "Sport & Fitness",
+      "es": "Deporte y Fitness"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -6117,7 +7049,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Mounts securely to the top tube so GPS navigation stays visible and dry on rides.",
       "fr": "Fenêtre transparente tactile et étanchéité renforcée pour suivre votre GPS à vélo.",
-      "de": "Schützt Smartphone und Zubehör vor Regen und ermöglicht die Bedienung unterwegs."
+      "de": "Schützt Smartphone und Zubehör vor Regen und ermöglicht die Bedienung unterwegs.",
+      "es": "Se fija al manillar manteniendo el móvil seco y visible para rutas GPS."
     },
     "benefitsI18n": {
       "en": [
@@ -6135,6 +7068,11 @@ export const PRODUCTS = [
         "Schützt Smartphone und Zubehör vor Regen und ermöglicht die Bedienung unterwegs.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Se fija al manillar manteniendo el móvil seco y visible para rutas GPS.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -6149,6 +7087,10 @@ export const PRODUCTS = [
       "de": {
         "Kompatibilität": "Smartphones jusqu'à 6,8 pouces",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Compatibilidad": "Smartphones jusqu'à 6,8 pouces",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -6184,6 +7126,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -6250,12 +7202,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Reinforced Foldable Car Trunk Organizer",
       "fr": "Organisateur de coffre pliable renforcé",
-      "de": "Verstärkter faltbarer Kofferraum-Organizer"
+      "de": "Verstärkter faltbarer Kofferraum-Organizer",
+      "es": "Organizador de maletero plegable reforzado"
     },
     "categoryLabelI18n": {
       "en": "Car & Travel",
       "fr": "Auto & Voyage",
-      "de": "Auto & Reise"
+      "de": "Auto & Reise",
+      "es": "Coche y Viajes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": true,
@@ -6263,7 +7217,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Multi-compartment collapsible storage box keeps groceries, tools, and emergency gear upright.",
       "fr": "Bac compartimenté pliable et rigide pour stabiliser courses et équipements dans le coffre.",
-      "de": "Robuste Faltbox mit Trennfächern hält Einkäufe und Werkzeug sicher im Kofferraum."
+      "de": "Robuste Faltbox mit Trennfächern hält Einkäufe und Werkzeug sicher im Kofferraum.",
+      "es": "Caja compartimentada rígida para sujetar compras, herramientas y equipo de viaje."
     },
     "benefitsI18n": {
       "en": [
@@ -6281,6 +7236,11 @@ export const PRODUCTS = [
         "Robuste Faltbox mit Trennfächern hält Einkäufe und Werkzeug sicher im Kofferraum.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Caja compartimentada rígida para sujetar compras, herramientas y equipo de viaje.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -6298,6 +7258,11 @@ export const PRODUCTS = [
         "Maße": "58 x 35 x 30 cm",
         "Volume": "60 Litres",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Dimensiones": "58 x 35 x 30 cm",
+        "Volume": "60 Litres",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -6333,6 +7298,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -6397,12 +7372,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Car Seat Gap Filler Organizers (Pair)",
       "fr": "Organisateurs interstice sièges auto (Paire)",
-      "de": "Autositz-Spaltfüller Organizer (2er-Set)"
+      "de": "Autositz-Spaltfüller Organizer (2er-Set)",
+      "es": "Organizadores para hueco entre asientos (Par)"
     },
     "categoryLabelI18n": {
       "en": "Car & Travel",
       "fr": "Auto & Voyage",
-      "de": "Auto & Reise"
+      "de": "Auto & Reise",
+      "es": "Coche y Viajes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -6410,7 +7387,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Stops keys, coins, and phones from dropping between seats while adding extra pocket space.",
       "fr": "Empêche clés et téléphones de tomber entre les sièges tout en ajoutant un rangement.",
-      "de": "Verhindert das Herunterfallen von Schlüsseln und Smartphone zwischen den Sitzen."
+      "de": "Verhindert das Herunterfallen von Schlüsseln und Smartphone zwischen den Sitzen.",
+      "es": "Evitan que llaves y móviles caigan bajo el asiento añadiendo bolsillos extra accesibles."
     },
     "benefitsI18n": {
       "en": [
@@ -6428,6 +7406,11 @@ export const PRODUCTS = [
         "Verhindert das Herunterfallen von Schlüsseln und Smartphone zwischen den Sitzen.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Evitan que llaves y móviles caigan bajo el asiento añadiendo bolsillos extra accesibles.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -6442,6 +7425,10 @@ export const PRODUCTS = [
       "de": {
         "Lot": "Paire conducteur + passager",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Lot": "Paire conducteur + passager",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -6477,6 +7464,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -6543,12 +7540,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "360° Pan-Tilt Wi-Fi Indoor/Outdoor Camera",
       "fr": "Caméra WiFi motorisée 360° vision nocturne",
-      "de": "360° Schwenkbare WLAN-Überwachungskamera"
+      "de": "360° Schwenkbare WLAN-Überwachungskamera",
+      "es": "Cámara WiFi motorizada 360° interior/exterior"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "compareAtPrice": 49.9,
     "isDealOfTheWeek": false,
@@ -6557,7 +7556,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Remote app viewing, motion alerts, and infrared night vision for peace of mind away from home.",
       "fr": "Rotation panoramique, détection de mouvement et vision nocturne pilotées depuis votre mobile.",
-      "de": "Panorama-Schwenkfunktion, Bewegungsalarm und Nachtsicht für die Kontrolle per App."
+      "de": "Panorama-Schwenkfunktion, Bewegungsalarm und Nachtsicht für die Kontrolle per App.",
+      "es": "Visión remota, alertas de movimiento y visión nocturna infrarroja desde la app."
     },
     "benefitsI18n": {
       "en": [
@@ -6575,6 +7575,11 @@ export const PRODUCTS = [
         "Panorama-Schwenkfunktion, Bewegungsalarm und Nachtsicht für die Kontrolle per App.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Visión remota, alertas de movimiento y visión nocturna infrarroja desde la app.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -6592,6 +7597,11 @@ export const PRODUCTS = [
         "Résolution": "2K 1296p HD",
         "Connectivité": "WiFi 2.4 GHz",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Résolution": "2K 1296p HD",
+        "Connectivité": "WiFi 2.4 GHz",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -6627,6 +7637,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -6693,12 +7713,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Wireless HD Video Doorbell with Indoor Chime",
       "fr": "Sonnette vidéo connectée HD sans fil",
-      "de": "Kabellose HD-Video-Türklingel mit Gong"
+      "de": "Kabellose HD-Video-Türklingel mit Gong",
+      "es": "Timbre vídeo inalámbrico HD con receptor interior"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -6706,7 +7728,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "See and speak with delivery couriers remotely via smartphone alerts and two-way audio.",
       "fr": "Visualisez et échangez avec vos visiteurs ou livreurs à distance sur smartphone.",
-      "de": "Sehen und sprechen Sie per Zwei-Wege-Audio mit Paketboten direkt auf dem Smartphone."
+      "de": "Sehen und sprechen Sie per Zwei-Wege-Audio mit Paketboten direkt auf dem Smartphone.",
+      "es": "Ve y habla con mensajeros o visitas de forma remota mediante audio bidireccional."
     },
     "benefitsI18n": {
       "en": [
@@ -6724,6 +7747,11 @@ export const PRODUCTS = [
         "Sehen und sprechen Sie per Zwei-Wege-Audio mit Paketboten direkt auf dem Smartphone.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Ve y habla con mensajeros o visitas de forma remota mediante audio bidireccional.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -6741,6 +7769,11 @@ export const PRODUCTS = [
         "Étanchéité": "IP65 tout temps",
         "Batterie": "Li-ion 5200 mAh",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Étanchéité": "IP65 tout temps",
+        "Batterie": "Li-ion 5200 mAh",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -6776,6 +7809,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -6841,12 +7884,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Wi-Fi Smart Plug with Energy Meter (EU)",
       "fr": "Prise connectée WiFi avec suivi conso (FR/UE)",
-      "de": "WLAN Smart-Steckdose mit Strommessung (EU)"
+      "de": "WLAN Smart-Steckdose mit Strommessung (EU)",
+      "es": "Enchufe inteligente WiFi con medidor de consumo"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -6854,7 +7899,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Schedule lamps or coffee makers remotely and monitor real-time kWh consumption.",
       "fr": "Programmez vos appareils à distance et suivez la consommation électrique en temps réel.",
-      "de": "Schalten Sie Geräte aus der Ferne und behalten Sie den Stromverbrauch im Blick."
+      "de": "Schalten Sie Geräte aus der Ferne und behalten Sie den Stromverbrauch im Blick.",
+      "es": "Programa lámparas o cafeteras y controla el gasto eléctrico en tiempo real (UE)."
     },
     "benefitsI18n": {
       "en": [
@@ -6872,6 +7918,11 @@ export const PRODUCTS = [
         "Schalten Sie Geräte aus der Ferne und behalten Sie den Stromverbrauch im Blick.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Programa lámparas o cafeteras y controla el gasto eléctrico en tiempo real (UE).",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -6886,6 +7937,10 @@ export const PRODUCTS = [
       "de": {
         "Puissance max": "16A / 3680W",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Puissance max": "16A / 3680W",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -6921,6 +7976,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -6987,12 +8052,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Wireless Wi-Fi Smart Motion Sensor",
       "fr": "Détecteur de mouvement sans fil WiFi",
-      "de": "Kabelloser WLAN-Bewegungsmelder"
+      "de": "Kabelloser WLAN-Bewegungsmelder",
+      "es": "Sensor de movimiento inalámbrico WiFi"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -7000,7 +8067,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Sends instant entry notifications to your phone for hallways, garages, and entryways.",
       "fr": "Envoie une alerte mobile instantanée dès qu’un passage est détecté dans le couloir ou garage.",
-      "de": "Sendet sofortige Push-Benachrichtigungen bei Bewegung in Flur, Garage oder Eingang."
+      "de": "Sendet sofortige Push-Benachrichtigungen bei Bewegung in Flur, Garage oder Eingang.",
+      "es": "Envía notificaciones instantáneas al móvil en entradas, pasillos o garajes."
     },
     "benefitsI18n": {
       "en": [
@@ -7018,6 +8086,11 @@ export const PRODUCTS = [
         "Sendet sofortige Push-Benachrichtigungen bei Bewegung in Flur, Garage oder Eingang.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Envía notificaciones instantáneas al móvil en entradas, pasillos o garajes.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -7035,6 +8108,11 @@ export const PRODUCTS = [
         "Portée": "7 à 9 mètres",
         "Connectivité": "WiFi 2.4 GHz",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Portée": "7 à 9 mètres",
+        "Connectivité": "WiFi 2.4 GHz",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -7070,6 +8148,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -7134,12 +8222,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Hanging Foldable Travel Toiletry Bag",
       "fr": "Trousse de toilette suspendue dépliable",
-      "de": "Aufhängbarer faltbarer Reise-Kulturbeutel"
+      "de": "Aufhängbarer faltbarer Reise-Kulturbeutel",
+      "es": "Neceser de viaje colgante plegable"
     },
     "categoryLabelI18n": {
       "en": "Organizers & Storage",
       "fr": "Rangement & Organisation",
-      "de": "Ordnung & Aufbewahrung"
+      "de": "Ordnung & Aufbewahrung",
+      "es": "Organización y Almacenaje"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -7147,7 +8237,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Swivel hook hangs on hotel bathroom doors while keeping leak-prone bottles upright.",
       "fr": "Crochet rotatif intégré et poches filet étanches pour voyager organisé.",
-      "de": "Mit stabilem Haken zum Aufhängen an Tür oder Handtuchhalter für übersichtliche Ordnung."
+      "de": "Mit stabilem Haken zum Aufhängen an Tür oder Handtuchhalter für übersichtliche Ordnung.",
+      "es": "Gancho giratorio para colgar en puertas de baño manteniendo botes en vertical."
     },
     "benefitsI18n": {
       "en": [
@@ -7165,6 +8256,11 @@ export const PRODUCTS = [
         "Mit stabilem Haken zum Aufhängen an Tür oder Handtuchhalter für übersichtliche Ordnung.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Gancho giratorio para colgar en puertas de baño manteniendo botes en vertical.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -7179,6 +8275,10 @@ export const PRODUCTS = [
       "de": {
         "Dimensions dépliée": "85 x 28 cm",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Dimensions dépliée": "85 x 28 cm",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -7214,6 +8314,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -7278,12 +8388,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Ergonomic Memory Foam Travel Neck Pillow",
       "fr": "Oreiller de voyage à mémoire de forme",
-      "de": "Ergonomisches Memory-Foam-Nackenkissen"
+      "de": "Ergonomisches Memory-Foam-Nackenkissen",
+      "es": "Almohada cervical ergonómica viscoelástica"
     },
     "categoryLabelI18n": {
       "en": "Car & Travel",
       "fr": "Auto & Voyage",
-      "de": "Auto & Reise"
+      "de": "Auto & Reise",
+      "es": "Coche y Viajes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -7291,7 +8403,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Contoured chin support with washable cover and compact compression pouch for flights.",
       "fr": "Maintien cervical enveloppant avec housse lavable et pochette de transport incluse.",
-      "de": "Stützt Nacken und Kinn auf Flügen und Zugfahrten, inklusive waschbarem Bezug."
+      "de": "Stützt Nacken und Kinn auf Flügen und Zugfahrten, inklusive waschbarem Bezug.",
+      "es": "Soporte contorneado con funda lavable y bolsa de compresión para vuelos y trenes."
     },
     "benefitsI18n": {
       "en": [
@@ -7309,6 +8422,11 @@ export const PRODUCTS = [
         "Stützt Nacken und Kinn auf Flügen und Zugfahrten, inklusive waschbarem Bezug.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Soporte contorneado con funda lavable y bolsa de compresión para vuelos y trenes.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -7323,6 +8441,10 @@ export const PRODUCTS = [
       "de": {
         "Matière": "Mousse viscoélastique 100%",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Matière": "Mousse viscoélastique 100%",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -7358,6 +8480,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -7424,12 +8556,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "360° Rotating Multi-Slot Desk Caddy",
       "fr": "Organisateur de bureau rotatif multi-compartiments",
-      "de": "360° Drehbarer Schreibtisch-Organizer"
+      "de": "360° Drehbarer Schreibtisch-Organizer",
+      "es": "Organizador giratorio de escritorio multiranuras"
     },
     "categoryLabelI18n": {
       "en": "Organizers & Storage",
       "fr": "Rangement & Organisation",
-      "de": "Ordnung & Aufbewahrung"
+      "de": "Ordnung & Aufbewahrung",
+      "es": "Organización y Almacenaje"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -7437,7 +8571,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Spins smoothly to hold pens, scissors, sticky notes, and remotes without clutter.",
       "fr": "Range stylos, ciseaux, bloc-notes et télécommandes dans un format rotatif compact.",
-      "de": "Dreht sich leichtgängig und hält Stifte, Scheren, Notizzettel und Fernbedienungen bereit."
+      "de": "Dreht sich leichtgängig und hält Stifte, Scheren, Notizzettel und Fernbedienungen bereit.",
+      "es": "Sujeta bolígrafos, tijeras, notas y mandos de forma compacta sin desorden."
     },
     "benefitsI18n": {
       "en": [
@@ -7455,6 +8590,11 @@ export const PRODUCTS = [
         "Dreht sich leichtgängig und hält Stifte, Scheren, Notizzettel und Fernbedienungen bereit.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Sujeta bolígrafos, tijeras, notas y mandos de forma compacta sin desorden.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -7472,6 +8612,11 @@ export const PRODUCTS = [
         "Diamètre": "14 cm",
         "Hauteur": "13 cm",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Diamètre": "14 cm",
+        "Hauteur": "13 cm",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -7507,6 +8652,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -7572,12 +8727,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Windproof Ultra-Compact Travel Umbrella",
       "fr": "Parapluie pliant compact coupe-vent",
-      "de": "Windfester Taschenschirm kompakt"
+      "de": "Windfester Taschenschirm kompakt",
+      "es": "Paraguas plegable ultracompacto cortaviento"
     },
     "categoryLabelI18n": {
       "en": "Car & Travel",
       "fr": "Auto & Voyage",
-      "de": "Auto & Reise"
+      "de": "Auto & Reise",
+      "es": "Coche y Viajes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -7585,7 +8742,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Reinforced fiberglass ribs fit effortlessly inside gloveboxes, daypacks, and coat pockets.",
       "fr": "Armature renforcée et format poche idéal pour le sac à dos ou la boîte à gants.",
-      "de": "Verstärktes Fiberglas-Gestell im handlichen Format für Rucksack oder Handschuhfach."
+      "de": "Verstärktes Fiberglas-Gestell im handlichen Format für Rucksack oder Handschuhfach.",
+      "es": "Varillas de fibra de vidrio reforzada ideal para guantera, mochila o bolso."
     },
     "benefitsI18n": {
       "en": [
@@ -7603,6 +8761,11 @@ export const PRODUCTS = [
         "Verstärktes Fiberglas-Gestell im handlichen Format für Rucksack oder Handschuhfach.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Varillas de fibra de vidrio reforzada ideal para guantera, mochila o bolso.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -7620,6 +8783,11 @@ export const PRODUCTS = [
         "Longueur replié": "18 cm",
         "Diamètre ouvert": "96 cm",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Longueur replié": "18 cm",
+        "Diamètre ouvert": "96 cm",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -7655,6 +8823,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -7724,19 +8902,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "15W Slim Qi Wireless Charging Pad",
       "fr": "Chargeur sans fil induction rapide 15W",
-      "de": "15W Kabelloses Qi-Ladepad"
+      "de": "15W Kabelloses Qi-Ladepad",
+      "es": "Cargador inalámbrico ultradelgado Qi 15W"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Ultra-thin non-slip pad delivers reliable overnight or desk charging without cables.",
       "fr": "Socle fin antidérapant pour poser et recharger votre smartphone sans brancher de câble.",
-      "de": "Flaches, rutschfestes Ladepad für bequemes kabelloses Laden am Schreibtisch oder Bett."
+      "de": "Flaches, rutschfestes Ladepad für bequemes kabelloses Laden am Schreibtisch oder Bett.",
+      "es": "Base antideslizante fiable para mesita de noche o escritorio sin enredos de cables."
     },
     "benefitsI18n": {
       "en": [
@@ -7754,6 +8935,11 @@ export const PRODUCTS = [
         "Flaches, rutschfestes Ladepad für bequemes kabelloses Laden am Schreibtisch oder Bett.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Base antideslizante fiable para mesita de noche o escritorio sin enredos de cables.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -7774,6 +8960,12 @@ export const PRODUCTS = [
         "Sortie": "5W / 7.5W / 10W / 15W",
         "Épaisseur": "6 mm",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Entrée": "USB-C 9V/2A",
+        "Sortie": "5W / 7.5W / 10W / 15W",
+        "Épaisseur": "6 mm",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -7809,6 +9001,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -7880,19 +9082,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Plug-and-Play Wireless Clip-On Lavalier Mic",
       "fr": "Mini microphone cravate sans fil pour smartphone",
-      "de": "Kabelloses Ansteckmikrofon für Smartphones"
+      "de": "Kabelloses Ansteckmikrofon für Smartphones",
+      "es": "Minicrófono inalámbrico de solapa Plug & Play"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Pairs automatically with a tiny receiver for clearer vlogs, tutorials, and video calls.",
       "fr": "Récepteur direct sans application requise pour enregistrer des vidéos et appels nets.",
-      "de": "Automatische Verbindung per Empfänger für klare Sprachaufnahmen bei Videos und Calls."
+      "de": "Automatische Verbindung per Empfänger für klare Sprachaufnahmen bei Videos und Calls.",
+      "es": "Emparejamiento automático directo para vídeos, tutoriales y videollamadas nítidas."
     },
     "benefitsI18n": {
       "en": [
@@ -7910,6 +9115,11 @@ export const PRODUCTS = [
         "Automatische Verbindung per Empfänger für klare Sprachaufnahmen bei Videos und Calls.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Emparejamiento automático directo para vídeos, tutoriales y videollamadas nítidas.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -7930,6 +9140,12 @@ export const PRODUCTS = [
         "Akkulaufzeit": "6h",
         "Connecteur": "USB-C et adaptateur Lightning",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Portée": "20 m",
+        "Autonomía": "6h",
+        "Connecteur": "USB-C et adaptateur Lightning",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -7965,6 +9181,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -8034,19 +9260,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Adjustable Foldable Aluminum Desk Phone Stand",
       "fr": "Support téléphone de bureau pliable en aluminium",
-      "de": "Verstellbarer klappbarer Handy-Tischständer"
+      "de": "Verstellbarer klappbarer Handy-Tischständer",
+      "es": "Soporte de móvil plegable de aluminio para mesa"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Weighted hinge cradles phones or mini tablets upright for video calls with cable cutout.",
       "fr": "Charnière stable avec passage de câble pour appels vidéo et notifications au bureau.",
-      "de": "Stabiler Schreibtischhalter mit Kabelaussparung für Videoanrufe und bequemes Ablesen."
+      "de": "Stabiler Schreibtischhalter mit Kabelaussparung für Videoanrufe und bequemes Ablesen.",
+      "es": "Bisagra estable con ranura de cable para videollamadas y avisos en escritorio."
     },
     "benefitsI18n": {
       "en": [
@@ -8064,6 +9293,11 @@ export const PRODUCTS = [
         "Stabiler Schreibtischhalter mit Kabelaussparung für Videoanrufe und bequemes Ablesen.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Bisagra estable con ranura de cable para videollamadas y avisos en escritorio.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -8084,6 +9318,12 @@ export const PRODUCTS = [
         "Pliable": "Oui (épaisseur 15 mm)",
         "Gewicht": "135 g",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Matière": "Aluminium anodisé + Silicone",
+        "Pliable": "Oui (épaisseur 15 mm)",
+        "Peso": "135 g",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -8119,6 +9359,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -8189,19 +9439,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Waterproof PU Leather XXL Desk Mat",
       "fr": "Tapis de bureau XXL en cuir PU imperméable",
-      "de": "Wasserfeste XXL Schreibtischunterlage aus PU-Leder"
+      "de": "Wasserfeste XXL Schreibtischunterlage aus PU-Leder",
+      "es": "Alfombrilla XXL de escritorio impermeable cuero PU"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Spacious wipe-clean mat cushions wrists and anchors keyboard and mouse cleanly.",
       "fr": "Grande surface facile à nettoyer pour protéger le bureau et fluidifier la glisse.",
-      "de": "Großzügige, abwischbare Unterlage für Tastatur und Maus sorgt für einen ruhigen Arbeitsplatz."
+      "de": "Großzügige, abwischbare Unterlage für Tastatur und Maus sorgt für einen ruhigen Arbeitsplatz.",
+      "es": "Amplia superficie fácil de limpiar que ordena teclado y ratón en un espacio limpio."
     },
     "benefitsI18n": {
       "en": [
@@ -8219,6 +9472,11 @@ export const PRODUCTS = [
         "Großzügige, abwischbare Unterlage für Tastatur und Maus sorgt für einen ruhigen Arbeitsplatz.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Amplia superficie fácil de limpiar que ordena teclado y ratón en un espacio limpio.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -8239,6 +9497,12 @@ export const PRODUCTS = [
         "Épaisseur": "2 mm",
         "Matière": "Cuir PU synthétique premium",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Dimensiones": "80 x 40 cm",
+        "Épaisseur": "2 mm",
+        "Matière": "Cuir PU synthétique premium",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -8274,6 +9538,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -8344,19 +9618,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Silent Dual-Mode Bluetooth & 2.4G Wireless Mouse",
       "fr": "Souris ergonomique silencieuse Bluetooth & 2.4G",
-      "de": "Leise ergonomische Bluetooth & 2,4G Funkmaus"
+      "de": "Leise ergonomische Bluetooth & 2,4G Funkmaus",
+      "es": "Ratón inalámbrico silencioso Bluetooth y 2.4G"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Whisper-quiet clicks and contoured grip switch effortlessly between laptop and tablet.",
       "fr": "Clics silencieux et double connexion sans fil pour passer facilement du PC à la tablette.",
-      "de": "Flüsterleise Tasten und duale Funkverbindung für entspanntes Arbeiten im Büro oder Café."
+      "de": "Flüsterleise Tasten und duale Funkverbindung für entspanntes Arbeiten im Büro oder Café.",
+      "es": "Clics silenciosos y agarre ergonómico para alternar entre portátil y tablet."
     },
     "benefitsI18n": {
       "en": [
@@ -8374,6 +9651,11 @@ export const PRODUCTS = [
         "Flüsterleise Tasten und duale Funkverbindung für entspanntes Arbeiten im Büro oder Café.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Clics silenciosos y agarre ergonómico para alternar entre portátil y tablet.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -8394,6 +9676,12 @@ export const PRODUCTS = [
         "Batterie": "Rechargeable USB-C (autonomie 60 jours)",
         "Gewicht": "92 g",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "DPI": "1000 - 2400",
+        "Batterie": "Rechargeable USB-C (autonomie 60 jours)",
+        "Peso": "92 g",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -8429,6 +9717,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -8499,19 +9797,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Dimmable Touch LED Desk Lamp with USB Port",
       "fr": "Lampe LED de bureau tactile avec port USB",
-      "de": "Dimmbare Touch-LED-Schreibtischlampe mit USB"
+      "de": "Dimmbare Touch-LED-Schreibtischlampe mit USB",
+      "es": "Lámpara LED táctil regulable con puerto USB"
     },
     "categoryLabelI18n": {
       "en": "Home & Kitchen",
       "fr": "Maison & Cuisine",
-      "de": "Haus & Küche"
+      "de": "Haus & Küche",
+      "es": "Hogar y Cocina"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Adjustable color temperatures reduce eye strain during evening reading and desk work.",
       "fr": "Intensité et température réglables avec bras orientable et port de charge intégré.",
-      "de": "Stufenlos dimmbares, augenschonendes Licht mit schwenkbarem Arm und USB-Anschluss."
+      "de": "Stufenlos dimmbares, augenschonendes Licht mit schwenkbarem Arm und USB-Anschluss.",
+      "es": "Temperaturas de luz ajustables para reducir fatiga visual leyendo o trabajando."
     },
     "benefitsI18n": {
       "en": [
@@ -8529,6 +9830,11 @@ export const PRODUCTS = [
         "Stufenlos dimmbares, augenschonendes Licht mit schwenkbarem Arm und USB-Anschluss.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Temperaturas de luz ajustables para reducir fatiga visual leyendo o trabajando.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -8549,6 +9855,12 @@ export const PRODUCTS = [
         "Modes": "5 teintes x 10 niveaux",
         "Port sortie": "USB 5V/1A",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Puissance": "10W LED",
+        "Modes": "5 teintes x 10 niveaux",
+        "Port sortie": "USB 5V/1A",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -8584,6 +9896,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -8655,19 +9977,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Full HD 1080p USB Webcam with Privacy Cover",
       "fr": "Webcam USB Full HD 1080p avec cache",
-      "de": "Full-HD 1080p USB-Webcam mit Sichtschutz"
+      "de": "Full-HD 1080p USB-Webcam mit Sichtschutz",
+      "es": "Webcam USB Full HD 1080p con tapa privacidad"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Plug-and-play clarity with built-in microphone and sliding lens shutter for remote work.",
       "fr": "Installation instantanée USB avec micro intégré et volet de confidentialité mécanique.",
-      "de": "Plug-and-Play-Kamera mit integriertem Mikrofon und mechanischer Linsenabdeckung."
+      "de": "Plug-and-Play-Kamera mit integriertem Mikrofon und mechanischer Linsenabdeckung.",
+      "es": "Imagen clara Plug & Play con micrófono integrado y obturador deslizante."
     },
     "benefitsI18n": {
       "en": [
@@ -8685,6 +10010,11 @@ export const PRODUCTS = [
         "Plug-and-Play-Kamera mit integriertem Mikrofon und mechanischer Linsenabdeckung.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Imagen clara Plug & Play con micrófono integrado y obturador deslizante.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -8705,6 +10035,12 @@ export const PRODUCTS = [
         "Champ de vision": "90°",
         "Connexion": "USB Plug & Play (câble 1.5m)",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Résolution": "1920 x 1080 px",
+        "Champ de vision": "90°",
+        "Connexion": "USB Plug & Play (câble 1.5m)",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -8740,6 +10076,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -8811,19 +10157,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Plush Microfiber Spa Skincare Headband",
       "fr": "Bandeau spa en velours pour soins visage",
-      "de": "Weiches Spa-Stirnband für Hautpflege"
+      "de": "Weiches Spa-Stirnband für Hautpflege",
+      "es": "Diadema spa de terciopelo para skincare"
     },
     "categoryLabelI18n": {
       "en": "Beauty & Personal Care",
       "fr": "Beauté & Soins",
-      "de": "Beauty & Pflege"
+      "de": "Beauty & Pflege",
+      "es": "Belleza y Cuidado"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Keeps hair dry and comfortably tucked back during masks, cleansing, and makeup prep.",
       "fr": "Maintient parfaitement les cheveux en arrière pendant le démaquillage et les soins.",
-      "de": "Hält Haare beim Abschminken, Masken auftragen und Pflegeroutinen angenehm trocken."
+      "de": "Hält Haare beim Abschminken, Masken auftragen und Pflegeroutinen angenehm trocken.",
+      "es": "Mantiene el cabello seco y recogido con comodidad durante mascarillas y limpieza facial."
     },
     "benefitsI18n": {
       "en": [
@@ -8841,6 +10190,11 @@ export const PRODUCTS = [
         "Hält Haare beim Abschminken, Masken auftragen und Pflegeroutinen angenehm trocken.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Mantiene el cabello seco y recogido con comodidad durante mascarillas y limpieza facial.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -8861,6 +10215,12 @@ export const PRODUCTS = [
         "Taille": "Universelle élastique",
         "Entretien": "Lavage machine 30°C",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Matière": "Éponge velours douce",
+        "Taille": "Universelle élastique",
+        "Entretien": "Lavage machine 30°C",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -8896,6 +10256,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -8965,12 +10335,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Touch-Dimmable LED Tabletop Vanity Mirror",
       "fr": "Miroir de maquillage LED tactile orientable",
-      "de": "Dimmbarer Touch-LED-Kosmetikspiegel"
+      "de": "Dimmbarer Touch-LED-Kosmetikspiegel",
+      "es": "Espejo LED de maquillaje táctil regulable"
     },
     "categoryLabelI18n": {
       "en": "Beauty & Personal Care",
       "fr": "Beauté & Soins",
-      "de": "Beauty & Pflege"
+      "de": "Beauty & Pflege",
+      "es": "Belleza y Cuidado"
     },
     "compareAtPrice": 34.9,
     "isDealOfTheWeek": false,
@@ -8978,7 +10350,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "True-tone daylight LEDs with USB rechargeable battery deliver crisp lighting anywhere.",
       "fr": "Éclairage LED homogène à intensité tactile et base de rangement pratique.",
-      "de": "Tageslichtnahe LED-Beleuchtung per Touch dimmbar mit praktischer Ablagefläche."
+      "de": "Tageslichtnahe LED-Beleuchtung per Touch dimmbar mit praktischer Ablagefläche.",
+      "es": "Iluminación diurna recargable por USB con base organizadora estable."
     },
     "benefitsI18n": {
       "en": [
@@ -8996,6 +10369,11 @@ export const PRODUCTS = [
         "Tageslichtnahe LED-Beleuchtung per Touch dimmbar mit praktischer Ablagefläche.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Iluminación diurna recargable por USB con base organizadora estable.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -9016,6 +10394,12 @@ export const PRODUCTS = [
         "Batterie": "1200 mAh USB-C",
         "Éclairage": "Blanc chaud / naturel / blanc froid",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Diamètre": "18 cm",
+        "Batterie": "1200 mAh USB-C",
+        "Éclairage": "Blanc chaud / naturel / blanc froid",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -9051,6 +10435,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -9122,19 +10516,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Natural Rose Quartz Gua Sha Sculpting Stone",
       "fr": "Gua Sha en quartz rose naturel",
-      "de": "Gua Sha Massagestein aus Rosenquarz"
+      "de": "Gua Sha Massagestein aus Rosenquarz",
+      "es": "Piedra Gua Sha facial de cuarzo rosa natural"
     },
     "categoryLabelI18n": {
       "en": "Beauty & Personal Care",
       "fr": "Beauté & Soins",
-      "de": "Beauty & Pflege"
+      "de": "Beauty & Pflege",
+      "es": "Belleza y Cuidado"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Ergonomic contoured stone glides cleanly with serum or facial oil for relaxing massage.",
       "fr": "Pierre polie ergonomique idéale avec sérum ou huile pour détendre les traits du visage.",
-      "de": "Glatt geschliffener Massagestein für wohltuende Gesichtsmassagen mit Serum oder Öl."
+      "de": "Glatt geschliffener Massagestein für wohltuende Gesichtsmassagen mit Serum oder Öl.",
+      "es": "Contorno pulido ergonómico para masajes faciales relajantes con sérum o aceite."
     },
     "benefitsI18n": {
       "en": [
@@ -9152,6 +10549,11 @@ export const PRODUCTS = [
         "Glatt geschliffener Massagestein für wohltuende Gesichtsmassagen mit Serum oder Öl.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Contorno pulido ergonómico para masajes faciales relajantes con sérum o aceite.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -9172,6 +10574,12 @@ export const PRODUCTS = [
         "Maße": "8 x 5.5 cm",
         "Étui": "Pochette coton incluse",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Matière": "100% Quartz rose naturel",
+        "Dimensiones": "8 x 5.5 cm",
+        "Étui": "Pochette coton incluse",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -9207,6 +10615,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -9276,19 +10694,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Wide-Open Partitioned Travel Cosmetic Bag",
       "fr": "Trousse de maquillage compartimentée grand format",
-      "de": "Große aufklappbare Reise-Kosmetiktasche"
+      "de": "Große aufklappbare Reise-Kosmetiktasche",
+      "es": "Neceser de viaje gran apertura con compartimentos"
     },
     "categoryLabelI18n": {
       "en": "Organizers & Storage",
       "fr": "Rangement & Organisation",
-      "de": "Ordnung & Aufbewahrung"
+      "de": "Ordnung & Aufbewahrung",
+      "es": "Organización y Almacenaje"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Opens flat so you can see every brush and bottle instantly while packing cleanly.",
       "fr": "Ouverture large à plat avec séparateurs pour accéder facilement à tous vos produits.",
-      "de": "Weit aufklappbare Tasche mit Trennfächern bietet sofortigen Überblick über alle Pflegeartikel."
+      "de": "Weit aufklappbare Tasche mit Trennfächern bietet sofortigen Überblick über alle Pflegeartikel.",
+      "es": "Se abre plano para ver cada brocha y bote al instante al hacer la maleta."
     },
     "benefitsI18n": {
       "en": [
@@ -9306,6 +10727,11 @@ export const PRODUCTS = [
         "Weit aufklappbare Tasche mit Trennfächern bietet sofortigen Überblick über alle Pflegeartikel.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Se abre plano para ver cada brocha y bote al instante al hacer la maleta.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -9326,6 +10752,12 @@ export const PRODUCTS = [
         "Matière": "Cuir PU déperlant",
         "Fermeture": "Double zip doré renforcé",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Dimensiones": "24 x 14 x 14 cm",
+        "Matière": "Cuir PU déperlant",
+        "Fermeture": "Double zip doré renforcé",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -9361,6 +10793,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -9432,19 +10874,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Double-Layered Satin Hair Sleep Bonnet",
       "fr": "Bonnet de nuit en satin double épaisseur",
-      "de": "Doppellagige Satin-Schlafhaube für Haare"
+      "de": "Doppellagige Satin-Schlafhaube für Haare",
+      "es": "Gorro nocturno de satén doble capa para pelo"
     },
     "categoryLabelI18n": {
       "en": "Beauty & Personal Care",
       "fr": "Beauté & Soins",
-      "de": "Beauty & Pflege"
+      "de": "Beauty & Pflege",
+      "es": "Belleza y Cuidado"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Reduces overnight friction, frizz, and breakage while protecting curls and blowouts.",
       "fr": "Réduit les frottements, frisottis et casses nocturnes tout en préservant les boucles.",
-      "de": "Reduziert nächtliche Reibung sowie Frizz und schützt Locken zuverlässig im Schlaf."
+      "de": "Reduziert nächtliche Reibung sowie Frizz und schützt Locken zuverlässig im Schlaf.",
+      "es": "Reduce la fricción y el encrespamiento nocturno protegiendo rizos y peinados."
     },
     "benefitsI18n": {
       "en": [
@@ -9462,6 +10907,11 @@ export const PRODUCTS = [
         "Reduziert nächtliche Reibung sowie Frizz und schützt Locken zuverlässig im Schlaf.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Reduce la fricción y el encrespamiento nocturno protegiendo rizos y peinados.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -9482,6 +10932,12 @@ export const PRODUCTS = [
         "Diamètre": "36 cm (convient à tous volumes de cheveux)",
         "Entretien": "Lavage 30°C délicat",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Matière": "100% Satin soyeux premium",
+        "Diamètre": "36 cm (convient à tous volumes de cheveux)",
+        "Entretien": "Lavage 30°C délicat",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -9517,6 +10973,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -9585,19 +11051,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "8-Piece Soft Travel Makeup Brush Set",
       "fr": "Kit de 8 pinceaux maquillage avec étui",
-      "de": "8-teiliges Reise-Make-up-Pinselset mit Etui"
+      "de": "8-teiliges Reise-Make-up-Pinselset mit Etui",
+      "es": "Set de 8 brochas suaves de viaje con estuche"
     },
     "categoryLabelI18n": {
       "en": "Beauty & Personal Care",
       "fr": "Beauté & Soins",
-      "de": "Beauty & Pflege"
+      "de": "Beauty & Pflege",
+      "es": "Belleza y Cuidado"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Dense synthetic bristles cover foundation, blush, eyeshadow, and blending in a compact pouch.",
       "fr": "Poils synthétiques ultra-doux accompagnés d’une pochette de rangement compacte.",
-      "de": "Dichte Synthetikborsten für Teint und Augen inklusive praktischer Reisetasche."
+      "de": "Dichte Synthetikborsten für Teint und Augen inklusive praktischer Reisetasche.",
+      "es": "Pelo sintético denso para base, colorete y sombras en un formato fácil de llevar."
     },
     "benefitsI18n": {
       "en": [
@@ -9615,6 +11084,11 @@ export const PRODUCTS = [
         "Dichte Synthetikborsten für Teint und Augen inklusive praktischer Reisetasche.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Pelo sintético denso para base, colorete y sombras en un formato fácil de llevar.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -9635,6 +11109,12 @@ export const PRODUCTS = [
         "Matière": "Fibres synthétiques + Virole alu",
         "Étui": "Inclus",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Contenu": "8 pinceaux (poudre, blush, fond de teint, estompeur...)",
+        "Matière": "Fibres synthétiques + Virole alu",
+        "Étui": "Inclus",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -9670,6 +11150,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -9739,19 +11229,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "5 ml Refillable Pocket Perfume Atomizer",
       "fr": "Vaporisateur de parfum rechargeable 5 ml",
-      "de": "Nachfüllbarer 5 ml Taschen-Parfümzerstäuber"
+      "de": "Nachfüllbarer 5 ml Taschen-Parfümzerstäuber",
+      "es": "Atomizador recargable de bolsillo 5 ml"
     },
     "categoryLabelI18n": {
       "en": "Beauty & Personal Care",
       "fr": "Beauté & Soins",
-      "de": "Beauty & Pflege"
+      "de": "Beauty & Pflege",
+      "es": "Belleza y Cuidado"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Bottom-fill aluminum travel sprayer slips cleanly into handbags and carry-on liquids bags.",
       "fr": "Rechargement rapide par la base pour emporter votre parfum partout en format poche.",
-      "de": "Schnell von unten befüllbarer Aluminium-Zerstäuber im praktischen Handtaschenformat."
+      "de": "Schnell von unten befüllbarer Aluminium-Zerstäuber im praktischen Handtaschenformat.",
+      "es": "Recarga inferior limpia en aluminio resistente ideal para bolso o equipaje de mano."
     },
     "benefitsI18n": {
       "en": [
@@ -9769,6 +11262,11 @@ export const PRODUCTS = [
         "Schnell von unten befüllbarer Aluminium-Zerstäuber im praktischen Handtaschenformat.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Recarga inferior limpia en aluminio resistente ideal para bolso o equipaje de mano.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -9789,6 +11287,12 @@ export const PRODUCTS = [
         "Maße": "8 x 1.7 cm",
         "Gewicht": "14 g",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Contenance": "5 ml (~65 pulvérisations)",
+        "Dimensiones": "8 x 1.7 cm",
+        "Peso": "14 g",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -9824,6 +11328,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -9893,19 +11407,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Flexible Vented Anti-Breakage Detangling Brush",
       "fr": "Brosse démêlante flexible anti-casse",
-      "de": "Flexible Anti-Haarbruch Entwirrbürste"
+      "de": "Flexible Anti-Haarbruch Entwirrbürste",
+      "es": "Cepillo desenredante flexible anticorte"
     },
     "categoryLabelI18n": {
       "en": "Beauty & Personal Care",
       "fr": "Beauté & Soins",
-      "de": "Beauty & Pflege"
+      "de": "Beauty & Pflege",
+      "es": "Belleza y Cuidado"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Curved flex bristles glide through wet or dry knots effortlessly without pulling.",
       "fr": "Picots souples à structure aérée pour démêler cheveux secs ou mouillés sans tirer.",
-      "de": "Nachgiebige Borsten entwirren nasses oder trockenes Haar mühelos ohne Ziepen."
+      "de": "Nachgiebige Borsten entwirren nasses oder trockenes Haar mühelos ohne Ziepen.",
+      "es": "Cerdas flexibles ventiladas que deslizan sobre cabello húmedo o seco sin tirones."
     },
     "benefitsI18n": {
       "en": [
@@ -9923,6 +11440,11 @@ export const PRODUCTS = [
         "Nachgiebige Borsten entwirren nasses oder trockenes Haar mühelos ohne Ziepen.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Cerdas flexibles ventiladas que deslizan sobre cabello húmedo o seco sin tirones.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -9943,6 +11465,12 @@ export const PRODUCTS = [
         "Longueur": "24 cm",
         "Gewicht": "78 g",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Matière": "Résine ABS flexible",
+        "Longueur": "24 cm",
+        "Peso": "78 g",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -9978,6 +11506,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -10048,19 +11586,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Water-Repellent Multi-Pocket Sling Bag",
       "fr": "Sac bandoulière multipoche déperlant",
-      "de": "Wasserabweisende Multi-Pocket Umhängetasche"
+      "de": "Wasserabweisende Multi-Pocket Umhängetasche",
+      "es": "Bandolera riñonera multibolsillo repelente al agua"
     },
     "categoryLabelI18n": {
       "en": "Car & Travel",
       "fr": "Auto & Voyage",
-      "de": "Auto & Reise"
+      "de": "Auto & Reise",
+      "es": "Coche y Viajes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Lightweight crossbody pouch keeps passport, phone, and cards zipped close when traveling.",
       "fr": "Pochette bandoulière légère pour garder passeport, téléphone et clés à portée de main.",
-      "de": "Leichte Crossbody-Tasche hält Reisepass, Smartphone und Schlüssel sicher griffbereit."
+      "de": "Leichte Crossbody-Tasche hält Reisepass, Smartphone und Schlüssel sicher griffbereit.",
+      "es": "Diseño ligero para llevar pasaporte, móvil, llaves y tarjetas seguros en viaje."
     },
     "benefitsI18n": {
       "en": [
@@ -10078,6 +11619,11 @@ export const PRODUCTS = [
         "Leichte Crossbody-Tasche hält Reisepass, Smartphone und Schlüssel sicher griffbereit.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Diseño ligero para llevar pasaporte, móvil, llaves y tarjetas seguros en viaje.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -10098,6 +11644,12 @@ export const PRODUCTS = [
         "Matière": "Nylon Oxford déperlant",
         "Volume": "2.5 L",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Dimensiones": "28 x 14 x 8 cm",
+        "Matière": "Nylon Oxford déperlant",
+        "Volume": "2.5 L",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -10133,6 +11685,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -10204,19 +11766,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Anti-Theft Commuter Backpack (15.6-Inch)",
       "fr": "Sac à dos urbain antivol pour PC 15,6\"",
-      "de": "Diebstahlsicherer Pendler-Rucksack 15,6 Zoll"
+      "de": "Diebstahlsicherer Pendler-Rucksack 15,6 Zoll",
+      "es": "Mochila urbana antirrobo para portátil 15,6\""
     },
     "categoryLabelI18n": {
       "en": "Car & Travel",
       "fr": "Auto & Voyage",
-      "de": "Auto & Reise"
+      "de": "Auto & Reise",
+      "es": "Coche y Viajes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Padded laptop sleeve, hidden back pocket, and external USB pass-through for daily commutes.",
       "fr": "Compartiment matelassé 15,6\", poche dorsale discrète et passe-câble USB intégré.",
-      "de": "Gepolstertes Laptopfach, versteckte Rückentasche und USB-Durchführung für unterwegs."
+      "de": "Gepolstertes Laptopfach, versteckte Rückentasche und USB-Durchführung für unterwegs.",
+      "es": "Compartimento acolchado, bolsillo trasero oculto y puerto USB externo para el día a día."
     },
     "benefitsI18n": {
       "en": [
@@ -10234,6 +11799,11 @@ export const PRODUCTS = [
         "Gepolstertes Laptopfach, versteckte Rückentasche und USB-Durchführung für unterwegs.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Compartimento acolchado, bolsillo trasero oculto y puerto USB externo para el día a día.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -10254,6 +11824,12 @@ export const PRODUCTS = [
         "Ordinateur": "Jusqu'à 15.6 pouces",
         "Gewicht": "680 g",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Capacidad": "20 Litres",
+        "Ordinateur": "Jusqu'à 15.6 pouces",
+        "Peso": "680 g",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -10289,6 +11865,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -10357,12 +11943,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Expandable Modular Drawer Dividers (4-Pack)",
       "fr": "Séparateurs de tiroirs modulables (Lot de 4)",
-      "de": "Ausziehbare Schubladenteiler (4er-Set)"
+      "de": "Ausziehbare Schubladenteiler (4er-Set)",
+      "es": "Separadores extensibles de cajón (Pack 4)"
     },
     "categoryLabelI18n": {
       "en": "Organizers & Storage",
       "fr": "Rangement & Organisation",
-      "de": "Ordnung & Aufbewahrung"
+      "de": "Ordnung & Aufbewahrung",
+      "es": "Organización y Almacenaje"
     },
     "compareAtPrice": 28.9,
     "isDealOfTheWeek": false,
@@ -10370,7 +11958,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Spring-tensioned non-slip ends organize clothes, utensils, or desk supplies in seconds.",
       "fr": "Système extensible antidérapant sans outil pour cloisonner vêtements, tiroirs et cuisine.",
-      "de": "Federnde, rutschfeste Teiler ordnen Kleidung, Besteck oder Büromaterial im Handumdrehen."
+      "de": "Federnde, rutschfeste Teiler ordnen Kleidung, Besteck oder Büromaterial im Handumdrehen.",
+      "es": "Topes antideslizantes con resorte para ordenar ropa, cubiertos o material en segundos."
     },
     "benefitsI18n": {
       "en": [
@@ -10388,6 +11977,11 @@ export const PRODUCTS = [
         "Federnde, rutschfeste Teiler ordnen Kleidung, Besteck oder Büromaterial im Handumdrehen.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Topes antideslizantes con resorte para ordenar ropa, cubiertos o material en segundos.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -10408,6 +12002,12 @@ export const PRODUCTS = [
         "Longueur": "43 à 56 cm",
         "Matière": "Bambou 100% naturel",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Contenu": "4 séparateurs extensibles",
+        "Longueur": "43 à 56 cm",
+        "Matière": "Bambou 100% naturel",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -10443,6 +12043,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -10511,19 +12121,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "360° Rotating Lazy Susan Spice Organizer",
       "fr": "Support à épices rotatif 360° antidérapant",
-      "de": "360° Drehbarer Gewürz-Organizer"
+      "de": "360° Drehbarer Gewürz-Organizer",
+      "es": "Especiero giratorio 360° antideslizante"
     },
     "categoryLabelI18n": {
       "en": "Organizers & Storage",
       "fr": "Rangement & Organisation",
-      "de": "Ordnung & Aufbewahrung"
+      "de": "Ordnung & Aufbewahrung",
+      "es": "Organización y Almacenaje"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Brings jars at the back of cabinets straight to hand on kitchen counters or fridge shelves.",
       "fr": "Accès rapide aux bocaux et flacons au fond des placards grâce au plateau tournant.",
-      "de": "Drehteller mit rutschfester Basis holt Gläser und Flaschen aus hinteren Schrankecken vor."
+      "de": "Drehteller mit rutschfester Basis holt Gläser und Flaschen aus hinteren Schrankecken vor.",
+      "es": "Acerca botes del fondo del armario en cocina o nevera con un solo giro."
     },
     "benefitsI18n": {
       "en": [
@@ -10541,6 +12154,11 @@ export const PRODUCTS = [
         "Drehteller mit rutschfester Basis holt Gläser und Flaschen aus hinteren Schrankecken vor.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Acerca botes del fondo del armario en cocina o nevera con un solo giro.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -10561,6 +12179,12 @@ export const PRODUCTS = [
         "Hauteur": "15 cm",
         "Matière": "Acier laqué inoxydable et plastique sans BPA",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Diamètre": "25 cm",
+        "Hauteur": "15 cm",
+        "Matière": "Acier laqué inoxydable et plastique sans BPA",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -10596,6 +12220,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -10665,19 +12299,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Touchless Infrared Automatic Soap Dispenser",
       "fr": "Distributeur de savon automatique infrarouge",
-      "de": "Berührungsloser automatischer Seifenspender"
+      "de": "Berührungsloser automatischer Seifenspender",
+      "es": "Dispensador de jabón automático por infrarrojos"
     },
     "categoryLabelI18n": {
       "en": "Home & Kitchen",
       "fr": "Maison & Cuisine",
-      "de": "Haus & Küche"
+      "de": "Haus & Küche",
+      "es": "Hogar y Cocina"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Hygienic motion-sensor pump dispenses a measured drop for kitchen or bathroom counters.",
       "fr": "Détecteur sans contact dosant précisément savon liquide ou produit vaisselle.",
-      "de": "Hygienischer Infrarotsensor dosiert Flüssigseife oder Spülmittel sauber und sparsam."
+      "de": "Hygienischer Infrarotsensor dosiert Flüssigseife oder Spülmittel sauber und sparsam.",
+      "es": "Bomba sin contacto que dosifica la cantidad justa en cocina o cuarto de baño."
     },
     "benefitsI18n": {
       "en": [
@@ -10695,6 +12332,11 @@ export const PRODUCTS = [
         "Hygienischer Infrarotsensor dosiert Flüssigseife oder Spülmittel sauber und sparsam.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Bomba sin contacto que dosifica la cantidad justa en cocina o cuarto de baño.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -10715,6 +12357,12 @@ export const PRODUCTS = [
         "Alimentation": "Batterie rechargeable USB-C",
         "Étanchéité": "IPX4",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Contenance": "350 ml",
+        "Alimentation": "Batterie rechargeable USB-C",
+        "Étanchéité": "IPX4",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -10750,6 +12398,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -10818,19 +12476,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Telescopic Stainless Kitchen Sink Caddy",
       "fr": "Organisateur d’évier télescopique en inox",
-      "de": "Ausziehbare Spülbecken-Ablage aus Edelstahl"
+      "de": "Ausziehbare Spülbecken-Ablage aus Edelstahl",
+      "es": "Organizador telescópico de fregadero en acero"
     },
     "categoryLabelI18n": {
       "en": "Home & Kitchen",
       "fr": "Maison & Cuisine",
-      "de": "Haus & Küche"
+      "de": "Haus & Küche",
+      "es": "Hogar y Cocina"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Adjusts across most sink widths to air-dry sponges, brushes, and dishcloths neatly.",
       "fr": "S’ajuste à la largeur de l’évier pour égoutter éponges, brosses et lavettes sans stagnation.",
-      "de": "Passt flexibel auf gängige Spülbecken und lässt Schwämme sowie Bürsten sauber abtropfen."
+      "de": "Passt flexibel auf gängige Spülbecken und lässt Schwämme sowie Bürsten sauber abtropfen.",
+      "es": "Se ajusta al ancho del fregadero para secar estropajos, cepillos y bayetas sin humedad."
     },
     "benefitsI18n": {
       "en": [
@@ -10848,6 +12509,11 @@ export const PRODUCTS = [
         "Passt flexibel auf gängige Spülbecken und lässt Schwämme sowie Bürsten sauber abtropfen.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Se ajusta al ancho del fregadero para secar estropajos, cepillos y bayetas sin humedad.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -10868,6 +12534,12 @@ export const PRODUCTS = [
         "Matière": "Polypropylène renforcé + Inox",
         "Farbe": "Gris anthracite",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Longueur extensible": "36 à 48 cm",
+        "Matière": "Polypropylène renforcé + Inox",
+        "Color": "Gris anthracite",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -10903,6 +12575,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -10972,19 +12654,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Airtight Pantry Storage Containers (4-Pack)",
       "fr": "Boîtes alimentaires hermétiques (Lot de 4)",
-      "de": "Luftdichte Vorratsdosen mit Klippdeckel (4er-Set)"
+      "de": "Luftdichte Vorratsdosen mit Klippdeckel (4er-Set)",
+      "es": "Botes herméticos de despensa (Pack 4)"
     },
     "categoryLabelI18n": {
       "en": "Organizers & Storage",
       "fr": "Rangement & Organisation",
-      "de": "Ordnung & Aufbewahrung"
+      "de": "Ordnung & Aufbewahrung",
+      "es": "Organización y Almacenaje"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Stackable clear BPA-free canisters keep pasta, cereal, flour, and snacks crisp and dry.",
       "fr": "Boîtes transparentes empilables avec joint silicone pour pâtes, céréales et aliments secs.",
-      "de": "Stapelbare Klarsichtboxen mit Silikondichtung halten Pasta, Müsli und Mehl frisch."
+      "de": "Stapelbare Klarsichtboxen mit Silikondichtung halten Pasta, Müsli und Mehl frisch.",
+      "es": "Recipientes apilables transparentes sin BPA con junta de silicona para pasta y cereales."
     },
     "benefitsI18n": {
       "en": [
@@ -11002,6 +12687,11 @@ export const PRODUCTS = [
         "Stapelbare Klarsichtboxen mit Silikondichtung halten Pasta, Müsli und Mehl frisch.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Recipientes apilables transparentes sin BPA con junta de silicona para pasta y cereales.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -11022,6 +12712,12 @@ export const PRODUCTS = [
         "Matière": "Sans BPA certifié contact alimentaire",
         "Entretien": "Lave-vaisselle",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Volumes": "400ml, 800ml, 1400ml, 2200ml",
+        "Matière": "Sans BPA certifié contact alimentaire",
+        "Entretien": "Lave-vaisselle",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -11057,6 +12753,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -11125,19 +12831,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "360° Smart Rolling Interactive Cat Ball",
       "fr": "Balle interactive lumineuse 360° pour chat",
-      "de": "Interaktiver 360°-Rollball für Katzen"
+      "de": "Interaktiver 360°-Rollball für Katzen",
+      "es": "Pelota interactiva giratoria 360° con LED para gato"
     },
     "categoryLabelI18n": {
       "en": "Pet Care",
       "fr": "Animaux",
-      "de": "Haustiere"
+      "de": "Haustiere",
+      "es": "Mascotas"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Self-rolling obstacle-avoiding ball with soft LED glow to keep indoor cats active.",
       "fr": "Balle autonome à changement de direction automatique pour stimuler votre chat.",
-      "de": "Selbstrollender Spielball mit LED-Licht hält Wohnungskatzen spielerisch aktiv."
+      "de": "Selbstrollender Spielball mit LED-Licht hält Wohnungskatzen spielerisch aktiv.",
+      "es": "Juguete autónomo que esquiva obstáculos y estimula la actividad de gatos de interior."
     },
     "benefitsI18n": {
       "en": [
@@ -11155,6 +12864,11 @@ export const PRODUCTS = [
         "Selbstrollender Spielball mit LED-Licht hält Wohnungskatzen spielerisch aktiv.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Juguete autónomo que esquiva obstáculos y estimula la actividad de gatos de interior.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -11175,6 +12889,12 @@ export const PRODUCTS = [
         "Matière": "Silicone sans danger + ABS",
         "Stromversorgung": "USB-C (câble inclus)",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Diamètre": "4.3 cm",
+        "Matière": "Silicone sans danger + ABS",
+        "Alimentación": "USB-C (câble inclus)",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -11210,6 +12930,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -11278,19 +13008,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Slow-Feeder Treat Dispensing Dog Ball",
       "fr": "Balle distributrice de friandises anti-glouton",
-      "de": "Futterball & Intelligenzspielzeug für Hunde"
+      "de": "Futterball & Intelligenzspielzeug für Hunde",
+      "es": "Pelota dispensadora de premios antivoracidad"
     },
     "categoryLabelI18n": {
       "en": "Pet Care",
       "fr": "Animaux",
-      "de": "Haustiere"
+      "de": "Haustiere",
+      "es": "Mascotas"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Durable rubber puzzle ball releases kibble gradually to reduce boredom and fast eating.",
       "fr": "Balle d’occupation robuste libérant les croquettes progressivement pour limiter l’ennui.",
-      "de": "Robuster Snackball gibt Leckerlis nach und nach frei und beugt Schlingen vor."
+      "de": "Robuster Snackball gibt Leckerlis nach und nach frei und beugt Schlingen vor.",
+      "es": "Juguete de goma resistente que libera pienso poco a poco para evitar el aburrimiento."
     },
     "benefitsI18n": {
       "en": [
@@ -11308,6 +13041,11 @@ export const PRODUCTS = [
         "Robuster Snackball gibt Leckerlis nach und nach frei und beugt Schlingen vor.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Juguete de goma resistente que libera pienso poco a poco para evitar el aburrimiento.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -11328,6 +13066,12 @@ export const PRODUCTS = [
         "Matière": "Caoutchouc naturel Conforme CE",
         "Entretien": "Lavable à l'eau",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Diamètre": "8 cm",
+        "Matière": "Caoutchouc naturel Conforme CE",
+        "Entretien": "Lavable à l'eau",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -11363,6 +13107,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -11433,19 +13187,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Elastic Shock-Absorbing Dog Car Seatbelt",
       "fr": "Ceinture de sécurité auto avec amortisseur pour chien",
-      "de": "Elastischer Auto-Sicherheitsgurt für Hunde"
+      "de": "Elastischer Auto-Sicherheitsgurt für Hunde",
+      "es": "Cinturón elástico amortiguador de coche para perro"
     },
     "categoryLabelI18n": {
       "en": "Pet Care",
       "fr": "Animaux",
-      "de": "Haustiere"
+      "de": "Haustiere",
+      "es": "Mascotas"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Bungee tether clips directly to your pet harness and standard car buckle for safer rides.",
       "fr": "Sangle élastique réglable avec amortisseur pour sécuriser votre chien en voiture.",
-      "de": "Stoßdämpfender Gurt mit Karabiner für den sicheren Transport am Hundegeschirr."
+      "de": "Stoßdämpfender Gurt mit Karabiner für den sicheren Transport am Hundegeschirr.",
+      "es": "Correa con gancho para arnés y hebilla estándar de coche para viajes más seguros."
     },
     "benefitsI18n": {
       "en": [
@@ -11463,6 +13220,11 @@ export const PRODUCTS = [
         "Stoßdämpfender Gurt mit Karabiner für den sicheren Transport am Hundegeschirr.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Correa con gancho para arnés y hebilla estándar de coche para viajes más seguros.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -11483,6 +13245,12 @@ export const PRODUCTS = [
         "Matière": "Nylon haute résistance + élastique",
         "Boucle": "Universelle voiture",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Longueur": "53 à 74 cm réglable",
+        "Matière": "Nylon haute résistance + élastique",
+        "Boucle": "Universelle voiture",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -11518,6 +13286,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -11588,19 +13366,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Waterproof Raised-Edge Silicone Pet Mat",
       "fr": "Tapis de gamelle en silicone anti-débordement",
-      "de": "Wasserdichte Silikon-Napfunterlage mit Rand"
+      "de": "Wasserdichte Silikon-Napfunterlage mit Rand",
+      "es": "Alfombrilla impermeable de silicona para comedero"
     },
     "categoryLabelI18n": {
       "en": "Pet Care",
       "fr": "Animaux",
-      "de": "Haustiere"
+      "de": "Haustiere",
+      "es": "Mascotas"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Non-slip food-grade silicone mat with raised lip keeps spills off kitchen floors.",
       "fr": "Tapis antidérapant en silicone alimentaire avec rebord pour protéger le sol.",
-      "de": "Rutschfeste Matte aus lebensmittelechtem Silikon mit hohem Rand gegen Verschütten."
+      "de": "Rutschfeste Matte aus lebensmittelechtem Silikon mit hohem Rand gegen Verschütten.",
+      "es": "Borde elevado antideslizante en silicona alimentaria para mantener el suelo limpio."
     },
     "benefitsI18n": {
       "en": [
@@ -11618,6 +13399,11 @@ export const PRODUCTS = [
         "Rutschfeste Matte aus lebensmittelechtem Silikon mit hohem Rand gegen Verschütten.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Borde elevado antideslizante en silicona alimentaria para mantener el suelo limpio.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -11638,6 +13424,12 @@ export const PRODUCTS = [
         "Matière": "100% Silicone de qualité alimentaire",
         "Rebord": "1 cm",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Dimensiones": "48 x 30 cm",
+        "Matière": "100% Silicone de qualité alimentaire",
+        "Rebord": "1 cm",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -11673,6 +13465,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -11742,19 +13544,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "LED Pet Nail Clipper with Safety Guard",
       "fr": "Coupe-griffes LED pour animaux",
-      "de": "LED-Krallenschere für Haustiere"
+      "de": "LED-Krallenschere für Haustiere",
+      "es": "Cortauñas LED para mascotas con tope"
     },
     "categoryLabelI18n": {
       "en": "Pet Care",
       "fr": "Animaux",
-      "de": "Haustiere"
+      "de": "Haustiere",
+      "es": "Mascotas"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Built-in LED light illuminates the quick for safer, cleaner trimming at home.",
       "fr": "Éclairage LED intégré pour repérer la veine et couper les griffes en toute sécurité.",
-      "de": "Integriertes LED-Licht beleuchtet die Kralle für ein sicheres Kürzen zu Hause."
+      "de": "Integriertes LED-Licht beleuchtet die Kralle für ein sicheres Kürzen zu Hause.",
+      "es": "Luz LED integrada para ver la vena y cortar uñas en casa con mayor seguridad."
     },
     "benefitsI18n": {
       "en": [
@@ -11772,6 +13577,11 @@ export const PRODUCTS = [
         "Integriertes LED-Licht beleuchtet die Kralle für ein sicheres Kürzen zu Hause.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Luz LED integrada para ver la vena y cortar uñas en casa con mayor seguridad.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -11792,6 +13602,12 @@ export const PRODUCTS = [
         "Éclairage": "LED blanche haute luminosité",
         "Lime": "Inclus dans le manche",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Lames": "Acier trempé inoxydable",
+        "Éclairage": "LED blanche haute luminosité",
+        "Lime": "Inclus dans le manche",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -11827,6 +13643,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -11896,19 +13722,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Leash Waste Bag Dispenser + 6 Rolls",
       "fr": "Distributeur de sacs avec 6 rouleaux inclus",
-      "de": "Kotbeutel-Spender mit Karabiner + 6 Rollen"
+      "de": "Kotbeutel-Spender mit Karabiner + 6 Rollen",
+      "es": "Portabolsas para correa + 6 rollos incluidos"
     },
     "categoryLabelI18n": {
       "en": "Pet Care",
       "fr": "Animaux",
-      "de": "Haustiere"
+      "de": "Haustiere",
+      "es": "Mascotas"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Compact clip-on dispenser bundled with 6 refill rolls for everyday dog walks.",
       "fr": "Distributeur compact à clipser livré avec 6 rouleaux de sacs pour vos sorties quotidiennes.",
-      "de": "Kompakter Spender zum Anklippen inklusive 6 Ersatzrollen für den täglichen Gassigang."
+      "de": "Kompakter Spender zum Anklippen inklusive 6 Ersatzrollen für den täglichen Gassigang.",
+      "es": "Dispensador compacto con mosquetón y 6 rollos de recambio para los paseos diarios."
     },
     "benefitsI18n": {
       "en": [
@@ -11926,6 +13755,11 @@ export const PRODUCTS = [
         "Kompakter Spender zum Anklippen inklusive 6 Ersatzrollen für den täglichen Gassigang.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Dispensador compacto con mosquetón y 6 rollos de recambio para los paseos diarios.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -11946,6 +13780,12 @@ export const PRODUCTS = [
         "Matière": "Amidon de maïs biodégradable",
         "Maße": "Capsule 8 x 4 cm",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Inclus": "1 distributeur + 6 rouleaux (90 sacs)",
+        "Matière": "Amidon de maïs biodégradable",
+        "Dimensiones": "Capsule 8 x 4 cm",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -11981,6 +13821,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -12051,19 +13901,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "60W Dual-Port USB-C Fast Car Charger",
       "fr": "Chargeur voiture allume-cigare USB-C 60W",
-      "de": "60W Dual-Port USB-C Kfz-Schnellladegerät"
+      "de": "60W Dual-Port USB-C Kfz-Schnellladegerät",
+      "es": "Cargador de coche doble USB-C rápido 60W"
     },
     "categoryLabelI18n": {
       "en": "Car & Travel",
       "fr": "Auto & Voyage",
-      "de": "Auto & Reise"
+      "de": "Auto & Reise",
+      "es": "Coche y Viajes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Flush-fit metal car adapter delivering rapid USB-C and USB-A charging for two devices.",
       "fr": "Adaptateur 12V/24V compact en alliage pour recharger deux appareils rapidement en trajet.",
-      "de": "Kompakter Zigarettenanzünder-Adapter lädt zwei Geräte gleichzeitig mit bis zu 60W."
+      "de": "Kompakter Zigarettenanzünder-Adapter lädt zwei Geräte gleichzeitig mit bis zu 60W.",
+      "es": "Adaptador metálico compacto 12V/24V para cargar dos dispositivos rápidamente en ruta."
     },
     "benefitsI18n": {
       "en": [
@@ -12081,6 +13934,11 @@ export const PRODUCTS = [
         "Kompakter Zigarettenanzünder-Adapter lädt zwei Geräte gleichzeitig mit bis zu 60W.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Adaptador metálico compacto 12V/24V para cargar dos dispositivos rápidamente en ruta.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -12101,6 +13959,12 @@ export const PRODUCTS = [
         "Sorties": "USB-C PD 30W + USB-A QC 30W",
         "Finition": "Métal anodisé",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Entrée": "12V - 24V (voiture et camion)",
+        "Sorties": "USB-C PD 30W + USB-A QC 30W",
+        "Finition": "Métal anodisé",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -12136,6 +14000,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -12205,19 +14079,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "800 GSM Plush Auto Microfiber Cloths (3-Pack)",
       "fr": "Chiffons microfibres auto 800 GSM (Lot de 3)",
-      "de": "800 GSM Auto-Mikrofasertücher (3er-Pack)"
+      "de": "800 GSM Auto-Mikrofasertücher (3er-Pack)",
+      "es": "Bayetas de microfibra 800 GSM para coche (Pack 3)"
     },
     "categoryLabelI18n": {
       "en": "Car & Travel",
       "fr": "Auto & Voyage",
-      "de": "Auto & Reise"
+      "de": "Auto & Reise",
+      "es": "Coche y Viajes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Ultra-absorbent lint-free detailing towels designed for streak-free drying and polishing.",
       "fr": "Microfibres épaisses sans peluches pour essuyer et lustrer la carrosserie sans traces.",
-      "de": "Extra saugfähige, fusselfreie Poliertücher für streifenfreies Trocknen am Fahrzeug."
+      "de": "Extra saugfähige, fusselfreie Poliertücher für streifenfreies Trocknen am Fahrzeug.",
+      "es": "Paños gruesos ultraabsorbentes sin pelusas para secar y pulir sin rayas."
     },
     "benefitsI18n": {
       "en": [
@@ -12235,6 +14112,11 @@ export const PRODUCTS = [
         "Extra saugfähige, fusselfreie Poliertücher für streifenfreies Trocknen am Fahrzeug.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Paños gruesos ultraabsorbentes sin pelusas para secar y pulir sin rayas.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -12255,6 +14137,12 @@ export const PRODUCTS = [
         "Densité": "800 GSM",
         "Quantité": "Lot de 3 chiffons",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Dimensiones": "40 x 40 cm",
+        "Densité": "800 GSM",
+        "Quantité": "Lot de 3 chiffons",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -12290,6 +14178,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -12359,19 +14257,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Leak-Proof Car Mini Trash Bin with Lid",
       "fr": "Mini poubelle de voiture étanche à clapet",
-      "de": "Auslaufsicherer Mini-Auto-Mülleimer"
+      "de": "Auslaufsicherer Mini-Auto-Mülleimer",
+      "es": "Minipapelera hermética con tapa para coche"
     },
     "categoryLabelI18n": {
       "en": "Car & Travel",
       "fr": "Auto & Voyage",
-      "de": "Auto & Reise"
+      "de": "Auto & Reise",
+      "es": "Coche y Viajes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Fits cup holders or door pockets to contain wrappers, tissues, and receipts cleanly.",
       "fr": "Format porte-gobelet étanche avec couvercle basculant pour garder l’habitacle propre.",
-      "de": "Passt in Getränkehalter oder Türablagen und hält Abfälle sauber verschlossen."
+      "de": "Passt in Getränkehalter oder Türablagen und hält Abfälle sauber verschlossen.",
+      "es": "Formato posavasos con tapa abatible para mantener el habitáculo limpio y sin olores."
     },
     "benefitsI18n": {
       "en": [
@@ -12389,6 +14290,11 @@ export const PRODUCTS = [
         "Passt in Getränkehalter oder Türablagen und hält Abfälle sauber verschlossen.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Formato posavasos con tapa abatible para mantener el habitáculo limpio y sin olores.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -12409,6 +14315,12 @@ export const PRODUCTS = [
         "Matière": "Plastique ABS étanche",
         "Kapazität": "1 Litre",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Dimensiones": "16 x 14 x 8.5 cm",
+        "Matière": "Plastique ABS étanche",
+        "Capacidad": "1 Litre",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -12444,6 +14356,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -12512,19 +14434,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Car Backseat Organizer with Tablet Pocket",
       "fr": "Organisateur dossier de siège avec poche tablette",
-      "de": "Rücksitz-Organizer mit Tabletfach"
+      "de": "Rücksitz-Organizer mit Tabletfach",
+      "es": "Organizador de respaldo con bolsillo para tablet"
     },
     "categoryLabelI18n": {
       "en": "Car & Travel",
       "fr": "Auto & Voyage",
-      "de": "Auto & Reise"
+      "de": "Auto & Reise",
+      "es": "Coche y Viajes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Clear touchscreen pocket, bottle sleeves, and deep storage pockets protect seat backs on trips.",
       "fr": "Housse multi-poches avec fenêtre tactile transparente et porte-bouteilles intégrés.",
-      "de": "Bietet klares Touch-Fach für Tablets, Flaschenhalter und Schutz für die Rückenlehne."
+      "de": "Bietet klares Touch-Fach für Tablets, Flaschenhalter und Schutz für die Rückenlehne.",
+      "es": "Funda multipocket con ventana táctil transparente y portabotellas para viajes en coche."
     },
     "benefitsI18n": {
       "en": [
@@ -12542,6 +14467,11 @@ export const PRODUCTS = [
         "Bietet klares Touch-Fach für Tablets, Flaschenhalter und Schutz für die Rückenlehne.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Funda multipocket con ventana táctil transparente y portabotellas para viajes en coche.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -12562,6 +14492,12 @@ export const PRODUCTS = [
         "Matière": "Oxford 600D imperméable",
         "Fixation": "Sangles réglables boucle clip",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Dimensiones": "61 x 41 cm",
+        "Matière": "Oxford 600D imperméable",
+        "Fixation": "Sangles réglables boucle clip",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -12597,6 +14533,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -12665,19 +14611,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Foldable Umbrella Car Windshield Sunshade",
       "fr": "Pare-soleil parapluie pliable pour pare-brise",
-      "de": "Faltbarer Autoscheiben-Sonnenschutzschirm"
+      "de": "Faltbarer Autoscheiben-Sonnenschutzschirm",
+      "es": "Parasol paraguas plegable para parabrisas"
     },
     "categoryLabelI18n": {
       "en": "Car & Travel",
       "fr": "Auto & Voyage",
-      "de": "Auto & Reise"
+      "de": "Auto & Reise",
+      "es": "Coche y Viajes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Opens and folds like a compact umbrella to lower parked cabin heat and protect interiors.",
       "fr": "S’ouvre en quelques secondes comme un parapluie pour réduire la chaleur dans l’habitacle.",
-      "de": "Lässt sich wie ein Schirm aufspannen und schützt den Innenraum vor starker Aufheizung."
+      "de": "Lässt sich wie ein Schirm aufspannen und schützt den Innenraum vor starker Aufheizung.",
+      "es": "Se despliega en segundos como un paraguas para reducir el calor dentro del coche aparcado."
     },
     "benefitsI18n": {
       "en": [
@@ -12695,6 +14644,11 @@ export const PRODUCTS = [
         "Lässt sich wie ein Schirm aufspannen und schützt den Innenraum vor starker Aufheizung.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Se despliega en segundos como un paraguas para reducir el calor dentro del coche aparcado.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -12715,6 +14669,12 @@ export const PRODUCTS = [
         "Protection": "UPF 50+ UV",
         "Gewicht": "360 g",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Dimensions ouvert": "140 x 79 cm (universel berlines et SUV)",
+        "Protection": "UPF 50+ UV",
+        "Peso": "360 g",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -12750,6 +14710,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -12819,12 +14789,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Eco TPE Non-Slip Yoga Mat with Alignment Guide",
       "fr": "Tapis de yoga TPE antidérapant avec repères",
-      "de": "Rutschfeste TPE-Yogamatte mit Ausrichtungslinien"
+      "de": "Rutschfeste TPE-Yogamatte mit Ausrichtungslinien",
+      "es": "Esterilla de yoga ecológica TPE antideslizante"
     },
     "categoryLabelI18n": {
       "en": "Sports & Fitness",
       "fr": "Sport & Fitness",
-      "de": "Sport & Fitness"
+      "de": "Sport & Fitness",
+      "es": "Deporte y Fitness"
     },
     "compareAtPrice": 36.9,
     "isDealOfTheWeek": false,
@@ -12832,7 +14804,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Cushioned 6 mm double-layer TPE mat includes printed posture lines and carry strap.",
       "fr": "Mousse TPE confortable 6 mm avec lignes de positionnement et sangle de transport.",
-      "de": "Gelenkschonende 6-mm-Matte aus TPE mit Markierungslinien und Tragegurt."
+      "de": "Gelenkschonende 6-mm-Matte aus TPE mit Markierungslinien und Tragegurt.",
+      "es": "Doble capa de 6 mm con líneas guía de postura y correa de transporte incluida."
     },
     "benefitsI18n": {
       "en": [
@@ -12850,6 +14823,11 @@ export const PRODUCTS = [
         "Gelenkschonende 6-mm-Matte aus TPE mit Markierungslinien und Tragegurt.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Doble capa de 6 mm con líneas guía de postura y correa de transporte incluida.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -12870,6 +14848,12 @@ export const PRODUCTS = [
         "Épaisseur": "6 mm confort",
         "Matière": "TPE recyclable écologique",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Dimensiones": "183 x 61 cm",
+        "Épaisseur": "6 mm confort",
+        "Matière": "TPE recyclable écologique",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -12905,6 +14889,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -12975,19 +14969,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "High-Density Muscle Recovery Foam Roller",
       "fr": "Rouleau de massage musculaire haute densité",
-      "de": "Hochdichte Faszien- & Massagerolle"
+      "de": "Hochdichte Faszien- & Massagerolle",
+      "es": "Rodillo muscular de espuma de alta densidad"
     },
     "categoryLabelI18n": {
       "en": "Sports & Fitness",
       "fr": "Sport & Fitness",
-      "de": "Sport & Fitness"
+      "de": "Sport & Fitness",
+      "es": "Deporte y Fitness"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Textured EVA surface helps ease tight calves, hamstrings, and back stiffness post-workout.",
       "fr": "Surface structurée pour détendre jambes, dos et muscles sollicités après le sport.",
-      "de": "Strukturierte Oberfläche löst Verspannungen in Beinen und Rücken nach dem Training."
+      "de": "Strukturierte Oberfläche löst Verspannungen in Beinen und Rücken nach dem Training.",
+      "es": "Superficie texturizada para descargar gemelos, muslos y espalda tras entrenar."
     },
     "benefitsI18n": {
       "en": [
@@ -13005,6 +15002,11 @@ export const PRODUCTS = [
         "Strukturierte Oberfläche löst Verspannungen in Beinen und Rücken nach dem Training.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Superficie texturizada para descargar gemelos, muslos y espalda tras entrenar.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -13025,6 +15027,12 @@ export const PRODUCTS = [
         "Diamètre": "14 cm",
         "Matière": "Mousse EVA haute densité",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Longueur": "33 cm",
+        "Diamètre": "14 cm",
+        "Matière": "Mousse EVA haute densité",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -13060,6 +15068,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -13129,19 +15147,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Adjustable Ball-Bearing Speed Jump Rope",
       "fr": "Corde à sauter rapide à roulements à billes",
-      "de": "Verstellbares Speed-Springseil mit Kugellager"
+      "de": "Verstellbares Speed-Springseil mit Kugellager",
+      "es": "Comba rápida ajustable con rodamientos de acero"
     },
     "categoryLabelI18n": {
       "en": "Sports & Fitness",
       "fr": "Sport & Fitness",
-      "de": "Sport & Fitness"
+      "de": "Sport & Fitness",
+      "es": "Deporte y Fitness"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Tangle-free coated steel cable spins smoothly for cardio warm-ups and HIIT circuits.",
       "fr": "Câble fluide ajustable et poignées antidérapantes pour cardio et entraînement fractionné.",
-      "de": "Leichtlaufendes Stahlseil mit rutschfesten Griffen für Cardio- und HIIT-Workouts."
+      "de": "Leichtlaufendes Stahlseil mit rutschfesten Griffen für Cardio- und HIIT-Workouts.",
+      "es": "Cable recubierto sin enredos para calentamiento cardiovascular y entrenamientos HIIT."
     },
     "benefitsI18n": {
       "en": [
@@ -13159,6 +15180,11 @@ export const PRODUCTS = [
         "Leichtlaufendes Stahlseil mit rutschfesten Griffen für Cardio- und HIIT-Workouts.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Cable recubierto sin enredos para calentamiento cardiovascular y entrenamientos HIIT.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -13179,6 +15205,12 @@ export const PRODUCTS = [
         "Poignées": "Aluminium moleté 15 cm",
         "Gewicht": "170 g",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Longueur": "3 m réglable sans outils",
+        "Poignées": "Aluminium moleté 15 cm",
+        "Peso": "170 g",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -13214,6 +15246,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -13289,19 +15331,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Breathable Gym Training Gloves with Wrist Wrap",
       "fr": "Gants de fitness respirants avec maintien poignet",
-      "de": "Atmungsaktive Trainingshandschuhe mit Handgelenkstütze"
+      "de": "Atmungsaktive Trainingshandschuhe mit Handgelenkstütze",
+      "es": "Guantes transpirables de gimnasio con muñequera"
     },
     "categoryLabelI18n": {
       "en": "Sports & Fitness",
       "fr": "Sport & Fitness",
-      "de": "Sport & Fitness"
+      "de": "Sport & Fitness",
+      "es": "Deporte y Fitness"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Padded non-slip palms improve barbell grip while protecting hands from calluses.",
       "fr": "Paume rembourrée antidérapante et maintien du poignet pour protéger vos mains.",
-      "de": "Gepolsterte Innenhand und integrierte Bandage für sicheren Griff ohne Schwielen."
+      "de": "Gepolsterte Innenhand und integrierte Bandage für sicheren Griff ohne Schwielen.",
+      "es": "Palma acolchada antideslizante para mejorar agarre en barras y evitar rozaduras."
     },
     "benefitsI18n": {
       "en": [
@@ -13319,6 +15364,11 @@ export const PRODUCTS = [
         "Gepolsterte Innenhand und integrierte Bandage für sicheren Griff ohne Schwielen.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Palma acolchada antideslizante para mejorar agarre en barras y evitar rozaduras.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -13339,6 +15389,12 @@ export const PRODUCTS = [
         "Fermeture": "Velcro renforcé",
         "Tailles": "M, L, XL",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Matière": "Microfibre respirante + Silicone",
+        "Fermeture": "Velcro renforcé",
+        "Tailles": "M, L, XL",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -13374,6 +15430,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -13443,19 +15509,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "700 ml Leak-Proof Stainless Shaker Bottle",
       "fr": "Shaker sport étanche en inox 700 ml",
-      "de": "Auslaufsicherer Edelstahl-Shaker 700 ml"
+      "de": "Auslaufsicherer Edelstahl-Shaker 700 ml",
+      "es": "Shaker deportivo hermético 700 ml en inox"
     },
     "categoryLabelI18n": {
       "en": "Sports & Fitness",
       "fr": "Sport & Fitness",
-      "de": "Sport & Fitness"
+      "de": "Sport & Fitness",
+      "es": "Deporte y Fitness"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Odor-resistant steel cup with wire whisk ball mixes lump-free shakes effortlessly.",
       "fr": "Sans transfert d’odeur avec bille mélangeuse incluse pour des préparations homogènes.",
-      "de": "Geruchsneutraler Edelstahlbecher mit Mischkugel für klümpchenfreie Shakes."
+      "de": "Geruchsneutraler Edelstahlbecher mit Mischkugel für klümpchenfreie Shakes.",
+      "es": "Sin transferencia de olores con bola mezcladora de acero para batidos homogéneos."
     },
     "benefitsI18n": {
       "en": [
@@ -13473,6 +15542,11 @@ export const PRODUCTS = [
         "Geruchsneutraler Edelstahlbecher mit Mischkugel für klümpchenfreie Shakes.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Sin transferencia de olores con bola mezcladora de acero para batidos homogéneos.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -13493,6 +15567,12 @@ export const PRODUCTS = [
         "Matière": "Sans BPA certifié contact alimentaire",
         "Bille": "Inox 304",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Contenance": "700 ml",
+        "Matière": "Sans BPA certifié contact alimentaire",
+        "Bille": "Inox 304",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -13528,6 +15608,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -13597,19 +15687,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Privacy Flap PU Leather Luggage Tags (Pair)",
       "fr": "Étiquettes de bagage avec rabat (Lot de 2)",
-      "de": "Kofferanhänger mit Sichtschutz (2er-Set)"
+      "de": "Kofferanhänger mit Sichtschutz (2er-Set)",
+      "es": "Etiquetas para maleta con solapa oculta (Par)"
     },
     "categoryLabelI18n": {
       "en": "Car & Travel",
       "fr": "Auto & Voyage",
-      "de": "Auto & Reise"
+      "de": "Auto & Reise",
+      "es": "Coche y Viajes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Steel-loop luggage tags shield personal contact details behind a snap-button cover.",
       "fr": "Étiquettes résistantes avec volet de confidentialité pour identifier vos valises.",
-      "de": "Stabile Gepäckanhänger mit verdecktem Adressfeld und Edelstahl-Schlaufe."
+      "de": "Stabile Gepäckanhänger mit verdecktem Adressfeld und Edelstahl-Schlaufe.",
+      "es": "Identificadores resistentes con tapa abatible que protege tus datos de contacto."
     },
     "benefitsI18n": {
       "en": [
@@ -13627,6 +15720,11 @@ export const PRODUCTS = [
         "Stabile Gepäckanhänger mit verdecktem Adressfeld und Edelstahl-Schlaufe.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Identificadores resistentes con tapa abatible que protege tus datos de contacto.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -13647,6 +15745,12 @@ export const PRODUCTS = [
         "Attache": "Lanière boucle acier",
         "Quantité": "Lot de 2 étiquettes",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Dimensiones": "11 x 7 cm",
+        "Attache": "Lanière boucle acier",
+        "Quantité": "Lot de 2 étiquettes",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -13682,6 +15786,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -13750,19 +15864,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Padded Travel Tech & Cable Organizer Pouch",
       "fr": "Pochette organisatrice câbles et chargeurs",
-      "de": "Gepolsterte Reise-Kabeltasche Organizer"
+      "de": "Gepolsterte Reise-Kabeltasche Organizer",
+      "es": "Estuche acolchado organizador de cables y tecnología"
     },
     "categoryLabelI18n": {
       "en": "Organizers & Storage",
       "fr": "Rangement & Organisation",
-      "de": "Ordnung & Aufbewahrung"
+      "de": "Ordnung & Aufbewahrung",
+      "es": "Organización y Almacenaje"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Elastic loops and padded dividers hold chargers, adapters, power banks, and SD cards.",
       "fr": "Élastiques de maintien et poches zippées pour chargeurs, adaptateurs et câbles en voyage.",
-      "de": "Elastische Schlaufen und Fächer schützen Ladegeräte, Powerbank, Adapter und Kabel."
+      "de": "Elastische Schlaufen und Fächer schützen Ladegeräte, Powerbank, Adapter und Kabel.",
+      "es": "Gomas elásticas y bolsillos para cargadores, adaptadores, power bank y tarjetas."
     },
     "benefitsI18n": {
       "en": [
@@ -13780,6 +15897,11 @@ export const PRODUCTS = [
         "Elastische Schlaufen und Fächer schützen Ladegeräte, Powerbank, Adapter und Kabel.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Gomas elásticas y bolsillos para cargadores, adaptadores, power bank y tarjetas.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -13800,6 +15922,12 @@ export const PRODUCTS = [
         "Matière": "Polyester Oxford déperlant",
         "Gewicht": "190 g",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Dimensiones": "24 x 18 x 5 cm",
+        "Matière": "Polyester Oxford déperlant",
+        "Peso": "190 g",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -13835,6 +15963,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -13905,19 +16043,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Contoured 3D Blackout Travel Sleep Mask",
       "fr": "Masque de sommeil 3D occultant",
-      "de": "Konturierte 3D-Schlafmaske ohne Druck"
+      "de": "Konturierte 3D-Schlafmaske ohne Druck",
+      "es": "Antifaz 3D opaco para dormir sin presión ocular"
     },
     "categoryLabelI18n": {
       "en": "Car & Travel",
       "fr": "Auto & Voyage",
-      "de": "Auto & Reise"
+      "de": "Auto & Reise",
+      "es": "Coche y Viajes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Zero-eye-pressure sculpted memory foam blocks ambient light completely during travel.",
       "fr": "Mousse moulée respirante sans pression sur les paupières pour un noir total en trajet.",
-      "de": "Atmungsaktiver Memory-Schaum dunkelt vollständig ab, ohne auf die Augen zu drücken."
+      "de": "Atmungsaktiver Memory-Schaum dunkelt vollständig ab, ohne auf die Augen zu drücken.",
+      "es": "Espuma moldeada transpirable que bloquea la luz ambiental por completo al viajar."
     },
     "benefitsI18n": {
       "en": [
@@ -13935,6 +16076,11 @@ export const PRODUCTS = [
         "Atmungsaktiver Memory-Schaum dunkelt vollständig ab, ohne auf die Augen zu drücken.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Espuma moldeada transpirable que bloquea la luz ambiental por completo al viajar.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -13955,6 +16101,12 @@ export const PRODUCTS = [
         "Occultation": "100% Blackout",
         "Fermeture": "Sangle réglable",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Matière": "Mousse mémoire respirante + Soie synthétique",
+        "Occultation": "100% Blackout",
+        "Fermeture": "Sangle réglable",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -13990,6 +16142,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -14062,19 +16224,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Wi-Fi E27 Smart Bulb (RGB + Warm/Cool White)",
       "fr": "Ampoule connectée WiFi E27 RGB + Blanc réglable",
-      "de": "WLAN Smart-Glühbirne E27 RGB & Weißlicht"
+      "de": "WLAN Smart-Glühbirne E27 RGB & Weißlicht",
+      "es": "Bombilla WiFi E27 RGB + Blanco regulable"
     },
     "categoryLabelI18n": {
       "en": "Home & Kitchen",
       "fr": "Maison & Cuisine",
-      "de": "Haus & Küche"
+      "de": "Haus & Küche",
+      "es": "Hogar y Cocina"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "App and schedule-controlled E27 bulb shifts effortlessly from task white to cozy ambiance.",
       "fr": "Pilotable via application mobile pour adapter couleur, intensité et programmation horaire.",
-      "de": "Per App steuerbare E27-Lampe für warmweißes Leselicht oder stimmungsvolle Farben."
+      "de": "Per App steuerbare E27-Lampe für warmweißes Leselicht oder stimmungsvolle Farben.",
+      "es": "Control desde app y horarios para pasar de luz blanca de trabajo a ambiente cálido."
     },
     "benefitsI18n": {
       "en": [
@@ -14092,6 +16257,11 @@ export const PRODUCTS = [
         "Per App steuerbare E27-Lampe für warmweißes Leselicht oder stimmungsvolle Farben.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Control desde app y horarios para pasar de luz blanca de trabajo a ambiente cálido.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -14115,6 +16285,13 @@ export const PRODUCTS = [
         "Luminosité": "806 Lumens",
         "Connectivité": "WiFi 2.4 GHz",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Culot": "E27 standard",
+        "Puissance": "9W (équivalent 60W)",
+        "Luminosité": "806 Lumens",
+        "Connectivité": "WiFi 2.4 GHz",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -14150,6 +16327,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -14219,19 +16406,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Smart Wi-Fi Door & Window Contact Sensor",
       "fr": "Capteur d’ouverture porte et fenêtre WiFi",
-      "de": "WLAN Tür- und Fensterkontaktsensor"
+      "de": "WLAN Tür- und Fensterkontaktsensor",
+      "es": "Sensor WiFi de apertura para puerta y ventana"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Alerts you immediately if a door or window opens unexpectedly while you are out.",
       "fr": "Signale instantanément sur votre téléphone l’ouverture d’une porte ou fenêtre.",
-      "de": "Informiert Sie per App sofort, wenn eine Tür oder ein Fenster unerwartet geöffnet wird."
+      "de": "Informiert Sie per App sofort, wenn eine Tür oder ein Fenster unerwartet geöffnet wird.",
+      "es": "Avisa en el teléfono si una puerta o ventana se abre inesperadamente fuera de casa."
     },
     "benefitsI18n": {
       "en": [
@@ -14249,6 +16439,11 @@ export const PRODUCTS = [
         "Informiert Sie per App sofort, wenn eine Tür oder ein Fenster unerwartet geöffnet wird.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Avisa en el teléfono si una puerta o ventana se abre inesperadamente fuera de casa.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -14269,6 +16464,12 @@ export const PRODUCTS = [
         "Portée": "WiFi 2.4 GHz",
         "Akkulaufzeit": "12 mois",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Fixation": "Adhésif 3M puissant inclus",
+        "Portée": "WiFi 2.4 GHz",
+        "Autonomía": "12 mois",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -14304,6 +16505,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -14372,19 +16583,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Compact Magnetic 1080p Night-Vision Mini Cam",
       "fr": "Mini caméra magnétique HD 1080p vision nocturne",
-      "de": "Kompakte magnetische 1080p Mini-Kamera"
+      "de": "Kompakte magnetische 1080p Mini-Kamera",
+      "es": "Minicámara magnética HD 1080p visión nocturna"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Tiny magnetic mount places cleanly on shelves or metal frames for home monitoring.",
       "fr": "Fixation magnétique discrète pour surveiller une pièce, entrée ou bureau à distance.",
-      "de": "Unauffällige Magnethalterung zur flexiblen Innenraum-Überwachung mit Nachtsicht."
+      "de": "Unauffällige Magnethalterung zur flexiblen Innenraum-Überwachung mit Nachtsicht.",
+      "es": "Base imantada discreta ideal para estanterías o entradas con grabación remota."
     },
     "benefitsI18n": {
       "en": [
@@ -14402,6 +16616,11 @@ export const PRODUCTS = [
         "Unauffällige Magnethalterung zur flexiblen Innenraum-Überwachung mit Nachtsicht.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Base imantada discreta ideal para estanterías o entradas con grabación remota.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -14422,6 +16641,12 @@ export const PRODUCTS = [
         "Diamètre": "3.5 cm",
         "Batterie": "Rechargeable intégrée (fonctionne aussi branchée)",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Résolution": "Full HD 1080p",
+        "Diamètre": "3.5 cm",
+        "Batterie": "Rechargeable intégrée (fonctionne aussi branchée)",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -14457,6 +16682,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -14526,19 +16761,22 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Pop-Up Aluminum RFID Blocking Card Wallet",
       "fr": "Porte-cartes aluminium anti-RFID éjectable",
-      "de": "Aluminium-Kartenetui mit RFID-Schutz"
+      "de": "Aluminium-Kartenetui mit RFID-Schutz",
+      "es": "Tarjetero de aluminio eyectable anti-RFID"
     },
     "categoryLabelI18n": {
       "en": "Organizers & Storage",
       "fr": "Rangement & Organisation",
-      "de": "Ordnung & Aufbewahrung"
+      "de": "Ordnung & Aufbewahrung",
+      "es": "Organización y Almacenaje"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
     "shortDescriptionI18n": {
       "en": "Slim metal sleeve shields contactless cards and fans them out smoothly with one thumb slide.",
       "fr": "Étui fin en aluminium protégeant vos cartes bancaires avec mécanisme d’éjection rapide.",
-      "de": "Schlankes Metall-Etui schützt vor unbefugtem Auslesen und fächert Karten per Hebel auf."
+      "de": "Schlankes Metall-Etui schützt vor unbefugtem Auslesen und fächert Karten per Hebel auf.",
+      "es": "Funda metálica delgada que protege tarjetas contactless y las despliega con un clic."
     },
     "benefitsI18n": {
       "en": [
@@ -14556,6 +16794,11 @@ export const PRODUCTS = [
         "Schlankes Metall-Etui schützt vor unbefugtem Auslesen und fächert Karten per Hebel auf.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Funda metálica delgada que protege tarjetas contactless y las despliega con un clic.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -14576,6 +16819,12 @@ export const PRODUCTS = [
         "Maße": "9.5 x 6.2 x 0.9 cm",
         "Matière": "Aluminium aérospatial",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Capacidad": "5 à 6 cartes bancaires",
+        "Dimensiones": "9.5 x 6.2 x 0.9 cm",
+        "Matière": "Aluminium aérospatial",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -14611,6 +16860,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -14680,12 +16939,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Foldable 3-in-1 Magnetic Wireless Charging Stand",
       "fr": "Station de charge magnétique 3-en-1 pliable",
-      "de": "Faltbare 3-in-1 Magnet-Ladestation"
+      "de": "Faltbare 3-in-1 Magnet-Ladestation",
+      "es": "Base de carga magnética plegable 3 en 1"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "compareAtPrice": 39.9,
     "isDealOfTheWeek": true,
@@ -14694,7 +16955,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Charges phone, smartwatch, and wireless earbuds together and folds flat for travel.",
       "fr": "Recharge téléphone, montre et écouteurs simultanément puis se replie à plat en voyage.",
-      "de": "Lädt Smartphone, Smartwatch und Kopfhörer gleichzeitig und lässt sich flach falten."
+      "de": "Lädt Smartphone, Smartwatch und Kopfhörer gleichzeitig und lässt sich flach falten.",
+      "es": "Carga teléfono, reloj inteligente y auriculares inalámbricos a la vez y se pliega plano."
     },
     "benefitsI18n": {
       "en": [
@@ -14712,6 +16974,11 @@ export const PRODUCTS = [
         "Lädt Smartphone, Smartwatch und Kopfhörer gleichzeitig und lässt sich flach falten.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Carga teléfono, reloj inteligente y auriculares inalámbricos a la vez y se pliega plano.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -14735,6 +17002,13 @@ export const PRODUCTS = [
         "Gewicht": "140 g",
         "Dimensions plié": "7 x 7 x 2 cm",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Puissance totale": "15W + 5W + 3W",
+        "Compatibilidad": "Smartphones Qi/Magnetic Snap, montres, écouteurs",
+        "Peso": "140 g",
+        "Dimensions plié": "7 x 7 x 2 cm",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -14770,6 +17044,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -14837,12 +17121,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Insulated Bottle with LED Temperature Lid",
       "fr": "Gourde isotherme avec affichage température LED",
-      "de": "Isolierflasche mit LED-Temperaturanzeige"
+      "de": "Isolierflasche mit LED-Temperaturanzeige",
+      "es": "Botella térmica con indicador LED de temperatura"
     },
     "categoryLabelI18n": {
       "en": "Sports & Fitness",
       "fr": "Sport & Fitness",
-      "de": "Sport & Fitness"
+      "de": "Sport & Fitness",
+      "es": "Deporte y Fitness"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -14850,7 +17136,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Double-wall stainless steel keeps drinks cold or hot and shows exact temperature by tap.",
       "fr": "Inox double paroi conservant chaud ou froid avec lecture instantanée sur le bouchon.",
-      "de": "Doppelwandiger Edelstahl hält Getränke kalt oder heiß mit Anzeige auf Knopfdruck."
+      "de": "Doppelwandiger Edelstahl hält Getränke kalt oder heiß mit Anzeige auf Knopfdruck.",
+      "es": "Doble pared de acero inoxidable que conserva frío o calor y muestra grados al tocar."
     },
     "benefitsI18n": {
       "en": [
@@ -14868,6 +17155,11 @@ export const PRODUCTS = [
         "Doppelwandiger Edelstahl hält Getränke kalt oder heiß mit Anzeige auf Knopfdruck.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Doble pared de acero inoxidable que conserva frío o calor y muestra grados al tocar.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -14888,6 +17180,12 @@ export const PRODUCTS = [
         "Material": "Acier inoxydable 304 de qualité alimentaire",
         "Étanche": "Oui, joint en silicone 360°",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Capacidad": "500 ml",
+        "Material": "Acier inoxydable 304 de qualité alimentaire",
+        "Étanche": "Oui, joint en silicone 360°",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -14923,6 +17221,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -14990,12 +17298,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Mini Cordless Desk & Crumbs Vacuum",
       "fr": "Mini aspirateur de bureau sans fil",
-      "de": "Kompakter kabelloser Tischstaubsauger"
+      "de": "Kompakter kabelloser Tischstaubsauger",
+      "es": "Miniaspirador compacto inalámbrico de mesa"
     },
     "categoryLabelI18n": {
       "en": "Home & Kitchen",
       "fr": "Maison & Cuisine",
-      "de": "Haus & Küche"
+      "de": "Haus & Küche",
+      "es": "Hogar y Cocina"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -15003,7 +17313,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Pocket-sized tabletop sweeper picks up crumbs, coffee grounds, and eraser dust silently.",
       "fr": "Format compact pour aspirer miettes, poussière de bureau et résidus en un passage.",
-      "de": "Handlicher Mini-Sauger entfernt Krümel, Kaffeepulver und Staub direkt vom Tisch."
+      "de": "Handlicher Mini-Sauger entfernt Krümel, Kaffeepulver und Staub direkt vom Tisch.",
+      "es": "Recoge migas, polvo de escritorio y restos de café silenciosamente con un botón."
     },
     "benefitsI18n": {
       "en": [
@@ -15021,6 +17332,11 @@ export const PRODUCTS = [
         "Handlicher Mini-Sauger entfernt Krümel, Kaffeepulver und Staub direkt vom Tisch.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Recoge migas, polvo de escritorio y restos de café silenciosamente con un botón.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -15041,6 +17357,12 @@ export const PRODUCTS = [
         "Bruit": "< 50 dB",
         "Gewicht": "150 g",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Alimentation": "Batterie lithium rechargeable (câble USB inclus)",
+        "Bruit": "< 50 dB",
+        "Peso": "150 g",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -15076,6 +17398,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -15144,12 +17476,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Portable Rechargeable Tire Air Compressor",
       "fr": "Mini compresseur d’air portatif rechargeable",
-      "de": "Tragbarer Akku-Luftkompressor"
+      "de": "Tragbarer Akku-Luftkompressor",
+      "es": "Minicompresor portátil recargable con manómetro"
     },
     "categoryLabelI18n": {
       "en": "Car & Travel",
       "fr": "Auto & Voyage",
-      "de": "Auto & Reise"
+      "de": "Auto & Reise",
+      "es": "Coche y Viajes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -15157,7 +17491,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Digital pressure gauge with auto-shutoff inflates car, bike, and scooter tires in minutes.",
       "fr": "Manomètre numérique avec arrêt automatique pour pneus de voiture, vélo et ballons.",
-      "de": "Digitales Manometer mit Abschaltautomatik für Auto-, Fahrradreifen und Bälle."
+      "de": "Digitales Manometer mit Abschaltautomatik für Auto-, Fahrradreifen und Bälle.",
+      "es": "Inflado con apagado automático digital para neumáticos de coche, bici y balones."
     },
     "benefitsI18n": {
       "en": [
@@ -15175,6 +17510,11 @@ export const PRODUCTS = [
         "Digitales Manometer mit Abschaltautomatik für Auto-, Fahrradreifen und Bälle.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Inflado con apagado automático digital para neumáticos de coche, bici y balones.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -15195,6 +17535,12 @@ export const PRODUCTS = [
         "Batterie": "4000 mAh (recharge USB-C)",
         "Valve": "Adaptateurs multiples inclus (Presta, Schrader, ballon)",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Pression max": "150 PSI",
+        "Batterie": "4000 mAh (recharge USB-C)",
+        "Valve": "Adaptateurs multiples inclus (Presta, Schrader, ballon)",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -15230,6 +17576,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -15297,12 +17653,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Sunrise Simulation Bedside Wake-Up Light",
       "fr": "Réveil lumineux simulateur d’aube",
-      "de": "Lichtwecker mit Sonnenaufgangs-Simulation"
+      "de": "Lichtwecker mit Sonnenaufgangs-Simulation",
+      "es": "Despertador luminoso simulador de amanecer"
     },
     "categoryLabelI18n": {
       "en": "Home & Kitchen",
       "fr": "Maison & Cuisine",
-      "de": "Haus & Küche"
+      "de": "Haus & Küche",
+      "es": "Hogar y Cocina"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -15310,7 +17668,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Gradually brightens warm bedside light alongside gentle nature sounds for calmer mornings.",
       "fr": "Éclairage progressif et sons apaisants pour un réveil naturel tout en douceur.",
-      "de": "Sanft ansteigendes Licht und beruhigende Naturklänge sorgen für einen angenehmen Morgen."
+      "de": "Sanft ansteigendes Licht und beruhigende Naturklänge sorgen für einen angenehmen Morgen.",
+      "es": "Luz cálida progresiva y sonidos suaves para despertar de forma más natural cada mañana."
     },
     "benefitsI18n": {
       "en": [
@@ -15328,6 +17687,11 @@ export const PRODUCTS = [
         "Sanft ansteigendes Licht und beruhigende Naturklänge sorgen für einen angenehmen Morgen.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Luz cálida progresiva y sonidos suaves para despertar de forma más natural cada mañana.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -15348,6 +17712,12 @@ export const PRODUCTS = [
         "Alimentation": "Prise secteur (câble inclus) + pile de sauvegarde",
         "Luminosité": "Réglable, sans lumière bleue la nuit",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Fonctions": "Alarme double, fonction Snooze, radio",
+        "Alimentation": "Prise secteur (câble inclus) + pile de sauvegarde",
+        "Luminosité": "Réglable, sans lumière bleue la nuit",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -15383,6 +17753,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -15445,12 +17825,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Compact Key & Luggage Bluetooth Finder",
       "fr": "Traceur Bluetooth compact pour clés et bagages",
-      "de": "Kompakter Bluetooth-Tracker für Schlüssel & Gepäck"
+      "de": "Kompakter Bluetooth-Tracker für Schlüssel & Gepäck",
+      "es": "Localizador Bluetooth compacto para llaves y maletas"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -15458,7 +17840,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Slip onto keyrings or inside suitcases to make nearby misplaced items chime from your phone.",
       "fr": "Accrochez-le à vos clés ou glissez-le dans une valise pour les retrouver en un clic.",
-      "de": "Am Schlüsselbund oder im Koffer befestigt, spürt der Tracker Verlorenes per Signalton auf."
+      "de": "Am Schlüsselbund oder im Koffer befestigt, spürt der Tracker Verlorenes per Signalton auf.",
+      "es": "Engánchalo a llaves o guárdalo en la maleta para hacerlo sonar desde el móvil."
     },
     "benefitsI18n": {
       "en": [
@@ -15476,6 +17859,11 @@ export const PRODUCTS = [
         "Am Schlüsselbund oder im Koffer befestigt, spürt der Tracker Verlorenes per Signalton auf.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Engánchalo a llaves o guárdalo en la maleta para hacerlo sonar desde el móvil.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -15493,6 +17881,11 @@ export const PRODUCTS = [
         "Gewährleistung": "2 ans",
         "Farbe": "Noir/Argent",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Garantía legal": "2 ans",
+        "Color": "Noir/Argent",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -15528,6 +17921,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -15590,12 +17993,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Compact Portable USB-C External SSD",
       "fr": "SSD externe portable compact USB-C",
-      "de": "Kompakte tragbare USB-C SSD-Festplatte"
+      "de": "Kompakte tragbare USB-C SSD-Festplatte",
+      "es": "SSD externo portátil compacto USB-C"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -15603,7 +18008,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Shock-resistant pocket drive speeds up photo, project, and backup transfers.",
       "fr": "Stockage rapide format poche pour sauvegarder photos, documents et projets en déplacement.",
-      "de": "Stoßfester Taschen-Speicher für schnelle Backups von Fotos und Arbeitsdateien."
+      "de": "Stoßfester Taschen-Speicher für schnelle Backups von Fotos und Arbeitsdateien.",
+      "es": "Unidad de bolsillo resistente a golpes para copias y transferencias rápidas."
     },
     "benefitsI18n": {
       "en": [
@@ -15621,6 +18027,11 @@ export const PRODUCTS = [
         "Stoßfester Taschen-Speicher für schnelle Backups von Fotos und Arbeitsdateien.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Unidad de bolsillo resistente a golpes para copias y transferencias rápidas.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -15638,6 +18049,11 @@ export const PRODUCTS = [
         "Gewährleistung": "2 ans",
         "Farbe": "Noir/Argent",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Garantía legal": "2 ans",
+        "Color": "Noir/Argent",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -15673,6 +18089,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -15735,12 +18161,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Compact Ionic Fast-Dry Hair Dryer",
       "fr": "Sèche-cheveux ionique compact séchage rapide",
-      "de": "Kompakter Ionen-Haartrockner"
+      "de": "Kompakter Ionen-Haartrockner",
+      "es": "Secador iónico compacto de secado rápido"
     },
     "categoryLabelI18n": {
       "en": "Beauty & Personal Care",
       "fr": "Beauté & Soins",
-      "de": "Beauty & Pflege"
+      "de": "Beauty & Pflege",
+      "es": "Belleza y Cuidado"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -15748,7 +18176,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Lightweight balanced airflow dries hair efficiently while reducing static flyaways.",
       "fr": "Flux d’air ionique équilibré pour sécher rapidement tout en limitant l’électricité statique.",
-      "de": "Leichter Haartrockner mit Ionen-Technologie für schnelles Trocknen mit weniger Frizz."
+      "de": "Leichter Haartrockner mit Ionen-Technologie für schnelles Trocknen mit weniger Frizz.",
+      "es": "Flujo equilibrado ligero que acelera el secado reduciendo electricidad estática."
     },
     "benefitsI18n": {
       "en": [
@@ -15766,6 +18195,11 @@ export const PRODUCTS = [
         "Leichter Haartrockner mit Ionen-Technologie für schnelles Trocknen mit weniger Frizz.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Flujo equilibrado ligero que acelera el secado reduciendo electricidad estática.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -15783,6 +18217,11 @@ export const PRODUCTS = [
         "Gewährleistung": "2 ans",
         "Farbe": "Noir/Argent",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Garantía legal": "2 ans",
+        "Color": "Noir/Argent",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -15818,6 +18257,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -15880,12 +18329,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "High-Speed Braided 4K HDMI Cable (2 m)",
       "fr": "Câble HDMI 4K tressé haute vitesse (2 m)",
-      "de": "Geflochtenes 4K High-Speed HDMI-Kabel (2 m)"
+      "de": "Geflochtenes 4K High-Speed HDMI-Kabel (2 m)",
+      "es": "Cable HDMI 4K trenzado alta velocidad (2 m)"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -15893,7 +18344,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Reliable shielded video and audio connection between consoles, laptops, and monitors.",
       "fr": "Liaison audio/vidéo fiable et blindée entre ordinateurs, consoles et écrans.",
-      "de": "Zuverlässiges, abgeschirmtes 2-Meter-Kabel für Monitore, Konsolen und Projektoren."
+      "de": "Zuverlässiges, abgeschirmtes 2-Meter-Kabel für Monitore, Konsolen und Projektoren.",
+      "es": "Conexión blindada fiable de vídeo y audio entre consolas, PCs y monitores."
     },
     "benefitsI18n": {
       "en": [
@@ -15911,6 +18363,11 @@ export const PRODUCTS = [
         "Zuverlässiges, abgeschirmtes 2-Meter-Kabel für Monitore, Konsolen und Projektoren.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Conexión blindada fiable de vídeo y audio entre consolas, PCs y monitores.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -15928,6 +18385,11 @@ export const PRODUCTS = [
         "Gewährleistung": "2 ans",
         "Farbe": "Noir/Argent",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Garantía legal": "2 ans",
+        "Color": "Noir/Argent",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -15963,6 +18425,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -16027,12 +18499,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "20,000mAh High-Capacity USB-C Power Bank",
       "fr": "Batterie externe haute capacité 20 000 mAh",
-      "de": "20.000 mAh USB-C Powerbank"
+      "de": "20.000 mAh USB-C Powerbank",
+      "es": "Batería externa alta capacidad 20.000mAh USB-C"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -16040,7 +18514,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Multi-day backup battery with dual outputs keeps devices powered on trains and flights.",
       "fr": "Grande autonomie sur plusieurs jours avec double sortie USB-C / USB-A pour vos voyages.",
-      "de": "Hohe Kapazität für mehrere Tage unterwegs mit zwei Ausgängen für Bahn- und Flugreisen."
+      "de": "Hohe Kapazität für mehrere Tage unterwegs mit zwei Ausgängen für Bahn- und Flugreisen.",
+      "es": "Autonomía para varios días con doble salida en trenes, vuelos y escapadas."
     },
     "benefitsI18n": {
       "en": [
@@ -16058,6 +18533,11 @@ export const PRODUCTS = [
         "Hohe Kapazität für mehrere Tage unterwegs mit zwei Ausgängen für Bahn- und Flugreisen.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Autonomía para varios días con doble salida en trenes, vuelos y escapadas.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -16075,6 +18555,11 @@ export const PRODUCTS = [
         "Gewährleistung": "2 ans",
         "Farbe": "Noir/Argent",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Garantía legal": "2 ans",
+        "Color": "Noir/Argent",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -16110,6 +18595,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -16172,12 +18667,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Compact Mechanical Tactile Desk Keyboard",
       "fr": "Clavier mécanique compact rétroéclairé",
-      "de": "Kompakte mechanische Tastatur"
+      "de": "Kompakte mechanische Tastatur",
+      "es": "Teclado mecánico compacto táctil de escritorio"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -16185,7 +18682,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Responsive tactile switches in a space-saving layout built for comfortable typing.",
       "fr": "Frappe précise et réactive dans un format compact qui libère de la place sur le bureau.",
-      "de": "Präzises Tippgefühl im platzsparenden Layout für produktives Arbeiten am Schreibtisch."
+      "de": "Präzises Tippgefühl im platzsparenden Layout für produktives Arbeiten am Schreibtisch.",
+      "es": "Pulsación precisa en formato reducido que libera espacio de trabajo."
     },
     "benefitsI18n": {
       "en": [
@@ -16203,6 +18701,11 @@ export const PRODUCTS = [
         "Präzises Tippgefühl im platzsparenden Layout für produktives Arbeiten am Schreibtisch.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Pulsación precisa en formato reducido que libera espacio de trabajo.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -16220,6 +18723,11 @@ export const PRODUCTS = [
         "Gewährleistung": "2 ans",
         "Farbe": "Noir/Argent",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Garantía legal": "2 ans",
+        "Color": "Noir/Argent",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -16255,6 +18763,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -16317,12 +18835,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Shock-Absorbing Matte Protective Phone Case",
       "fr": "Coque de protection mate antichoc universelle",
-      "de": "Stoßfeste matte Smartphone-Schutzhülle"
+      "de": "Stoßfeste matte Smartphone-Schutzhülle",
+      "es": "Funda protectora mate antigolpes para móvil"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -16330,7 +18850,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Raised screen and camera bevels shield daily carry smartphones from accidental drops.",
       "fr": "Bords surélevés et texture mate antidérapante pour absorber les chocs du quotidien.",
-      "de": "Erhöhte Ränder und griffige matte Oberfläche schützen effektiv vor Sturzschäden."
+      "de": "Erhöhte Ränder und griffige matte Oberfläche schützen effektiv vor Sturzschäden.",
+      "es": "Bordes elevados alrededor de pantalla y cámara para absorber caídas cotidianas."
     },
     "benefitsI18n": {
       "en": [
@@ -16348,6 +18869,11 @@ export const PRODUCTS = [
         "Erhöhte Ränder und griffige matte Oberfläche schützen effektiv vor Sturzschäden.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Bordes elevados alrededor de pantalla y cámara para absorber caídas cotidianas.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -16365,6 +18891,11 @@ export const PRODUCTS = [
         "Gewährleistung": "2 ans",
         "Farbe": "Noir/Argent",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Garantía legal": "2 ans",
+        "Color": "Noir/Argent",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -16400,6 +18931,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -16462,12 +19003,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "High-Speed SDXC Memory Card",
       "fr": "Carte mémoire SDXC haute vitesse",
-      "de": "High-Speed SDXC Speicherkarte"
+      "de": "High-Speed SDXC Speicherkarte",
+      "es": "Tarjeta de memoria SDXC alta velocidad"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -16475,7 +19018,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Dependable flash storage for digital cameras, dashcams, action cams, and card readers.",
       "fr": "Stockage fiable pour appareils photo, dashcams et transferts vidéo haute définition.",
-      "de": "Zuverlässige Speicherkarte für Kameras, Dashcams und schnelle Datenübertragung."
+      "de": "Zuverlässige Speicherkarte für Kameras, Dashcams und schnelle Datenübertragung.",
+      "es": "Almacenamiento fiable para cámaras, dashcams, lectores y grabaciones."
     },
     "benefitsI18n": {
       "en": [
@@ -16493,6 +19037,11 @@ export const PRODUCTS = [
         "Zuverlässige Speicherkarte für Kameras, Dashcams und schnelle Datenübertragung.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Almacenamiento fiable para cámaras, dashcams, lectores y grabaciones.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -16510,6 +19059,11 @@ export const PRODUCTS = [
         "Gewährleistung": "2 ans",
         "Farbe": "Noir/Argent",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Garantía legal": "2 ans",
+        "Color": "Noir/Argent",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -16545,6 +19099,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -16608,12 +19172,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Tempered Glass Digital Body Composition Scale",
       "fr": "Pèse-personne connecté en verre trempé",
-      "de": "Digitale Körperanalysewaage aus Sicherheitsglas"
+      "de": "Digitale Körperanalysewaage aus Sicherheitsglas",
+      "es": "Báscula digital inteligente de cristal templado"
     },
     "categoryLabelI18n": {
       "en": "Sports & Fitness",
       "fr": "Sport & Fitness",
-      "de": "Sport & Fitness"
+      "de": "Sport & Fitness",
+      "es": "Deporte y Fitness"
     },
     "compareAtPrice": 49.9,
     "isDealOfTheWeek": false,
@@ -16622,7 +19188,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Tracks weight and body metrics cleanly via smartphone sync with clear backlit readout.",
       "fr": "Suivi précis du poids et des indicateurs de forme avec synchronisation mobile claire.",
-      "de": "Misst Gewicht und Körperwerte übersichtlich auf beleuchtetem Display samt App-Sync."
+      "de": "Misst Gewicht und Körperwerte übersichtlich auf beleuchtetem Display samt App-Sync.",
+      "es": "Registra peso y métricas corporales con pantalla retroiluminada y sincronización móvil."
     },
     "benefitsI18n": {
       "en": [
@@ -16640,6 +19207,11 @@ export const PRODUCTS = [
         "Misst Gewicht und Körperwerte übersichtlich auf beleuchtetem Display samt App-Sync.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Registra peso y métricas corporales con pantalla retroiluminada y sincronización móvil.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -16657,6 +19229,11 @@ export const PRODUCTS = [
         "Gewährleistung": "2 ans",
         "Farbe": "Noir/Argent",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Garantía legal": "2 ans",
+        "Color": "Noir/Argent",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -16692,6 +19269,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -16756,12 +19343,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Wi-Fi Smart LED Bulb Multi-Room Set",
       "fr": "Lot d’ampoules LED connectées WiFi",
-      "de": "WLAN Smart-LED-Lampen Mehrfach-Set"
+      "de": "WLAN Smart-LED-Lampen Mehrfach-Set",
+      "es": "Set de bombillas LED inteligentes WiFi"
     },
     "categoryLabelI18n": {
       "en": "Home & Kitchen",
       "fr": "Maison & Cuisine",
-      "de": "Haus & Küche"
+      "de": "Haus & Küche",
+      "es": "Hogar y Cocina"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -16769,7 +19358,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Synchronized app-controlled bulbs let you dim and schedule lighting across rooms.",
       "fr": "Pack d’ampoules connectées faciles à grouper pour gérer plusieurs pièces depuis votre téléphone.",
-      "de": "Vernetztes Lampen-Set zur bequemen Steuerung und Zeitplanung mehrerer Räume per App."
+      "de": "Vernetztes Lampen-Set zur bequemen Steuerung und Zeitplanung mehrerer Räume per App.",
+      "es": "Grupo sincronizable desde el móvil para regular brillo y programar varias habitaciones."
     },
     "benefitsI18n": {
       "en": [
@@ -16787,6 +19377,11 @@ export const PRODUCTS = [
         "Vernetztes Lampen-Set zur bequemen Steuerung und Zeitplanung mehrerer Räume per App.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Grupo sincronizable desde el móvil para regular brillo y programar varias habitaciones.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -16804,6 +19399,11 @@ export const PRODUCTS = [
         "Gewährleistung": "2 ans",
         "Farbe": "Noir/Argent",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Garantía legal": "2 ans",
+        "Color": "Noir/Argent",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -16839,6 +19439,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -16901,12 +19511,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Compact App-Controlled Wi-Fi Smart Plug",
       "fr": "Prise WiFi intelligente compacte",
-      "de": "Kompakte WLAN-Schaltsteckdose"
+      "de": "Kompakte WLAN-Schaltsteckdose",
+      "es": "Enchufe inteligente WiFi compacto programable"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -16914,7 +19526,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Automates daily timers for lamps, fans, and seasonal lighting from your phone.",
       "fr": "Automatisez l’allumage et l’extinction de vos lampes et petits appareils par minuterie.",
-      "de": "Einfache Zeitsteuerung für Lampen, Ventilatoren und Haushaltsgeräte per Smartphone."
+      "de": "Einfache Zeitsteuerung für Lampen, Ventilatoren und Haushaltsgeräte per Smartphone.",
+      "es": "Automatiza horarios de encendido y apagado desde tu smartphone fácilmente."
     },
     "benefitsI18n": {
       "en": [
@@ -16932,6 +19545,11 @@ export const PRODUCTS = [
         "Einfache Zeitsteuerung für Lampen, Ventilatoren und Haushaltsgeräte per Smartphone.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Automatiza horarios de encendido y apagado desde tu smartphone fácilmente.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -16949,6 +19567,11 @@ export const PRODUCTS = [
         "Gewährleistung": "2 ans",
         "Farbe": "Noir/Argent",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Garantía legal": "2 ans",
+        "Color": "Noir/Argent",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -16984,6 +19607,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -17048,12 +19681,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "9H Tempered Glass Anti-Scratch Screen Shield",
       "fr": "Verre trempé 9H haute transparence",
-      "de": "9H Hartglas-Displayschutzfolie"
+      "de": "9H Hartglas-Displayschutzfolie",
+      "es": "Protector de cristal templado 9H antirrayas"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -17061,7 +19696,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Oleophobic tempered glass preserves crisp touch sensitivity and resists keys and scratches.",
       "fr": "Protection fine anti-traces et anti-rayures préservant la fluidité tactile.",
-      "de": "Kratzfestes Sicherheitsglas mit klarer Sicht und reaktionsschneller Touch-Haptik."
+      "de": "Kratzfestes Sicherheitsglas mit klarer Sicht und reaktionsschneller Touch-Haptik.",
+      "es": "Vidrio fino oleofóbico que protege frente a arañazos manteniendo la sensibilidad táctil."
     },
     "benefitsI18n": {
       "en": [
@@ -17079,6 +19715,11 @@ export const PRODUCTS = [
         "Kratzfestes Sicherheitsglas mit klarer Sicht und reaktionsschneller Touch-Haptik.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Vidrio fino oleofóbico que protege frente a arañazos manteniendo la sensibilidad táctil.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -17096,6 +19737,11 @@ export const PRODUCTS = [
         "Gewährleistung": "2 ans",
         "Farbe": "Noir/Argent",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Garantía legal": "2 ans",
+        "Color": "Noir/Argent",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -17131,6 +19777,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -17194,12 +19850,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Braided Nylon Fast-Charge USB-C Cable",
       "fr": "Câble USB-C tressé charge rapide",
-      "de": "Geflochtenes USB-C Schnellladekabel"
+      "de": "Geflochtenes USB-C Schnellladekabel",
+      "es": "Cable USB-C trenzado en nailon de carga rápida"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -17207,7 +19865,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Reinforced nylon braiding resists daily bending at desks, bedside tables, and in car mounts.",
       "fr": "Gaine en nylon tressé renforcée pour résister aux torsions du quotidien.",
-      "de": "Reißfest ummanteltes Kabel für schnelles Laden und Datenübertragung im Alltag."
+      "de": "Reißfest ummanteltes Kabel für schnelles Laden und Datenübertragung im Alltag.",
+      "es": "Trenzado reforzado resistente al uso diario en escritorio, mesilla o coche."
     },
     "benefitsI18n": {
       "en": [
@@ -17225,6 +19884,11 @@ export const PRODUCTS = [
         "Reißfest ummanteltes Kabel für schnelles Laden und Datenübertragung im Alltag.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Trenzado reforzado resistente al uso diario en escritorio, mesilla o coche.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -17242,6 +19906,11 @@ export const PRODUCTS = [
         "Gewährleistung": "2 ans",
         "Farbe": "Noir/Argent",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Garantía legal": "2 ans",
+        "Color": "Noir/Argent",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -17277,6 +19946,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -17343,12 +20022,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Universal 65W USB-C Laptop Power Adapter",
       "fr": "Chargeur secteur USB-C universel pour PC",
-      "de": "Universelles 65W USB-C Laptop-Netzteil"
+      "de": "Universelles 65W USB-C Laptop-Netzteil",
+      "es": "Adaptador universal de corriente USB-C 65W"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -17356,7 +20037,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Lightweight travel-friendly power brick with EU plug and built-in surge protection.",
       "fr": "Alimentation compacte prise européenne avec protections intégrées pour PC portables USB-C.",
-      "de": "Kompaktes Netzteil mit EU-Stecker und Überspannungsschutz für USB-C Notebooks."
+      "de": "Kompaktes Netzteil mit EU-Stecker und Überspannungsschutz für USB-C Notebooks.",
+      "es": "Cargador compacto con enchufe europeo y protección contra sobretensión para portátiles."
     },
     "benefitsI18n": {
       "en": [
@@ -17374,6 +20056,11 @@ export const PRODUCTS = [
         "Kompaktes Netzteil mit EU-Stecker und Überspannungsschutz für USB-C Notebooks.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Cargador compacto con enchufe europeo y protección contra sobretensión para portátiles.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -17397,6 +20084,13 @@ export const PRODUCTS = [
         "RAM": "16 Go",
         "Stockage": "512 Go SSD",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Garantía legal": "2 ans",
+        "Color": "Noir/Argent",
+        "RAM": "16 Go",
+        "Stockage": "512 Go SSD",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -17432,6 +20126,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -17497,12 +20201,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "4K USB-C to HDMI Display Adapter",
       "fr": "Adaptateur USB-C vers HDMI 4K",
-      "de": "4K USB-C auf HDMI Monitoradapter"
+      "de": "4K USB-C auf HDMI Monitoradapter",
+      "es": "Adaptador USB-C a HDMI 4K para monitor"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -17510,7 +20216,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Mirrors or extends laptop displays smoothly onto monitors, projectors, and TVs.",
       "fr": "Connectez facilement votre PC portable à un écran externe, vidéoprojecteur ou téléviseur.",
-      "de": "Überträgt Bild und Ton direkt vom USB-C-Gerät auf Monitor, Beamer oder Fernseher."
+      "de": "Überträgt Bild und Ton direkt vom USB-C-Gerät auf Monitor, Beamer oder Fernseher.",
+      "es": "Duplica o extiende pantallas en monitores, proyectores y televisores al instante."
     },
     "benefitsI18n": {
       "en": [
@@ -17528,6 +20235,11 @@ export const PRODUCTS = [
         "Überträgt Bild und Ton direkt vom USB-C-Gerät auf Monitor, Beamer oder Fernseher.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Duplica o extiende pantallas en monitores, proyectores y televisores al instante.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -17545,6 +20257,11 @@ export const PRODUCTS = [
         "Gewährleistung": "2 ans",
         "Farbe": "Noir/Argent",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Garantía legal": "2 ans",
+        "Color": "Noir/Argent",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -17580,6 +20297,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }
@@ -17643,12 +20370,14 @@ export const PRODUCTS = [
     "nameI18n": {
       "en": "Dual USB-A & USB-C Metal Flash Drive",
       "fr": "Clé USB double embout USB-A / USB-C",
-      "de": "Dual USB-A & USB-C Metall-Speicherstick"
+      "de": "Dual USB-A & USB-C Metall-Speicherstick",
+      "es": "Memoria USB metálica dual USB-A y USB-C"
     },
     "categoryLabelI18n": {
       "en": "Smart Accessories",
       "fr": "Accessoires Tech",
-      "de": "Smartes Zubehör"
+      "de": "Smartes Zubehör",
+      "es": "Accesorios Inteligentes"
     },
     "isDealOfTheWeek": false,
     "isNewArrival": false,
@@ -17656,7 +20385,8 @@ export const PRODUCTS = [
     "shortDescriptionI18n": {
       "en": "Swivel metal body transfers documents cleanly between smartphones, tablets, and PCs.",
       "fr": "Boîtier métallique pivotant compatible ordinateurs, tablettes et smartphones USB-C.",
-      "de": "Robustes Metallgehäuse zum direkten Datenaustausch zwischen Smartphone und PC."
+      "de": "Robustes Metallgehäuse zum direkten Datenaustausch zwischen Smartphone und PC.",
+      "es": "Cuerpo giratorio compatible directo entre smartphones USB-C, tablets y ordenadores."
     },
     "benefitsI18n": {
       "en": [
@@ -17674,6 +20404,11 @@ export const PRODUCTS = [
         "Robustes Metallgehäuse zum direkten Datenaustausch zwischen Smartphone und PC.",
         "Sendungsverfolgung & Lieferung in 5 bis 9 Werktagen in der EU",
         "14 Tage Widerrufs- und Rückgaberecht nach EU-Standard"
+      ],
+      "es": [
+        "Cuerpo giratorio compatible directo entre smartphones USB-C, tablets y ordenadores.",
+        "Entrega europea con seguimiento en 5 a 9 días laborables",
+        "14 días de garantía de devolución conforme a la normativa UE"
       ]
     },
     "specsI18n": {
@@ -17691,6 +20426,11 @@ export const PRODUCTS = [
         "Gewährleistung": "2 ans",
         "Farbe": "Noir/Argent",
         "EU-Versand": "5–9 Werktage (mit Sendungsnummer)"
+      },
+      "es": {
+        "Garantía legal": "2 ans",
+        "Color": "Noir/Argent",
+        "Envío UE": "5–9 días laborables (con seguimiento)"
       }
     },
     "faqI18n": {
@@ -17726,6 +20466,16 @@ export const PRODUCTS = [
         {
           "q": "Wie funktioniert die Rückgabe?",
           "a": "Sie haben 14 Kalendertage ab Erhalt der Ware Zeit, eine Rückgabe gemäß EU-Verbraucherrecht anzumelden."
+        }
+      ],
+      "es": [
+        {
+          "q": "¿Cuánto tarda el envío en Europa?",
+          "a": "Los pedidos con seguimiento llegan a España, Francia, Alemania, Bélgica, Italia y Países Bajos en 5 a 9 días laborables."
+        },
+        {
+          "q": "¿Cuál es la política de devoluciones?",
+          "a": "Según la normativa europea de consumo, dispones de 14 días naturales tras la entrega para solicitar una devolución."
         }
       ]
     }

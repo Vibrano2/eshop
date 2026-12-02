@@ -318,7 +318,7 @@ export default function ProductDetailModal({
 
     injectProductJsonLd(product, reviews, url);
 
-    const homeLabel = lang === 'fr' ? 'Accueil' : (lang === 'en' ? 'Home' : 'Startseite');
+    const homeLabel = lang === 'fr' ? 'Accueil' : lang === 'es' ? 'Inicio' : (lang === 'en' ? 'Home' : 'Startseite');
     injectBreadcrumbJsonLd([
       { name: homeLabel, url: '/' },
       { name: catName, url: `/${catSlug}` },
@@ -602,8 +602,8 @@ export default function ProductDetailModal({
                     <span className="pdp-save-badge">{tpd.saveBadge || 'Save'} -{discountPercent}%</span>
                   </>
                 )}
-                <span style={{ fontSize: '0.8125rem', color: '#64748b', fontWeight: 500 }}>
-                  {lang === 'de' ? 'inkl. MwSt. • Versandkostenfrei ab 40 €' : lang === 'fr' ? 'TTC (TVA incluse) • Livraison offerte dès 40 €' : 'Incl. VAT • Free EU shipping over €40'}
+                <span style={{ fontSize: '0.8125rem', color: '#667085', fontWeight: 500 }}>
+                  {lang === 'de' ? 'inkl. MwSt. • Versandkostenfrei ab 40 €' : lang === 'fr' ? 'TTC (TVA incluse) • Livraison offerte dès 40 €' : lang === 'es' ? 'IVA incl. • Envío gratis desde 40 €' : 'Incl. VAT • Free EU shipping over €40'}
                 </span>
               </div>
 
@@ -833,8 +833,8 @@ export default function ProductDetailModal({
                         ✓ EU
                       </span>
                     </div>
-                    <p style={{ fontSize: '0.8125rem', color: '#64748b', margin: 0 }}>
-                      {lang === 'de' ? 'Kundenbewertungen direkt aus unserem Shop-System.' : lang === 'fr' ? 'Avis publiés directement par nos acheteurs.' : 'Customer reviews submitted through our store.'}
+                    <p style={{ fontSize: '0.8125rem', color: '#667085', margin: 0 }}>
+                      {lang === 'de' ? 'Kundenbewertungen direkt aus unserem Shop-System.' : lang === 'fr' ? 'Avis publiés directement par nos acheteurs.' : lang === 'es' ? 'Opiniones enviadas directamente por compradores.' : 'Customer reviews submitted through our store.'}
                     </p>
                   </div>
 
@@ -847,14 +847,14 @@ export default function ProductDetailModal({
                       alignItems: 'center',
                       gap: '0.4rem',
                       fontSize: '0.8125rem',
-                      borderColor: '#2563eb',
-                      color: '#2563eb',
+                      borderColor: '#2272FF',
+                      color: '#2272FF',
                       background: '#ffffff',
                       fontWeight: 600
                     }}
                   >
                     <Edit3 size={14} />
-                    <span>{showReviewForm ? (t.nav?.close || 'Close') : (lang === 'de' ? 'Bewertung schreiben' : lang === 'fr' ? 'Donner mon avis' : 'Write a review')}</span>
+                    <span>{showReviewForm ? (t.nav?.close || 'Close') : (lang === 'de' ? 'Bewertung schreiben' : lang === 'fr' ? 'Donner mon avis' : lang === 'es' ? 'Escribir opinión' : 'Write a review')}</span>
                   </button>
                 </div>
 

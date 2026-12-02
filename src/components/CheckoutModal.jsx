@@ -32,10 +32,10 @@ const EU_COUNTRIES_DATA = [
     code: 'FR',
     dialCode: '+33',
     phonePlaceholder: '+33 6 12 34 56 78',
-    names: { de: 'Frankreich', en: 'France', fr: 'France (Métropolitaine)' },
+    names: { de: 'Frankreich', en: 'France', fr: 'France (Métropolitaine)', es: 'Francia' },
     minDays: 5,
     maxDays: 8,
-    delays: { de: '5 bis 8 Werktage', en: '5 to 8 business days', fr: '5 à 8 jours ouvrés' },
+    delays: { de: '5 bis 8 Werktage', en: '5 to 8 business days', fr: '5 à 8 jours ouvrés', es: '5 a 8 días laborables' },
     placeholders: {
       firstName: 'Jean',
       lastName: 'Dupont',
@@ -48,10 +48,10 @@ const EU_COUNTRIES_DATA = [
     code: 'BE',
     dialCode: '+32',
     phonePlaceholder: '+32 470 12 34 56',
-    names: { de: 'Belgien', en: 'Belgium', fr: 'Belgique' },
+    names: { de: 'Belgien', en: 'Belgium', fr: 'Belgique', es: 'Bélgica' },
     minDays: 5,
     maxDays: 9,
-    delays: { de: '5 bis 9 Werktage', en: '5 to 9 business days', fr: '5 à 9 jours ouvrés' },
+    delays: { de: '5 bis 9 Werktage', en: '5 to 9 business days', fr: '5 à 9 jours ouvrés', es: '5 a 9 días laborables' },
     placeholders: {
       firstName: 'Lucas',
       lastName: 'Dubois',
@@ -64,10 +64,10 @@ const EU_COUNTRIES_DATA = [
     code: 'DE',
     dialCode: '+49',
     phonePlaceholder: '+49 170 1234567',
-    names: { de: 'Deutschland', en: 'Germany', fr: 'Allemagne (Deutschland)' },
+    names: { de: 'Deutschland', en: 'Germany', fr: 'Allemagne (Deutschland)', es: 'Alemania' },
     minDays: 5,
     maxDays: 8,
-    delays: { de: '5 bis 8 Werktage', en: '5 to 8 business days', fr: '5 à 8 jours ouvrés' },
+    delays: { de: '5 bis 8 Werktage', en: '5 to 8 business days', fr: '5 à 8 jours ouvrés', es: '5 a 8 días laborables' },
     placeholders: {
       firstName: 'Max',
       lastName: 'Mustermann',
@@ -80,10 +80,10 @@ const EU_COUNTRIES_DATA = [
     code: 'NL',
     dialCode: '+31',
     phonePlaceholder: '+31 6 12345678',
-    names: { de: 'Niederlande', en: 'Netherlands', fr: 'Pays-Bas (Nederland)' },
+    names: { de: 'Niederlande', en: 'Netherlands', fr: 'Pays-Bas (Nederland)', es: 'Países Bajos' },
     minDays: 5,
     maxDays: 9,
-    delays: { de: '5 bis 9 Werktage', en: '5 to 9 business days', fr: '5 à 9 jours ouvrés' },
+    delays: { de: '5 bis 9 Werktage', en: '5 to 9 business days', fr: '5 à 9 jours ouvrés', es: '5 a 9 días laborables' },
     placeholders: {
       firstName: 'Jan',
       lastName: 'de Vries',
@@ -96,10 +96,10 @@ const EU_COUNTRIES_DATA = [
     code: 'LU',
     dialCode: '+352',
     phonePlaceholder: '+352 621 123 456',
-    names: { de: 'Luxemburg', en: 'Luxembourg', fr: 'Luxembourg' },
+    names: { de: 'Luxemburg', en: 'Luxembourg', fr: 'Luxembourg', es: 'Luxemburgo' },
     minDays: 5,
     maxDays: 8,
-    delays: { de: '5 bis 8 Werktage', en: '5 to 8 business days', fr: '5 à 8 jours ouvrés' },
+    delays: { de: '5 bis 8 Werktage', en: '5 to 8 business days', fr: '5 à 8 jours ouvrés', es: '5 a 8 días laborables' },
     placeholders: {
       firstName: 'Pierre',
       lastName: 'Schmit',
@@ -112,10 +112,10 @@ const EU_COUNTRIES_DATA = [
     code: 'ES',
     dialCode: '+34',
     phonePlaceholder: '+34 612 34 56 78',
-    names: { de: 'Spanien', en: 'Spain', fr: 'Espagne' },
+    names: { de: 'Spanien', en: 'Spain', fr: 'Espagne', es: 'España' },
     minDays: 5,
     maxDays: 9,
-    delays: { de: '5 bis 9 Werktage', en: '5 to 9 business days', fr: '5 à 9 jours ouvrés' },
+    delays: { de: '5 bis 9 Werktage', en: '5 to 9 business days', fr: '5 à 9 jours ouvrés', es: '5 a 9 días laborables' },
     placeholders: {
       firstName: 'Carlos',
       lastName: 'García',
@@ -128,10 +128,10 @@ const EU_COUNTRIES_DATA = [
     code: 'IT',
     dialCode: '+39',
     phonePlaceholder: '+39 312 345 6789',
-    names: { de: 'Italien', en: 'Italy', fr: 'Italie' },
+    names: { de: 'Italien', en: 'Italy', fr: 'Italie', es: 'Italia' },
     minDays: 5,
     maxDays: 9,
-    delays: { de: '5 bis 9 Werktage', en: '5 to 9 business days', fr: '5 à 9 jours ouvrés' },
+    delays: { de: '5 bis 9 Werktage', en: '5 to 9 business days', fr: '5 à 9 jours ouvrés', es: '5 a 9 días laborables' },
     placeholders: {
       firstName: 'Marco',
       lastName: 'Rossi',
@@ -144,10 +144,10 @@ const EU_COUNTRIES_DATA = [
     code: 'AT',
     dialCode: '+43',
     phonePlaceholder: '+43 664 1234567',
-    names: { de: 'Österreich', en: 'Austria', fr: 'Autriche' },
+    names: { de: 'Österreich', en: 'Austria', fr: 'Autriche', es: 'Austria' },
     minDays: 5,
     maxDays: 9,
-    delays: { de: '5 bis 9 Werktage', en: '5 to 9 business days', fr: '5 à 9 jours ouvrés' },
+    delays: { de: '5 bis 9 Werktage', en: '5 to 9 business days', fr: '5 à 9 jours ouvrés', es: '5 a 9 días laborables' },
     placeholders: {
       firstName: 'Lukas',
       lastName: 'Gruber',
@@ -160,10 +160,10 @@ const EU_COUNTRIES_DATA = [
     code: 'CH',
     dialCode: '+41',
     phonePlaceholder: '+41 79 123 45 67',
-    names: { de: 'Schweiz', en: 'Switzerland', fr: 'Suisse' },
+    names: { de: 'Schweiz', en: 'Switzerland', fr: 'Suisse', es: 'Suiza' },
     minDays: 6,
     maxDays: 9,
-    delays: { de: '6 bis 9 Werktage', en: '6 to 9 business days', fr: '6 à 9 jours ouvrés' },
+    delays: { de: '6 bis 9 Werktage', en: '6 to 9 business days', fr: '6 à 9 jours ouvrés', es: '6 a 9 días laborables' },
     placeholders: {
       firstName: 'Thomas',
       lastName: 'Müller',
@@ -176,10 +176,10 @@ const EU_COUNTRIES_DATA = [
     code: 'PT',
     dialCode: '+351',
     phonePlaceholder: '+351 912 345 678',
-    names: { de: 'Portugal', en: 'Portugal', fr: 'Portugal' },
+    names: { de: 'Portugal', en: 'Portugal', fr: 'Portugal', es: 'Portugal' },
     minDays: 6,
     maxDays: 9,
-    delays: { de: '6 bis 9 Werktage', en: '6 to 9 business days', fr: '6 à 9 jours ouvrés' },
+    delays: { de: '6 bis 9 Werktage', en: '6 to 9 business days', fr: '6 à 9 jours ouvrés', es: '6 a 9 días laborables' },
     placeholders: {
       firstName: 'João',
       lastName: 'Silva',
@@ -268,12 +268,13 @@ export default function CheckoutModal({
     const endDate = new Date(now);
     endDate.setDate(now.getDate() + maxOffset);
 
-    const localeCode = lang === 'en' ? 'en-US' : lang === 'fr' ? 'fr-FR' : 'de-DE';
+    const localeCode = lang === 'en' ? 'en-US' : lang === 'fr' ? 'fr-FR' : lang === 'es' ? 'es-ES' : 'de-DE';
     const formatOpts = { day: 'numeric', month: 'long' };
     const startStr = startDate.toLocaleDateString(localeCode, formatOpts);
     const endStr = endDate.toLocaleDateString(localeCode, { ...formatOpts, year: 'numeric' });
     if (lang === 'en') return `Between ${startStr} and ${endStr}`;
     if (lang === 'fr') return `Entre le ${startStr} et le ${endStr}`;
+    if (lang === 'es') return `Entre el ${startStr} y el ${endStr}`;
     return `Zwischen dem ${startStr} und dem ${endStr}`;
   }, [selectedCountry, shippingMethod, lang]);
 
@@ -392,12 +393,12 @@ export default function CheckoutModal({
           appearance: {
             theme: 'flat',
             variables: {
-              colorPrimary: '#1e3a8a',
-              colorBackground: '#ffffff',
-              colorText: '#0f172a',
-              colorDanger: '#ef4444',
-              fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-              borderRadius: '8px'
+              colorPrimary: '#2272FF',
+              colorBackground: '#FFFFFF',
+              colorText: '#1A1F2B',
+              colorDanger: '#E8660A',
+              fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+              borderRadius: '10px'
             }
           }
         });
@@ -976,12 +977,12 @@ export default function CheckoutModal({
                       gap: '0.2rem',
                       padding: '0.7rem 0.85rem',
                       borderRadius: '10px',
-                      border: shippingMethod === 'standard' ? '2px solid #0f172a' : '1px solid #cbd5e1',
-                      background: shippingMethod === 'standard' ? '#f8fafc' : '#ffffff',
+                      border: shippingMethod === 'standard' ? '2px solid #2272FF' : '1px solid #E4E9F2',
+                      background: shippingMethod === 'standard' ? '#EAF2FF' : '#FFFFFF',
                       cursor: 'pointer'
                     }}
                   >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.82rem', fontWeight: 700, color: '#0f172a' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.82rem', fontWeight: 700, color: '#1A1F2B' }}>
                       <span>
                         <input
                           type="radio"
@@ -989,13 +990,13 @@ export default function CheckoutModal({
                           value="standard"
                           checked={shippingMethod === 'standard'}
                           onChange={() => setShippingMethod('standard')}
-                          style={{ marginRight: '0.4rem' }}
+                          style={{ marginRight: '0.4rem', accentColor: '#2272FF' }}
                         />
                         {tc.shippingStandardTitle || 'Standard Tracked (5–9d)'}
                       </span>
                       <span>{isFreeShipping ? (tc.free || 'Free') : formatPrice(shippingFee)}</span>
                     </div>
-                    <span style={{ fontSize: '0.72rem', color: '#64748b' }}>
+                    <span style={{ fontSize: '0.72rem', color: '#667085' }}>
                       {tc.shippingStandardDesc || 'Tracked EU parcel • Free €40+'}
                     </span>
                   </label>
@@ -1007,12 +1008,12 @@ export default function CheckoutModal({
                       gap: '0.2rem',
                       padding: '0.7rem 0.85rem',
                       borderRadius: '10px',
-                      border: shippingMethod === 'priority' ? '2px solid #0f172a' : '1px solid #cbd5e1',
-                      background: shippingMethod === 'priority' ? '#f8fafc' : '#ffffff',
+                      border: shippingMethod === 'priority' ? '2px solid #2272FF' : '1px solid #E4E9F2',
+                      background: shippingMethod === 'priority' ? '#EAF2FF' : '#FFFFFF',
                       cursor: 'pointer'
                     }}
                   >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.82rem', fontWeight: 700, color: '#0f172a' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.82rem', fontWeight: 700, color: '#1A1F2B' }}>
                       <span>
                         <input
                           type="radio"
@@ -1020,13 +1021,13 @@ export default function CheckoutModal({
                           value="priority"
                           checked={shippingMethod === 'priority'}
                           onChange={() => setShippingMethod('priority')}
-                          style={{ marginRight: '0.4rem' }}
+                          style={{ marginRight: '0.4rem', accentColor: '#2272FF' }}
                         />
                         {tc.shippingPriorityTitle || 'Priority Tracked (3–5d)'}
                       </span>
                       <span>{formatPrice(6.9)}</span>
                     </div>
-                    <span style={{ fontSize: '0.72rem', color: '#64748b' }}>
+                    <span style={{ fontSize: '0.72rem', color: '#667085' }}>
                       {tc.shippingPriorityDesc || 'Expedited handling & tracking'}
                     </span>
                   </label>

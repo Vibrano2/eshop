@@ -395,9 +395,9 @@ export default function CataloguePage({
               setPriceFilter('custom');
             }}
             className="filter-price-input"
-            style={{ width: '100%', padding: '0.4rem 0.5rem', borderRadius: '6px', border: '1px solid #334155', background: '#1e293b', color: '#fff', fontSize: '0.85rem' }}
+            style={{ width: '100%', padding: '0.45rem 0.6rem', borderRadius: '8px', border: '1px solid #E4E9F2', background: '#F4F8FF', color: '#1A1F2B', fontSize: '0.85rem' }}
           />
-          <span style={{ color: '#64748b' }}>-</span>
+          <span style={{ color: '#667085' }}>-</span>
           <input
             type="number"
             min="0"
@@ -408,7 +408,7 @@ export default function CataloguePage({
               setPriceFilter('custom');
             }}
             className="filter-price-input"
-            style={{ width: '100%', padding: '0.4rem 0.5rem', borderRadius: '6px', border: '1px solid #334155', background: '#1e293b', color: '#fff', fontSize: '0.85rem' }}
+            style={{ width: '100%', padding: '0.45rem 0.6rem', borderRadius: '8px', border: '1px solid #E4E9F2', background: '#F4F8FF', color: '#1A1F2B', fontSize: '0.85rem' }}
           />
         </div>
       </div>

@@ -51,14 +51,16 @@ export default function DealOfTheWeek({ product, onAddToCart, onOpenDetails, lan
 
   const unitLabels = lang === 'fr'
     ? { d: 'Jours', h: 'Heures', m: 'Min', s: 'Sec' }
-    : lang === 'en'
-      ? { d: 'Days', h: 'Hours', m: 'Min', s: 'Sec' }
-      : { d: 'Tage', h: 'Std', m: 'Min', s: 'Sek' };
+    : lang === 'es'
+      ? { d: 'Días', h: 'Horas', m: 'Min', s: 'Seg' }
+      : lang === 'en'
+        ? { d: 'Days', h: 'Hours', m: 'Min', s: 'Sec' }
+        : { d: 'Tage', h: 'Std', m: 'Min', s: 'Sek' };
 
   return (
-    <section className="section-pad" style={{ paddingTop: '1rem', paddingBottom: '2rem' }} aria-label={ts.dealOfWeekBadge || 'Deal of the Week'}>
+    <section className="deal-week-section-blue" aria-label={ts.dealOfWeekBadge || 'Deal of the Week'}>
       <div className="container">
-        <div className="deal-week-card">
+        <div className="deal-week-card-inner">
           <div
             className="deal-week-img-box"
             onClick={() => onOpenDetails?.(product)}
@@ -69,46 +71,42 @@ export default function DealOfTheWeek({ product, onAddToCart, onOpenDetails, lan
             <img src={product.image} alt={displayName} loading="lazy" />
           </div>
 
-          <div>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', background: '#fef3c7', color: '#b45309', padding: '0.3rem 0.75rem', borderRadius: '9999px', fontSize: '0.75rem', fontWeight: 700, marginBottom: '0.75rem' }}>
+          <div className="deal-week-content">
+            <div className="deal-week-pill">
               <Tag size={13} />
               <span>{ts.dealOfWeekBadge || 'Deal of the Week'}</span>
               {discountPercent > 0 && <span>• -{discountPercent}%</span>}
             </div>
 
-            <div style={{ fontSize: '0.8rem', fontWeight: 600, color: '#64748b', marginBottom: '0.25rem' }}>
+            <div className="deal-week-cat">
               {catLabel}
             </div>
 
             <h2
+              className="deal-week-title"
               onClick={() => onOpenDetails?.(product)}
-              style={{ margin: '0 0 0.65rem', fontSize: 'clamp(1.35rem, 2.5vw, 1.85rem)', fontWeight: 800, color: '#0f172a', cursor: 'pointer', lineHeight: 1.2 }}
             >
               {displayName}
             </h2>
 
-            <p style={{ margin: '0 0 1rem', color: '#475569', fontSize: '0.95rem', lineHeight: 1.55 }}>
+            <p className="deal-week-desc">
               {displayDesc}
             </p>
 
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.75rem', flexWrap: 'wrap' }}>
-              <span style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0f172a' }}>
-                {formatPrice(product.price)}
-              </span>
+            <div className="deal-week-pricing">
+              <span className="deal-week-price">{formatPrice(product.price)}</span>
               {product.compareAtPrice && product.compareAtPrice > product.price && (
                 <>
-                  <span style={{ fontSize: '1.05rem', color: '#94a3b8', textDecoration: 'line-through' }}>
-                    {formatPrice(product.compareAtPrice)}
-                  </span>
-                  <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#15803d', background: '#dcfce7', padding: '0.2rem 0.55rem', borderRadius: '6px' }}>
+                  <span className="deal-week-old-price">{formatPrice(product.compareAtPrice)}</span>
+                  <span className="deal-week-save-chip">
                     {ts.dealSave || 'Save'} {formatPrice(savings)}
                   </span>
                 </>
               )}
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginTop: '0.85rem', fontSize: '0.8rem', fontWeight: 600, color: '#475569' }}>
-              <Clock size={14} color="#ea580c" />
+            <div className="deal-countdown-caption">
+              <Clock size={14} />
               <span>{ts.dealEndsIn || 'Offer ends Sunday in'}</span>
             </div>
 
@@ -131,7 +129,7 @@ export default function DealOfTheWeek({ product, onAddToCart, onOpenDetails, lan
               </div>
             </div>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.75rem' }}>
+            <div className="deal-week-actions">
               <button
                 type="button"
                 className="btn btn-primary"
@@ -143,14 +141,14 @@ export default function DealOfTheWeek({ product, onAddToCart, onOpenDetails, lan
 
               <button
                 type="button"
-                className="btn btn-outline"
+                className="deal-week-secondary-btn"
                 onClick={() => onOpenDetails?.(product)}
               >
                 <span>{ts.dealCta || 'View Offer'}</span>
                 <ArrowRight size={16} />
               </button>
 
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.8rem', color: '#059669', fontWeight: 600 }}>
+              <span className="deal-week-delivery-note">
                 <Check size={14} />
                 {tp.deliveryEstimate || 'Delivered in 5 to 9 days'}
               </span>

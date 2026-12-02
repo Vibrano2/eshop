@@ -229,7 +229,7 @@ const hydrateAndMigrateCart = (rawList) => {
   return migrated;
 };
 
-const SUPPORTED_LANGS = ['de', 'en', 'fr'];
+const SUPPORTED_LANGS = ['de', 'en', 'fr', 'es'];
 
 const detectBrowserLang = () => {
   try {
@@ -1608,7 +1608,7 @@ export default function App() {
             />
 
             {/* 3. Shop by Category (7 consistent collections) */}
-            <section className="homepage-section category-discovery-section">
+            <section className="homepage-section category-discovery-section section-bg-light">
               <div className="container">
                 <SectionHeader
                   title={ts.shopByCategory || 'Shop by Category'}
@@ -1631,7 +1631,7 @@ export default function App() {
             </section>
 
             {/* 4. Best Sellers (8 curated non-overlapping gadgets) */}
-            <section className="homepage-section" id="best-sellers-section">
+            <section className="homepage-section section-bg-surface" id="best-sellers-section">
               <div className="container">
                 <SectionHeader
                   title={ts.featuredProducts || 'Best Sellers'}
@@ -1646,7 +1646,7 @@ export default function App() {
               </div>
             </section>
 
-            {/* 5. Deal of the Week (Single discounted item with Sunday countdown) */}
+            {/* 5. Deal of the Week (Solid --blue block with white text + --cta button) */}
             {dealProduct && (
               <DealOfTheWeek
                 product={dealProduct}
@@ -1657,7 +1657,7 @@ export default function App() {
             )}
 
             {/* 6. New Arrivals (4 distinct additions) */}
-            <section className="homepage-section">
+            <section className="homepage-section section-bg-soft">
               <div className="container">
                 <SectionHeader
                   title={ts.newArrivals || 'New Arrivals'}
@@ -1674,7 +1674,7 @@ export default function App() {
 
             {/* Recently Viewed (Genuinely viewed products only, hidden if no history) */}
             {recentlyViewedProducts.length > 0 && (
-              <section className="homepage-section" id="recently-viewed-section">
+              <section className="homepage-section section-bg-surface" id="recently-viewed-section">
                 <div className="container">
                   <SectionHeader
                     title={ts.recentlyViewed || 'Recently Viewed'}

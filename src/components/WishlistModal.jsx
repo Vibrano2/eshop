@@ -70,9 +70,9 @@ export default function WishlistModal({
                       display: 'flex',
                       gap: '0.85rem',
                       padding: '0.75rem',
-                      borderRadius: '12px',
-                      border: '1px solid #e2e8f0',
-                      background: '#ffffff',
+                      borderRadius: '16px',
+                      border: '1px solid #E4E9F2',
+                      background: '#FFFFFF',
                       alignItems: 'center'
                     }}
                   >
@@ -87,15 +87,15 @@ export default function WishlistModal({
                         width: 68,
                         height: 68,
                         objectFit: 'contain',
-                        borderRadius: '8px',
-                        background: '#f8fafc',
+                        borderRadius: '10px',
+                        background: '#F3F6FB',
                         padding: '6px',
                         cursor: 'pointer',
                         flexShrink: 0
                       }}
                     />
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 600 }}>
+                      <div style={{ fontSize: '0.72rem', color: '#667085', fontWeight: 600 }}>
                         {catLabel}
                       </div>
                       <div
@@ -106,7 +106,7 @@ export default function WishlistModal({
                         style={{
                           fontSize: '0.875rem',
                           fontWeight: 600,
-                          color: '#0f172a',
+                          color: '#1A1F2B',
                           cursor: 'pointer',
                           overflow: 'hidden',
                           textOverflow: 'ellipsis',
@@ -116,11 +116,11 @@ export default function WishlistModal({
                         {name}
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.25rem' }}>
-                        <span style={{ fontWeight: 700, color: '#0f172a', fontSize: '0.925rem' }}>
+                        <span style={{ fontWeight: 700, color: item.compareAtPrice && item.compareAtPrice > item.price ? '#E8660A' : '#1A1F2B', fontSize: '0.925rem' }}>
                           {formatPrice(item.price)}
                         </span>
                         {item.compareAtPrice && item.compareAtPrice > item.price && (
-                          <span style={{ fontSize: '0.78rem', color: '#94a3b8', textDecoration: 'line-through' }}>
+                          <span style={{ fontSize: '0.78rem', color: '#667085', textDecoration: 'line-through' }}>
                             {formatPrice(item.compareAtPrice)}
                           </span>
                         )}
@@ -136,13 +136,13 @@ export default function WishlistModal({
                             display: 'inline-flex',
                             alignItems: 'center',
                             gap: '0.35rem',
-                            padding: '0.35rem 0.7rem',
-                            borderRadius: '8px',
-                            background: '#0f172a',
-                            color: '#ffffff',
+                            padding: '0.4rem 0.85rem',
+                            borderRadius: '10px',
+                            background: '#E8660A',
+                            color: '#FFFFFF',
                             border: 'none',
                             fontSize: '0.75rem',
-                            fontWeight: 600,
+                            fontWeight: 700,
                             cursor: 'pointer'
                           }}
                         >
@@ -158,11 +158,11 @@ export default function WishlistModal({
                             display: 'inline-flex',
                             alignItems: 'center',
                             justifyContent: 'center',
-                            padding: '0.35rem 0.5rem',
-                            borderRadius: '8px',
-                            background: '#f1f5f9',
-                            color: '#64748b',
-                            border: 'none',
+                            padding: '0.4rem 0.55rem',
+                            borderRadius: '10px',
+                            background: '#EAF2FF',
+                            color: '#2272FF',
+                            border: '1px solid #E4E9F2',
                             cursor: 'pointer'
                           }}
                         >

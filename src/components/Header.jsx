@@ -150,9 +150,11 @@ export default function Header({
   // Localized popular search trends (100% generic unbranded gadgets)
   const SEARCH_TRENDS = lang === 'fr'
     ? ['Air Fryer', 'Poils animaux', 'Rangement valise', 'Support voiture', 'Chargeur magnétique', 'Brosse visage']
-    : lang === 'en'
-      ? ['Air Fryer', 'Pet Hair', 'Packing Cubes', 'Car Organizer', 'Power Bank', 'Facial Roller']
-      : ['Heißluftfritteuse', 'Tierhaare', 'Koffer Packwürfel', 'Auto-Organizer', 'Powerbank', 'Gesichtsroller'];
+    : lang === 'es'
+      ? ['Freidora de aire', 'Pelo mascota', 'Cubos maleta', 'Soporte coche', 'Batería magnética', 'Rodillo facial']
+      : lang === 'en'
+        ? ['Air Fryer', 'Pet Hair', 'Packing Cubes', 'Car Organizer', 'Power Bank', 'Facial Roller']
+        : ['Heißluftfritteuse', 'Tierhaare', 'Koffer Packwürfel', 'Auto-Organizer', 'Powerbank', 'Gesichtsroller'];
 
   const popularPicks = useMemo(() => {
     return PRODUCTS.filter((p) => p.isBestSeller).slice(0, 3);

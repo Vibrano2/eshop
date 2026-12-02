@@ -37,9 +37,9 @@ export default function ProductCard({
   const isOutOfStock = stockCount <= 0;
   const isLowStock = stockCount > 0 && stockCount <= 10;
 
-  // Sparse, varied badge selection
+  // Strict 3-badge system: Best Seller (--cta), Discounts (--success), NEW (--blue)
   let badgeText = null;
-  let badgeClass = 'badge-neutral';
+  let badgeClass = 'badge-new';
 
   if (discountPercent > 0) {
     badgeText = `-${discountPercent}%`;
@@ -47,9 +47,6 @@ export default function ProductCard({
   } else if (product.isBestSeller) {
     badgeText = tp.bestSeller || 'Best Seller';
     badgeClass = 'badge-bestseller';
-  } else if (isLowStock) {
-    badgeText = tp.lowStock || 'Low Stock';
-    badgeClass = 'badge-lowstock';
   } else if (product.isNew) {
     badgeText = tp.newBadge || 'New';
     badgeClass = 'badge-new';
@@ -200,7 +197,9 @@ export default function ProductCard({
         {/* Pricing & Add to Cart */}
         <div className="product-card-footer">
           <div className="product-pricing-wrap">
-            <span className="product-current-price">{formatPrice(product.price)}</span>
+            <span className={`product-current-price ${discountPercent > 0 ? 'is-sale' : ''}`}>
+              {formatPrice(product.price)}
+            </span>
             {discountPercent > 0 && (
               <div className="product-old-discount-row">
                 <span className="product-old-price">{formatPrice(product.compareAtPrice)}</span>

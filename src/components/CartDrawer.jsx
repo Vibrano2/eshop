@@ -256,21 +256,21 @@ export default function CartDrawer({
 
               {discountAmount > 0 && (
                 <div className="cart-summary-row promo-row">
-                  <span>{lang === 'de' ? 'Rabatt' : lang === 'en' ? 'Discount' : 'Remise'} ({discountCode})</span>
+                  <span>{lang === 'de' ? 'Rabatt' : lang === 'es' ? 'Descuento' : lang === 'en' ? 'Discount' : 'Remise'} ({discountCode})</span>
                   <span>-{formatPrice(discountAmount)}</span>
                 </div>
               )}
 
               <div className="cart-summary-row">
                 <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                  <Truck size={14} color="#64748b" />
-                  <span>{tc.shippingStandard || tCart.shipping || 'Standardversand EU'}</span>
+                  <Truck size={14} color="#667085" />
+                  <span>{tc.shippingStandard || tCart.shipping || 'Standard EU Delivery'}</span>
                 </span>
                 <span>
                   {isFreeDelivery ? (
                     <span className="free-shipping-tag">
                       <span className="old-shipping-price">3.90 €</span>
-                      <strong>{tc.free || tCart.free || 'KOSTENLOS'}</strong>
+                      <strong>{tc.free || tCart.free || 'FREE'}</strong>
                     </span>
                   ) : (
                     '3.90 €'
@@ -279,7 +279,7 @@ export default function CartDrawer({
               </div>
 
               <div className="cart-summary-row total">
-                <span>{tc.totalTtc || tCart.total || 'Gesamtsumme inkl. MwSt.'}</span>
+                <span>{tc.totalTtc || tCart.total || 'Total (incl. VAT)'}</span>
                 <span>{formatPrice(finalTotal)}</span>
               </div>
             </div>
@@ -289,15 +289,17 @@ export default function CartDrawer({
               className="cart-loyalty-earning-pill"
               onClick={onOpenLoyalty}
               style={{ cursor: onOpenLoyalty ? 'pointer' : 'default' }}
-              title={t.loyalty?.headerBtn || 'Treueprogramm'}
+              title={t.loyalty?.headerBtn || 'Loyalty'}
             >
-              <Gift size={14} color="#ec4899" />
+              <Gift size={14} color="#2272FF" />
               <span>
                 {lang === 'de'
-                  ? `🎁 Bei dieser Bestellung sammeln Sie +${Math.floor(finalTotal)} Treuepunkte!`
-                  : lang === 'en'
-                  ? `🎁 This order earns you +${Math.floor(finalTotal)} loyalty points!`
-                  : `🎁 Cette commande vous rapportera +${Math.floor(finalTotal)} points fidélité !`}
+                  ? `Bei dieser Bestellung sammeln Sie +${Math.floor(finalTotal)} Treuepunkte!`
+                  : lang === 'es'
+                    ? `¡Este pedido suma +${Math.floor(finalTotal)} puntos de fidelidad!`
+                    : lang === 'en'
+                      ? `This order earns you +${Math.floor(finalTotal)} loyalty points!`
+                      : `Cette commande vous rapportera +${Math.floor(finalTotal)} points fidélité !`}
               </span>
             </div>
 

@@ -54,14 +54,14 @@ export default function ReviewsSection({ lang = 'de' }) {
       }));
 
   return (
-    <section className="section-pad" style={{ backgroundColor: '#ffffff' }}>
+    <section className="reviews-section">
       <div className="container">
-        <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', backgroundColor: '#ecfdf5', color: '#047857', padding: '0.35rem 0.85rem', borderRadius: '9999px', fontSize: '0.75rem', fontWeight: 700, marginBottom: '0.75rem' }}>
-            <ShieldCheck size={14} />
+        <div className="section-header-centered">
+          <div className="reviews-badge-trust">
+            <ShieldCheck size={14} color="#2272FF" />
             <span>{tr.badge || 'Customer Feedback'}</span>
           </div>
-          <h2 className="section-title" style={{ marginBottom: '0.4rem' }}>
+          <h2 className="section-title" style={{ marginBottom: '0.45rem' }}>
             {tr.title || 'What European shoppers say'}
           </h2>
           <p className="section-subtitle" style={{ maxWidth: '640px', margin: '0 auto' }}>
@@ -75,11 +75,11 @@ export default function ReviewsSection({ lang = 'de' }) {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' }}>
                 <div style={{ display: 'flex', gap: '2px' }}>
                   {[...Array(item.rating)].map((_, i) => (
-                    <Star key={i} size={14} fill="#f59e0b" color="#f59e0b" />
+                    <Star key={i} size={14} fill="#FF7A1A" color="#FF7A1A" />
                   ))}
                 </div>
                 {item.verified && (
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.75rem', color: '#059669', fontWeight: 600 }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.75rem', color: '#12A66B', fontWeight: 600 }}>
                     <CheckCircle2 size={13} />
                     {tr.verifiedPurchase || 'Verified purchase'}
                   </span>
@@ -87,19 +87,19 @@ export default function ReviewsSection({ lang = 'de' }) {
               </div>
 
               {item.title && (
-                <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, marginBottom: '0.4rem', color: '#0f172a' }}>
+                <h4 style={{ fontSize: '0.95rem', fontWeight: 700, marginBottom: '0.4rem', color: '#1A1F2B' }}>
                   "{item.title}"
                 </h4>
               )}
-              <p style={{ fontSize: '0.875rem', color: '#475569', lineHeight: 1.55, marginBottom: '1.25rem', flex: 1 }}>
+              <p style={{ fontSize: '0.875rem', color: '#667085', lineHeight: 1.55, marginBottom: '1.25rem', flex: 1 }}>
                 {item.text}
               </p>
 
-              <div style={{ borderTop: '1px solid #f1f5f9', paddingTop: '0.85rem' }}>
-                <div style={{ fontWeight: 700, fontSize: '0.8125rem', color: '#0f172a' }}>
+              <div style={{ borderTop: '1px solid #E4E9F2', paddingTop: '0.85rem' }}>
+                <div style={{ fontWeight: 700, fontSize: '0.8125rem', color: '#1A1F2B' }}>
                   {item.name}
                 </div>
-                <div style={{ fontSize: '0.75rem', color: '#64748b' }}>
+                <div style={{ fontSize: '0.75rem', color: '#667085' }}>
                   {item.location}{item.product ? ` • ${item.product}` : ''}
                 </div>
               </div>

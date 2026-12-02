@@ -12,6 +12,8 @@ export default function AnnouncementBar({ cartSubtotal = 0, onOpenReassurance, l
   if (cartSubtotal > 0 && remaining > 0) {
     if (lang === 'fr') {
       message = `Plus que ${formatPrice(remaining)} pour profiter de la livraison suivie offerte`;
+    } else if (lang === 'es') {
+      message = `Añade ${formatPrice(remaining)} más para envío con seguimiento gratis`;
     } else if (lang === 'en') {
       message = `Add ${formatPrice(remaining)} more for free tracked EU delivery`;
     } else {
@@ -20,6 +22,8 @@ export default function AnnouncementBar({ cartSubtotal = 0, onOpenReassurance, l
   } else if (cartSubtotal >= freeShippingThreshold) {
     if (lang === 'fr') {
       message = 'Livraison suivie UE offerte débloquée — Retours simples 14 jours';
+    } else if (lang === 'es') {
+      message = 'Envío europeo gratis desbloqueado — Devoluciones en 14 días';
     } else if (lang === 'en') {
       message = 'Free tracked EU delivery unlocked — 14-day easy returns';
     } else {

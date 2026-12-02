@@ -22,9 +22,9 @@ export default function TrustBar({ onOpenReassurance, onOpenLegalTab, lang = 'de
             title={tt.deliveryTitle}
           >
             <div className="trust-icon-wrap">
-              <Truck size={22} color="#1e3a8a" />
+              <Truck size={20} color="#2272FF" />
             </div>
-            <div>
+            <div className="trust-text-wrap">
               <h3 className="trust-title">{tt.deliveryTitle || '5–9 Days EU Delivery'}</h3>
               <p className="trust-desc">{tt.deliveryDesc}</p>
             </div>
@@ -37,9 +37,9 @@ export default function TrustBar({ onOpenReassurance, onOpenLegalTab, lang = 'de
             title={tt.returnsTitle}
           >
             <div className="trust-icon-wrap">
-              <RotateCcw size={22} color="#ea580c" />
+              <RotateCcw size={20} color="#2272FF" />
             </div>
-            <div>
+            <div className="trust-text-wrap">
               <h3 className="trust-title">{tt.returnsTitle || '14-Day Easy Returns'}</h3>
               <p className="trust-desc">{tt.returnsDesc}</p>
             </div>
@@ -52,9 +52,9 @@ export default function TrustBar({ onOpenReassurance, onOpenLegalTab, lang = 'de
             title={tt.paymentTitle}
           >
             <div className="trust-icon-wrap">
-              <Lock size={22} color="#10b981" />
+              <Lock size={20} color="#2272FF" />
             </div>
-            <div>
+            <div className="trust-text-wrap">
               <h3 className="trust-title">{tt.paymentTitle || 'Secure Payment'}</h3>
               <p className="trust-desc">{tt.paymentDesc}</p>
             </div>
@@ -67,9 +67,9 @@ export default function TrustBar({ onOpenReassurance, onOpenLegalTab, lang = 'de
             title={tt.warrantyTitle}
           >
             <div className="trust-icon-wrap">
-              <Headphones size={22} color="#2563eb" />
+              <Headphones size={20} color="#2272FF" />
             </div>
-            <div>
+            <div className="trust-text-wrap">
               <h3 className="trust-title">{tt.warrantyTitle || 'Helpful Support'}</h3>
               <p className="trust-desc">{tt.warrantyDesc}</p>
             </div>

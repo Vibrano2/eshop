@@ -6,7 +6,7 @@ import { TRANSLATIONS } from '../data/translations';
 export default function NewsletterSection({ onOpenLegal, lang = 'de' }) {
   const [email, setEmail] = useState('');
   const [gdprAccepted, setGdprAccepted] = useState(false);
-  const [status, setStatus] = useState('idle'); // idle, loading, success, error
+  const [status, setStatus] = useState('idle');
   const [errorMsg, setErrorMsg] = useState('');
 
   const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
@@ -16,7 +16,15 @@ export default function NewsletterSection({ onOpenLegal, lang = 'de' }) {
     e.preventDefault();
     if (!email || !email.includes('@')) {
       setStatus('error');
-      setErrorMsg(lang === 'fr' ? 'Veuillez saisir une adresse e-mail valide.' : lang === 'en' ? 'Please enter a valid email address.' : 'Bitte geben Sie eine gültige E-Mail-Adresse ein.');
+      setErrorMsg(
+        lang === 'fr'
+          ? 'Veuillez saisir une adresse e-mail valide.'
+          : lang === 'es'
+            ? 'Introduce una dirección de correo válida.'
+            : lang === 'en'
+              ? 'Please enter a valid email address.'
+              : 'Bitte geben Sie eine gültige E-Mail-Adresse ein.'
+      );
       return;
     }
 
@@ -45,22 +53,22 @@ export default function NewsletterSection({ onOpenLegal, lang = 'de' }) {
   };
 
   return (
-    <section className="section-pad" style={{ backgroundColor: '#1e293b', color: '#ffffff' }}>
+    <section className="newsletter-section-soft">
       <div className="container">
-        <div className="newsletter-box" style={{ backgroundColor: 'rgba(255, 255, 255, 0.05)', border: '1px solid rgba(255, 255, 255, 0.12)' }}>
-          <div style={{ display: 'inline-flex', padding: '0.75rem', borderRadius: '50%', backgroundColor: 'rgba(234, 88, 12, 0.2)', color: '#fb923c', marginBottom: '1rem' }}>
-            <Mail size={24} />
+        <div className="newsletter-box newsletter-card-surface">
+          <div className="newsletter-icon-circle">
+            <Mail size={24} color="#2272FF" />
           </div>
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '0.5rem', color: '#ffffff' }}>
+          <h2 className="section-title" style={{ marginBottom: '0.5rem' }}>
             {tn.title || 'Weekly offers & practical finds'}
           </h2>
-          <p style={{ color: '#cbd5e1', fontSize: '0.9375rem', marginBottom: '1.5rem', maxWidth: '540px', marginLeft: 'auto', marginRight: 'auto' }}>
+          <p style={{ color: '#667085', fontSize: '0.95rem', marginBottom: '1.5rem', maxWidth: '540px', marginLeft: 'auto', marginRight: 'auto' }}>
             {tn.subtitle || 'Get seasonal promos and helpful new arrivals straight to your inbox.'}
           </p>
 
           {status === 'success' ? (
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', backgroundColor: 'rgba(16, 185, 129, 0.2)', border: '1px solid #10b981', color: '#34d399', padding: '0.85rem 1.25rem', borderRadius: '10px', fontSize: '0.875rem', fontWeight: 600 }}>
-              <CheckCircle size={18} />
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', backgroundColor: '#ECFDF5', border: '1px solid #12A66B', color: '#0B6E47', padding: '0.85rem 1.25rem', borderRadius: '10px', fontSize: '0.875rem', fontWeight: 600 }}>
+              <CheckCircle size={18} color="#12A66B" />
               <span>{tn.success || 'Thank you for subscribing!'}</span>
             </div>
           ) : (
@@ -76,10 +84,10 @@ export default function NewsletterSection({ onOpenLegal, lang = 'de' }) {
                     flex: '1 1 240px',
                     padding: '0.75rem 1rem',
                     borderRadius: '10px',
-                    border: '1px solid rgba(255,255,255,0.2)',
-                    backgroundColor: 'rgba(255,255,255,0.95)',
+                    border: '1px solid #E4E9F2',
+                    backgroundColor: '#F4F8FF',
                     fontSize: '0.875rem',
-                    color: '#0f172a',
+                    color: '#1A1F2B',
                     outline: 'none'
                   }}
                 />
@@ -98,8 +106,7 @@ export default function NewsletterSection({ onOpenLegal, lang = 'de' }) {
                 </button>
               </div>
 
-              {/* Mandatory GDPR Consent Checkbox */}
-              <label style={{ display: 'flex', alignItems: 'flex-start', gap: '0.55rem', marginTop: '0.85rem', fontSize: '0.78rem', color: '#cbd5e1', lineHeight: 1.45, cursor: 'pointer' }}>
+              <label style={{ display: 'flex', alignItems: 'flex-start', gap: '0.55rem', marginTop: '0.85rem', fontSize: '0.78rem', color: '#667085', lineHeight: 1.45, cursor: 'pointer' }}>
                 <input
                   type="checkbox"
                   checked={gdprAccepted}
@@ -107,7 +114,7 @@ export default function NewsletterSection({ onOpenLegal, lang = 'de' }) {
                     setGdprAccepted(e.target.checked);
                     if (status === 'error') setStatus('idle');
                   }}
-                  style={{ marginTop: '0.18rem', accentColor: '#ea580c', width: 15, height: 15, flexShrink: 0 }}
+                  style={{ marginTop: '0.18rem', accentColor: '#2272FF', width: 15, height: 15, flexShrink: 0 }}
                 />
                 <span>
                   {tn.gdprConsent || 'I agree to receive emails and accept the Privacy Policy (GDPR).'}
@@ -120,7 +127,7 @@ export default function NewsletterSection({ onOpenLegal, lang = 'de' }) {
                           e.preventDefault();
                           onOpenLegal('rgpd');
                         }}
-                        style={{ background: 'none', border: 'none', color: '#fb923c', textDecoration: 'underline', cursor: 'pointer', padding: 0, fontSize: 'inherit' }}
+                        style={{ background: 'none', border: 'none', color: '#2272FF', textDecoration: 'underline', cursor: 'pointer', padding: 0, fontWeight: 600, fontSize: 'inherit' }}
                       >
                         GDPR
                       </button>
@@ -130,7 +137,7 @@ export default function NewsletterSection({ onOpenLegal, lang = 'de' }) {
               </label>
 
               {status === 'error' && errorMsg && (
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginTop: '0.6rem', color: '#fca5a5', fontSize: '0.8rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginTop: '0.6rem', color: '#B42318', fontSize: '0.8rem', fontWeight: 600 }}>
                   <AlertCircle size={14} />
                   <span>{errorMsg}</span>
                 </div>
@@ -138,7 +145,7 @@ export default function NewsletterSection({ onOpenLegal, lang = 'de' }) {
             </form>
           )}
 
-          <p style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '1rem' }}>
+          <p style={{ fontSize: '0.75rem', color: '#667085', marginTop: '1rem' }}>
             {tn.trustNotice || 'No spam. Unsubscribe anytime with 1 click.'}
           </p>
         </div>
