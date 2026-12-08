@@ -26,13 +26,15 @@ export default function Footer({ onOpenLegal, onOpenTracking, onSelectCategory, 
         ? 'Versand in 5–9 Werktagen europaweit'
         : 'Tracked EU delivery in 5–9 business days';
 
-  const companyPlaceholder = lang === 'fr'
-    ? '[Nom légal de l’entreprise] • [Adresse du siège social] • [N° TVA : XX000000000] • Droit de rétractation 14 jours (UE).'
-    : lang === 'de'
-      ? '[Firmenname] • [Geschäftsadresse] • [USt-IdNr.: XX000000000] • 14 Tage EU-Widerrufsrecht.'
-      : lang === 'es'
-        ? '[Razón social] • [Dirección fiscal] • [NIF-IVA: XX000000000] • Derecho de desistimiento 14 días (UE).'
-        : '[Company Legal Name] • [Registered Business Address] • [VAT ID: XX000000000] • 14-day EU right of withdrawal.';
+  const legalSummary = tf.copyright || (
+    lang === 'fr'
+      ? 'Tous droits réservés. Droit de rétractation 14 jours (UE).'
+      : lang === 'de'
+        ? 'Alle Rechte vorbehalten. 14 Tage EU-Widerrufsrecht.'
+        : lang === 'es'
+          ? 'Todos los derechos reservados. Derecho de desistimiento 14 días (UE).'
+          : 'All rights reserved. 14-day EU right of withdrawal.'
+  );
 
   return (
     <footer className="site-footer-modern" aria-label={tf.aboutTitle || 'Footer'}>
@@ -157,7 +159,7 @@ export default function Footer({ onOpenLegal, onOpenTracking, onSelectCategory, 
         <div className="footer-bottom-flex">
           <div className="footer-legal-copy">
             <p className="copyright-text">
-              © {new Date().getFullYear()} <strong>eshopstore.shop</strong> — {companyPlaceholder}
+              © {new Date().getFullYear()} <strong>eshopstore.shop</strong> — {legalSummary}
             </p>
           </div>
 
