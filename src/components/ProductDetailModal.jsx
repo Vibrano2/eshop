@@ -341,6 +341,8 @@ export default function ProductDetailModal({
 
   if (!product) return null;
 
+  const catObj = getCategoryById(product.category);
+
   const handleSubmitReview = async (e) => {
     e.preventDefault();
     setReviewErrorMsg('');
