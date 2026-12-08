@@ -162,17 +162,6 @@ export default function Footer({ onOpenLegal, onOpenTracking, onSelectCategory, 
               © {new Date().getFullYear()} <strong>eshopstore.shop</strong> — {legalSummary}
             </p>
           </div>
-
-          {/* Payment Methods (Neutral Outline Style) */}
-          <div className="footer-payments-wrap" aria-label="Accepted payment methods">
-            <span className="payment-badge-pill">SSL</span>
-            <span className="payment-badge-pill">CB</span>
-            <span className="payment-badge-pill">VISA</span>
-            <span className="payment-badge-pill">MASTERCARD</span>
-            <span className="payment-badge-pill">APPLE PAY</span>
-            <span className="payment-badge-pill">GOOGLE PAY</span>
-            <span className="payment-badge-pill">STRIPE</span>
-          </div>
         </div>
       </div>
     </footer>
