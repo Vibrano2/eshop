@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
+import { MAIN_CATEGORIES } from '../data/categories';
 import { TRANSLATIONS } from '../data/translations';
 import { getProductName } from '../utils/localizeProduct';
 import { formatPrice } from '../utils/formatPrice';
@@ -28,9 +29,26 @@ export default function HeroBanner({ onShopNow, onExploreFeatured, onOpenProduct
   const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
   const th = t.hero || {};
 
+  // Use 4 distinct best-seller products that never repeat any category tile image
   const collageProducts = useMemo(() => {
-    const bestSellers = PRODUCTS.filter((p) => p.isBestSeller);
-    return bestSellers.slice(0, 4);
+    const heroIds = [
+      'batterie-externe-compacte-10000',
+      'brosse-anti-poils',
+      'doublures-silicone-airfryer',
+      'aspirateur-voiture-sans-fil',
+    ];
+    const picked = heroIds
+      .map((id) => PRODUCTS.find((p) => p.id === id))
+      .filter(Boolean);
+    if (picked.length === 4) return picked;
+
+    const categoryTileImages = new Set([
+      ...MAIN_CATEGORIES.map((c) => c.image),
+      '/products/tapis-yoga-antiderapant-tpe.jpg',
+    ]);
+    return PRODUCTS.filter(
+      (p) => p.isBestSeller && !categoryTileImages.has(p.image)
+    ).slice(0, 4);
   }, []);
 
   const rawTitle = th.title || 'Practical gadgets that make daily life easier. Delivered across Europe.';
@@ -40,6 +58,7 @@ export default function HeroBanner({ onShopNow, onExploreFeatured, onOpenProduct
       <div className="container">
         <div className="hero-grid-modern">
           {/* Left Content Column */}
+          {/* Vertically Centered Content Column */}
           <div className="hero-content-modern">
             <div className="hero-tag-modern">
               <span>{th.tag || 'Practical Everyday Essentials'}</span>
@@ -73,12 +92,12 @@ export default function HeroBanner({ onShopNow, onExploreFeatured, onOpenProduct
             </div>
           </div>
 
-          {/* Right Product Collage on Bright-Blue Gradient Circle */}
+          {/* Right Collage on Soft Rounded --blue-soft Shape */}
           <div className="hero-visual-modern">
             <div className="hero-collage-stage">
+              <div className="hero-soft-backdrop" aria-hidden="true" />
               <div className="hero-deco-shape-1" aria-hidden="true" />
               <div className="hero-deco-shape-2" aria-hidden="true" />
-              <div className="hero-blue-circle" aria-hidden="true" />
 
               <div className="hero-collage-grid">
                 {collageProducts.map((prod) => {

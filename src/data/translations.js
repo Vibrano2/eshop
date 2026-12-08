@@ -196,7 +196,7 @@ export const TRANSLATIONS = {
       cookies: 'Cookie-Einstellungen',
       legal: 'Impressum',
       categoriesTitle: 'Produktwelten',
-      copyright: 'Alle Rechte vorbehalten. Online-Handel konform mit den Richtlinien der Europäischen Union (DSGVO, 14 Tage Widerrufsrecht, 2 Jahre gesetzliche Gewährleistung).'
+      copyright: 'Alle Rechte vorbehalten. Online-Handel konform mit den Richtlinien der Europäischen Union (DSGVO, 14 Tage Widerrufsrecht).'
     },
     legal: {
       tabs: {
@@ -729,7 +729,7 @@ export const TRANSLATIONS = {
       cookies: 'Cookie Preferences',
       legal: 'Legal Notice / Imprint',
       categoriesTitle: 'Collections',
-      copyright: 'All rights reserved. Compliant with European Union consumer directives (GDPR, 14-day statutory return, 2-year warranty).'
+      copyright: 'All rights reserved. Compliant with European Union consumer directives (GDPR, 14-day statutory return).'
     },
     legal: {
       tabs: {
@@ -1262,7 +1262,7 @@ export const TRANSLATIONS = {
       cookies: 'Gestion des cookies',
       legal: 'Mentions légales',
       categoriesTitle: 'Rayons',
-      copyright: 'Tous droits réservés. Vente en ligne conforme aux directives de l’Union Européenne (RGPD, droit de rétractation 14j, garantie légale 2 ans).'
+      copyright: 'Tous droits réservés. Vente en ligne conforme aux directives de l’Union Européenne (RGPD, droit de rétractation 14j).'
     },
     legal: {
       tabs: {
@@ -1795,7 +1795,7 @@ export const TRANSLATIONS = {
       cookies: 'Preferencias de cookies',
       legal: 'Aviso legal',
       categoriesTitle: 'Colecciones',
-      copyright: 'Todos los derechos reservados. Comercio conforme a las directivas europeas (RGPD, 14 días de desistimiento y 2 años de garantía).'
+      copyright: 'Todos los derechos reservados. Comercio conforme a las directivas europeas (RGPD, 14 días de desistimiento).'
     },
     legal: {
       tabs: {

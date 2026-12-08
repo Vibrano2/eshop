@@ -1,39 +1,49 @@
 import React, { useState, useEffect } from 'react';
-import { Tag, Clock, ShoppingBag, ArrowRight, Check } from 'lucide-react';
+import { Tag, Calendar, Clock, ShoppingBag, ArrowRight, Check } from 'lucide-react';
 import { TRANSLATIONS } from '../data/translations';
 import { formatPrice } from '../utils/formatPrice';
 import { getCategoryById, getCategoryName } from '../data/categories';
 import { getProductName, getProductShortDescription } from '../utils/localizeProduct';
 
-function getTimeLeftUntilSundayMidnight() {
+function getUpcomingSundayEndDate(lang) {
   const now = new Date();
   const end = new Date(now);
   const daysUntilSunday = (7 - now.getDay()) % 7;
   end.setDate(now.getDate() + (daysUntilSunday === 0 ? 7 : daysUntilSunday));
-  end.setHours(23, 59, 59, 999);
-
-  const diff = Math.max(0, end.getTime() - now.getTime());
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((diff / (1000 * 60)) % 60);
-  const seconds = Math.floor((diff / 1000) % 60);
-
-  return { days, hours, minutes, seconds };
+  const locale = lang === 'fr' ? 'fr-FR' : lang === 'de' ? 'de-DE' : lang === 'es' ? 'es-ES' : 'en-GB';
+  return end.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' });
 }
 
-export default function DealOfTheWeek({ product, onAddToCart, onOpenDetails, lang = 'de' }) {
-  const [timeLeft, setTimeLeft] = useState(getTimeLeftUntilSundayMidnight);
+function computeCountdown(targetIso) {
+  const diff = Math.max(0, new Date(targetIso).getTime() - Date.now());
+  return {
+    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((diff / (1000 * 60)) % 60),
+    seconds: Math.floor((diff / 1000) % 60),
+  };
+}
+
+export default function DealOfTheWeek({ product, onAddToCart, onOpenDetails, lang = 'en' }) {
+  const hasRealExpiry = Boolean(
+    product?.dealEndsAt && !Number.isNaN(new Date(product.dealEndsAt).getTime()) && new Date(product.dealEndsAt).getTime() > Date.now()
+  );
+
+  const [timeLeft, setTimeLeft] = useState(() =>
+    hasRealExpiry ? computeCountdown(product.dealEndsAt) : null
+  );
 
   useEffect(() => {
+    if (!hasRealExpiry) return undefined;
     const id = setInterval(() => {
-      setTimeLeft(getTimeLeftUntilSundayMidnight());
+      setTimeLeft(computeCountdown(product.dealEndsAt));
     }, 1000);
     return () => clearInterval(id);
-  }, []);
+  }, [hasRealExpiry, product?.dealEndsAt]);
 
   if (!product) return null;
 
-  const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
   const ts = t.sections || {};
   const tp = t.product || {};
 
@@ -48,6 +58,22 @@ export default function DealOfTheWeek({ product, onAddToCart, onOpenDetails, lan
   const savings = product.compareAtPrice && product.compareAtPrice > product.price
     ? product.compareAtPrice - product.price
     : 0;
+
+  const limitedOfferLabel = lang === 'fr'
+    ? 'Offre limitée'
+    : lang === 'de'
+      ? 'Befristetes Angebot'
+      : lang === 'es'
+        ? 'Oferta limitada'
+        : 'Limited offer';
+
+  const endsOnLabel = lang === 'fr'
+    ? `Valable jusqu’au ${getUpcomingSundayEndDate(lang)}`
+    : lang === 'de'
+      ? `Gültig bis ${getUpcomingSundayEndDate(lang)}`
+      : lang === 'es'
+        ? `Válida hasta el ${getUpcomingSundayEndDate(lang)}`
+        : `Ends ${getUpcomingSundayEndDate(lang)}`;
 
   const unitLabels = lang === 'fr'
     ? { d: 'Jours', h: 'Heures', m: 'Min', s: 'Sec' }
@@ -105,29 +131,40 @@ export default function DealOfTheWeek({ product, onAddToCart, onOpenDetails, lan
               )}
             </div>
 
-            <div className="deal-countdown-caption">
-              <Clock size={14} />
-              <span>{ts.dealEndsIn || 'Offer ends Sunday in'}</span>
-            </div>
-
-            <div className="deal-countdown-row" aria-label="Countdown">
-              <div className="deal-countdown-unit">
-                <strong>{String(timeLeft.days).padStart(2, '0')}</strong>
-                <span>{unitLabels.d}</span>
+            {hasRealExpiry && timeLeft ? (
+              <>
+                <div className="deal-countdown-caption">
+                  <Clock size={14} />
+                  <span>{ts.dealEndsIn || 'Offer ends in'}</span>
+                </div>
+                <div className="deal-countdown-row" aria-label="Countdown">
+                  <div className="deal-countdown-unit">
+                    <strong>{String(timeLeft.days).padStart(2, '0')}</strong>
+                    <span>{unitLabels.d}</span>
+                  </div>
+                  <div className="deal-countdown-unit">
+                    <strong>{String(timeLeft.hours).padStart(2, '0')}</strong>
+                    <span>{unitLabels.h}</span>
+                  </div>
+                  <div className="deal-countdown-unit">
+                    <strong>{String(timeLeft.minutes).padStart(2, '0')}</strong>
+                    <span>{unitLabels.m}</span>
+                  </div>
+                  <div className="deal-countdown-unit">
+                    <strong>{String(timeLeft.seconds).padStart(2, '0')}</strong>
+                    <span>{unitLabels.s}</span>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div className="deal-limited-offer-row">
+                <span className="deal-limited-tag">
+                  <Calendar size={14} />
+                  <strong>{limitedOfferLabel}</strong>
+                </span>
+                <span className="deal-limited-date">{endsOnLabel}</span>
               </div>
-              <div className="deal-countdown-unit">
-                <strong>{String(timeLeft.hours).padStart(2, '0')}</strong>
-                <span>{unitLabels.h}</span>
-              </div>
-              <div className="deal-countdown-unit">
-                <strong>{String(timeLeft.minutes).padStart(2, '0')}</strong>
-                <span>{unitLabels.m}</span>
-              </div>
-              <div className="deal-countdown-unit">
-                <strong>{String(timeLeft.seconds).padStart(2, '0')}</strong>
-                <span>{unitLabels.s}</span>
-              </div>
-            </div>
+            )}
 
             <div className="deal-week-actions">
               <button

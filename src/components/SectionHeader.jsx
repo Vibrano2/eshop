@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 
-export default function SectionHeader({ title, subtitle, actionText = 'Voir tout', onAction }) {
+export default function SectionHeader({ title, subtitle, actionText = 'View all', onAction }) {
   return (
     <div className="section-header-modern">
       <div className="section-header-text">

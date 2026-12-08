@@ -1806,18 +1806,18 @@ select:focus:not(:focus-visible) {
    MULTI-CATEGORY HOMEPAGE REDESIGN & DESIGN SYSTEM ENHANCEMENTS
    ========================================================================== */
 
-/* Section Spacing */
+/* Section Spacing (tightened by ~20% for cleaner visual rhythm) */
 .homepage-section {
-  padding: 80px 0;
+  padding: 56px 0;
 }
 @media (max-width: 991px) {
   .homepage-section {
-    padding: 64px 0;
+    padding: 46px 0;
   }
 }
 @media (max-width: 640px) {
   .homepage-section {
-    padding: 48px 0;
+    padding: 36px 0;
   }
 }
 
@@ -15723,12 +15723,27 @@ body {
   color: var(--blue) !important;
 }
 
-/* 3. Hero: --blue-soft background + keyword highlight + collage on --blue gradient circle */
+/* 3. Hero: compact height (~30% shorter), vertically centered, soft --blue-soft rounded backdrop */
 .hero-banner-modern {
-  background: var(--blue-soft);
-  padding: 56px 0 64px;
+  background: var(--surface);
+  padding: 34px 0 40px;
   border-bottom: 1px solid var(--border);
   overflow: hidden;
+}
+
+.hero-grid-modern {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+@media (max-width: 991px) {
+  .hero-grid-modern {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    text-align: center;
+  }
 }
 
 .hero-tag-modern {
@@ -15816,45 +15831,47 @@ body {
   color: #FFFFFF;
 }
 
-/* Right Collage Stage on Bright-Blue Gradient Circle */
+/* Right Collage Stage on Soft Rounded --blue-soft Shape */
 .hero-collage-stage {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.25rem;
+  padding: 1rem;
 }
 
-.hero-blue-circle {
+.hero-soft-backdrop {
   position: absolute;
-  width: min(410px, 92%);
-  aspect-ratio: 1 / 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #4E8EFF 0%, var(--blue) 60%, var(--blue-hover) 100%);
-  box-shadow: 0 24px 48px -12px rgba(34, 114, 255, 0.38);
+  inset: 0;
+  margin: auto;
+  width: min(440px, 96%);
+  height: min(410px, 94%);
+  border-radius: 36px;
+  background: var(--blue-soft);
+  border: 1px solid rgba(34, 114, 255, 0.14);
   z-index: 0;
 }
 
 .hero-deco-shape-1 {
   position: absolute;
-  top: 4%;
-  right: 8%;
-  width: 68px;
-  height: 68px;
-  border-radius: 20px;
-  background: rgba(34, 114, 255, 0.16);
-  transform: rotate(18deg);
+  top: 2%;
+  right: 6%;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: rgba(34, 114, 255, 0.10);
+  transform: rotate(16deg);
   z-index: 0;
 }
 
 .hero-deco-shape-2 {
   position: absolute;
-  bottom: 4%;
-  left: 6%;
-  width: 84px;
-  height: 84px;
+  bottom: 2%;
+  left: 5%;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
-  border: 10px solid rgba(34, 114, 255, 0.18);
+  border: 8px solid rgba(34, 114, 255, 0.12);
   z-index: 0;
 }
 
@@ -16027,15 +16044,24 @@ body {
   box-shadow: 0 12px 26px -8px rgba(34, 114, 255, 0.16) !important;
 }
 
+.category-card-image-wrapper,
 .category-card-img-wrap {
   background: #F3F6FB !important;
+  background-image: none !important;
+  aspect-ratio: 1 / 1;
+}
+
+.category-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .category-card-title {
   color: var(--text) !important;
 }
 
-/* 6. Product Cards: white, 16px radius, 1px --border, soft blue hover shadow, #F3F6FB stage */
+/* 6. Product Cards: white, 16px radius, 1px --border, soft blue hover shadow, flat #F3F6FB stage */
 .product-card-standardized {
   background: var(--surface) !important;
   border: 1px solid var(--border) !important;
@@ -16050,7 +16076,10 @@ body {
 }
 
 .product-img-frame {
+  background: #F3F6FB !important;
   background-color: #F3F6FB !important;
+  background-image: none !important;
+  aspect-ratio: 1 / 1 !important;
 }
 
 .product-card-category {
@@ -16146,11 +16175,11 @@ body {
   color: #FFFFFF !important;
 }
 
-/* 7. Deal of the Week: Solid --blue block with white text & --cta button */
+/* 7. Deal of the Week: Solid --blue block with white text & --cta button (tighter spacing) */
 .deal-week-section-blue {
   background: var(--blue);
   color: #FFFFFF;
-  padding: 56px 0;
+  padding: 40px 0;
 }
 
 .deal-week-card-inner {
@@ -16358,7 +16387,7 @@ body {
 
 .newsletter-section-soft {
   background: var(--blue-soft);
-  padding: 56px 0;
+  padding: 44px 0;
   border-top: 1px solid var(--border);
 }
 
@@ -16380,33 +16409,164 @@ body {
   margin-bottom: 1rem;
 }
 
-/* 9. Footer: Solid --blue with crisp white text */
+/* Deal of the Week: Limited offer fallback row (when no real countdown timestamp) */
+.deal-limited-offer-row {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1rem 0 1.25rem;
+  padding: 0.55rem 0.9rem;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  font-size: 0.875rem;
+}
+
+.deal-limited-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #FFFFFF;
+}
+
+.deal-limited-date {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+}
+
+/* 8. How Ordering Works: 4-step transparent row */
+.how-it-works-section {
+  background: var(--surface);
+  padding: 52px 0;
+  border-top: 1px solid var(--border);
+}
+
+.how-it-works-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+@media (max-width: 991px) {
+  .how-it-works-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .how-it-works-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.how-step-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.35rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.how-step-card:hover {
+  border-color: var(--blue);
+  transform: translateY(-2px);
+}
+
+.how-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+
+.how-step-icon-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.how-step-num {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--blue);
+  letter-spacing: 0.04em;
+}
+
+.how-step-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  margin: 0;
+}
+
+.how-step-desc {
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* 9. Footer: --bg (#F4F8FF) with charcoal text, top border, --blue link hover & logo accent */
 .site-footer-modern {
-  background: var(--blue) !important;
-  color: #FFFFFF !important;
-  border-top: 1px solid var(--blue-hover) !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  border-top: 1px solid var(--border) !important;
+  padding-top: 44px !important;
+  padding-bottom: 32px !important;
+}
+
+.footer-brand-name {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--text) !important;
+}
+
+.footer-brand-accent {
+  color: var(--blue) !important;
+}
+
+.footer-column-title {
+  color: var(--text) !important;
 }
 
 .footer-tagline-text,
 .footer-meta-link,
 .footer-meta-item,
-.footer-column-title,
 .footer-column-links button,
-.copyright-text,
+.copyright-text {
+  color: var(--muted) !important;
+}
+
 .copyright-text strong {
-  color: #FFFFFF !important;
+  color: var(--text) !important;
+}
+
+.footer-column-links button:hover,
+.footer-meta-link:hover {
+  color: var(--blue) !important;
 }
 
 .footer-divider-line {
-  background: rgba(255, 255, 255, 0.22) !important;
+  background: var(--border) !important;
 }
 
 .payment-ssl-pill,
 .payment-badge-pill,
 .payment-badge-stripe {
-  background: rgba(255, 255, 255, 0.16) !important;
-  border: 1px solid rgba(255, 255, 255, 0.35) !important;
-  color: #FFFFFF !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
 }
 
 /* 10. Catalogue tabs & filters */

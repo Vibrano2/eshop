@@ -5,7 +5,7 @@ import { getCategoryName } from '../data/categories';
 
 export default function CategoryCard({ category, onSelect, lang = 'de' }) {
   const categoryName = getCategoryName(category, lang);
-  const discoverText = lang === 'de' ? 'Entdecken' : lang === 'en' ? 'Explore' : 'Découvrir';
+  const discoverText = lang === 'de' ? 'Entdecken' : lang === 'es' ? 'Explorar' : lang === 'fr' ? 'Découvrir' : 'Explore';
 
   return (
     <div

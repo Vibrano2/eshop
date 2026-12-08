@@ -178,7 +178,7 @@ export default function Header({
           <button
             onClick={onNavigateHome}
             className="brand-logo-modern"
-            title="Retour à l'accueil"
+            title={lang === 'fr' ? "Retour à l'accueil" : lang === 'de' ? 'Zur Startseite' : lang === 'es' ? 'Volver al inicio' : 'Back to home'}
           >
             <img
               src="/logo.svg"
@@ -197,14 +197,14 @@ export default function Header({
               <input
                 type="text"
                 className="search-input-modern"
-                placeholder={t.nav?.searchPlaceholder || 'Rechercher un produit, mode, tech, maison, animaux...'}
+                placeholder={t.nav?.searchPlaceholder || 'Search practical gadgets...'}
                 value={searchQuery}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
                   setShowSuggestions(true);
                 }}
                 onFocus={() => setShowSuggestions(true)}
-                aria-label="Rechercher des produits"
+                aria-label={t.nav?.searchPlaceholder || 'Search products'}
               />
               {searchQuery && (
                 <button
@@ -214,7 +214,7 @@ export default function Header({
                     setSearchQuery('');
                     setShowSuggestions(false);
                   }}
-                  aria-label="Effacer la recherche"
+                  aria-label={lang === 'fr' ? 'Effacer la recherche' : lang === 'de' ? 'Suche löschen' : lang === 'es' ? 'Borrar búsqueda' : 'Clear search'}
                 >
                   ✕
                 </button>
@@ -352,7 +352,7 @@ export default function Header({
                     <p className="no-results-text">{t.nav?.noResults || 'Aucun produit direct pour'} « <strong>{searchQuery}</strong> »</p>
                     <div className="suggestions-section-header" style={{ marginTop: '0.5rem' }}>
                       <TrendingUp size={13} />
-                      <span>Essayez plutôt :</span>
+                      <span>{lang === 'fr' ? 'Essayez plutôt :' : lang === 'de' ? 'Versuchen Sie:' : lang === 'es' ? 'Prueba con:' : 'Try instead:'}</span>
                     </div>
                     <div className="search-trends-chips">
                       {SEARCH_TRENDS.slice(0, 4).map((trend) => (

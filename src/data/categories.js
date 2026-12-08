@@ -15,7 +15,7 @@ export const MAIN_CATEGORIES = [
       de: 'Tierhaarentferner, Pflegewerkzeuge, Reisenäpfe, Trinkflaschen und Autosicherheit für Haustiere.',
       es: 'Cepillos quitapelos, aseo, botellas portátiles, comederos de viaje y seguridad para mascotas en coche.'
     },
-    image: '/products/brosse-anti-poils.jpg',
+    image: '/products/gourde-portable-chiens.jpg',
     subcategories: [
       {
         id: 'grooming',
@@ -51,7 +51,7 @@ export const MAIN_CATEGORIES = [
       de: 'Sitz- & Kofferraumorganizer, Reisekissen, Autostaubsauger, Halterungen und kompaktes Reisezubehör.',
       es: 'Organizadores de maletero y asiento, almohadas de viaje, aspiradores y accesorios compactos de ruta.'
     },
-    image: '/products/organisateur-dossier-siege-auto-hero.jpg',
+    image: '/products/oreiller-voyage-memoire.jpg',
     subcategories: [
       {
         id: 'car-organizers',
@@ -187,7 +187,7 @@ export const MAIN_CATEGORIES = [
       de: 'Magnetische Powerbanks, GaN-Schnellladegeräte, USB-C-Hubs, kabellose Ladepads und Schreibtisch-Tech.',
       es: 'Baterías magnéticas, cargadores rápidos GaN, hubs USB-C, carga inalámbrica y oficina.'
     },
-    image: '/products/batterie-externe-compacte-10000-hero-v2.jpg',
+    image: '/products/hub-usb-c-7en1.jpg',
     subcategories: [
       {
         id: 'power-charging',
@@ -219,7 +219,7 @@ export const MAIN_CATEGORIES = [
       de: 'Ausziehbare Schubladenteiler, Drehorganizer, luftdichte Behälter und Kompressionswürfel.',
       es: 'Separadores de cajones, organizadores giratorios, botes herméticos y cubos de equipaje.'
     },
-    image: '/products/separateurs-tiroirs-modulables.jpg',
+    image: '/products/cubes-rangement-valise.jpg',
     subcategories: [
       {
         id: 'drawer-kitchen-storage',

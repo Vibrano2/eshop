@@ -6,8 +6,7 @@ import TrustBar from './components/TrustBar';
 import CategoryCard from './components/CategoryCard';
 import SectionHeader from './components/SectionHeader';
 import ProductCard from './components/ProductCard';
-import WhyChooseUs from './components/WhyChooseUs';
-import ReviewsSection from './components/ReviewsSection';
+import HowOrderingWorks from './components/HowOrderingWorks';
 import NewsletterSection from './components/NewsletterSection';
 import Footer from './components/Footer';
 
@@ -1626,6 +1625,21 @@ export default function App() {
                       lang={currentLang}
                     />
                   ))}
+                  <CategoryCard
+                    key="all"
+                    category={{
+                      id: 'all',
+                      name: {
+                        en: 'All Products',
+                        fr: 'Tous les produits',
+                        de: 'Alle Produkte',
+                        es: 'Todos los productos',
+                      },
+                      image: '/products/tapis-yoga-antiderapant-tpe.jpg',
+                    }}
+                    onSelect={() => handleOpenShop('all')}
+                    lang={currentLang}
+                  />
                 </div>
               </div>
             </section>
@@ -1690,11 +1704,8 @@ export default function App() {
               </section>
             )}
 
-            {/* 7. Why Choose Us (4 honest points) */}
-            <WhyChooseUs onOpenReassurance={() => setIsReassuranceOpen(true)} lang={currentLang} />
-
-            {/* 8. Customer Reviews */}
-            <ReviewsSection lang={currentLang} />
+            {/* 7. How Ordering Works (4-step transparent row) */}
+            <HowOrderingWorks lang={currentLang} />
 
             {/* 9. Newsletter with GDPR Consent */}
             <NewsletterSection onOpenLegal={handleOpenLegal} lang={currentLang} />

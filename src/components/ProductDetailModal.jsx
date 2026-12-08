@@ -265,7 +265,15 @@ export default function ProductDetailModal({
       setReviewPhotos((prev) => [...prev, ...compressedUrls].slice(0, 3));
     } catch (err) {
       console.warn('Image compression error:', err);
-      setReviewErrorMsg('Erreur lors du traitement de votre photo. Assurez-vous qu\'il s\'agit d\'un format d\'image valide.');
+      setReviewErrorMsg(
+        lang === 'fr'
+          ? 'Erreur lors du traitement de votre photo. Assurez-vous qu’il s’agit d’un format d’image valide.'
+          : lang === 'de'
+            ? 'Fehler beim Verarbeiten Ihres Fotos. Bitte verwenden Sie ein gültiges Bildformat.'
+            : lang === 'es'
+              ? 'Error al procesar la foto. Asegúrate de usar un formato de imagen válido.'
+              : 'Error processing your photo. Please ensure it is a valid image format.'
+      );
     } finally {
       setIsCompressingPhoto(false);
       if (e.target) e.target.value = '';
@@ -297,7 +305,7 @@ export default function ProductDetailModal({
   useEffect(() => {
     if (!product) return;
     const catObj = getCategoryById(product.category);
-    const catName = catObj ? getCategoryName(catObj, lang) : (product.categoryLabel || 'Produits');
+    const catName = catObj ? getCategoryName(catObj, lang) : (product.categoryLabel || 'Products');
     const catSlug = catObj?.slug || product.category || 'products';
 
     const localizedName = getProductName(product, lang);
@@ -339,7 +347,15 @@ export default function ProductDetailModal({
     setReviewSuccessMsg('');
 
     if (!reviewForm.authorName.trim() || !reviewForm.comment.trim()) {
-      setReviewErrorMsg('Veuillez renseigner votre nom et votre commentaire.');
+      setReviewErrorMsg(
+        lang === 'fr'
+          ? 'Veuillez renseigner votre nom et votre commentaire.'
+          : lang === 'de'
+            ? 'Bitte geben Sie Ihren Namen und Ihren Kommentar ein.'
+            : lang === 'es'
+              ? 'Por favor, introduce tu nombre y comentario.'
+              : 'Please enter your name and comment.'
+      );
       return;
     }
 
@@ -923,13 +939,13 @@ export default function ProductDetailModal({
                     marginBottom: '1.25rem'
                   }}>
                     <h5 style={{ fontSize: '0.9375rem', fontWeight: 800, color: '#1e3a8a', marginBottom: '0.75rem' }}>
-                      Partager votre retour d'expérience
+                      {lang === 'fr' ? 'Partager votre retour d’expérience' : lang === 'de' ? 'Teilen Sie Ihre Erfahrung' : lang === 'es' ? 'Comparte tu experiencia' : 'Share your experience'}
                     </h5>
 
                     {/* Star Picker */}
                     <div style={{ marginBottom: '1rem' }}>
                       <label style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 600, marginBottom: '0.35rem', color: '#334155' }}>
-                        Votre note globale * :
+                        {lang === 'fr' ? 'Votre note globale * :' : lang === 'de' ? 'Ihre Gesamtbewertung *:' : lang === 'es' ? 'Tu valoración *:' : 'Your overall rating *:'}
                       </label>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                         {[1, 2, 3, 4, 5].map((s) => (
@@ -1307,23 +1323,26 @@ export default function ProductDetailModal({
                 {isLoadingReviews ? (
                   <div style={{ textAlign: 'center', padding: '1.5rem', color: '#64748b' }}>
                     <Loader2 size={24} className="spin-icon" style={{ margin: '0 auto 0.5rem' }} />
-                    <span style={{ fontSize: '0.8125rem' }}>Chargement des avis vérifiés...</span>
+                    <span style={{ fontSize: '0.8125rem' }}>
+                      {lang === 'fr' ? 'Chargement des avis...' : lang === 'de' ? 'Bewertungen werden geladen...' : lang === 'es' ? 'Cargando reseñas...' : 'Loading reviews...'}
+                    </span>
                   </div>
                 ) : (filterOnlyWithPhotos ? reviews.filter(r => (Array.isArray(r.photos) ? r.photos.length : (JSON.parse(r.photos_json || '[]')).length) > 0) : reviews).length === 0 ? (
                   <div style={{ textAlign: 'center', padding: '1.5rem', background: '#ffffff', borderRadius: '10px', color: '#64748b' }}>
                     <MessageSquare size={28} style={{ margin: '0 auto 0.5rem', color: '#94a3b8' }} />
                     <p style={{ margin: 0, fontSize: '0.875rem' }}>
                       {filterOnlyWithPhotos
-                        ? 'Aucun avis avec photo pour le moment.'
-                        : 'Soyez le premier client à donner votre avis sur cet article !'}
+                        ? (lang === 'fr' ? 'Aucun avis avec photo pour le moment.' : lang === 'de' ? 'Noch keine Bewertungen mit Foto.' : lang === 'es' ? 'Aún no hay reseñas con foto.' : 'No photo reviews yet.')
+                        : (lang === 'fr' ? 'Aucun avis pour cet article pour le moment.' : lang === 'de' ? 'Noch keine Bewertungen für diesen Artikel.' : lang === 'es' ? 'Aún no hay reseñas para este artículo.' : 'No reviews for this item yet.')}
                     </p>
                   </div>
                 ) : (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                     {(filterOnlyWithPhotos ? reviews.filter(r => (Array.isArray(r.photos) ? r.photos.length : (JSON.parse(r.photos_json || '[]')).length) > 0) : reviews).map((rev) => {
+                      const dateLocale = lang === 'fr' ? 'fr-FR' : lang === 'de' ? 'de-DE' : lang === 'es' ? 'es-ES' : 'en-GB';
                       const revDate = rev.created_at
-                        ? new Date(rev.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })
-                        : 'Récent';
+                        ? new Date(rev.created_at).toLocaleDateString(dateLocale, { day: 'numeric', month: 'short', year: 'numeric' })
+                        : (lang === 'fr' ? 'Récent' : lang === 'de' ? 'Aktuell' : lang === 'es' ? 'Reciente' : 'Recent');
 
                       const hasVoted = votedHelpfulIds.has(rev.id);
 
