@@ -15,6 +15,7 @@ import adminRouter from './routes/admin.js';
 import paymentRouter from './routes/payment.js';
 import reviewsRouter, { seedInitialReviews } from './routes/reviews.js';
 import { syncCatalog } from './services/catalogSync.js';
+import { getLegalIdentity } from './services/legal.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -39,25 +40,45 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 const NODE_ENV = process.env.NODE_ENV || 'development';
 
+// Trust proxy: only when explicitly configured via TRUST_PROXY.
+// Unset/'false' -> false (X-Forwarded-For ignored), 'true' -> true,
+// a number -> that many proxy hops, otherwise a comma-separated list
+// of trusted addresses/subnets (or a single value such as 'loopback').
+function parseTrustProxy(value) {
+  if (value === undefined || value === null) return false;
+  const trimmed = String(value).trim();
+  if (!trimmed || trimmed.toLowerCase() === 'false') return false;
+  if (trimmed.toLowerCase() === 'true') return true;
+  if (/^\d+$/.test(trimmed)) return Number(trimmed);
+  const list = trimmed.split(',').map((part) => part.trim()).filter(Boolean);
+  return list.length > 1 ? list : list[0];
+}
+app.set('trust proxy', parseTrustProxy(process.env.TRUST_PROXY));
+app.disable('x-powered-by');
+
 // Security Headers
 app.use(securityHeaders);
 
-// CORS configuration with credentials support
-const allowedOrigins = process.env.CLIENT_URL
-  ? process.env.CLIENT_URL.split(',').map((u) => u.trim())
-  : ['http://localhost:5173', 'http://127.0.0.1:5173', 'http://localhost:3001', 'https://eshopstore.shop'];
+// CORS: strict allowlist from CLIENT_URL (comma-separated). Localhost
+// origins are additionally allowed outside production only. A '*'
+// entry is ignored — credentials are never combined with a wildcard.
+// Disallowed origins get no Access-Control-Allow-Origin header.
+const allowedOrigins = (process.env.CLIENT_URL || '')
+  .split(',')
+  .map((u) => u.trim().replace(/\/+$/, ''))
+  .filter((u) => u && u !== '*');
 
 app.use(
   cors({
     origin: (origin, callback) => {
       if (!origin) return callback(null, true);
-      if (allowedOrigins.includes(origin) || allowedOrigins.includes('*')) {
-        return callback(null, origin);
+      if (allowedOrigins.includes(origin.replace(/\/+$/, ''))) {
+        return callback(null, true);
       }
       if (NODE_ENV !== 'production' && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
-        return callback(null, origin);
+        return callback(null, true);
       }
-      return callback(null, origin);
+      return callback(null, false);
     },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
@@ -83,23 +104,18 @@ initDatabase();
 syncCatalog();
 seedInitialReviews();
 
-// Health Check with system metrics
+// Health check: minimal, no environment/memory details leaked.
 app.get('/api/health', (req, res) => {
-  const memory = process.memoryUsage();
   res.json({
     status: 'ok',
-    service: 'eshopstore.shop unified API & server',
-    version: '1.0.0',
-    environment: NODE_ENV,
-    uptime: Math.floor(process.uptime()),
-    memory: {
-      rss: `${Math.round(memory.rss / 1024 / 1024)}MB`,
-      heapUsed: `${Math.round(memory.heapUsed / 1024 / 1024)}MB`,
-      heapTotal: `${Math.round(memory.heapTotal / 1024 / 1024)}MB`
-    },
-    staticDistServing: fs.existsSync(distPath),
     timestamp: new Date().toISOString()
   });
+});
+
+// Public legal identity (from LEGAL_* / RETURNS_* env; nulls and
+// configured:false until the real registered entity is configured).
+app.get('/api/legal', (req, res) => {
+  res.json(getLegalIdentity());
 });
 
 // Mount API Routes

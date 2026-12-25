@@ -15,6 +15,9 @@ jobs:
   test:
     name: Test & Integrity Audit
     runs-on: ubuntu-latest
+    env:
+      # server/db.js uses node:sqlite; tests must never touch a real DB.
+      DATABASE_FILE: ${{ runner.temp }}/eshop-test.db
 
     steps:
       - name: Checkout Repository
@@ -23,16 +26,29 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          # node:sqlite requires Node 22+ (see package.json engines).
+          node-version: 22
           cache: 'npm'
 
       - name: Install Dependencies
         run: npm ci
 
+      # Visible but non-blocking for now: the audit endpoint has been
+      # unreachable from some environments, and pre-existing advisories
+      # should not silently block deploys. Review the output, fix what
+      # it reports, then drop continue-on-error to make it a hard gate.
+      - name: Dependency Audit (npm audit)
+        run: npm audit --audit-level=high
+        continue-on-error: true
+
       - name: Run Unit, Security & Stripe Test Suite
         run: npm test
 
-      - name: Run Full Catalog & Checkout Integrity Audit (123 Products)
+      - name: Run Full Catalog & Checkout Integrity Audit (117 Products)
+        env:
+          # Separate throwaway DB: the catalog audit force-syncs and
+          # creates ~3 pending orders per product.
+          DATABASE_FILE: ${{ runner.temp }}/eshop-catalog-audit.db
         run: npm run test:catalog
 
   build:
@@ -47,7 +63,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: 'npm'
 
       - name: Install Dependencies

@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import { X, Printer, CheckCircle, ShieldCheck, Download, Loader2 } from 'lucide-react';
 import { apiDownloadInvoicePdf } from '../services/api';
 import { formatPrice } from '../utils/formatPrice';
+import { useLegal, legalPlaceholder, legalEntityLines } from '../hooks/useLegal';
 
 export default function InvoiceModal({ order, isOpen, onClose }) {
   const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
+  const legal = useLegal();
 
   if (!isOpen || !order) return null;
 
@@ -15,6 +17,8 @@ export default function InvoiceModal({ order, isOpen, onClose }) {
   }) : new Date().toLocaleDateString('fr-FR');
 
   const invoiceNumber = `FAC-${order.orderNumber}`;
+  const isPaid = ['payée', 'payee', 'paid', 'confirmée', 'confirmee', 'expédiée', 'expediee', 'livrée', 'livree', 'shipped', 'delivered']
+    .includes(String(order.status || '').toLowerCase()) || order.paymentStatus === 'paid' || order.paid === true;
   const items = order.items || [];
   const subtotal = Number(order.subtotal || order.totalAmount || 0);
   const discount = Number(order.discountAmount || 0);
@@ -49,7 +53,7 @@ export default function InvoiceModal({ order, isOpen, onClose }) {
           <div className="invoice-action-title">
             <span>Facture {invoiceNumber}</span>
             <span className="invoice-status-tag">
-              <CheckCircle size={14} /> Payée
+              <CheckCircle size={14} /> {isPaid ? 'Payée' : 'En attente de paiement'}
             </span>
           </div>
           <div className="invoice-action-buttons">
@@ -57,7 +61,7 @@ export default function InvoiceModal({ order, isOpen, onClose }) {
               className="invoice-btn-primary"
               onClick={handleDownloadPdf}
               disabled={isDownloadingPdf}
-              title="Télécharger la facture officielle PDF certifiée"
+              title="Télécharger la facture PDF"
               style={{ background: '#1e3a8a', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}
             >
               {isDownloadingPdf ? (
@@ -103,17 +107,21 @@ export default function InvoiceModal({ order, isOpen, onClose }) {
                 />
                 <span className="brand-title">Eshop<span>Store</span></span>
               </div>
-              <p className="invoice-slogan">Le quotidien simplifié • Expédition express UE</p>
+              <p className="invoice-slogan">Le quotidien simplifié</p>
               <div className="invoice-seller-details">
-                <p><strong>ESHOP EUROPE COMMERCE SAS</strong></p>
-                <p>15 Rue de Rivoli, 75001 Paris — France</p>
-                <p>N° TVA : FR 82 912 345 678 | SIRET : 912 345 678 00019</p>
-                <p>support@eshopstore.shop • https://eshopstore.shop</p>
+                {legal?.configured ? (
+                  legalEntityLines(legal).map((line, i) => (
+                    <p key={i}>{i === 0 ? <strong>{line}</strong> : line}</p>
+                  ))
+                ) : (
+                  <p>{legalPlaceholder('fr')}</p>
+                )}
+                <p>https://eshopstore.shop</p>
               </div>
             </div>
 
             <div className="invoice-meta-box">
-              <div className="invoice-badge">FACTURE OFFICIELLE</div>
+              <div className="invoice-badge">{legal?.configured ? 'FACTURE' : 'RÉCAPITULATIF DE COMMANDE'}</div>
               <table className="invoice-meta-table">
                 <tbody>
                   <tr>
@@ -134,7 +142,7 @@ export default function InvoiceModal({ order, isOpen, onClose }) {
                   </tr>
                   <tr>
                     <td><strong>État du paiement :</strong></td>
-                    <td className="text-right text-success font-bold">Acquitté ✓</td>
+                    <td className="text-right text-success font-bold">{isPaid ? 'Acquitté ✓' : 'En attente de paiement'}</td>
                   </tr>
                 </tbody>
               </table>
@@ -165,7 +173,7 @@ export default function InvoiceModal({ order, isOpen, onClose }) {
               <p>{order.postalCode} {order.city}</p>
               <p>{order.countryCode || 'FR'} — Union Européenne</p>
               <p className="carrier-badge">
-                Transporteur : <strong>{order.carrier || 'Colissimo Europe'}</strong>
+                Transporteur : <strong>{order.carrier || 'Communiqué à l\'expédition'}</strong>
               </p>
             </div>
           </div>
@@ -229,7 +237,7 @@ export default function InvoiceModal({ order, isOpen, onClose }) {
                 <ShieldCheck size={18} color="#059669" />
                 <div>
                   <strong>Garantie légale 2 ans</strong>
-                  <p>Tous nos articles bénéficient de la garantie légale de conformité de 2 ans dans l'UE et de 30 jours pour changer d'avis.</p>
+                  <p>Tous nos articles bénéficient de la garantie légale de conformité de 2 ans dans l'UE et du droit de rétractation de 14 jours.</p>
                 </div>
               </div>
             </div>
@@ -257,7 +265,7 @@ export default function InvoiceModal({ order, isOpen, onClose }) {
                   </td>
                 </tr>
                 <tr className="grand-total-row">
-                  <td><strong>TOTAL TTC RÉGLÉ :</strong></td>
+                  <td><strong>{isPaid ? 'TOTAL TTC RÉGLÉ :' : 'TOTAL TTC :'}</strong></td>
                   <td className="text-right"><strong>{formatPrice(totalTtc)}</strong></td>
                 </tr>
               </tbody>
@@ -267,9 +275,11 @@ export default function InvoiceModal({ order, isOpen, onClose }) {
           {/* Footer legal mention */}
           <div className="invoice-legal-footer">
             <p>
-              Facture acquittée le {orderDate} via notre passerelle de paiement sécurisé certifiée PCI-DSS.
-              TVA non applicable selon directive européenne si autoliquidation B2B.
-              Service client réactif : support@eshopstore.shop ou depuis votre espace client.
+              {isPaid ? `Facture acquittée le ${orderDate} via notre prestataire de paiement sécurisé.` : 'Commande en attente de paiement.'}
+              {legal?.configured
+                ? ` ${legalEntityLines(legal).join(' • ')}`
+                : ` ${legalPlaceholder('fr')}`}
+              {legal?.supportEmail ? ` Service client : ${legal.supportEmail}.` : ''}
             </p>
           </div>
         </div>

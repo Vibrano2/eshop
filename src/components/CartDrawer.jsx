@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   X,
   Trash2,
@@ -10,9 +10,13 @@ import {
   Check,
   Gift
 } from 'lucide-react';
-import { PRODUCTS } from '../data/products';
+import { PRODUCTS as RAW_PRODUCTS } from '../data/products';
+import { sanitizeStaticProduct } from '../services/api';
+
 import { formatPrice } from '../utils/formatPrice';
 import { TRANSLATIONS } from '../data/translations';
+
+const PRODUCTS = RAW_PRODUCTS.map(sanitizeStaticProduct);
 
 export default function CartDrawer({
   isOpen,
@@ -32,6 +36,8 @@ export default function CartDrawer({
   onOpenShop,
   lang = 'de'
 }) {
+  const [promoInput, setPromoInput] = useState('');
+  const [promoBusy, setPromoBusy] = useState(false);
   const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
   const tc = t.cartDrawer || {};
   const tCart = t.cart || {};
@@ -284,6 +290,52 @@ export default function CartDrawer({
               </div>
             </div>
 
+            {/* Promo code (validated server-side only) */}
+            <div style={{ margin: '0.75rem 0' }}>
+              {discountCode ? (
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.8125rem' }}>
+                  <span>
+                    {lang === 'fr' ? 'Code appliqué :' : lang === 'de' ? 'Code angewendet:' : lang === 'es' ? 'Código aplicado:' : 'Code applied:'}{' '}
+                    <strong>{discountCode}</strong>
+                  </span>
+                  <button type="button" onClick={onRemovePromo} style={{ background: 'none', border: 'none', color: '#b42318', cursor: 'pointer', fontSize: '0.8125rem', textDecoration: 'underline' }}>
+                    {lang === 'fr' ? 'Retirer' : lang === 'de' ? 'Entfernen' : lang === 'es' ? 'Quitar' : 'Remove'}
+                  </button>
+                </div>
+              ) : (
+                <form
+                  onSubmit={async (e) => {
+                    e.preventDefault();
+                    if (!promoInput.trim() || promoBusy) return;
+                    setPromoBusy(true);
+                    try {
+                      await onApplyPromo?.(promoInput.trim());
+                    } finally {
+                      setPromoBusy(false);
+                    }
+                  }}
+                  style={{ display: 'flex', gap: '0.5rem' }}
+                >
+                  <input
+                    type="text"
+                    value={promoInput}
+                    onChange={(e) => setPromoInput(e.target.value)}
+                    placeholder={lang === 'fr' ? 'Code promo personnel' : lang === 'de' ? 'Persönlicher Aktionscode' : lang === 'es' ? 'Código promocional personal' : 'Personal promo code'}
+                    aria-label={lang === 'fr' ? 'Code promo' : 'Promo code'}
+                    style={{ flex: 1, padding: '0.55rem 0.75rem', borderRadius: '8px', border: '1px solid #E4E9F2', fontSize: '0.8125rem' }}
+                  />
+                  <button type="submit" className="btn btn-outline btn-sm" disabled={promoBusy || !promoInput.trim()}>
+                    {lang === 'fr' ? 'Appliquer' : lang === 'de' ? 'Anwenden' : lang === 'es' ? 'Aplicar' : 'Apply'}
+                  </button>
+                </form>
+              )}
+              {promoMessage && (
+                <p role="status" style={{ fontSize: '0.78rem', color: discountCode ? '#067647' : '#b42318', margin: '0.4rem 0 0' }}>
+                  {promoMessage}
+                </p>
+              )}
+            </div>
+
             {/* Loyalty Points Preview */}
             <div
               className="cart-loyalty-earning-pill"
@@ -294,12 +346,12 @@ export default function CartDrawer({
               <Gift size={14} color="#2272FF" />
               <span>
                 {lang === 'de'
-                  ? `Bei dieser Bestellung sammeln Sie +${Math.floor(finalTotal)} Treuepunkte!`
+                  ? `+${Math.floor(finalTotal)} Treuepunkte werden nach bestätigter Zahlung gutgeschrieben.`
                   : lang === 'es'
-                    ? `¡Este pedido suma +${Math.floor(finalTotal)} puntos de fidelidad!`
+                    ? `+${Math.floor(finalTotal)} puntos de fidelidad se acreditarán tras confirmar el pago.`
                     : lang === 'en'
-                      ? `This order earns you +${Math.floor(finalTotal)} loyalty points!`
-                      : `Cette commande vous rapportera +${Math.floor(finalTotal)} points fidélité !`}
+                      ? `+${Math.floor(finalTotal)} loyalty points will be credited after payment confirmation.`
+                      : `+${Math.floor(finalTotal)} points fidélité seront crédités après confirmation du paiement.`}
               </span>
             </div>
 
@@ -316,7 +368,7 @@ export default function CartDrawer({
             <div className="cart-trust-microcopy">
               <span>{tc.sslPill || '🔒 256-Bit SSL-Zahlung'}</span>
               <span>•</span>
-              <span>{tc.dispatchPill || 'Versand innerhalb von 24h'}</span>
+              <span>{tc.dispatchPill || 'Lieferung 5–9 Werktage'}</span>
               <span>•</span>
               <span>{tc.warrantyPill || '2 Jahre EU-Garantie'}</span>
             </div>

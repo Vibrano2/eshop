@@ -1,29 +1,89 @@
+# eShop unified app (Express API + built Vite frontend, SQLite DB).
+#
+# Configuration comes from ./.env (copy .env.example, fill real values,
+# never commit it). No secrets are hardcoded here: every value below is
+# passed through from the shell/.env and defaults to empty, so a missing
+# variable fails closed in the app instead of falling back to a weak
+# baked-in secret.
 services:
   eshop-app:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        # VITE_* vars are inlined into the frontend at build time.
+        VITE_STRIPE_PUBLISHABLE_KEY: ${VITE_STRIPE_PUBLISHABLE_KEY:-}
+        VITE_FIREBASE_API_KEY: ${VITE_FIREBASE_API_KEY:-}
+        VITE_FIREBASE_AUTH_DOMAIN: ${VITE_FIREBASE_AUTH_DOMAIN:-}
+        VITE_FIREBASE_PROJECT_ID: ${VITE_FIREBASE_PROJECT_ID:-}
+        VITE_FIREBASE_STORAGE_BUCKET: ${VITE_FIREBASE_STORAGE_BUCKET:-}
+        VITE_FIREBASE_MESSAGING_SENDER_ID: ${VITE_FIREBASE_MESSAGING_SENDER_ID:-}
+        VITE_FIREBASE_APP_ID: ${VITE_FIREBASE_APP_ID:-}
+        VITE_FIREBASE_APPCHECK_KEY: ${VITE_FIREBASE_APPCHECK_KEY:-}
+        VITE_SITE_URL: ${VITE_SITE_URL:-}
+        VITE_API_URL: ${VITE_API_URL:-/api}
+        VITE_GA_MEASUREMENT_ID: ${VITE_GA_MEASUREMENT_ID:-}
     container_name: eshop-unified-app
     restart: unless-stopped
     ports:
-      - "3001:3001"
+      - "${HOST_PORT:-3001}:3001"
     env_file:
       - path: .env
         required: false
     environment:
-      - NODE_ENV=production
-      - PORT=3001
-      - SESSION_SECRET=${SESSION_SECRET}
-      - ADMIN_API_KEY=${ADMIN_API_KEY}
-      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY}
-      - RESEND_API=${RESEND_API}
+      NODE_ENV: production
+      PORT: "3001"
+      # SQLite DB on the named volume below, so orders/users survive
+      # container recreation. Do not point this inside server/.
+      DATABASE_FILE: /app/data/eshop.db
+      # CORS allowlist (comma-separated origins).
+      CLIENT_URL: ${CLIENT_URL:-}
+      # Only set true when a trusted reverse proxy (nginx/Cloudflare/etc.)
+      # sits in front and strips/sets X-Forwarded-For itself. Default
+      # false so client IPs (rate limiting) cannot be spoofed.
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+      # Admin bootstrap (first boot only; remove ADMIN_PASSWORD from
+      # .env after the admin account exists).
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      # Stripe
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      VITE_STRIPE_PUBLISHABLE_KEY: ${VITE_STRIPE_PUBLISHABLE_KEY:-}
+      # Email: Resend preferred, SMTP fallback.
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      RESEND_FROM: ${RESEND_FROM:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-}
+      SMTP_SECURE: ${SMTP_SECURE:-}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      # Legal identity / returns (see .env.example for the full list).
+      LEGAL_COMPANY_NAME: ${LEGAL_COMPANY_NAME:-}
+      LEGAL_FORM: ${LEGAL_FORM:-}
+      LEGAL_CAPITAL: ${LEGAL_CAPITAL:-}
+      LEGAL_SIRET: ${LEGAL_SIRET:-}
+      LEGAL_RCS: ${LEGAL_RCS:-}
+      LEGAL_VAT_NUMBER: ${LEGAL_VAT_NUMBER:-}
+      LEGAL_ADDRESS: ${LEGAL_ADDRESS:-}
+      LEGAL_POSTAL_CODE: ${LEGAL_POSTAL_CODE:-}
+      LEGAL_CITY: ${LEGAL_CITY:-}
+      LEGAL_COUNTRY: ${LEGAL_COUNTRY:-}
+      LEGAL_SUPPORT_EMAIL: ${LEGAL_SUPPORT_EMAIL:-}
+      RETURNS_ADDRESS: ${RETURNS_ADDRESS:-}
+      RETURNS_POSTAL_CODE: ${RETURNS_POSTAL_CODE:-}
+      RETURNS_CITY: ${RETURNS_CITY:-}
+      RETURNS_COUNTRY: ${RETURNS_COUNTRY:-}
+      RETURNS_NAME: ${RETURNS_NAME:-}
     volumes:
-      - eshop-data:/app/server/data
+      - eshop-data:/app/data
     healthcheck:
-      test: ["CMD", "wget", "--spider", "-q", "http://localhost:3001/api/health"]
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:3001/api/health"]
       interval: 30s
       timeout: 10s
       retries: 3
+      start_period: 10s
 
 volumes:
   eshop-data:

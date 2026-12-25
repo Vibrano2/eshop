@@ -80,13 +80,13 @@ export default function AboutModal({ isOpen, onClose, lang = 'fr', onOpenShop, o
           {/* Key Numbers / Stats */}
           <div className="about-stats-bar">
             <div className="about-stat-item">
-              <span className="stat-number">110+</span>
-              <span className="stat-label">Produits rigoureusement testés</span>
+              <span className="stat-number">117</span>
+              <span className="stat-label">Produits au catalogue</span>
             </div>
             <div className="about-stat-divider" />
             <div className="about-stat-item">
-              <span className="stat-number">2-5 j</span>
-              <span className="stat-label">Délai moyen de livraison UE</span>
+              <span className="stat-number">5-9 j</span>
+              <span className="stat-label">Livraison suivie en Europe (jours ouvrés)</span>
             </div>
             <div className="about-stat-divider" />
             <div className="about-stat-item">

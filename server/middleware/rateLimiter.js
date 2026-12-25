@@ -2,10 +2,13 @@
 // Works without external dependencies (no Redis required), safe for standalone/container deployment
 
 class MemoryRateLimiter {
-  constructor(windowMs = 60 * 1000, maxRequests = 60, message = 'Trop de requêtes, veuillez réessayer plus tard.') {
+  constructor(windowMs = 60 * 1000, maxRequests = 60, message = 'Trop de requêtes, veuillez réessayer plus tard.', options = {}) {
     this.windowMs = windowMs;
     this.maxRequests = maxRequests;
     this.message = message;
+    // keyByPath: separate bucket per endpoint (e.g. login vs register)
+    // instead of one shared bucket for the whole router.
+    this.keyByPath = Boolean(options.keyByPath);
     this.hits = new Map();
 
     // Periodic cleanup every 2 minutes
@@ -26,10 +29,14 @@ class MemoryRateLimiter {
 
   middleware() {
     return (req, res, next) => {
-      // Extract client IP address (taking X-Forwarded-For into account if behind proxy)
-      const forwarded = req.headers['x-forwarded-for'];
-      const ip = forwarded ? forwarded.split(',')[0].trim() : req.socket.remoteAddress || '127.0.0.1';
-      const key = `${ip}:${req.baseUrl || req.path}`;
+      // Client IP from Express (trust-proxy aware). X-Forwarded-For is
+      // never read directly: it is only honoured by Express itself when
+      // 'trust proxy' is explicitly configured, so clients cannot spoof
+      // it to bypass the limit.
+      const ip = req.ip || (req.socket && req.socket.remoteAddress) || 'unknown';
+      const key = this.keyByPath
+        ? `${ip}:${req.baseUrl || ''}${req.path || ''}`
+        : `${ip}:${req.baseUrl || req.path}`;
       const now = Date.now();
 
       let record = this.hits.get(key);
@@ -64,8 +71,9 @@ class MemoryRateLimiter {
 // Pre-configured rate limiters for different sensitivity levels
 export const authRateLimiter = new MemoryRateLimiter(
   15 * 60 * 1000, // 15 minutes window
-  10,             // max 10 failed/successful attempts per 15 min per IP
-  'Trop de tentatives d’authentification. Veuillez patienter 15 minutes avant de réessayer.'
+  10,             // max 10 attempts per 15 min per IP, per endpoint
+  'Trop de tentatives d’authentification. Veuillez patienter 15 minutes avant de réessayer.',
+  { keyByPath: true }
 ).middleware();
 
 export const orderRateLimiter = new MemoryRateLimiter(

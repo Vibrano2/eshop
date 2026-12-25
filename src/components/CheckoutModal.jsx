@@ -20,7 +20,7 @@ import {
   ExternalLink
 } from 'lucide-react';
 import { loadStripe } from '@stripe/stripe-js';
-import { apiCreateCheckoutSession, apiCreatePaymentIntent } from '../services/api';
+import { apiCreateCheckoutSession, apiCreatePaymentIntent, apiVerifyCheckoutSession } from '../services/api';
 import { formatPrice } from '../utils/formatPrice';
 import { TRANSLATIONS } from '../data/translations';
 
@@ -202,6 +202,8 @@ export default function CheckoutModal({
   totalAmount = 0,
   discountCode = '',
   discountAmount = 0,
+  onApplyPromo,
+  onOrderSuccess,
   onOpenTracking,
   currentUser = null,
   lang = 'de'
@@ -240,6 +242,43 @@ export default function CheckoutModal({
   const [shippingMethod, setShippingMethod] = useState('standard');
   const effectiveShippingFee = shippingMethod === 'priority' ? 6.9 : (isFreeShipping ? 0 : shippingFee);
   const effectiveTotal = Math.round(Math.max(0, subtotal - discountAmount + effectiveShippingFee) * 100) / 100;
+
+  // One pending order per checkout attempt: the idempotency key is keyed by a
+  // cart+email signature in sessionStorage, reused across remounts/retries,
+  // and regenerated when the cart (or email/discount/shipping) changes.
+  const checkoutSignature = useMemo(() => JSON.stringify({
+    items: items.map((i) => [i.id, i.quantity, i.selectedSize || '', i.selectedColor || '']),
+    email: (formData.email || '').trim().toLowerCase(),
+    discountCode: discountCode || '',
+    shippingMethod
+  }), [items, formData.email, discountCode, shippingMethod]);
+
+  const getIdempotencyKey = () => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem('eshop_checkout_idempotency') || 'null');
+      if (saved && saved.signature === checkoutSignature && saved.key) return saved.key;
+      const key = (window.crypto?.randomUUID ? window.crypto.randomUUID() : `chk-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+      sessionStorage.setItem('eshop_checkout_idempotency', JSON.stringify({ signature: checkoutSignature, key }));
+      return key;
+    } catch {
+      return window.crypto?.randomUUID ? window.crypto.randomUUID() : `chk-${Date.now()}`;
+    }
+  };
+
+  const buildOrderPayload = () => ({
+    customer: { ...formData },
+    items: items.map((i) => ({
+      id: i.id,
+      sku: i.sku,
+      quantity: i.quantity,
+      selectedSize: i.selectedSize || null,
+      selectedColor: i.selectedColor || null
+    })),
+    discountCode: discountCode || undefined,
+    shippingMethod,
+    countryCode: selectedCountry.code,
+    idempotencyKey: getIdempotencyKey()
+  });
 
   const EU_COUNTRIES = useMemo(() => {
     return EU_COUNTRIES_DATA.map((c) => ({
@@ -293,7 +332,10 @@ export default function CheckoutModal({
   // Form, promo, order & UI states
   const [formErrors, setFormErrors] = useState({});
   const [isSummaryExpanded, setIsSummaryExpanded] = useState(false);
-  const [createdOrder] = useState(null);
+  const [createdOrder, setCreatedOrder] = useState(null);
+  const [paymentUnavailable, setPaymentUnavailable] = useState(false);
+  const [promoNotice, setPromoNotice] = useState('');
+  const intentCacheRef = useRef(null);
   const [isCopied, setIsCopied] = useState(false);
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
   const [paymentError, setPaymentError] = useState('');
@@ -354,25 +396,42 @@ export default function CheckoutModal({
     async function initStripeElements() {
       setIsInitializingStripe(true);
       setPaymentError('');
+      setPaymentUnavailable(false);
+
+      if (!stripePromise) {
+        setPaymentUnavailable(true);
+        setPaymentError(lang === 'fr'
+          ? 'Paiement indisponible pour le moment. Veuillez réessayer plus tard.'
+          : lang === 'en'
+            ? 'Payment is currently unavailable. Please try again later.'
+            : lang === 'es'
+              ? 'El pago no está disponible en este momento. Inténtalo más tarde.'
+              : 'Zahlung derzeit nicht verfügbar. Bitte später erneut versuchen.');
+        setIsInitializingStripe(false);
+        return;
+      }
 
       try {
-        const orderPayload = {
-          customer: { ...formData },
-          items: [...items],
-          subtotal,
-          discountAmount,
-          discountCode,
-          shippingMethod,
-          shippingFee: effectiveShippingFee,
-          totalAmount: effectiveTotal,
-          countryCode: selectedCountry.code
-        };
-
-        const res = await apiCreatePaymentIntent(orderPayload);
+        // Reuse the intent for this exact checkout attempt on remount/retry;
+        // the server also dedupes via the idempotency key.
+        let res = intentCacheRef.current?.signature === checkoutSignature
+          ? intentCacheRef.current.res
+          : null;
+        if (!res) {
+          res = await apiCreatePaymentIntent(buildOrderPayload());
+          if (res?.success && res.clientSecret) {
+            intentCacheRef.current = { signature: checkoutSignature, res };
+          }
+        }
         if (isCancelled) return;
 
         if (!res || !res.success || !res.clientSecret) {
-          if (res?.error) {
+          if (res?.status === 503) {
+            setPaymentUnavailable(true);
+            setPaymentError(lang === 'fr'
+              ? 'Paiement indisponible pour le moment. Veuillez réessayer plus tard.'
+              : 'Payment is currently unavailable. Please try again later.');
+          } else if (res?.error) {
             setPaymentError(res.error);
           }
           setIsInitializingStripe(false);
@@ -384,6 +443,8 @@ export default function CheckoutModal({
         if (isCancelled) return;
 
         if (!stripe || !paymentMountRef.current) {
+          setPaymentUnavailable(true);
+          setPaymentError(lang === 'fr' ? 'Paiement indisponible pour le moment.' : 'Payment is currently unavailable.');
           setIsInitializingStripe(false);
           return;
         }
@@ -511,6 +572,17 @@ export default function CheckoutModal({
           postalShort: 'Postal code is too short.',
           city: 'Please enter your city.'
         }
+      : lang === 'es'
+      ? {
+          emailRequired: 'Introduce tu dirección de correo electrónico.',
+          emailInvalid: 'Introduce una dirección de correo válida.',
+          firstName: 'Introduce tu nombre.',
+          lastName: 'Introduce tu apellido.',
+          address: 'Introduce tu dirección de envío.',
+          postalRequired: 'Introduce tu código postal.',
+          postalShort: 'El código postal es demasiado corto.',
+          city: 'Introduce tu ciudad.'
+        }
       : {
           emailRequired: 'Bitte geben Sie Ihre E-Mail-Adresse ein.',
           emailInvalid: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
@@ -550,39 +622,40 @@ export default function CheckoutModal({
     return Object.keys(errors).length === 0;
   };
 
-  const handleNextToPayment = (e) => {
+  const handleNextToPayment = async (e) => {
     e.preventDefault();
-    if (validateShippingForm()) {
-      setStep(2);
+    if (!validateShippingForm()) return;
+    setPromoNotice('');
+    if (discountCode && onApplyPromo) {
+      const res = await onApplyPromo(discountCode, formData.email.trim());
+      if (!res?.valid) {
+        setPromoNotice(res?.message || 'Code promo invalide pour cette commande.');
+        return;
+      }
     }
+    setStep(2);
   };
 
   const handleProcessPayment = async (e) => {
     e.preventDefault();
-    if (isProcessingPayment) return; // Prevent duplicate submissions
+    if (isProcessingPayment) return;
+    if (paymentUnavailable || !stripePromise) {
+      setPaymentError(lang === 'fr' ? 'Paiement indisponible pour le moment. Veuillez réessayer plus tard.' : 'Payment is currently unavailable. Please try again later.');
+      return;
+    }
     setIsProcessingPayment(true);
     setPaymentError('');
 
-    const orderPayload = {
-      customer: { ...formData },
-      items: [...items],
-      subtotal,
-      discountAmount,
-      discountCode,
-      shippingMethod,
-      shippingFee: effectiveShippingFee,
-      totalAmount: effectiveTotal,
-      countryCode: selectedCountry.code
-    };
+    const orderPayload = buildOrderPayload();
 
-    // 1. If Stripe Payment Element is initialized and mounted, confirm payment directly through Stripe
     if (elementsInstance && paymentIntentData?.orderNumber) {
       try {
         const stripe = await stripePromise;
         const returnUrl = `${window.location.origin}/?payment_status=success&session_id=${paymentIntentData.paymentIntentId || ''}&order_number=${paymentIntentData.orderNumber}`;
 
-        const { error } = await stripe.confirmPayment({
+        const { error, paymentIntent } = await stripe.confirmPayment({
           elements: elementsInstance,
+          redirect: 'if_required',
           confirmParams: {
             return_url: returnUrl,
             receipt_email: formData.email,
@@ -603,11 +676,43 @@ export default function CheckoutModal({
         });
 
         if (error) {
-          // Display Stripe error directly from Stripe
           setPaymentError(error.message || 'La transaction n\'a pas pu être validée.');
           setIsProcessingPayment(false);
           return;
         }
+
+        // No redirect happened: only show success after the server verifies
+        // the payment as paid.
+        const verifyId = paymentIntent?.id || paymentIntentData.paymentIntentId;
+        const verification = await apiVerifyCheckoutSession(verifyId, paymentIntentData.orderNumber);
+        if (verification?.success && verification.paid) {
+          const order = {
+            orderNumber: verification.order?.order_number || verification.order?.orderNumber || paymentIntentData.orderNumber,
+            totalAmount: verification.order?.total_amount ?? verification.order?.totalAmount ?? paymentIntentData.totalAmount ?? effectiveTotal,
+            customer: { ...formData },
+            carrier: verification.order?.carrier || null,
+            estimatedDelivery: deliveryDatesRange,
+            trackingSteps: [
+              { title: lang === 'fr' ? 'Commande confirmée' : 'Order confirmed', date: '', done: true },
+              { title: lang === 'fr' ? 'Préparation' : 'Preparing', date: '', done: false },
+              { title: lang === 'fr' ? 'Expédition' : 'Shipped', date: '', done: false },
+              { title: lang === 'fr' ? 'Livraison' : 'Delivered', date: '', done: false }
+            ]
+          };
+          try {
+            sessionStorage.removeItem('eshop_checkout_idempotency');
+            localStorage.removeItem('eshop_pending_order');
+          } catch {}
+          setCreatedOrder(order);
+          setStep(3);
+          if (onOrderSuccess) onOrderSuccess(order);
+        } else {
+          setPaymentError(lang === 'fr'
+            ? 'Paiement en cours de confirmation. Ne payez pas à nouveau : vérifiez le statut de votre commande dans quelques instants.'
+            : 'Payment is being confirmed. Do not pay again: check your order status in a few moments.');
+        }
+        setIsProcessingPayment(false);
+        return;
       } catch (err) {
         console.error('Stripe Payment Element confirmation error:', err);
         setPaymentError('Erreur de communication avec Stripe. Vous pouvez également régler via la page hébergée Stripe Checkout.');
@@ -615,22 +720,20 @@ export default function CheckoutModal({
         return;
       }
     } else {
-      // 2. Fallback to Stripe Hosted Checkout
+      // Fallback to Stripe Hosted Checkout (same idempotency key)
       try {
         const sessionRes = await apiCreateCheckoutSession(orderPayload);
         if (sessionRes && sessionRes.success && sessionRes.url) {
           localStorage.setItem('eshop_pending_order', sessionRes.orderNumber);
           window.location.href = sessionRes.url;
           return;
-        } else if (sessionRes && sessionRes.error) {
-          setPaymentError(sessionRes.error);
-          setIsProcessingPayment(false);
-          return;
-        } else {
-          setPaymentError('Impossible d’initialiser le paiement sécurisé Stripe. Veuillez réessayer.');
-          setIsProcessingPayment(false);
-          return;
         }
+        if (sessionRes?.status === 503) setPaymentUnavailable(true);
+        setPaymentError(sessionRes?.status === 503
+          ? (lang === 'fr' ? 'Paiement indisponible pour le moment. Veuillez réessayer plus tard.' : 'Payment is currently unavailable. Please try again later.')
+          : (sessionRes?.error || 'Impossible d’initialiser le paiement sécurisé Stripe. Veuillez réessayer.'));
+        setIsProcessingPayment(false);
+        return;
       } catch (sessionErr) {
         console.error('Stripe Checkout connection error:', sessionErr);
         setPaymentError('Erreur de communication avec la passerelle Stripe. Veuillez vérifier votre connexion.');
@@ -642,28 +745,22 @@ export default function CheckoutModal({
 
   const handleHostedCheckoutRedirect = async () => {
     if (isProcessingPayment) return;
+    if (paymentUnavailable || !stripePromise) {
+      setPaymentError(lang === 'fr' ? 'Paiement indisponible pour le moment. Veuillez réessayer plus tard.' : 'Payment is currently unavailable. Please try again later.');
+      return;
+    }
     setIsProcessingPayment(true);
     setPaymentError('');
-
-    const orderPayload = {
-      customer: { ...formData },
-      items: [...items],
-      subtotal,
-      discountAmount,
-      discountCode,
-      shippingMethod,
-      shippingFee: effectiveShippingFee,
-      totalAmount: effectiveTotal,
-      countryCode: selectedCountry.code
-    };
-
     try {
-      const sessionRes = await apiCreateCheckoutSession(orderPayload);
+      const sessionRes = await apiCreateCheckoutSession(buildOrderPayload());
       if (sessionRes && sessionRes.success && sessionRes.url) {
         localStorage.setItem('eshop_pending_order', sessionRes.orderNumber);
         window.location.href = sessionRes.url;
       } else {
-        setPaymentError(sessionRes?.error || 'Impossible d\'initialiser Stripe Checkout.');
+        if (sessionRes?.status === 503) setPaymentUnavailable(true);
+        setPaymentError(sessionRes?.status === 503
+          ? (lang === 'fr' ? 'Paiement indisponible pour le moment. Veuillez réessayer plus tard.' : 'Payment is currently unavailable. Please try again later.')
+          : (sessionRes?.error || 'Impossible d\'initialiser Stripe Checkout.'));
         setIsProcessingPayment(false);
       }
     } catch (err) {
@@ -764,14 +861,14 @@ export default function CheckoutModal({
                   </h3>
                   <p className="checkout-section-subtitle">
                     {lang === 'fr'
-                      ? "Expédition prioritaire depuis nos entrepôts de l'Union Européenne"
+                      ? 'Livraison suivie en Europe'
                       : lang === 'en'
-                      ? 'Priority shipping from our European Union warehouses'
-                      : 'Prioritärer Versand aus unseren EU-Lagern'}
+                      ? 'Tracked delivery across Europe'
+                      : 'Sendungsverfolgung in ganz Europa'}
                   </p>
                 </div>
                 <span className="stock-eu-badge">
-                  <Truck size={14} /> {lang === 'fr' ? 'Stock UE 24h' : lang === 'en' ? 'EU Stock 24h' : 'EU-Lager 24h'}
+                  <Truck size={14} /> {lang === 'fr' ? 'Livraison suivie' : lang === 'en' ? 'Tracked delivery' : 'Versand mit Tracking'}
                 </span>
               </div>
 
@@ -1121,6 +1218,12 @@ export default function CheckoutModal({
                 )}
               </div>
 
+              {promoNotice && (
+                <div className="checkout-payment-error-box" role="alert" style={{ marginBottom: '0.75rem' }}>
+                  <AlertCircle size={18} style={{ flexShrink: 0 }} />
+                  <p style={{ margin: 0 }}>{promoNotice}</p>
+                </div>
+              )}
               <button type="submit" className="btn btn-primary btn-block btn-lg checkout-continue-btn">
                 <span>{tc.nextBtn || (lang === 'fr' ? 'Continuer vers le paiement sécurisé' : lang === 'en' ? 'Continue to secure payment' : 'Weiter zur sicheren Zahlung')}</span>
                 <ArrowRight size={18} />
@@ -1219,7 +1322,7 @@ export default function CheckoutModal({
                 <button
                   type="button"
                   onClick={handleHostedCheckoutRedirect}
-                  disabled={isProcessingPayment}
+                  disabled={isProcessingPayment || paymentUnavailable}
                   style={{
                     background: 'none',
                     border: 'none',
@@ -1267,7 +1370,7 @@ export default function CheckoutModal({
 
               <button
                 type="submit"
-                disabled={isProcessingPayment}
+                disabled={isProcessingPayment || paymentUnavailable || isInitializingStripe}
                 className="btn btn-primary btn-lg"
                 style={{ flex: 1 }}
               >
@@ -1357,10 +1460,10 @@ export default function CheckoutModal({
               </div>
               <p style={{ fontSize: '0.8125rem', color: '#64748b', margin: 0 }}>
                 {lang === 'fr'
-                  ? `Expédié via ${createdOrder.carrier} avec remise sécurisée à l'adresse : ${createdOrder.customer.address}, ${createdOrder.customer.postalCode} ${createdOrder.customer.city} (${selectedCountry.name}).`
+                  ? createdOrder.carrier ? `Expédié via ${createdOrder.carrier} à l'adresse : ${createdOrder.customer.address}, ${createdOrder.customer.postalCode} ${createdOrder.customer.city} (${selectedCountry.name}).` : `Livraison à l'adresse : ${createdOrder.customer.address}, ${createdOrder.customer.postalCode} ${createdOrder.customer.city} (${selectedCountry.name}). Le transporteur et le suivi vous seront communiqués à l'expédition.`
                   : lang === 'en'
-                  ? `Shipped via ${createdOrder.carrier} with secure delivery to: ${createdOrder.customer.address}, ${createdOrder.customer.postalCode} ${createdOrder.customer.city} (${selectedCountry.name}).`
-                  : `Versand über ${createdOrder.carrier} mit sicherer Zustellung an: ${createdOrder.customer.address}, ${createdOrder.customer.postalCode} ${createdOrder.customer.city} (${selectedCountry.name}).`}
+                  ? createdOrder.carrier ? `Shipped via ${createdOrder.carrier} to: ${createdOrder.customer.address}, ${createdOrder.customer.postalCode} ${createdOrder.customer.city} (${selectedCountry.name}).` : `Delivery to: ${createdOrder.customer.address}, ${createdOrder.customer.postalCode} ${createdOrder.customer.city} (${selectedCountry.name}). Carrier and tracking will be shared at dispatch.`
+                  : createdOrder.carrier ? `Versand über ${createdOrder.carrier} an: ${createdOrder.customer.address}, ${createdOrder.customer.postalCode} ${createdOrder.customer.city} (${selectedCountry.name}).` : `Lieferung an: ${createdOrder.customer.address}, ${createdOrder.customer.postalCode} ${createdOrder.customer.city} (${selectedCountry.name}). Versanddienstleister und Tracking werden beim Versand mitgeteilt.`}
               </p>
             </div>
 
@@ -1370,7 +1473,7 @@ export default function CheckoutModal({
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <Mail size={18} color="#2563eb" />
                   <span style={{ fontWeight: 700, fontSize: '0.9375rem', color: '#0f172a' }}>
-                    {lang === 'fr' ? 'Email de confirmation & facture envoyé' : lang === 'en' ? 'Confirmation email & invoice sent' : 'Bestellbestätigung & Rechnung versendet'}
+                    {lang === 'fr' ? 'Email de confirmation & facture' : lang === 'en' ? 'Confirmation email & invoice' : 'Bestellbestätigung & Rechnung'}
                   </span>
                 </div>
                 <span style={{ fontSize: '0.75rem', background: '#ecfdf5', color: '#059669', padding: '0.2rem 0.6rem', borderRadius: '9999px', fontWeight: 600 }}>
@@ -1379,11 +1482,11 @@ export default function CheckoutModal({
               </div>
               <p style={{ fontSize: '0.8125rem', color: '#64748b', margin: '0 0 0.5rem 0' }}>
                 {lang === 'fr' ? (
-                  <>Un récapitulatif détaillé avec facture officielle, détail TVA et lien de suivi en direct a été envoyé à <strong>{createdOrder.customer?.email}</strong>.</>
+                  <>Un récapitulatif détaillé avec facture et lien de suivi sera envoyé à <strong>{createdOrder.customer?.email}</strong>.</>
                 ) : lang === 'en' ? (
-                  <>A detailed receipt with official invoice, VAT breakdown, and live tracking link has been sent to <strong>{createdOrder.customer?.email}</strong>.</>
+                  <>A detailed receipt with invoice and tracking link will be sent to <strong>{createdOrder.customer?.email}</strong>.</>
                 ) : (
-                  <>Eine detaillierte Bestellübersicht mit Rechnung, MwSt.-Ausweis und Live-Sendungsverfolgung wurde an <strong>{createdOrder.customer?.email}</strong> gesendet.</>
+                  <>Eine detaillierte Bestellübersicht mit Rechnung und Sendungsverfolgung wird an <strong>{createdOrder.customer?.email}</strong> gesendet.</>
                 )}
               </p>
               {createdOrder.emailPreviewUrl && (
@@ -1419,11 +1522,11 @@ export default function CheckoutModal({
               </div>
               <div>
                 <h5 className="success-loyalty-title">
-                  +{Math.floor(totalAmount)} {lang === 'fr' ? 'points fidélité crédités !' : lang === 'en' ? 'loyalty points credited!' : 'Treuepunkte gutgeschrieben!'}
+                  {lang === 'fr' ? 'Points fidélité crédités' : lang === 'en' ? 'Loyalty points credited' : 'Treuepunkte gutgeschrieben'}
                 </h5>
                 <p className="success-loyalty-desc">
                   {lang === 'fr'
-                    ? 'Votre solde Privilège a été crédité. Utilisez vos points pour débloquer des bons de réduction lors de votre prochain achat.'
+                    ? 'Le paiement étant confirmé, vos points fidélité sont crédités sur votre compte. Utilisez-les pour débloquer des bons de réduction lors de votre prochain achat.'
                     : lang === 'en'
                     ? 'Your loyalty balance has been updated. Use points to redeem reward vouchers on future orders.'
                     : 'Ihre Treuepunkte wurden gutgeschrieben. Lösen Sie diese bei Ihren nächsten Einkäufen gegen Rabatte ein.'}

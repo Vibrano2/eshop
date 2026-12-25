@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { MessageCircle, X, Send, Bot, User, Sparkles, Package, Truck, ArrowRight, ShieldCheck, Tag } from 'lucide-react';
 import { TRANSLATIONS } from '../data/translations';
+import { useLegal } from '../hooks/useLegal';
 
 export default function ChatWidget({
   lang = 'fr',
@@ -15,6 +16,7 @@ export default function ChatWidget({
   const [isTyping, setIsTyping] = useState(false);
 
   const t = TRANSLATIONS[lang]?.chat || TRANSLATIONS.fr.chat;
+  const legal = useLegal();
 
   const launcherLabel = lang === 'de' ? 'Hilfe & Chat' : lang === 'en' ? 'Help & Chat' : 'Aide & Chat';
   const justNowLabel = lang === 'de' ? 'Gerade eben' : lang === 'en' ? 'Just now' : 'À l’instant';
@@ -58,10 +60,10 @@ export default function ChatWidget({
 
       if (q.includes('livraison') || q.includes('delai') || q.includes('délai') || q.includes('frais') || q.includes('shipping') || q.includes('lieferung')) {
         reply = lang === 'de'
-          ? "🚚 Unsere Pakete werden innerhalb von 24–48 Stunden aus unseren europäischen Lagern versandt. Die Lieferzeit beträgt 2 bis 5 Werktage. Ab 40 € ist der Versand 100 % kostenlos (sonst 3,90 €)!"
+          ? "🚚 Standardversand mit Sendungsverfolgung: 5 bis 9 Werktage in Europa. Ab 40 € ist der Versand kostenlos (sonst 3,90 €)."
           : lang === 'en'
-          ? "🚚 Orders are dispatched within 24-48 hours from our European warehouses. Delivery takes 2 to 5 business days. Free shipping on all orders over €40 (otherwise €3.90)!"
-          : "🚚 Nos colis sont expédiés sous 24 à 48h depuis nos centres de distribution européens. La livraison prend 2 à 5 jours ouvrés. Elle est offerte dès 40 € d'achat (3,90 € sinon) !";
+          ? "🚚 Tracked standard delivery takes 5 to 9 business days in Europe. Free shipping on orders over €40 (otherwise €3.90)."
+          : "🚚 Livraison standard suivie en 5 à 9 jours ouvrés en Europe. Elle est offerte dès 40 € d'achat (3,90 € sinon).";
       } else if (q.includes('suivi') || q.includes('colis') || q.includes('track') || q.includes('commande') || q.includes('bestellung')) {
         reply = lang === 'de'
           ? "📦 Sie können den Fortschritt Ihres Pakets in Echtzeit über unser Tracking-Tool verfolgen. Haben Sie eine Bestellnummer?"
@@ -71,16 +73,16 @@ export default function ChatWidget({
         actionType = 'tracking';
       } else if (q.includes('retour') || q.includes('remboursement') || q.includes('retractation') || q.includes('return') || q.includes('rückgabe')) {
         reply = lang === 'de'
-          ? "🔄 Gemäß den EU-Vorschriften haben Sie 14 Tage ab Erhalt Zeit, um Ihre Meinung ohne Begründung zu ändern. Rückerstattungen erfolgen innerhalb von 5 bis 7 Tagen."
+          ? "🔄 Gemäß den EU-Vorschriften haben Sie 14 Tage ab Erhalt Zeit, um Ihre Meinung ohne Begründung zu ändern. Retourenlabel und Rücksendeadresse werden nach Prüfung Ihrer Anfrage übermittelt."
           : lang === 'en'
-          ? "🔄 In compliance with EU law, you have 14 days from delivery to return any item without justification. Refunds are processed within 5 to 7 business days."
-          : "🔄 Conformément à la législation européenne, vous disposez de 14 jours dès réception pour changer d'avis sans motif. Le retour est simple et le remboursement s'effectue sous 5 à 7 jours.";
+          ? "🔄 In compliance with EU law, you have 14 days from delivery to return any item without justification. The return label and address are sent after your request is validated."
+          : "🔄 Conformément à la législation européenne, vous disposez de 14 jours dès réception pour changer d'avis sans motif. Étiquette et adresse de retour envoyées après validation de votre demande.";
       } else if (q.includes('promo') || q.includes('code') || q.includes('reduction') || q.includes('rabatt') || q.includes('discount')) {
         reply = lang === 'de'
-          ? "🎁 Aktuelle Angebote: Nutzen Sie den Code **BIENVENUE10** für 10% Rabatt auf Ihre erste Bestellung oder **PROMO15** ab 50 € Einkaufswert!"
+          ? "🎁 Aktionscodes sind persönlich (Newsletter oder Treueprogramm) und werden im Warenkorb geprüft. Es gibt keinen öffentlichen Rabattcode."
           : lang === 'en'
-          ? "🎁 Active vouchers: Use code **BIENVENUE10** for 10% off your first order, or **PROMO15** for 15% off orders over €50!"
-          : "🎁 Codes promo actifs : Utilisez le code **BIENVENUE10** pour -10% immédiats dès votre première commande, ou **PROMO15** pour -15% dès 50 € !";
+          ? "🎁 Promo codes are personal (newsletter or loyalty programme) and are validated in your cart. There is no public discount code."
+          : "🎁 Les codes promo sont personnels (newsletter ou programme de fidélité) et sont validés dans votre panier. Il n'y a pas de code de réduction public.";
       } else if (q.includes('garantie') || q.includes('ce') || q.includes('panne') || q.includes('warranty')) {
         reply = lang === 'de'
           ? "🛡️ Alle unsere Produkte entsprechen den strengen CE-Normen und beinhalten 2 Jahre gesetzliche EU-Garantie mit reaktionsschnellem Ersatz."
@@ -89,11 +91,17 @@ export default function ChatWidget({
           : "🛡️ Tous nos produits sont certifiés conformes aux normes européennes CE et bénéficient de la garantie légale de conformité de 2 ans.";
         actionType = 'reassurance';
       } else if (q.includes('contact') || q.includes('humain') || q.includes('conseiller') || q.includes('email') || q.includes('support')) {
-        reply = lang === 'de'
-          ? "💬 Unser Kundenteam steht Ihnen gerne zur Verfügung unter contact@eshopstore.shop. Wir antworten werktags innerhalb von 24 Stunden."
-          : lang === 'en'
-          ? "💬 You can contact our human support team directly at contact@eshopstore.shop. We guarantee a reply within 24 hours."
-          : "💬 Notre équipe humaine est à votre disposition par e-mail à contact@eshopstore.shop. Réponse garantie sous 24 heures ouvrées !";
+        reply = legal?.supportEmail
+          ? (lang === 'de'
+            ? `💬 Unser Kundenteam erreichen Sie unter ${legal.supportEmail}.`
+            : lang === 'en'
+              ? `💬 You can contact our support team at ${legal.supportEmail}.`
+              : `💬 Notre équipe est à votre disposition par e-mail à ${legal.supportEmail}.`)
+          : (lang === 'de'
+            ? "💬 Die Kontaktinformationen finden Sie im Impressum der Website."
+            : lang === 'en'
+              ? "💬 Contact details are available in the site's legal notice."
+              : "💬 Les coordonnées de contact figurent dans les mentions légales du site.");
       } else {
         reply = lang === 'de'
           ? "Ich habe Ihre Anfrage notiert. Sie können unseren Katalog mit über 110 praktischen Produkten durchsuchen oder eine Option unten auswählen."

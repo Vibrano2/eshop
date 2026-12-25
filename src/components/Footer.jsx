@@ -2,10 +2,12 @@ import React from 'react';
 import { Mail, Truck } from 'lucide-react';
 import { TRANSLATIONS } from '../data/translations';
 import { MAIN_CATEGORIES, getCategoryName } from '../data/categories';
+import { useLegal, legalPlaceholder, legalEntityLines } from '../hooks/useLegal';
 
 export default function Footer({ onOpenLegal, onOpenTracking, onSelectCategory, onOpenAbout, onOpenReassurance, lang = 'en' }) {
   const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
   const tf = t.footer || {};
+  const legal = useLegal();
   const tn = t.nav || {};
 
   const guaranteesLabel = tn.guarantees || (
@@ -59,10 +61,12 @@ export default function Footer({ onOpenLegal, onOpenTracking, onSelectCategory, 
               {tf.tagline || 'Your European destination for practical everyday gadgets.'}
             </p>
             <div className="footer-meta-list">
-              <a href="mailto:support@eshopstore.shop" className="footer-meta-link">
-                <Mail size={14} color="#2272FF" />
-                <span>support@eshopstore.shop</span>
-              </a>
+              {legal?.supportEmail && (
+                <a href={`mailto:${legal.supportEmail}`} className="footer-meta-link">
+                  <Mail size={14} color="#2272FF" />
+                  <span>{legal.supportEmail}</span>
+                </a>
+              )}
               <div className="footer-meta-item">
                 <Truck size={14} color="#2272FF" />
                 <span>{dispatchLabel}</span>
@@ -160,6 +164,9 @@ export default function Footer({ onOpenLegal, onOpenTracking, onSelectCategory, 
           <div className="footer-legal-copy">
             <p className="copyright-text">
               © {new Date().getFullYear()} <strong>eshopstore.shop</strong> — {legalSummary}
+            </p>
+            <p className="copyright-text" style={{ marginTop: '0.25rem' }}>
+              {legal?.configured ? legalEntityLines(legal).join(' • ') : legalPlaceholder(lang)}
             </p>
           </div>
         </div>

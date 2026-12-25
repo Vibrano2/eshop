@@ -1,14 +1,19 @@
 import { Router } from 'express';
-import { db } from '../db.js';
+import { validatePromo } from '../services/promo.js';
 
 const router = Router();
 
 // POST /api/promo/validate
+// Server-only validation. Preview mode: a per-email-limited code may be
+// previewed without an email (the limit is enforced at checkout), but an
+// owner-bound code requires the matching email even to preview. Invalid
+// codes get a generic message that never advertises other codes.
 router.post('/validate', (req, res) => {
   try {
-    const { code, subtotal = 0 } = req.body;
+    const body = req.body && typeof req.body === 'object' ? req.body : {};
+    const { code, subtotal = 0, email = '' } = body;
 
-    if (!code || !code.trim()) {
+    if (typeof code !== 'string' || !code.trim()) {
       return res.status(400).json({
         valid: false,
         discountAmount: 0,
@@ -16,62 +21,45 @@ router.post('/validate', (req, res) => {
         message: 'Veuillez saisir un code promo.'
       });
     }
-
-    const normalized = code.trim().toUpperCase();
-
-    // Check database promo codes
-    let match = db.prepare('SELECT * FROM promo_codes WHERE code = ? AND is_active = 1').get(normalized);
-
-    // Dynamic referral code support (e.g. ESHOP-EU4821)
-    if (!match && normalized.startsWith('ESHOP-')) {
-      match = {
-        code: normalized,
-        fixed_discount: 10.0,
-        min_amount: 40.0,
-        is_free_shipping: 0,
-        description: 'Code parrainage ami : 10 € de réduction immédiate'
-      };
-    }
-
-    if (!match) {
-      return res.json({
+    const parsedSubtotal = Number(subtotal);
+    if (!Number.isFinite(parsedSubtotal) || parsedSubtotal < 0) {
+      return res.status(400).json({
         valid: false,
         discountAmount: 0,
         isFreeShipping: false,
-        code: normalized,
-        message: 'Code non reconnu. Essayez BIENVENUE10 pour -10% immédiat !'
+        message: 'Montant du panier invalide.'
       });
     }
-
-    if (match.min_amount && Number(subtotal) < match.min_amount) {
-      const missing = (match.min_amount - Number(subtotal)).toFixed(2);
-      return res.json({
+    if (email !== '' && email !== null && email !== undefined && typeof email !== 'string') {
+      return res.status(400).json({
         valid: false,
         discountAmount: 0,
         isFreeShipping: false,
-        code: normalized,
-        message: `Ce code est réservé aux paniers d'au moins ${match.min_amount} € (il vous manque ${missing} €).`
+        message: 'Adresse email invalide.'
       });
     }
 
-    let discountAmount = 0;
-    if (match.discount_percent) {
-      discountAmount = Math.round((Number(subtotal) * (match.discount_percent / 100)) * 100) / 100;
-    } else if (match.fixed_discount) {
-      discountAmount = Math.min(Number(subtotal), match.fixed_discount);
-    }
+    const result = validatePromo({
+      code,
+      subtotal: parsedSubtotal,
+      email: typeof email === 'string' ? email : '',
+      preview: true
+    });
 
-    res.json({
-      valid: true,
-      discountAmount,
-      isFreeShipping: Boolean(match.is_free_shipping),
-      code: normalized,
-      description: match.description,
-      message: `Code ${normalized} appliqué avec succès !`
+    return res.json({
+      valid: result.valid,
+      discountAmount: result.discountAmount,
+      isFreeShipping: result.isFreeShipping,
+      code: result.code,
+      description: result.valid ? result.description : null,
+      requiresEmailAtCheckout: Boolean(result.requiresEmailAtCheckout),
+      message: result.valid && result.requiresEmailAtCheckout
+        ? `${result.message} (limite par client vérifiée à la commande)`
+        : result.message
     });
   } catch (err) {
     console.error('Error validating promo code:', err);
-    res.status(500).json({ valid: false, error: 'Erreur lors de la validation du code promo.' });
+    return res.status(500).json({ valid: false, error: 'Erreur lors de la validation du code promo.' });
   }
 });
 

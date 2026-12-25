@@ -334,7 +334,7 @@ export default function AdminDashboard({ onNavigateHome, currentUser, onAuthSucc
         { label: 'Motif', key: 'reason' },
         { label: 'Montant Remboursable (€)', key: 'refundAmount' },
         { label: 'Mode Remboursement', key: 'refundMode' },
-        { label: 'Code-barres Colissimo', key: 'returnLabelBarcode' },
+        { label: 'Code-barres retour', key: 'returnLabelBarcode' },
         { label: 'Statut', key: 'status' }
       ]
     );
@@ -996,7 +996,7 @@ export default function AdminDashboard({ onNavigateHome, currentUser, onAuthSucc
                           <strong>{sub.email}</strong>
                         </td>
                         <td>
-                          <span className="promo-badge-tag">{sub.promo_code || 'BIENVENUE10'} (-10%)</span>
+                          <span className="promo-badge-tag">{sub.promo_code || '—'}</span>
                         </td>
                         <td>{sub.created_at || 'Récent'}</td>
                         <td>
@@ -1023,7 +1023,7 @@ export default function AdminDashboard({ onNavigateHome, currentUser, onAuthSucc
               <div>
                 <h3 className="admin-card-title">Gestion des Retours & SAV (RMA)</h3>
                 <p className="admin-card-subtitle">
-                  Inspectez les demandes de rétractation et SAV, suivez l'acheminement Colissimo et validez les remboursements.
+                  Inspectez les demandes de rétractation et SAV et validez les remboursements.
                 </p>
               </div>
 
@@ -1079,7 +1079,7 @@ export default function AdminDashboard({ onNavigateHome, currentUser, onAuthSucc
                     <th>Client</th>
                     <th>Articles & Motif</th>
                     <th>Montant Remboursable</th>
-                    <th>Code Colissimo</th>
+                    <th>Code retour</th>
                     <th>Statut Actuel</th>
                     <th>Action SAV</th>
                   </tr>

@@ -33,8 +33,8 @@ export const TRANSLATIONS = {
     sections: {
       shopByCategory: 'Nach Kategorie shoppen',
       shopByCategorySub: 'Praktische Alltagslösungen in unseren 7 Kollektionen',
-      featuredProducts: 'Bestseller',
-      featuredProductsSub: 'Beliebte Alltagshelfer, die in Europa besonders gefragt sind',
+      featuredProducts: 'Unsere Auswahl',
+      featuredProductsSub: 'Praktische Alltagshelfer, sorgfältig ausgewählt',
       dealOfWeekBadge: 'Angebot der Woche',
       dealOfWeekTitle: 'Ausgewählter Wochentipp',
       dealEndsIn: 'Angebot endet am Sonntag in',
@@ -96,9 +96,9 @@ export const TRANSLATIONS = {
       deliveryTitle: 'Lieferung in 5–9 Werktagen',
       deliveryDesc: 'Sendungsverfolgung in Frankreich, Deutschland, Belgien, Spanien, Italien & Niederlanden',
       paymentTitle: 'Sichere Zahlung',
-      paymentDesc: 'SSL-Verschlüsselung, Kreditkarte, Apple Pay & Google Pay über Stripe',
+      paymentDesc: 'SSL-Verschlüsselung, Kartenzahlung über Stripe (weitere Zahlungsarten je nach Verfügbarkeit)',
       warrantyTitle: 'Kundenservice',
-      warrantyDesc: 'Hilfe auf Deutsch, Englisch & Französisch unter support@eshopstore.shop',
+      warrantyDesc: 'Hilfe auf Deutsch, Englisch & Französisch per E-Mail',
       returnsTitle: '14 Tage Rückgaberecht',
       returnsDesc: 'Einfache Rückgabe gemäß EU-Verbraucherrecht'
     },
@@ -108,9 +108,9 @@ export const TRANSLATIONS = {
       title: 'Praktische Gadgets, die Ihren Alltag leichter machen. Lieferung europaweit.',
       subtitle: 'Ausgewählte unkomplizierte Helfer für Haustiere, Auto & Reisen, Küche, Pflege, Fitness und Ordnung – transparent geliefert in 5 bis 9 Werktagen.',
       ctaPrimary: 'Kollektionen entdecken',
-      ctaSecondary: 'Bestseller ansehen',
+      ctaSecondary: 'Auswahl ansehen',
       ctaShop: 'Kollektionen entdecken',
-      ctaFeatured: 'Bestseller ansehen',
+      ctaFeatured: 'Auswahl ansehen',
       trustDelivery: 'Lieferung 5–9 Werktage',
       trustReturns: '14 Tage Rückgabe',
       trustWarranty: 'Support per E-Mail',
@@ -123,14 +123,14 @@ export const TRANSLATIONS = {
     product: {
       addToCart: 'In den Warenkorb',
       buyNow: 'Jetzt kaufen',
-      inStock: 'Auf Lager',
+      inStock: 'Verfügbar',
       lowStock: 'Geringer Bestand',
       outOfStock: 'Derzeit ausverkauft',
       deliveryEstimate: 'Lieferung in 5 bis 9 Werktagen',
       vatIncluded: 'inkl. MwSt.',
       freeShippingBadge: 'Gratisversand ab 40 €',
       reviews: 'Bewertungen',
-      bestSeller: 'Bestseller',
+      bestSeller: 'Auswahl',
       featured: 'Empfohlen',
       newBadge: 'Neu',
       promoBadge: 'Angebot',
@@ -148,7 +148,7 @@ export const TRANSLATIONS = {
         },
         {
           title: 'Sichere Stripe-Zahlung',
-          desc: 'Verschlüsselte Zahlung per Kreditkarte, Apple Pay oder Google Pay mit 3D Secure.'
+          desc: 'Verschlüsselte Kartenzahlung über Stripe mit 3D Secure, wo erforderlich.'
         },
         {
           title: 'Sendungsverfolgung in die EU',
@@ -176,7 +176,7 @@ export const TRANSLATIONS = {
       subscribing: 'Wird eingetragen...',
       gdprConsent: 'Ich bin damit einverstanden, E-Mails zu Neuheiten und Angeboten zu erhalten, und akzeptiere die Datenschutzerklärung (DSGVO).',
       gdprRequired: 'Bitte bestätigen Sie die DSGVO-Einwilligung, um sich anzumelden.',
-      success: 'Vielen Dank! Ihr Willkommenscode BIENVENUE10 (10 % Rabatt) wurde aktiviert.',
+      success: 'Vielen Dank für Ihre Anmeldung!',
       trustNotice: 'Kein Spam. Jederzeit mit 1 Klick abbestellbar.'
     },
     footer: {
@@ -225,7 +225,7 @@ export const TRANSLATIONS = {
           },
           {
             q: 'Wie kann ich einen Artikel zurücksenden?',
-            a: 'Sie haben ab Erhalt der Ware 14 Tage Widerrufsrecht. Schreiben Sie einfach an support@eshopstore.shop mit Ihrer Bestellnummer.'
+            a: 'Sie haben ab Erhalt der Ware 14 Tage Widerrufsrecht. Kontaktieren Sie uns einfach mit Ihrer Bestellnummer.'
           }
         ]
       },
@@ -254,7 +254,7 @@ export const TRANSLATIONS = {
         p1Title: 'Widerrufsbelehrung',
         p1: 'Sie haben das Recht, binnen 14 Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Frist beginnt mit dem Tag, an dem Sie die Ware in Besitz genommen haben.',
         p2Title: 'Rücksendung',
-        p2: 'Bitte kontaktieren Sie unseren Kundenservice unter support@eshopstore.shop, um die Rücksendehinweise zu erhalten.',
+        p2: 'Bitte kontaktieren Sie unseren Kundenservice, um die Rücksendehinweise zu erhalten.',
         p3Title: 'Rückzahlung',
         p3: 'Wir erstatten alle Zahlungen binnen 14 Tagen ab Eingang der Rücksendung über dieselbe Zahlungsmethode.'
       },
@@ -270,7 +270,7 @@ export const TRANSLATIONS = {
       mentions: {
         title: 'Impressum',
         p1Title: 'Betreiberangaben',
-        p1: 'EshopStore (eshopstore.shop) — Europäischer E-Commerce-Versandhandel. Kundensupport: support@eshopstore.shop.',
+        p1: 'EshopStore (eshopstore.shop) — Europäischer E-Commerce-Versandhandel. Kundensupport über die Website.',
         p2Title: 'Streitbeilegung',
         p2: 'Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: https://ec.europa.eu/consumers/odr.'
       }
@@ -291,7 +291,7 @@ export const TRANSLATIONS = {
       paymentSubtitle: 'Vollständig verschlüsselte Transaktionen mit 3D Secure',
       paymentDetails: [
         'Akzeptierte Karten: Visa, Mastercard, American Express',
-        'Express-Checkout: Apple Pay & Google Pay',
+        'Weitere Zahlungsarten je nach Verfügbarkeit bei Stripe',
         'Zertifizierte Abwicklung nach PCI-DSS Standard',
         'Keine Speicherung Ihrer Bankdaten auf unseren Servern'
       ],
@@ -299,7 +299,7 @@ export const TRANSLATIONS = {
       returnsSubtitle: 'Gesetzliches europäisches Widerrufsrecht ohne Angabe von Gründen',
       returnsDetails: [
         '14 volle Kalendertage ab Zustellung zur Prüfung',
-        'Unkomplizierte Abwicklung per E-Mail an support@eshopstore.shop',
+        'Unkomplizierte Abwicklung per E-Mail',
         'Vollständige Rückerstattung nach Rückerhalt über die ursprüngliche Zahlungsart',
         '2 Jahre gesetzliche Gewährleistung gemäß EU-Recht'
       ],
@@ -325,7 +325,7 @@ export const TRANSLATIONS = {
       estDeliveryLabel: 'Voraussichtliche Zustellung:',
       steps: {
         confirmed: 'Bestellung bestätigt',
-        preparing: 'In Vorbereitung im EU-Lager',
+        preparing: 'In Vorbereitung',
         shipped: 'Versandt & unterwegs',
         outForDelivery: 'In Zustellung',
         delivered: 'Zugestellt'
@@ -416,7 +416,7 @@ export const TRANSLATIONS = {
       color: 'Farbe:',
       size: 'Größe:',
       saveBadge: 'Sie sparen',
-      inStockEU: 'Auf Lager — versandbereit',
+      inStockEU: 'Verfügbar — Versand mit Tracking',
       expressEU: '5–9 Werktage EU-Lieferung',
       warranty2y: '2 Jahre Gewährleistung',
       returns14d: '14 Tage Rückgabe',
@@ -441,7 +441,7 @@ export const TRANSLATIONS = {
       totalTtc: 'Gesamtsumme inkl. MwSt.',
       checkoutBtn: 'Sicher zur Kasse gehen',
       sslPill: '🔒 256-Bit SSL-Zahlung',
-      dispatchPill: 'Versand innerhalb von 24h',
+      dispatchPill: 'Lieferung 5–9 Werktage',
       warrantyPill: '2 Jahre EU-Garantie',
       remove: 'Entfernen',
       upsellSpecial: 'SPEZIALANGEBOT',
@@ -475,8 +475,8 @@ export const TRANSLATIONS = {
       ourMission: 'Unsere Philosophie',
       missionDesc: 'Wir bieten eine sorgfältig kuratierte Produktauswahl mit transparenten Preisen und verlässlichem EU-Versand direkt vor Ihre Haustür.',
       pillarsTitle: 'Unsere Grundsätze',
-      pillar1Title: 'Lager in der EU',
-      pillar1Desc: 'Direkter Versand aus modernen Logistikzentren innerhalb Europas.',
+      pillar1Title: 'Versand in Europa',
+      pillar1Desc: 'Versand mit Sendungsverfolgung in ganz Europa (5–9 Werktage).',
       pillar2Title: 'Qualitätsprüfung',
       pillar2Desc: 'Ausgewählte Artikel nach europäischen Standards und CE-Zertifizierung.',
       pillar3Title: 'Verbraucherschutz',
@@ -505,10 +505,10 @@ export const TRANSLATIONS = {
       pointsSuffix: 'Pkt',
       modalTitle: 'Treueprogramm & Empfehlungen 🎁',
       modalSubtitle: 'Sammeln Sie Punkte bei jedem Einkauf und sichern Sie sich Prämien.',
-      tabReferral: 'Freunde werben (10 €)',
+      tabReferral: 'Freunde werben',
       tabRewards: 'Meine Punkte & Prämien',
-      referralHeroTitle: '10 € schenken, 10 € erhalten!',
-      referralHeroSubtitle: 'Teilen Sie Ihren persönlichen Code mit Freunden. Bei der ersten Bestellung ab 40 € erhalten beide einen Rabatt.',
+      referralHeroTitle: 'Freunde werben, Punkte sammeln!',
+      referralHeroSubtitle: 'Teilen Sie Ihren persönlichen Code mit Freunden. Sie erhalten Treuepunkte, wenn Ihr Freund eine bezahlte Bestellung aufgibt.',
       yourCodeLabel: 'Ihr persönlicher Code:',
       yourLinkLabel: 'Ihr Einladungslink:',
       copyCodeBtn: 'Code kopieren',
@@ -519,9 +519,9 @@ export const TRANSLATIONS = {
       step1Title: '1. Link teilen',
       step1Desc: 'Senden Sie Ihren Code an Freunde.',
       step2Title: '2. Freund bestellt',
-      step2Desc: 'Ihr Freund erhält 10 € Rabatt ab 40 € Einkaufswert.',
+      step2Desc: 'Ihr Freund bestellt mit Ihrem Code.',
       step3Title: '3. Belohnung erhalten',
-      step3Desc: 'Sie erhalten automatisch einen 10 € Gutschein.',
+      step3Desc: 'Sie erhalten Treuepunkte nach bestätigter Zahlung.',
       pointsBalanceLabel: 'Ihr Punktestand:',
       pointsHistoryLabel: 'Punkteübersicht:',
       rewardsCatalogLabel: 'Verfügbare Prämien:',
@@ -566,8 +566,8 @@ export const TRANSLATIONS = {
     sections: {
       shopByCategory: 'Shop by Category',
       shopByCategorySub: 'Explore practical unbranded gadgets across 7 everyday collections',
-      featuredProducts: 'Best Sellers',
-      featuredProductsSub: 'Everyday problem-solvers customers across Europe reorder most',
+      featuredProducts: 'Featured Selection',
+      featuredProductsSub: 'Practical everyday problem-solvers, carefully selected',
       dealOfWeekBadge: 'Deal of the Week',
       dealOfWeekTitle: 'Weekly Featured Offer',
       dealEndsIn: 'Ends Sunday in',
@@ -613,7 +613,7 @@ export const TRANSLATIONS = {
       availability: 'Availability',
       inStockOnly: 'In-stock only',
       sortBy: 'Sort by',
-      sortFeatured: 'Best Sellers & Featured',
+      sortFeatured: 'Featured selection',
       sortRating: 'Highest Rated',
       sortPriceAsc: 'Price: low to high',
       sortPriceDesc: 'Price: high to low',
@@ -629,9 +629,9 @@ export const TRANSLATIONS = {
       deliveryTitle: '5–9 Days EU Delivery',
       deliveryDesc: 'Tracked delivery to France, Germany, Belgium, Spain, Italy & the Netherlands',
       paymentTitle: 'Secure Payment',
-      paymentDesc: 'SSL encryption, Visa, Mastercard, Apple Pay & Google Pay via Stripe',
+      paymentDesc: 'SSL encryption, card payment via Stripe (other methods subject to availability)',
       warrantyTitle: 'Helpful Support',
-      warrantyDesc: 'Real assistance in English, French & German via support@eshopstore.shop',
+      warrantyDesc: 'Real assistance in English, French & German by email',
       returnsTitle: '14-Day Easy Returns',
       returnsDesc: 'Statutory EU right of withdrawal with straightforward refunds'
     },
@@ -641,9 +641,9 @@ export const TRANSLATIONS = {
       title: 'Practical gadgets that make daily life easier. Delivered across Europe.',
       subtitle: 'Curated unbranded tools for Pet Care, Car & Travel, Home & Kitchen, Beauty, Fitness, and Organizers — tracked EU delivery in 5 to 9 business days.',
       ctaPrimary: 'Shop Collections',
-      ctaSecondary: 'Explore Best Sellers',
+      ctaSecondary: 'Explore the selection',
       ctaShop: 'Shop Collections',
-      ctaFeatured: 'Explore Best Sellers',
+      ctaFeatured: 'Explore the selection',
       trustDelivery: 'Delivered in 5–9 days',
       trustReturns: '14-Day Returns',
       trustWarranty: 'Helpful Support',
@@ -663,7 +663,7 @@ export const TRANSLATIONS = {
       vatIncluded: 'incl. VAT',
       freeShippingBadge: 'Free shipping over €40',
       reviews: 'reviews',
-      bestSeller: 'Best Seller',
+      bestSeller: 'Featured',
       featured: 'Featured',
       newBadge: 'New',
       promoBadge: 'Offer',
@@ -681,7 +681,7 @@ export const TRANSLATIONS = {
         },
         {
           title: 'Encrypted Stripe Checkout',
-          desc: 'All transactions use PCI-DSS compliant SSL encryption with card, Apple Pay, and Google Pay support.'
+          desc: 'Card payments are processed securely via Stripe with 3D Secure where required.'
         },
         {
           title: '5–9 Day Tracked EU Delivery',
@@ -689,7 +689,7 @@ export const TRANSLATIONS = {
         },
         {
           title: '14-Day Easy Returns & Support',
-          desc: 'Protected by European consumer withdrawal rules, backed by responsive support at support@eshopstore.shop.'
+          desc: 'Protected by European consumer withdrawal rules, backed by responsive customer support.'
         }
       ],
       guaranteesBtn: 'View Shipping, Returns & Consumer Policy'
@@ -709,7 +709,7 @@ export const TRANSLATIONS = {
       subscribing: 'Subscribing...',
       gdprConsent: 'I agree to receive promotional emails and accept the Privacy Policy (GDPR). Unsubscribe anytime.',
       gdprRequired: 'Please tick the GDPR consent box to subscribe.',
-      success: 'Thank you for subscribing! Welcome code BIENVENUE10 (10% off) is active.',
+      success: 'Thank you for subscribing!',
       trustNotice: 'No spam. Unsubscribe anytime with 1 click.'
     },
     footer: {
@@ -758,7 +758,7 @@ export const TRANSLATIONS = {
           },
           {
             q: 'How do returns and the 14-day withdrawal work?',
-            a: 'You may return any unused item within 14 calendar days of receipt. Email support@eshopstore.shop with your order number to start your return.'
+            a: 'You may return any unused item within 14 calendar days of receipt. Contact us with your order number to start your return.'
           }
         ]
       },
@@ -787,7 +787,7 @@ export const TRANSLATIONS = {
         p1Title: 'Withdrawal Terms',
         p1: 'You are entitled to cancel and return your order within 14 calendar days from delivery without giving any reason.',
         p2Title: 'Return Procedure',
-        p2: 'Contact our customer service team at support@eshopstore.shop to obtain return instructions.',
+        p2: 'Contact our customer service team to obtain return instructions.',
         p3Title: 'Refunds',
         p3: 'Full reimbursement is processed within 14 days of receiving your returned goods via the original payment method.'
       },
@@ -803,7 +803,7 @@ export const TRANSLATIONS = {
       mentions: {
         title: 'Legal Notice / Imprint',
         p1Title: 'Operator Information',
-        p1: 'EshopStore (eshopstore.shop) — European E-Commerce Operations. Customer Support: support@eshopstore.shop.',
+        p1: 'EshopStore (eshopstore.shop) — European E-Commerce Operations. Customer support via the website.',
         p2Title: 'Online Dispute Resolution',
         p2: 'The European Commission provides a platform for online dispute resolution (ODR): https://ec.europa.eu/consumers/odr.'
       }
@@ -824,7 +824,7 @@ export const TRANSLATIONS = {
       paymentSubtitle: 'Fully encrypted card processing with 3D Secure verification',
       paymentDetails: [
         'Accepted cards: Visa, Mastercard, American Express',
-        'Express checkout: Apple Pay & Google Pay',
+        'Other payment methods subject to Stripe availability',
         'PCI-DSS compliant encrypted processing',
         'Zero card details stored on our store servers'
       ],
@@ -832,7 +832,7 @@ export const TRANSLATIONS = {
       returnsSubtitle: 'European statutory right of withdrawal',
       returnsDetails: [
         '14 calendar days from receipt to request a return',
-        'Simple email coordination via support@eshopstore.shop',
+        'Simple coordination by email',
         'Full refund processed back to your original payment method',
         '2-year statutory conformity warranty under EU law'
       ],
@@ -858,7 +858,7 @@ export const TRANSLATIONS = {
       estDeliveryLabel: 'Estimated Delivery:',
       steps: {
         confirmed: 'Order Confirmed',
-        preparing: 'Prepared in EU Warehouse',
+        preparing: 'Preparing your order',
         shipped: 'Shipped & In Transit',
         outForDelivery: 'Out for Delivery',
         delivered: 'Delivered'
@@ -974,7 +974,7 @@ export const TRANSLATIONS = {
       totalTtc: 'Total (incl. VAT)',
       checkoutBtn: 'Proceed to Secure Checkout',
       sslPill: '🔒 256-bit SSL Payment',
-      dispatchPill: 'Dispatched within 24h',
+      dispatchPill: 'Delivery 5–9 business days',
       warrantyPill: '2-Year Warranty',
       remove: 'Remove',
       upsellSpecial: 'SPECIAL CART DEAL',
@@ -1006,10 +1006,10 @@ export const TRANSLATIONS = {
       title: 'About eshopstore.shop',
       subtitle: 'Your trusted European boutique for practical, useful everyday items.',
       ourMission: 'Our Mission',
-      missionDesc: 'We curate quality gadgets and everyday essentials, thoroughly tested and dispatched swiftly from warehouses within the European Union.',
+      missionDesc: 'We curate quality gadgets and everyday essentials with tracked delivery across Europe.',
       pillarsTitle: 'Our Commitments',
-      pillar1Title: 'EU Warehouses',
-      pillar1Desc: 'Stock located within the EU ensures fast and hassle-free transit.',
+      pillar1Title: 'Tracked EU Delivery',
+      pillar1Desc: 'Tracked delivery across Europe in 5–9 business days.',
       pillar2Title: 'Quality Standards',
       pillar2Desc: 'All products comply with European safety and CE certifications.',
       pillar3Title: 'Consumer Protection',
@@ -1038,10 +1038,10 @@ export const TRANSLATIONS = {
       pointsSuffix: 'pts',
       modalTitle: 'VIP Rewards & Referrals 🎁',
       modalSubtitle: 'Earn points with every purchase and share discounts with friends.',
-      tabReferral: 'Refer a Friend (€10)',
+      tabReferral: 'Refer a Friend',
       tabRewards: 'My Points & Rewards',
-      referralHeroTitle: 'Give €10, Get €10!',
-      referralHeroSubtitle: 'Share your exclusive link. Friends get €10 off their order over €40, and you receive €10 in store credit.',
+      referralHeroTitle: 'Refer friends, earn points!',
+      referralHeroSubtitle: 'Share your personal code. You earn loyalty points when your friend places a paid order.',
       yourCodeLabel: 'Your unique code:',
       yourLinkLabel: 'Your invitation link:',
       copyCodeBtn: 'Copy code',
@@ -1052,9 +1052,9 @@ export const TRANSLATIONS = {
       step1Title: '1. Share link',
       step1Desc: 'Send your code or link to friends and colleagues.',
       step2Title: '2. Friend orders',
-      step2Desc: 'They get €10 off orders of €40 or more.',
+      step2Desc: 'They place an order using your code.',
       step3Title: '3. Receive reward',
-      step3Desc: 'You receive €10 credit once the order is placed.',
+      step3Desc: 'You earn loyalty points once their payment is confirmed.',
       pointsBalanceLabel: 'Current Balance:',
       pointsHistoryLabel: 'Points History:',
       rewardsCatalogLabel: 'Available Rewards:',
@@ -1099,8 +1099,8 @@ export const TRANSLATIONS = {
     sections: {
       shopByCategory: 'Acheter par catégorie',
       shopByCategorySub: 'Des accessoires pratiques sans surcoût de marque dans 7 univers',
-      featuredProducts: 'Meilleures ventes',
-      featuredProductsSub: 'Les essentiels du quotidien les plus appréciés en Europe',
+      featuredProducts: 'Notre sélection',
+      featuredProductsSub: 'Des essentiels du quotidien, sélectionnés avec soin',
       dealOfWeekBadge: 'Offre de la semaine',
       dealOfWeekTitle: 'Sélection à prix réduit',
       dealEndsIn: 'Se termine dimanche dans',
@@ -1146,7 +1146,7 @@ export const TRANSLATIONS = {
       availability: 'Disponibilité',
       inStockOnly: 'En stock uniquement',
       sortBy: 'Trier par',
-      sortFeatured: 'Meilleures ventes & sélection',
+      sortFeatured: 'Sélection',
       sortRating: 'Les mieux notés',
       sortPriceAsc: 'Prix : croissant',
       sortPriceDesc: 'Prix : décroissant',
@@ -1162,9 +1162,9 @@ export const TRANSLATIONS = {
       deliveryTitle: 'Livraison UE 5 à 9 jours',
       deliveryDesc: 'Livraison suivie en France, Allemagne, Belgique, Espagne, Italie & Pays-Bas',
       paymentTitle: 'Paiement Sécurisé',
-      paymentDesc: 'Chiffrement SSL, CB, Visa, Mastercard, Apple Pay & Google Pay via Stripe',
+      paymentDesc: 'Chiffrement SSL, paiement par carte via Stripe (autres moyens selon disponibilité)',
       warrantyTitle: 'Support Client Réactif',
-      warrantyDesc: 'Assistance dédiée par e-mail sur support@eshopstore.shop',
+      warrantyDesc: 'Assistance dédiée par e-mail par e-mail',
       returnsTitle: 'Retours 14 Jours',
       returnsDesc: 'Droit de rétractation européen de 14 jours sans complication'
     },
@@ -1174,9 +1174,9 @@ export const TRANSLATIONS = {
       title: 'Des gadgets pratiques qui facilitent votre quotidien. Livrés partout en Europe.',
       subtitle: 'Produits utiles et sans surcoût de marque pour vos animaux, la voiture, les voyages, la cuisine, la beauté et le rangement — livraison suivie en 5 à 9 jours ouvrés.',
       ctaPrimary: 'Explorer les collections',
-      ctaSecondary: 'Meilleures ventes',
+      ctaSecondary: 'Voir la sélection',
       ctaShop: 'Explorer les collections',
-      ctaFeatured: 'Meilleures ventes',
+      ctaFeatured: 'Voir la sélection',
       trustDelivery: 'Livraison 5–9 jours',
       trustReturns: 'Retours 14 jours',
       trustWarranty: 'Support réactif',
@@ -1196,7 +1196,7 @@ export const TRANSLATIONS = {
       vatIncluded: 'TTC',
       freeShippingBadge: 'Livraison offerte dès 40 €',
       reviews: 'avis',
-      bestSeller: 'Meilleure vente',
+      bestSeller: 'Sélection',
       featured: 'En vedette',
       newBadge: 'Nouveau',
       promoBadge: 'Offre',
@@ -1214,7 +1214,7 @@ export const TRANSLATIONS = {
         },
         {
           title: 'Paiement chiffré Stripe',
-          desc: 'Transactions sécurisées par chiffrement SSL, carte bancaire, Apple Pay et Google Pay avec 3D Secure.'
+          desc: 'Paiement par carte sécurisé via Stripe, avec 3D Secure si requis.'
         },
         {
           title: 'Livraison suivie UE (5 à 9 jours)',
@@ -1222,7 +1222,7 @@ export const TRANSLATIONS = {
         },
         {
           title: 'Retours 14 jours & support client',
-          desc: 'Droit de rétractation européen de 14 jours et équipe disponible par e-mail sur support@eshopstore.shop.'
+          desc: 'Droit de rétractation européen de 14 jours et équipe disponible par e-mail par e-mail.'
         }
       ],
       guaranteesBtn: 'Voir nos conditions de livraison, retours & mentions légales'
@@ -1242,7 +1242,7 @@ export const TRANSLATIONS = {
       subscribing: 'Inscription en cours...',
       gdprConsent: 'J’accepte de recevoir des offres commerciales par e-mail et j’accepte la Politique de confidentialité (RGPD). Désinscription en 1 clic.',
       gdprRequired: 'Veuillez cocher la case de consentement RGPD pour vous inscrire.',
-      success: 'Merci pour votre inscription ! Votre code BIENVENUE10 (-10 %) est activé.',
+      success: 'Merci pour votre inscription !',
       trustNotice: 'Pas de spam. Désinscription possible à tout moment en 1 clic.'
     },
     footer: {
@@ -1291,7 +1291,7 @@ export const TRANSLATIONS = {
           },
           {
             q: 'Comment effectuer un retour sous 14 jours ?',
-            a: 'Vous disposez de 14 jours calendaires après réception pour demander un retour par e-mail à support@eshopstore.shop avec votre numéro de commande.'
+            a: 'Vous disposez de 14 jours calendaires après réception pour demander un retour par e-mail avec votre numéro de commande.'
           }
         ]
       },
@@ -1320,7 +1320,7 @@ export const TRANSLATIONS = {
         p1Title: 'Modalités de rétractation',
         p1: 'Vous disposez d’un délai de rétractation de 14 jours calendaires à compter de la réception de votre colis pour changer d’avis, sans motif requis.',
         p2Title: 'Procédure de retour',
-        p2: 'Contactez notre service client sur support@eshopstore.shop pour recevoir les instructions de retour.',
+        p2: 'Contactez notre service client par e-mail pour recevoir les instructions de retour.',
         p3Title: 'Remboursement',
         p3: 'Le remboursement intégral est émis sous 14 jours suivant la réception de l’article par le moyen de paiement utilisé.'
       },
@@ -1336,7 +1336,7 @@ export const TRANSLATIONS = {
       mentions: {
         title: 'Mentions Légales',
         p1Title: 'Édition du site',
-        p1: 'EshopStore (eshopstore.shop) — Commerce en ligne européen. Support client : support@eshopstore.shop.',
+        p1: 'EshopStore (eshopstore.shop) — Commerce en ligne européen. Support client via le site.',
         p2Title: 'Règlement des litiges',
         p2: 'Plateforme européenne de règlement en ligne des litiges : https://ec.europa.eu/consumers/odr.'
       }
@@ -1357,7 +1357,7 @@ export const TRANSLATIONS = {
       paymentSubtitle: 'Transactions cryptées SSL avec authentification 3D Secure',
       paymentDetails: [
         'Cartes bancaires acceptées : CB, Visa, Mastercard, American Express',
-        'Paiements express : Apple Pay et Google Pay',
+        'Autres moyens de paiement selon disponibilité Stripe',
         'Conformité bancaire PCI-DSS',
         'Aucune coordonnée bancaire conservée sur nos serveurs'
       ],
@@ -1365,12 +1365,12 @@ export const TRANSLATIONS = {
       returnsSubtitle: 'Droit de rétractation européen sans justification',
       returnsDetails: [
         '14 jours calendaires après réception pour demander un retour',
-        'Coordination simple par e-mail sur support@eshopstore.shop',
+        'Coordination simple par e-mail par e-mail',
         'Remboursement intégral sur le moyen de paiement d’origine',
         'Garantie légale de conformité européenne de 2 ans'
       ],
       supportTitle: 'Support Client Réactif',
-      supportSubtitle: 'Réponse les jours ouvrés sous 24 heures',
+      supportSubtitle: 'Réponse par e-mail les jours ouvrés',
       supportDetails: [
         'Assistance directe par e-mail pour vos commandes et suivis',
         'Support disponible en français, anglais et allemand'
@@ -1391,7 +1391,7 @@ export const TRANSLATIONS = {
       estDeliveryLabel: 'Livraison estimée :',
       steps: {
         confirmed: 'Commande confirmée',
-        preparing: 'En préparation en entrepôt UE',
+        preparing: 'En préparation',
         shipped: 'Expédié et en transit',
         outForDelivery: 'En cours de livraison',
         delivered: 'Livré'
@@ -1507,7 +1507,7 @@ export const TRANSLATIONS = {
       totalTtc: 'Total TTC',
       checkoutBtn: 'Commander en toute sécurité',
       sslPill: '🔒 Paiement SSL 256 bits',
-      dispatchPill: 'Expédié sous 24h UE',
+      dispatchPill: 'Livraison 5–9 j ouvrés',
       warrantyPill: 'Garantie 2 ans',
       remove: 'Supprimer',
       upsellSpecial: 'OFFRE SPÉCIALE PANIER',
@@ -1539,10 +1539,10 @@ export const TRANSLATIONS = {
       title: 'À propos d’eshopstore.shop',
       subtitle: 'Votre boutique européenne d’objets pratiques, fiables et utiles.',
       ourMission: 'Notre Mission',
-      missionDesc: 'eshopstore.shop sélectionne des objets du quotidien véritablement astucieux, rigoureusement vérifiés et expédiés depuis l’Union Européenne.',
+      missionDesc: 'eshopstore.shop sélectionne des objets du quotidien véritablement astucieux, avec livraison suivie en Europe.',
       pillarsTitle: 'Nos Engagements',
-      pillar1Title: 'Entrepôts en UE',
-      pillar1Desc: 'Stocks basés en Europe pour une livraison soignée et rapide.',
+      pillar1Title: 'Livraison suivie en Europe',
+      pillar1Desc: 'Livraison suivie en Europe en 5 à 9 jours ouvrés.',
       pillar2Title: 'Contrôle qualité',
       pillar2Desc: 'Chaque référence est conforme aux normes CE et exigences de sécurité.',
       pillar3Title: 'Protection Acheteur',
@@ -1570,11 +1570,11 @@ export const TRANSLATIONS = {
       headerBtn: 'Fidélité & Parrainage',
       pointsSuffix: 'pts',
       modalTitle: 'Club Privilège & Parrainage 🎁',
-      modalSubtitle: 'Cumulez des points à chaque achat et offrez 10 € à vos amis.',
-      tabReferral: 'Parrainer un ami (10 €)',
+      modalSubtitle: 'Cumulez des points à chaque achat payé et parrainez vos amis.',
+      tabReferral: 'Parrainer un ami',
       tabRewards: 'Mes Points & Récompenses',
-      referralHeroTitle: 'Offrez 10 €, recevez 10 € !',
-      referralHeroSubtitle: 'Partagez votre code. Vos proches bénéficient de 10 € dès 40 € d’achats et vous recevez 10 € dès validation.',
+      referralHeroTitle: 'Parrainez vos amis, gagnez des points !',
+      referralHeroSubtitle: 'Partagez votre code personnel : vous gagnez des points de fidélité lorsque votre filleul passe une commande payée.',
       yourCodeLabel: 'Votre code de parrainage :',
       yourLinkLabel: 'Votre lien de parrainage :',
       copyCodeBtn: 'Copier mon code',
@@ -1585,9 +1585,9 @@ export const TRANSLATIONS = {
       step1Title: '1. Partagez votre lien',
       step1Desc: 'Envoyez votre code à vos amis.',
       step2Title: '2. Votre ami commande',
-      step2Desc: 'Il profite de 10 € de réduction immédiate dès 40 € d’achat.',
+      step2Desc: 'Il passe commande avec votre code.',
       step3Title: '3. Vous êtes récompensé',
-      step3Desc: 'Vous recevez un bon d’achat de 10 € dès confirmation.',
+      step3Desc: 'Vous gagnez des points dès confirmation de son paiement.',
       pointsBalanceLabel: 'Votre solde :',
       pointsHistoryLabel: 'Historique des points :',
       rewardsCatalogLabel: 'Récompenses disponibles :',
@@ -1632,8 +1632,8 @@ export const TRANSLATIONS = {
     sections: {
       shopByCategory: 'Comprar por categoría',
       shopByCategorySub: 'Accesorios prácticos sin sobrecoste de marca en 7 colecciones',
-      featuredProducts: 'Más vendidos',
-      featuredProductsSub: 'Los básicos prácticos más elegidos por nuestros clientes en Europa',
+      featuredProducts: 'Nuestra selección',
+      featuredProductsSub: 'Básicos prácticos del día a día, seleccionados con cuidado',
       dealOfWeekBadge: 'Oferta de la semana',
       dealOfWeekTitle: 'Selección destacada de la semana',
       dealEndsIn: 'Termina el domingo en',
@@ -1679,7 +1679,7 @@ export const TRANSLATIONS = {
       availability: 'Disponibilidad',
       inStockOnly: 'Solo en stock',
       sortBy: 'Ordenar por',
-      sortFeatured: 'Más vendidos y selección',
+      sortFeatured: 'Selección',
       sortRating: 'Mejor valorados',
       sortPriceAsc: 'Precio: menor a mayor',
       sortPriceDesc: 'Precio: mayor a menor',
@@ -1695,7 +1695,7 @@ export const TRANSLATIONS = {
       deliveryTitle: 'Entrega UE en 5–9 días',
       deliveryDesc: 'Envío con seguimiento a España, Francia, Alemania, Bélgica, Italia y Países Bajos',
       paymentTitle: 'Pago Seguro',
-      paymentDesc: 'Cifrado SSL, Visa, Mastercard, Apple Pay y Google Pay con Stripe',
+      paymentDesc: 'Cifrado SSL, pago con tarjeta vía Stripe (otros métodos según disponibilidad)',
       warrantyTitle: 'Soporte Cercano',
       warrantyDesc: 'Atención por correo en español, inglés, francés y alemán',
       returnsTitle: 'Devoluciones 14 Días',
@@ -1707,9 +1707,9 @@ export const TRANSLATIONS = {
       title: 'Accesorios prácticos que facilitan tu día a día. Entregados en toda Europa.',
       subtitle: 'Selección útil sin sobrecoste de marca para mascotas, coche y viajes, hogar y cocina, belleza, deporte y orden — entrega con seguimiento en 5 a 9 días laborables.',
       ctaPrimary: 'Explorar colecciones',
-      ctaSecondary: 'Ver más vendidos',
+      ctaSecondary: 'Ver la selección',
       ctaShop: 'Explorar colecciones',
-      ctaFeatured: 'Ver más vendidos',
+      ctaFeatured: 'Ver la selección',
       trustDelivery: 'Entrega 5–9 días',
       trustReturns: 'Devoluciones 14 días',
       trustWarranty: 'Soporte cercano',
@@ -1729,7 +1729,7 @@ export const TRANSLATIONS = {
       vatIncluded: 'IVA incluido',
       freeShippingBadge: 'Envío gratis desde 40 €',
       reviews: 'opiniones',
-      bestSeller: 'Más vendido',
+      bestSeller: 'Selección',
       featured: 'Destacado',
       newBadge: 'Nuevo',
       promoBadge: 'Oferta',
@@ -1747,7 +1747,7 @@ export const TRANSLATIONS = {
         },
         {
           title: 'Pago cifrado con Stripe',
-          desc: 'Transacciones protegidas por cifrado SSL, tarjeta, Apple Pay y Google Pay con 3D Secure.'
+          desc: 'Pago con tarjeta seguro vía Stripe, con 3D Secure cuando sea necesario.'
         },
         {
           title: 'Envío con seguimiento en Europa',
@@ -1755,7 +1755,7 @@ export const TRANSLATIONS = {
         },
         {
           title: 'Devolución en 14 días y soporte',
-          desc: 'Cubierto por la normativa europea de consumo con atención directa en support@eshopstore.shop.'
+          desc: 'Cubierto por la normativa europea de consumo con atención directa.'
         }
       ],
       guaranteesBtn: 'Ver envío, devoluciones y derechos del comprador'
@@ -1775,7 +1775,7 @@ export const TRANSLATIONS = {
       subscribing: 'Suscribiendo...',
       gdprConsent: 'Acepto recibir comunicaciones comerciales por correo y la Política de Privacidad (RGPD). Baja en 1 clic.',
       gdprRequired: 'Marca la casilla de consentimiento RGPD para suscribirte.',
-      success: '¡Gracias por suscribirte! Código de bienvenida BIENVENUE10 (-10 %) activado.',
+      success: '¡Gracias por suscribirte!',
       trustNotice: 'Sin spam. Puedes darte de baja en cualquier momento.'
     },
     footer: {
@@ -1824,7 +1824,7 @@ export const TRANSLATIONS = {
           },
           {
             q: '¿Cómo funciona la devolución en 14 días?',
-            a: 'Dispones de 14 días naturales desde la recepción para solicitar la devolución escribiendo a support@eshopstore.shop con tu número de pedido.'
+            a: 'Dispones de 14 días naturales desde la recepción para solicitar la devolución escribiéndonos con tu número de pedido.'
           }
         ]
       },
@@ -1853,7 +1853,7 @@ export const TRANSLATIONS = {
         p1Title: 'Plazo legal',
         p1: 'Puedes devolver cualquier artículo sin usar dentro de los 14 días naturales siguientes a su entrega sin necesidad de justificación.',
         p2Title: 'Procedimiento',
-        p2: 'Escríbenos a support@eshopstore.shop indicando tu número de pedido para recibir las instrucciones.',
+        p2: 'Escríbenos indicando tu número de pedido para recibir las instrucciones.',
         p3Title: 'Reembolso',
         p3: 'El reembolso íntegro se procesa en un máximo de 14 días tras recibir el producto mediante el método de pago original.'
       },
@@ -1869,7 +1869,7 @@ export const TRANSLATIONS = {
       mentions: {
         title: 'Aviso Legal',
         p1Title: 'Operador',
-        p1: 'EshopStore (eshopstore.shop) — Comercio electrónico europeo. Soporte: support@eshopstore.shop.',
+        p1: 'EshopStore (eshopstore.shop) — Comercio electrónico europeo. Soporte a través del sitio web.',
         p2Title: 'Resolución de litigios',
         p2: 'Plataforma europea de resolución de litigios en línea: https://ec.europa.eu/consumers/odr.'
       }
@@ -1890,14 +1890,14 @@ export const TRANSLATIONS = {
       paymentSubtitle: 'Transacciones cifradas SSL con verificación 3D Secure',
       paymentDetails: [
         'Tarjetas aceptadas: Visa, Mastercard, American Express',
-        'Pago exprés: Apple Pay y Google Pay',
+        'Otros métodos de pago según disponibilidad de Stripe',
         'Cumplimiento PCI-DSS sin almacenar datos de tarjeta'
       ],
       returnsTitle: 'Devolución 14 Días',
       returnsSubtitle: 'Derecho europeo de desistimiento sin complicaciones',
       returnsDetails: [
         '14 días naturales desde la entrega para solicitar devolución',
-        'Gestión sencilla por correo en support@eshopstore.shop',
+        'Gestión sencilla por correo',
         'Reembolso completo en el método de pago original',
         'Garantía legal europea de conformidad de 2 años'
       ],
@@ -2102,11 +2102,11 @@ export const TRANSLATIONS = {
       headerBtn: 'Club Puntos',
       pointsSuffix: 'pts',
       modalTitle: 'Puntos y Recomendación 🎁',
-      modalSubtitle: 'Acumula puntos con cada pedido y comparte descuentos.',
-      tabReferral: 'Invitar a un amigo (10 €)',
+      modalSubtitle: 'Acumula puntos con cada pedido pagado e invita a tus amigos.',
+      tabReferral: 'Invitar a un amigo',
       tabRewards: 'Mis Puntos y Premios',
-      referralHeroTitle: '¡Regala 10 €, recibe 10 €!',
-      referralHeroSubtitle: 'Comparte tu código. Tus amigos obtienen 10 € desde 40 € y tú recibes un vale de 10 €.',
+      referralHeroTitle: '¡Invita a tus amigos y gana puntos!',
+      referralHeroSubtitle: 'Comparte tu código personal: ganas puntos de fidelidad cuando tu invitado realiza un pedido pagado.',
       yourCodeLabel: 'Tu código único:',
       yourLinkLabel: 'Tu enlace de invitación:',
       copyCodeBtn: 'Copiar código',
@@ -2117,9 +2117,9 @@ export const TRANSLATIONS = {
       step1Title: '1. Comparte tu enlace',
       step1Desc: 'Envía tu código a tus amigos.',
       step2Title: '2. Tu amigo compra',
-      step2Desc: 'Obtiene 10 € de descuento desde 40 €.',
-      step3Title: '3. Ganas crédito',
-      step3Desc: 'Recibes 10 € al confirmarse el pedido.',
+      step2Desc: 'Realiza un pedido con tu código.',
+      step3Title: '3. Ganas puntos',
+      step3Desc: 'Ganas puntos al confirmarse su pago.',
       pointsBalanceLabel: 'Tu saldo:',
       pointsHistoryLabel: 'Historial de puntos:',
       rewardsCatalogLabel: 'Premios disponibles:',

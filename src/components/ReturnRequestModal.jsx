@@ -20,7 +20,7 @@ import { apiCreateReturnRequest } from '../services/api';
 import { formatPrice } from '../utils/formatPrice';
 
 const RETURN_REASONS = [
-  { id: 'satisfaction_30d', label: 'Droit de rétractation légal 30 jours (Satisfait ou remboursé)' },
+  { id: 'satisfaction_30d', label: 'Droit de rétractation légal (14 jours)' },
   { id: 'defective', label: 'Article défectueux ou panne constatée' },
   { id: 'not_as_described', label: 'Non conforme à la description ou aux photos' },
   { id: 'wrong_item', label: 'Mauvaise référence, taille ou coloris reçu' },
@@ -57,7 +57,7 @@ export default function ReturnRequestModal({
 
   const [reason, setReason] = useState('satisfaction_30d');
   const [details, setDetails] = useState('');
-  const [refundMode, setRefundMode] = useState('store_credit_bonus'); // 'original_payment' | 'store_credit_bonus'
+  const [refundMode, setRefundMode] = useState('original_payment'); // 'original_payment' | 'store_credit_bonus'
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
@@ -152,7 +152,7 @@ export default function ReturnRequestModal({
             <div>
               <h3>Portail Retours & SAV Client</h3>
               <span className="return-header-sub">
-                Commande #{order.order_number || order.orderNumber} • Garantie Satisfait ou Remboursé 30j
+                Commande #{order.order_number || order.orderNumber} • Droit de rétractation 14 jours
               </span>
             </div>
           </div>
@@ -301,7 +301,7 @@ export default function ReturnRequestModal({
             <div className="return-step-content">
               <div className="return-section-intro">
                 <h4>Choisissez votre modalité de dédommagement</h4>
-                <p>Nous vous proposons le remboursement immédiat en bon d'achat bonifié ou le recrédit bancaire classique.</p>
+                <p>Choisissez le mode de remboursement. Le montant final est confirmé après validation de votre demande et réception des articles.</p>
               </div>
 
               <div className="return-refund-options">
@@ -321,14 +321,14 @@ export default function ReturnRequestModal({
                   <div className="refund-card-body">
                     <div className="refund-card-header">
                       <Gift size={20} className="bonus-icon" />
-                      <h5>Avoir boutique immédiat (+5% de bonus offert)</h5>
+                      <h5>Avoir boutique (+5% de bonus, si confirmé)</h5>
                       <span className="bonus-pill">Recommandé</span>
                     </div>
                     <p className="refund-card-desc">
-                      Recevez un bon d'achat utilisable sans limite de temps sur toute la boutique avec <strong>+5% de crédit offert</strong> par Eshop.
+                      Bon d'achat utilisable sur la boutique, avec <strong>+5% de bonus</strong> sous réserve de confirmation lors de la validation.
                     </p>
                     <div className="refund-card-calc">
-                      <span>Montant crédité :</span>
+                      <span>Montant estimé :</span>
                       <strong className="refund-card-total bonus-amount">
                         {formatPrice(finalRefundAmount)}
                       </strong>
@@ -358,10 +358,10 @@ export default function ReturnRequestModal({
                       <h5>Remboursement bancaire d'origine</h5>
                     </div>
                     <p className="refund-card-desc">
-                      Recrédit automatique sur la carte bancaire utilisée lors de la commande sous 3 à 5 jours après réception du colis.
+                      Remboursement sur le moyen de paiement d'origine après réception et contrôle des articles retournés.
                     </p>
                     <div className="refund-card-calc">
-                      <span>Montant remboursé :</span>
+                      <span>Montant estimé :</span>
                       <strong className="refund-card-total">
                         {formatPrice(rawSubtotal)}
                       </strong>
@@ -374,156 +374,100 @@ export default function ReturnRequestModal({
               <div className="return-guarantees-bar">
                 <div className="return-guarantee-item">
                   <Truck size={16} />
-                  <span>Étiquette Colissimo prépayée offerte</span>
+                  <span>Étiquette et adresse de retour envoyées après validation</span>
                 </div>
                 <div className="return-guarantee-item">
                   <ShieldCheck size={16} />
-                  <span>Contrôle qualité sous 48h</span>
+                  <span>Traitement après réception du colis</span>
                 </div>
               </div>
             </div>
           )}
 
-          {/* STEP 4: PRINTABLE RETURN LABEL & PACKING SLIP */}
+          {/* STEP 4: RETURN REQUEST CONFIRMATION (label only if server issued one) */}
           {step === 4 && createdRma && (
             <div className="return-step-content step-label-generated">
               <div className="return-success-banner">
                 <CheckCircle size={24} color="#059669" />
                 <div>
-                  <h4>Votre demande de retour est validée !</h4>
+                  <h4>Votre demande de retour est enregistrée.</h4>
                   <p>
-                    Dossier N° <strong>{createdRma.id}</strong> • Étiquette prépayée Colissimo générée avec succès.
+                    Dossier N° <strong>{createdRma.id}</strong>
+                    {createdRma.status ? <> • Statut : {createdRma.status}</> : null}
                   </p>
                 </div>
               </div>
 
-              {/* Printable Carrier Label Card */}
-              <div className="colissimo-return-label-container" id="printableReturnLabel">
-                <div className="colissimo-label-header">
-                  <div className="colissimo-logo-block">
-                    <span className="colissimo-badge">COLISSIMO</span>
-                    <span className="colissimo-return-type">RETOUR MARCHANDISE UE</span>
+              {(createdRma.warehouse || createdRma.returnLabelBarcode || createdRma.labelUrl) ? (
+                <div className="colissimo-return-label-container" id="printableReturnLabel">
+                  <div className="colissimo-label-header">
+                    <div className="colissimo-logo-block">
+                      <span className="colissimo-badge">{createdRma.carrier || 'RETOUR'}</span>
+                      <span className="colissimo-return-type">RETOUR MARCHANDISE</span>
+                    </div>
+                    <div className="colissimo-rma-block">
+                      <span className="rma-title">N° AUTORISATION (RMA)</span>
+                      <strong className="rma-code font-mono">{createdRma.id}</strong>
+                      <span className="rma-order-ref">Cde #{createdRma.orderNumber || createdRma.order_number}</span>
+                    </div>
                   </div>
-                  <div className="colissimo-rma-block">
-                    <span className="rma-title">N° AUTORISATION (RMA)</span>
-                    <strong className="rma-code font-mono">{createdRma.id}</strong>
-                    <span className="rma-order-ref">Cde #{createdRma.orderNumber}</span>
-                  </div>
-                </div>
-
-                <div className="colissimo-addresses-grid">
-                  <div className="colissimo-address-box exp">
-                    <span className="box-role">EXPÉDITEUR :</span>
-                    <p className="box-name">{createdRma.customerName || currentUser?.firstName + ' ' + currentUser?.lastName || 'Client Eshop'}</p>
-                    <p className="box-street">{createdRma.senderAddress?.address || order.shipping_address || 'Adresse client'}</p>
-                    <p className="box-city">
-                      {createdRma.senderAddress?.postalCode || order.postal_code} {createdRma.senderAddress?.city || order.city} ({createdRma.senderAddress?.countryCode || order.country_code || 'FR'})
+                  {createdRma.warehouse && (
+                    <div className="colissimo-addresses-grid">
+                      <div className="colissimo-address-box dest">
+                        <span className="box-role">DESTINATAIRE :</span>
+                        {createdRma.warehouse.name && <p className="box-name font-bold">{createdRma.warehouse.name}</p>}
+                        {createdRma.warehouse.address && <p className="box-street">{createdRma.warehouse.address}</p>}
+                        <p className="box-city font-bold">
+                          {[createdRma.warehouse.postalCode, createdRma.warehouse.city, createdRma.warehouse.country].filter(Boolean).join(' ')}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                  {createdRma.returnLabelBarcode && (
+                    <div className="colissimo-barcode-box">
+                      <span className="barcode-number font-mono font-bold">{createdRma.returnLabelBarcode}</span>
+                    </div>
+                  )}
+                  {createdRma.labelUrl && (
+                    <p>
+                      <a href={createdRma.labelUrl} target="_blank" rel="noopener noreferrer">
+                        Télécharger l'étiquette de retour
+                      </a>
                     </p>
-                  </div>
-
-                  <div className="colissimo-address-box dest">
-                    <span className="box-role">DESTINATAIRE :</span>
-                    <p className="box-name font-bold">ESHOP LOGISTIQUE RETOURS UE</p>
-                    <p className="box-street">Plateforme Centrale Quai 12 - RMA Dept</p>
-                    <p className="box-street">45 Rue de la Logistique</p>
-                    <p className="box-city font-bold">93290 TREMBLAY-EN-FRANCE (FRANCE)</p>
-                  </div>
+                  )}
                 </div>
-
-                {/* Stylized Barcode */}
-                <div className="colissimo-barcode-box">
-                  <div className="barcode-bars-graphic">
-                    {/* Simulated SVG Barcode */}
-                    <svg className="barcode-svg" viewBox="0 0 260 48" preserveAspectRatio="none">
-                      <rect x="0" y="0" width="3" height="48" fill="#1e293b" />
-                      <rect x="6" y="0" width="2" height="48" fill="#1e293b" />
-                      <rect x="12" y="0" width="5" height="48" fill="#1e293b" />
-                      <rect x="20" y="0" width="2" height="48" fill="#1e293b" />
-                      <rect x="25" y="0" width="4" height="48" fill="#1e293b" />
-                      <rect x="32" y="0" width="1" height="48" fill="#1e293b" />
-                      <rect x="36" y="0" width="6" height="48" fill="#1e293b" />
-                      <rect x="45" y="0" width="3" height="48" fill="#1e293b" />
-                      <rect x="52" y="0" width="2" height="48" fill="#1e293b" />
-                      <rect x="58" y="0" width="4" height="48" fill="#1e293b" />
-                      <rect x="65" y="0" width="2" height="48" fill="#1e293b" />
-                      <rect x="70" y="0" width="5" height="48" fill="#1e293b" />
-                      <rect x="78" y="0" width="3" height="48" fill="#1e293b" />
-                      <rect x="84" y="0" width="2" height="48" fill="#1e293b" />
-                      <rect x="90" y="0" width="6" height="48" fill="#1e293b" />
-                      <rect x="100" y="0" width="3" height="48" fill="#1e293b" />
-                      <rect x="106" y="0" width="4" height="48" fill="#1e293b" />
-                      <rect x="113" y="0" width="2" height="48" fill="#1e293b" />
-                      <rect x="118" y="0" width="5" height="48" fill="#1e293b" />
-                      <rect x="126" y="0" width="2" height="48" fill="#1e293b" />
-                      <rect x="131" y="0" width="4" height="48" fill="#1e293b" />
-                      <rect x="138" y="0" width="3" height="48" fill="#1e293b" />
-                      <rect x="144" y="0" width="5" height="48" fill="#1e293b" />
-                      <rect x="152" y="0" width="2" height="48" fill="#1e293b" />
-                      <rect x="158" y="0" width="4" height="48" fill="#1e293b" />
-                      <rect x="165" y="0" width="3" height="48" fill="#1e293b" />
-                      <rect x="171" y="0" width="6" height="48" fill="#1e293b" />
-                      <rect x="180" y="0" width="2" height="48" fill="#1e293b" />
-                      <rect x="185" y="0" width="4" height="48" fill="#1e293b" />
-                      <rect x="192" y="0" width="3" height="48" fill="#1e293b" />
-                      <rect x="198" y="0" width="5" height="48" fill="#1e293b" />
-                      <rect x="206" y="0" width="2" height="48" fill="#1e293b" />
-                      <rect x="211" y="0" width="4" height="48" fill="#1e293b" />
-                      <rect x="218" y="0" width="2" height="48" fill="#1e293b" />
-                      <rect x="223" y="0" width="6" height="48" fill="#1e293b" />
-                      <rect x="232" y="0" width="3" height="48" fill="#1e293b" />
-                      <rect x="238" y="0" width="2" height="48" fill="#1e293b" />
-                      <rect x="243" y="0" width="5" height="48" fill="#1e293b" />
-                      <rect x="251" y="0" width="3" height="48" fill="#1e293b" />
-                      <rect x="257" y="0" width="3" height="48" fill="#1e293b" />
-                    </svg>
-                  </div>
-                  <span className="barcode-number font-mono font-bold">
-                    {createdRma.returnLabelBarcode || '8R9283748293FR'}
-                  </span>
-                  <span className="barcode-type">COLISSIMO RETOUR PREPAYE • 0 - 2 KG</span>
+              ) : (
+                <div className="return-instructions-card">
+                  <p style={{ margin: 0 }}>
+                    Étiquette et adresse de retour envoyées après validation de votre demande.
+                    Ne renvoyez pas les articles avant d'avoir reçu ces instructions.
+                  </p>
                 </div>
+              )}
 
-                {/* Packing Slip Note */}
-                <div className="colissimo-packing-slip-snippet">
-                  <div className="slip-header">
-                    <strong>BON DE RETOUR À GLISSER DANS LE COLIS</strong>
-                    <span>Montant remboursable : <strong>{createdRma.refundAmount} €</strong></span>
-                  </div>
-                  <ul className="slip-items">
-                    {(createdRma.items || []).map((it, i) => (
-                      <li key={i}>
-                        {it.quantity} × {it.productName || it.name} {it.variant ? `(${it.variant})` : ''} — {formatPrice(Number(it.unitPrice || it.price || 0))}
-                      </li>
-                    ))}
-                  </ul>
+              <div className="colissimo-packing-slip-snippet">
+                <div className="slip-header">
+                  <strong>ARTICLES DE LA DEMANDE DE RETOUR</strong>
+                  {createdRma.refundAmount != null && (
+                    <span>Montant : <strong>{formatPrice(Number(createdRma.refundAmount))}</strong></span>
+                  )}
                 </div>
+                <ul className="slip-items">
+                  {(createdRma.items || []).map((it, i) => (
+                    <li key={i}>
+                      {it.quantity} × {it.productName || it.name || it.product_name} {it.variant ? `(${it.variant})` : ''}
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              {/* Instructions Steps */}
-              <div className="return-instructions-card">
-                <h5>Consignes de préparation de votre colis :</h5>
-                <ol className="return-instructions-list">
-                  <li>
-                    <strong>Imprimez l'étiquette et le bon de retour</strong> en cliquant sur le bouton ci-dessous.
-                  </li>
-                  <li>
-                    <strong>Placez les articles</strong> soigneusement emballés dans le carton, accompagnés du bon de retour.
-                  </li>
-                  <li>
-                    <strong>Collez l'étiquette Colissimo bien à plat</strong> sur le carton par-dessus l'ancienne étiquette de livraison.
-                  </li>
-                  <li>
-                    <strong>Déposez gratuitement votre colis</strong> dans votre boîte aux lettres personnelle (faites une demande de retrait sur laposte.fr avant 8h), dans n'importe quel bureau de Poste ou chez un commerçant relais Colissimo.
-                  </li>
-                </ol>
-              </div>
-
-              {/* Action Buttons for Label */}
               <div className="return-label-actions">
-                <button className="return-btn-print" onClick={handlePrint}>
-                  <Printer size={16} />
-                  <span>Imprimer l'étiquette & le bon de retour</span>
-                </button>
+                {(createdRma.warehouse || createdRma.returnLabelBarcode || createdRma.labelUrl) && (
+                  <button className="return-btn-print" onClick={handlePrint}>
+                    <Printer size={16} />
+                    <span>Imprimer le bon de retour</span>
+                  </button>
+                )}
                 <button className="return-btn-done" onClick={onClose}>
                   <Check size={16} />
                   <span>J'ai compris, fermer</span>
@@ -572,11 +516,11 @@ export default function ReturnRequestModal({
                 disabled={isSubmitting}
               >
                 {isSubmitting ? (
-                  <span>Génération de l'étiquette...</span>
+                  <span>Enregistrement de la demande...</span>
                 ) : (
                   <>
                     <Truck size={16} />
-                    <span>Confirmer & Générer mon étiquette Colissimo</span>
+                    <span>Confirmer ma demande de retour</span>
                   </>
                 )}
               </button>

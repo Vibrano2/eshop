@@ -33,11 +33,13 @@ export default function ProductCard({
     ? Math.round(((product.compareAtPrice - product.price) / product.compareAtPrice) * 100)
     : 0;
 
-  const stockCount = typeof product.stock === 'number' ? product.stock : 35;
-  const isOutOfStock = stockCount <= 0;
-  const isLowStock = stockCount > 0 && stockCount <= 10;
+  // Exact stock is only shown when it comes from the API (a number);
+  // static catalogue stock is null and gets generic availability.
+  const stockCount = typeof product.stock === 'number' ? product.stock : null;
+  const isOutOfStock = stockCount !== null && stockCount <= 0;
+  const isLowStock = stockCount !== null && stockCount > 0 && stockCount <= 10;
 
-  // Strict 3-badge system: Best Seller (--cta), Discounts (--success), NEW (--blue)
+  // Strict 3-badge system: Sélection/Featured (--cta), Discounts (--success), NEW (--blue)
   let badgeText = null;
   let badgeClass = 'badge-new';
 
@@ -45,14 +47,15 @@ export default function ProductCard({
     badgeText = `-${discountPercent}%`;
     badgeClass = 'badge-offer';
   } else if (product.isBestSeller) {
-    badgeText = tp.bestSeller || 'Best Seller';
+    badgeText = tp.bestSeller || (lang === 'fr' ? 'Sélection' : lang === 'de' ? 'Auswahl' : lang === 'es' ? 'Selección' : 'Featured');
     badgeClass = 'badge-bestseller';
   } else if (product.isNew) {
     badgeText = tp.newBadge || 'New';
     badgeClass = 'badge-new';
   }
 
-  const hasReviews = typeof product.reviewCount === 'number' && product.reviewCount > 0 && typeof product.rating === 'number' && product.rating > 0;
+  const reviewCount = product.reviewCount ?? product.reviewsCount ?? product.reviews_count ?? 0;
+  const hasReviews = reviewCount > 0 && typeof product.rating === 'number' && product.rating > 0;
 
   return (
     <article
@@ -168,13 +171,19 @@ export default function ProductCard({
           {displayName}
         </h3>
 
-        {hasReviews && (
+        {hasReviews ? (
           <div className="product-card-rating">
             <div className="stars-row">
               <Star size={13} fill="#f59e0b" color="#f59e0b" />
               <span className="rating-score">{product.rating.toFixed(1)}</span>
             </div>
-            <span className="review-count">({product.reviewCount})</span>
+            <span className="review-count">({reviewCount})</span>
+          </div>
+        ) : (
+          <div className="product-card-rating">
+            <span className="review-count">
+              {lang === 'fr' ? 'Aucun avis pour le moment' : lang === 'de' ? 'Noch keine Bewertungen' : lang === 'es' ? 'Aún no hay opiniones' : 'No reviews yet'}
+            </span>
           </div>
         )}
 

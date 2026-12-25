@@ -196,7 +196,7 @@ export default function CataloguePage({
         }
 
         // In-stock filter
-        if (inStockOnly && (!product.stock || product.stock <= 0)) {
+        if (inStockOnly && typeof product.stock === 'number' && product.stock <= 0) {
           return false;
         }
 

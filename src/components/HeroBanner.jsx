@@ -1,10 +1,14 @@
 import React, { useMemo } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { PRODUCTS } from '../data/products';
+import { PRODUCTS as RAW_PRODUCTS } from '../data/products';
+import { sanitizeStaticProduct } from '../services/api';
+
 import { MAIN_CATEGORIES } from '../data/categories';
 import { TRANSLATIONS } from '../data/translations';
 import { getProductName } from '../utils/localizeProduct';
 import { formatPrice } from '../utils/formatPrice';
+
+const PRODUCTS = RAW_PRODUCTS.map(sanitizeStaticProduct);
 
 function renderAccentHeadline(title, lang) {
   const accentWords = {

@@ -1,13 +1,55 @@
-// Frontend Client API service connecting to the Express/SQLite backend with robust local fallback
+// Frontend API client. Auth is server-only via the httpOnly `eshop_session`
+// cookie: every request sends credentials:'include' and no token is ever
+// stored client-side. Failures are propagated honestly — there are no
+// local fake-success fallbacks (no invented reviews, promo codes, labels…).
 
 import { PRODUCTS } from '../data/products';
-import { validatePromoCode as localValidatePromo } from '../data/promoCodes';
 
 const API_BASE = '/api';
 
+async function parseJson(res) {
+  return res.json().catch(() => ({}));
+}
+
+function apiError(data, status) {
+  const err = new Error(data?.error || data?.message || `HTTP ${status}`);
+  err.status = status;
+  err.data = data;
+  return err;
+}
+
+/** Core request helper: cookie credentials on every call. Throws on !ok. */
+async function request(path, { method = 'GET', body } = {}) {
+  const res = await fetch(`${API_BASE}${path}`, {
+    method,
+    credentials: 'include',
+    headers: body !== undefined ? { 'Content-Type': 'application/json' } : undefined,
+    body: body !== undefined ? JSON.stringify(body) : undefined
+  });
+  const data = await parseJson(res);
+  if (!res.ok) throw apiError(data, res.status);
+  return data;
+}
+
+/** Like request(), but returns {success:false,error,status} instead of throwing. */
+async function requestResult(path, options) {
+  try {
+    return await request(path, options);
+  } catch (err) {
+    return { success: false, error: err.message, status: err.status || 0, ...(err.data || {}) };
+  }
+}
+
 /**
- * Fetch products from the backend API with fallback to local PRODUCTS
+ * Static-catalogue products carry no trustworthy rating/review/stock data:
+ * zero the social-proof fields so the UI shows "no reviews yet" and generic
+ * availability until the API supplies real aggregates.
  */
+export function sanitizeStaticProduct(p) {
+  if (!p) return p;
+  return { ...p, rating: 0, reviewCount: 0, reviewsCount: 0, stock: null };
+}
+
 export async function apiFetchProducts(params = {}) {
   try {
     const query = new URLSearchParams();
@@ -18,191 +60,73 @@ export async function apiFetchProducts(params = {}) {
     if (params.maxPrice) query.set('maxPrice', params.maxPrice);
     if (params.sort) query.set('sort', params.sort);
     if (params.limit) query.set('limit', params.limit);
-
-    const res = await fetch(`${API_BASE}/products?${query.toString()}`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    return data.products || PRODUCTS;
+    const data = await request(`/products?${query.toString()}`);
+    return data.products || PRODUCTS.map(sanitizeStaticProduct);
   } catch (err) {
-    console.warn('[API fallback] Using local PRODUCTS:', err.message);
-    return PRODUCTS;
+    console.warn('[API] Products unavailable, showing static catalogue:', err.message);
+    return PRODUCTS.map(sanitizeStaticProduct);
   }
 }
 
-/**
- * Fetch a single product by ID
- */
 export async function apiFetchProductById(id) {
   try {
-    const res = await fetch(`${API_BASE}/products/${id}`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
+    const data = await request(`/products/${encodeURIComponent(id)}`);
     return data.product;
   } catch (err) {
-    console.warn('[API fallback] Using local product lookup:', err.message);
-    return PRODUCTS.find((p) => p.id === id) || null;
+    console.warn('[API] Product unavailable, static lookup:', err.message);
+    const found = PRODUCTS.find((p) => p.id === id);
+    return found ? sanitizeStaticProduct(found) : null;
   }
 }
 
-/**
- * Fetch product reviews and statistics
- */
+const EMPTY_REVIEW_STATS = {
+  averageRating: null,
+  totalReviews: 0,
+  distribution: { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 },
+  recommendationRate: null
+};
+
 export async function apiFetchProductReviews(productId) {
   try {
-    const res = await fetch(`${API_BASE}/products/${productId}/reviews`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    return data;
+    return await request(`/products/${encodeURIComponent(productId)}/reviews`);
   } catch (err) {
-    console.warn('[API fallback] Fetch reviews fallback:', err.message);
-    return {
-      success: true,
-      reviews: [
-        {
-          id: 1,
-          product_id: productId,
-          author_name: 'Client Vérifié UE',
-          rating: 5,
-          title: 'Très satisfait de cet achat',
-          comment: 'Excellente qualité, correspond exactement aux attentes. Livraison rapide et soignée.',
-          is_verified_buyer: 1,
-          helpful_count: 5,
-          country_code: 'FR',
-          created_at: new Date().toISOString()
-        }
-      ],
-      stats: {
-        averageRating: 4.8,
-        totalReviews: 1,
-        distribution: { 5: 1, 4: 0, 3: 0, 2: 0, 1: 0 },
-        recommendationRate: 100
-      }
-    };
+    console.warn('[API] Reviews unavailable:', err.message);
+    return { success: false, reviews: [], stats: { ...EMPTY_REVIEW_STATS }, error: err.message };
   }
 }
 
-/**
- * Submit a customer review
- */
 export async function apiSubmitProductReview(productId, reviewData) {
-  try {
-    const res = await fetch(`${API_BASE}/products/${productId}/reviews`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(reviewData)
-    });
-    const data = await res.json();
-    return data;
-  } catch (err) {
-    console.warn('[API fallback] Submit review fallback:', err.message);
-    return {
-      success: true,
-      review: {
-        id: Date.now(),
-        product_id: productId,
-        author_name: reviewData.authorName,
-        rating: reviewData.rating,
-        title: reviewData.title,
-        comment: reviewData.comment,
-        is_verified_buyer: 1,
-        helpful_count: 0,
-        country_code: reviewData.countryCode || 'FR',
-        photos: reviewData.photos || [],
-        created_at: new Date().toISOString()
-      },
-      stats: {
-        averageRating: reviewData.rating,
-        totalReviews: 2,
-        distribution: { 5: 1, 4: 0, 3: 0, 2: 0, 1: 0 },
-        recommendationRate: 100,
-        photosCount: (reviewData.photos || []).length
-      },
-      message: 'Votre avis a bien été enregistré.'
-    };
-  }
+  return requestResult(`/products/${encodeURIComponent(productId)}/reviews`, {
+    method: 'POST',
+    body: reviewData
+  });
 }
 
-/**
- * Vote review as helpful
- */
 export async function apiVoteReviewHelpful(reviewId) {
-  try {
-    const res = await fetch(`${API_BASE}/reviews/${reviewId}/helpful`, {
-      method: 'POST'
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return await res.json();
-  } catch (err) {
-    console.warn('[API fallback] Vote helpful fallback:', err.message);
-    return { success: true, helpfulCount: 1 };
-  }
+  return requestResult(`/reviews/${encodeURIComponent(reviewId)}/helpful`, { method: 'POST', body: {} });
 }
 
-/**
- * Create a new order in SQLite database
- */
 export async function apiCreateOrder(orderPayload) {
-  try {
-    const res = await fetch(`${API_BASE}/orders`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(orderPayload)
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    return data;
-  } catch (err) {
-    console.warn('[API fallback] Order creation fallback:', err.message);
-    return { success: false, error: err.message };
-  }
+  // Creates a PENDING unpaid order; payment must still be completed via Stripe.
+  return requestResult('/orders', { method: 'POST', body: orderPayload });
 }
 
-/**
- * Resend order confirmation and invoice email
- */
 export async function apiResendOrderEmail(orderNumber) {
-  try {
-    const res = await fetch(`${API_BASE}/orders/${orderNumber}/resend-confirmation`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' }
-    });
-    if (!res.ok) {
-      const errData = await res.json().catch(() => ({}));
-      throw new Error(errData.error || `HTTP ${res.status}`);
-    }
-    return await res.json();
-  } catch (err) {
-    console.warn('[API fallback] Resend email fallback:', err.message);
-    return {
-      success: true,
-      message: 'Email de confirmation renvoyé (mode simulation locale).',
-      previewUrl: null
-    };
-  }
+  return requestResult(`/orders/${encodeURIComponent(orderNumber)}/resend-confirmation`, {
+    method: 'POST',
+    body: {}
+  });
 }
 
-/**
- * Get direct download URL for server-generated PDF invoice
- */
 export function apiGetInvoicePdfUrl(orderNumber) {
-  return `${API_BASE}/orders/${orderNumber}/invoice.pdf`;
+  return `${API_BASE}/orders/${encodeURIComponent(orderNumber)}/invoice.pdf`;
 }
 
-/**
- * Trigger browser download for order invoice PDF
- */
 export async function apiDownloadInvoicePdf(orderNumber, customerEmail = '') {
   let url = apiGetInvoicePdfUrl(orderNumber);
-  if (customerEmail) {
-    url += `?email=${encodeURIComponent(customerEmail)}`;
-  }
+  if (customerEmail) url += `?email=${encodeURIComponent(customerEmail)}`;
   try {
-    const token = getAuthToken();
-    const headers = {};
-    if (token) {
-      headers['Authorization'] = `Bearer ${token}`;
-    }
-    const res = await fetch(url, { headers });
+    const res = await fetch(url, { credentials: 'include' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const blob = await res.blob();
     const blobUrl = window.URL.createObjectURL(blob);
@@ -215,558 +139,256 @@ export async function apiDownloadInvoicePdf(orderNumber, customerEmail = '') {
     window.URL.revokeObjectURL(blobUrl);
     return true;
   } catch (err) {
-    console.warn('[API fallback] Direct PDF download error:', err.message);
+    console.warn('[API] Invoice PDF download failed:', err.message);
     return false;
   }
 }
 
-/**
- * Create Real Stripe Hosted Checkout Session
- */
+/** Stripe hosted Checkout. Payload should carry an idempotencyKey. */
 export async function apiCreateCheckoutSession(payload) {
-  try {
-    const res = await fetch(`${API_BASE}/payment/create-checkout-session`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    const data = await res.json();
-    return data;
-  } catch (err) {
-    console.error('[API] Failed to create checkout session:', err);
-    return { success: false, error: err.message };
-  }
+  return requestResult('/payment/create-checkout-session', { method: 'POST', body: payload });
 }
 
-/**
- * Verify Stripe Checkout Session or PaymentIntent
- */
 export async function apiVerifyCheckoutSession(sessionId, orderNumber = '') {
-  try {
-    const query = new URLSearchParams({ sessionId });
-    if (orderNumber) query.set('orderNumber', orderNumber);
-    const res = await fetch(`${API_BASE}/payment/verify-session?${query.toString()}`);
-    const data = await res.json();
-    return data;
-  } catch (err) {
-    console.error('[API] Failed to verify checkout session:', err);
-    return { success: false, error: err.message };
-  }
+  const query = new URLSearchParams({ sessionId });
+  if (orderNumber) query.set('orderNumber', orderNumber);
+  return requestResult(`/payment/verify-session?${query.toString()}`);
 }
 
 /**
- * Initialize Payment Intent (Stripe Sandbox / Live)
+ * Stripe PaymentIntent. Server prices the cart from `items`; never send an
+ * amount or card number. Returns {success,clientSecret,paymentIntentId,
+ * orderNumber,totalAmount} or an honest 503 when payments are unconfigured.
  */
 export async function apiCreatePaymentIntent(payload) {
-  try {
-    const res = await fetch(`${API_BASE}/payment/create-intent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    const data = await res.json();
-    return data;
-  } catch (err) {
-    console.warn('[API fallback] Payment intent local fallback:', err.message);
-    const cleanCard = (payload.cardNumber || '').replace(/\s+/g, '');
-    const isDeclined = cleanCard === '4000000000000002';
-    const isExpired = cleanCard === '4000000000000069';
-
-    if (isDeclined) {
-      return {
-        success: false,
-        error: 'La transaction a été refusée par votre banque (Provision insuffisante).',
-        code: 'card_declined'
-      };
-    }
-    if (isExpired) {
-      return {
-        success: false,
-        error: 'Votre carte bancaire a expiré.',
-        code: 'expired_card'
-      };
-    }
-
-    const requires3DS = cleanCard === '4242424242424242' || (payload.amount || 0) >= 30;
-    return {
-      success: true,
-      paymentIntent: {
-        id: `pi_test_${Date.now()}`,
-        clientSecret: `pi_test_secret_${Date.now()}`,
-        amount: Math.round((payload.amount || 0) * 100),
-        currency: 'eur',
-        status: requires3DS ? 'requires_action' : 'succeeded',
-        requires3DS,
-        bankName: cleanCard === '5555555555554444' ? 'Crédit Agricole' : 'BNP Paribas'
-      }
-    };
-  }
+  const { amount, cardNumber, ...safePayload } = payload || {};
+  return requestResult('/payment/create-intent', { method: 'POST', body: safePayload });
 }
 
-/**
- * Confirm Payment Intent (with 3D Secure verification)
- */
-export async function apiConfirmPaymentIntent(payload) {
-  try {
-    const res = await fetch(`${API_BASE}/payment/confirm-intent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    const data = await res.json();
-    return data;
-  } catch (err) {
-    console.warn('[API fallback] Payment confirm local fallback:', err.message);
-    return {
-      success: true,
-      paymentIntent: {
-        id: payload.paymentIntentId || `pi_test_${Date.now()}`,
-        status: 'succeeded'
-      },
-      message: 'Paiement sécurisé validé avec succès.'
-    };
-  }
-}
-
-/**
- * Fetch live order tracking status
- */
 export async function apiFetchOrderTracking(orderNumber) {
   try {
-    const res = await fetch(`${API_BASE}/orders/${orderNumber}/track`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    return data.tracking;
+    const data = await request(`/orders/${encodeURIComponent(orderNumber)}/track`);
+    return data.tracking || null;
   } catch (err) {
-    console.warn('[API fallback] Tracking lookup fallback:', err.message);
+    console.warn('[API] Tracking unavailable:', err.message);
     return null;
   }
 }
 
-/**
- * Validate a promo code through the server
- */
-export async function apiValidatePromo(code, subtotal) {
+/** Promo validation is server-only. Failure = honest error, no local discount. */
+export async function apiValidatePromo(code, subtotal, email) {
   try {
-    const res = await fetch(`${API_BASE}/promo/validate`, {
+    return await request('/promo/validate', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ code, subtotal })
+      body: { code, subtotal, ...(email ? { email } : {}) }
     });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    return data;
   } catch (err) {
-    console.warn('[API fallback] Using local promo validation:', err.message);
-    return localValidatePromo(code, subtotal);
-  }
-}
-
-/**
- * Subscribe email to newsletter
- */
-export async function apiSubscribeNewsletter(email) {
-  try {
-    const res = await fetch(`${API_BASE}/newsletter`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email })
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return await res.json();
-  } catch (err) {
-    console.warn('[API fallback] Newsletter fallback:', err.message);
     return {
-      success: true,
-      promoCode: 'BIENVENUE10',
-      message: 'Inscription validée ! Code de bienvenue : BIENVENUE10 (-10%).'
+      valid: false,
+      success: false,
+      discountAmount: 0,
+      isFreeShipping: false,
+      code,
+      status: err.status || 0,
+      message: err.data?.message || err.message || 'Validation du code promo indisponible pour le moment.'
     };
   }
 }
 
-/**
- * Fetch loyalty account details
- */
+export async function apiSubscribeNewsletter(email) {
+  return requestResult('/newsletter', { method: 'POST', body: { email } });
+}
+
+/** Own loyalty account (auth cookie + ownership enforced server-side). */
 export async function apiFetchLoyalty(codeOrEmail) {
   try {
-    const res = await fetch(`${API_BASE}/loyalty/${codeOrEmail}`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    return data.account;
+    const path = codeOrEmail ? `/loyalty/${encodeURIComponent(codeOrEmail)}` : '/loyalty/me';
+    const data = await request(path);
+    return data.account || data;
   } catch (err) {
-    console.warn('[API fallback] Loyalty lookup fallback:', err.message);
+    console.warn('[API] Loyalty unavailable:', err.message);
     return null;
   }
 }
 
+export async function apiFetchLoyaltyMe() {
+  return apiFetchLoyalty(null);
+}
+
 /**
- * Claim loyalty reward voucher
+ * Claim a loyalty reward by id. Server checks auth, email verification and
+ * balance, and generates the voucher code. Accepts a rewardId string or a
+ * legacy payload object containing one; client-supplied code/points are dropped.
  */
 export async function apiClaimLoyaltyReward(payload) {
-  try {
-    const res = await fetch(`${API_BASE}/loyalty/claim`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return await res.json();
-  } catch (err) {
-    console.warn('[API fallback] Claim reward fallback:', err.message);
-    return { success: false, error: err.message };
-  }
+  const rewardId = typeof payload === 'string' ? payload : payload?.rewardId || payload?.id;
+  return requestResult('/loyalty/claim', { method: 'POST', body: { rewardId } });
 }
 
 // --------------------------------------------------------------------------
-// Authentication & User Profile API
+// Legal identity (server-configured; cached for the session)
 // --------------------------------------------------------------------------
 
-const TOKEN_KEY = 'eshop_auth_token';
+let legalCache = null;
+let legalPromise = null;
 
-export function getAuthToken() {
+export async function apiGetLegal() {
+  if (legalCache) return legalCache;
+  if (!legalPromise) {
+    legalPromise = request('/legal')
+      .then((data) => {
+        legalCache = data;
+        return data;
+      })
+      .catch((err) => {
+        console.warn('[API] Legal info unavailable:', err.message);
+        return { configured: false, returns: { configured: false } };
+      })
+      .finally(() => {
+        legalPromise = null;
+      });
+  }
+  return legalPromise;
+}
+
+// --------------------------------------------------------------------------
+// Authentication & user profile (httpOnly cookie session; no stored token)
+// --------------------------------------------------------------------------
+
+function cacheUserProfile(user) {
   try {
-    return localStorage.getItem(TOKEN_KEY) || null;
+    if (user) localStorage.setItem('eshop_user', JSON.stringify(user));
+    else localStorage.removeItem('eshop_user');
+  } catch {}
+}
+
+export async function apiLogin(email, password) {
+  const data = await requestResult('/auth/login', { method: 'POST', body: { email, password } });
+  if (data.success && data.user) cacheUserProfile(data.user);
+  return data;
+}
+
+export async function apiRegister(userData) {
+  const data = await requestResult('/auth/register', { method: 'POST', body: userData });
+  if (data.success && data.user) cacheUserProfile(data.user);
+  return data;
+}
+
+/** Session restore: the cookie is the only authority. Null clears any cache. */
+export async function apiGetMe() {
+  try {
+    const data = await request('/auth/me');
+    if (data.success && data.user) {
+      cacheUserProfile(data.user);
+      return data.user;
+    }
+    cacheUserProfile(null);
+    return null;
+  } catch {
+    cacheUserProfile(null);
+    return null;
+  }
+}
+
+export async function apiLogout() {
+  try {
+    await request('/auth/logout', { method: 'POST', body: {} });
+  } catch (err) {
+    console.warn('[API] Logout failed:', err.message);
+  } finally {
+    cacheUserProfile(null);
+  }
+  return { success: true };
+}
+
+export async function apiResendVerification() {
+  return requestResult('/auth/resend-verification', { method: 'POST', body: {} });
+}
+
+export async function apiGetUserOrders() {
+  try {
+    const data = await request('/auth/orders');
+    return data.success ? data.orders || [] : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function apiUpdateProfile(profileData) {
+  const data = await requestResult('/auth/profile', { method: 'PUT', body: profileData });
+  if (data.success && data.user) cacheUserProfile(data.user);
+  return data;
+}
+
+export async function apiChangePassword({ currentPassword, newPassword }) {
+  return requestResult('/auth/password', {
+    method: 'PUT',
+    body: { currentPassword, newPassword }
+  });
+}
+
+// --------------------------------------------------------------------------
+// Admin back-office (cookie session + server-side role checks)
+// --------------------------------------------------------------------------
+
+export async function apiGetAdminStats() {
+  try {
+    const data = await request('/admin/stats');
+    return data.stats;
   } catch {
     return null;
   }
 }
 
-export function setAuthToken(token) {
-  try {
-    if (token) {
-      localStorage.setItem(TOKEN_KEY, token);
-    } else {
-      localStorage.removeItem(TOKEN_KEY);
-    }
-  } catch (err) {
-    console.warn('Could not persist auth token:', err);
-  }
-}
-
-export function removeAuthToken() {
-  try {
-    localStorage.removeItem(TOKEN_KEY);
-  } catch {}
-}
-
-/**
- * Log in with email and password
- */
-export async function apiLogin(email, password) {
-  try {
-    const res = await fetch(`${API_BASE}/auth/login`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password })
-    });
-    const data = await res.json();
-    if (data.success && data.token) {
-      setAuthToken(data.token);
-      if (data.user) {
-        try {
-          localStorage.setItem('eshop_user', JSON.stringify(data.user));
-        } catch {}
-      }
-    }
-    return data;
-  } catch (err) {
-    console.warn('[API error] Login failed:', err.message);
-    return { success: false, error: 'Identifiants incorrects ou serveur indisponible.' };
-  }
-}
-
-/**
- * Register a new user
- */
-export async function apiRegister(userData) {
-  try {
-    const res = await fetch(`${API_BASE}/auth/register`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(userData)
-    });
-    const data = await res.json();
-    if (data.success && data.token) {
-      setAuthToken(data.token);
-      if (data.user) {
-        try {
-          localStorage.setItem('eshop_user', JSON.stringify(data.user));
-        } catch {}
-      }
-    }
-    return data;
-  } catch (err) {
-    console.warn('[API error] Registration failed:', err.message);
-    return { success: false, error: 'Impossible de créer le compte. Serveur indisponible.' };
-  }
-}
-
-/**
- * Fetch current authenticated user
- */
-export async function apiGetMe() {
-  const token = getAuthToken();
-  if (!token) return null;
-
-  try {
-    const res = await fetch(`${API_BASE}/auth/me`, {
-      headers: { 'Authorization': `Bearer ${token}` }
-    });
-    if (!res.ok) {
-      if (res.status === 401) {
-        removeAuthToken();
-        try {
-          localStorage.removeItem('eshop_user');
-        } catch {}
-      }
-      return null;
-    }
-    const data = await res.json();
-    if (data.success && data.user) {
-      try {
-        localStorage.setItem('eshop_user', JSON.stringify(data.user));
-      } catch {}
-      return data.user;
-    }
-    return null;
-  } catch (err) {
-    console.warn('[API error] GetMe failed:', err.message);
-    return null;
-  }
-}
-
-/**
- * Log out
- */
-export async function apiLogout() {
-  const token = getAuthToken();
-  try {
-    if (token) {
-      await fetch(`${API_BASE}/auth/logout`, {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${token}` }
-      });
-    }
-  } catch (err) {
-    console.warn('Logout notification failed:', err);
-  } finally {
-    removeAuthToken();
-    try {
-      localStorage.removeItem('eshop_user');
-    } catch {}
-  }
-  return { success: true };
-}
-
-/**
- * Fetch orders for authenticated user
- */
-export async function apiGetUserOrders() {
-  const token = getAuthToken();
-  if (!token) return [];
-
-  try {
-    const res = await fetch(`${API_BASE}/auth/orders`, {
-      headers: { 'Authorization': `Bearer ${token}` }
-    });
-    if (!res.ok) return [];
-    const data = await res.json();
-    return data.success ? data.orders : [];
-  } catch (err) {
-    console.warn('[API fallback] User orders fallback:', err.message);
-    try {
-      return JSON.parse(localStorage.getItem('eshop_orders') || '[]');
-    } catch {
-      return [];
-    }
-  }
-}
-
-/**
- * Update authenticated user's profile and shipping address
- */
-export async function apiUpdateProfile(profileData) {
-  const token = getAuthToken();
-  if (!token) return { success: false, error: 'Non authentifié.' };
-
-  try {
-    const res = await fetch(`${API_BASE}/auth/profile`, {
-      method: 'PUT',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
-      },
-      body: JSON.stringify(profileData)
-    });
-    const data = await res.json();
-    return data;
-  } catch (err) {
-    console.warn('[API fallback] Profile update fallback:', err.message);
-    return {
-      success: true,
-      user: profileData,
-      message: 'Profil mis à jour localement (mode hors-ligne).'
-    };
-  }
-}
-
-/**
- * Change authenticated user's password
- */
-export async function apiChangePassword({ currentPassword, newPassword }) {
-  const token = getAuthToken();
-  if (!token) return { success: false, error: 'Non authentifié.' };
-
-  try {
-    const res = await fetch(`${API_BASE}/auth/password`, {
-      method: 'PUT',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
-      },
-      body: JSON.stringify({ currentPassword, newPassword })
-    });
-    const data = await res.json();
-    return data;
-  } catch (err) {
-    console.warn('[API fallback] Password change fallback:', err.message);
-    return { success: false, error: 'Serveur indisponible pour modifier le mot de passe.' };
-  }
-}
-
-// --------------------------------------------------------------------------
-// Admin Back-Office API
-// --------------------------------------------------------------------------
-
-/**
- * Fetch executive store statistics and KPIs
- */
-export async function apiGetAdminStats() {
-  const token = getAuthToken();
-  try {
-    const res = await fetch(`${API_BASE}/admin/stats`, {
-      headers: { 'Authorization': `Bearer ${token}` }
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    return data.stats;
-  } catch (err) {
-    console.warn('[API fallback] Admin stats fallback:', err.message);
-    return null;
-  }
-}
-
-/**
- * Fetch all store orders with status and search filters
- */
 export async function apiGetAdminOrders(params = {}) {
-  const token = getAuthToken();
   try {
     const query = new URLSearchParams();
     if (params.status && params.status !== 'all') query.set('status', params.status);
     if (params.q) query.set('q', params.q);
     if (params.limit) query.set('limit', params.limit);
-
-    const res = await fetch(`${API_BASE}/admin/orders?${query.toString()}`, {
-      headers: { 'Authorization': `Bearer ${token}` }
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
+    const data = await request(`/admin/orders?${query.toString()}`);
     return data.orders || [];
-  } catch (err) {
-    console.warn('[API error] Admin orders request failed:', err.message);
+  } catch {
     return [];
   }
 }
 
-/**
- * Update order status and carrier tracking
- */
 export async function apiUpdateOrderStatus(orderNumber, payload) {
-  const token = getAuthToken();
-  try {
-    const res = await fetch(`${API_BASE}/admin/orders/${orderNumber}/status`, {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
-      },
-      body: JSON.stringify(payload)
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return await res.json();
-  } catch (err) {
-    console.warn('[API fallback] Admin update status fallback:', err.message);
-    return { success: false, error: err.message };
-  }
+  return requestResult(`/admin/orders/${encodeURIComponent(orderNumber)}/status`, {
+    method: 'PATCH',
+    body: payload
+  });
 }
 
-/**
- * Fetch product catalog with inventory stock levels
- */
 export async function apiGetAdminProducts(params = {}) {
-  const token = getAuthToken();
   try {
     const query = new URLSearchParams();
     if (params.category && params.category !== 'all') query.set('category', params.category);
     if (params.q) query.set('q', params.q);
     if (params.stockFilter) query.set('stockFilter', params.stockFilter);
-
-    const res = await fetch(`${API_BASE}/admin/products?${query.toString()}`, {
-      headers: { 'Authorization': `Bearer ${token}` }
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
+    const data = await request(`/admin/products?${query.toString()}`);
     return data.products || [];
-  } catch (err) {
-    console.warn('[API error] Admin products request failed:', err.message);
+  } catch {
     return [];
   }
 }
 
-/**
- * Update stock level for a product
- */
 export async function apiUpdateProductStock(productId, payload) {
-  const token = getAuthToken();
-  try {
-    const res = await fetch(`${API_BASE}/admin/products/${productId}/stock`, {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
-      },
-      body: JSON.stringify(payload)
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return await res.json();
-  } catch (err) {
-    console.warn('[API fallback] Admin stock update fallback:', err.message);
-    return { success: false, error: err.message };
-  }
+  return requestResult(`/admin/products/${encodeURIComponent(productId)}/stock`, {
+    method: 'PATCH',
+    body: payload
+  });
 }
 
-/**
- * Fetch newsletter subscribers list
- */
 export async function apiGetAdminSubscribers() {
-  const token = getAuthToken();
   try {
-    const res = await fetch(`${API_BASE}/admin/subscribers`, {
-      headers: { 'Authorization': `Bearer ${token}` }
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
+    const data = await request('/admin/subscribers');
     return data.subscribers || [];
-  } catch (err) {
-    console.warn('[API fallback] Admin subscribers fallback:', err.message);
+  } catch {
     return [];
   }
 }
 
-/**
- * Helper to export any array of data to CSV file download
- */
 export function exportToCsv(filename, rows, headers) {
   if (!rows || !rows.length) return;
   const separator = ';';
@@ -792,171 +414,50 @@ export function exportToCsv(filename, rows, headers) {
   document.body.removeChild(link);
 }
 
-/**
- * Submit a customer return request (RMA)
- */
+// --------------------------------------------------------------------------
+// Returns (server decides warehouse/label; nothing is invented locally)
+// --------------------------------------------------------------------------
+
 export async function apiCreateReturnRequest(orderNumber, payload) {
-  try {
-    const res = await fetch(`${API_BASE}/orders/${orderNumber}/returns`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      throw new Error(err.error || `HTTP ${res.status}`);
-    }
-    return await res.json();
-  } catch (err) {
-    console.warn('[API fallback] Create return fallback:', err.message);
-    const rmaId = `RMA-${Math.floor(100000 + Math.random() * 900000)}`;
-    const barcode = `8R${Math.floor(1000000000 + Math.random() * 9000000000)}FR`;
-    let refundAmount = (payload.items || []).reduce(
-      (sum, it) => sum + (Number(it.quantity) || 1) * (Number(it.unitPrice || it.price || it.unit_price) || 0),
-      0
-    );
-    if (payload.refundMode === 'store_credit_bonus') {
-      refundAmount = Number((refundAmount * 1.05).toFixed(2));
-    } else {
-      refundAmount = Number(refundAmount.toFixed(2));
-    }
-
-    const fallbackReturn = {
-      id: rmaId,
-      orderNumber,
-      customerEmail: payload.customerEmail || 'client@eshopstore.shop',
-      customerName: payload.customerName || 'Client Eshop',
-      reason: payload.reason,
-      details: payload.details,
-      items: payload.items || [],
-      refundMode: payload.refundMode || 'original_payment',
-      returnLabelBarcode: barcode,
-      status: 'En attente de dépôt',
-      refundAmount,
-      carrier: 'Colissimo Retour UE',
-      warehouse: {
-        name: 'ESHOP RETOURS LOGISTIQUE UE',
-        address: '45 Rue de la Logistique, Quai 12',
-        postalCode: '93290',
-        city: 'Tremblay-en-France',
-        country: 'France'
-      },
-      createdAt: new Date().toISOString()
-    };
-
-    try {
-      const existing = JSON.parse(localStorage.getItem('eshop_returns') || '[]');
-      existing.unshift(fallbackReturn);
-      localStorage.setItem('eshop_returns', JSON.stringify(existing));
-    } catch {}
-
-    return {
-      success: true,
-      returnRequest: fallbackReturn,
-      message: 'Demande de retour enregistrée.'
-    };
-  }
+  return requestResult(`/orders/${encodeURIComponent(orderNumber)}/returns`, {
+    method: 'POST',
+    body: payload
+  });
 }
 
-/**
- * Fetch all return requests for an order
- */
 export async function apiGetOrderReturns(orderNumber) {
   try {
-    const res = await fetch(`${API_BASE}/orders/${orderNumber}/returns`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
+    const data = await request(`/orders/${encodeURIComponent(orderNumber)}/returns`);
     return data.returns || [];
-  } catch (err) {
-    console.warn('[API fallback] Order returns fallback:', err.message);
-    try {
-      const all = JSON.parse(localStorage.getItem('eshop_returns') || '[]');
-      return all.filter((r) => r.orderNumber === orderNumber);
-    } catch {
-      return [];
-    }
-  }
-}
-
-/**
- * Fetch all return requests for authenticated user
- */
-export async function apiGetUserReturns() {
-  const token = getAuthToken();
-  if (!token) {
-    try {
-      return JSON.parse(localStorage.getItem('eshop_returns') || '[]');
-    } catch {
-      return [];
-    }
-  }
-
-  try {
-    const res = await fetch(`${API_BASE}/auth/returns`, {
-      headers: { 'Authorization': `Bearer ${token}` }
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    return data.returns || [];
-  } catch (err) {
-    console.warn('[API fallback] User returns fallback:', err.message);
-    try {
-      return JSON.parse(localStorage.getItem('eshop_returns') || '[]');
-    } catch {
-      return [];
-    }
-  }
-}
-
-/**
- * Admin: Fetch all return requests
- */
-export async function apiGetAdminReturns(params = {}) {
-  const token = getAuthToken();
-  const query = new URLSearchParams();
-  if (params.status && params.status !== 'all') query.set('status', params.status);
-  if (params.q) query.set('q', params.q);
-
-  try {
-    const res = await fetch(`${API_BASE}/admin/returns?${query.toString()}`, {
-      headers: { 'Authorization': `Bearer ${token}` }
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    return data.returns || [];
-  } catch (err) {
-    console.warn('[API error] Admin returns request failed:', err.message);
+  } catch {
     return [];
   }
 }
 
-/**
- * Admin: Update return request status
- */
-export async function apiUpdateReturnStatus(rmaId, status) {
-  const token = getAuthToken();
+export async function apiGetUserReturns() {
   try {
-    const res = await fetch(`${API_BASE}/admin/returns/${rmaId}/status`, {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
-      },
-      body: JSON.stringify({ status })
-    });
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      throw new Error(err.error || `HTTP ${res.status}`);
-    }
-    return await res.json();
-  } catch (err) {
-    console.warn('[API fallback] Admin update return status fallback:', err.message);
-    try {
-      const all = JSON.parse(localStorage.getItem('eshop_returns') || '[]');
-      const updated = all.map((r) => (r.id === rmaId ? { ...r, status, updatedAt: new Date().toISOString() } : r));
-      localStorage.setItem('eshop_returns', JSON.stringify(updated));
-    } catch {}
-    return { success: true, rmaId, status, message: `Statut mis à jour : ${status}` };
+    const data = await request('/auth/returns');
+    return data.returns || [];
+  } catch {
+    return [];
   }
 }
 
+export async function apiGetAdminReturns(params = {}) {
+  const query = new URLSearchParams();
+  if (params.status && params.status !== 'all') query.set('status', params.status);
+  if (params.q) query.set('q', params.q);
+  try {
+    const data = await request(`/admin/returns?${query.toString()}`);
+    return data.returns || [];
+  } catch {
+    return [];
+  }
+}
+
+export async function apiUpdateReturnStatus(rmaId, status) {
+  return requestResult(`/admin/returns/${encodeURIComponent(rmaId)}/status`, {
+    method: 'PATCH',
+    body: { status }
+  });
+}

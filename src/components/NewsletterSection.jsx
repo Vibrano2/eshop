@@ -8,6 +8,7 @@ export default function NewsletterSection({ onOpenLegal, lang = 'de' }) {
   const [gdprAccepted, setGdprAccepted] = useState(false);
   const [status, setStatus] = useState('idle');
   const [errorMsg, setErrorMsg] = useState('');
+  const [successMsg, setSuccessMsg] = useState('');
 
   const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
   const tn = t.newsletter || {};
@@ -39,6 +40,11 @@ export default function NewsletterSection({ onOpenLegal, lang = 'de' }) {
     try {
       const res = await apiSubscribeNewsletter(email);
       if (res && res.success) {
+        setSuccessMsg(
+          res.promoCode
+            ? `${tn.success || 'Thank you for subscribing!'} ${lang === 'fr' ? 'Votre code personnel :' : lang === 'de' ? 'Ihr persönlicher Code:' : lang === 'es' ? 'Tu código personal:' : 'Your personal code:'} ${res.promoCode}`
+            : (res.message || tn.success || 'Thank you for subscribing!')
+        );
         setStatus('success');
         setEmail('');
         setGdprAccepted(false);
@@ -69,7 +75,7 @@ export default function NewsletterSection({ onOpenLegal, lang = 'de' }) {
           {status === 'success' ? (
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', backgroundColor: '#ECFDF5', border: '1px solid #12A66B', color: '#0B6E47', padding: '0.85rem 1.25rem', borderRadius: '10px', fontSize: '0.875rem', fontWeight: 600 }}>
               <CheckCircle size={18} color="#12A66B" />
-              <span>{tn.success || 'Thank you for subscribing!'}</span>
+              <span>{successMsg || tn.success || 'Thank you for subscribing!'}</span>
             </div>
           ) : (
             <form onSubmit={handleSubmit} style={{ maxWidth: '480px', margin: '0 auto', textAlign: 'left' }}>

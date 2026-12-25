@@ -226,7 +226,8 @@ export default function AccountPage({
 
   // Copy Referral Code
   const handleCopyCode = () => {
-    const code = currentUser?.loyaltyCode || 'ESHOP-EU2026';
+    const code = currentUser?.loyaltyCode;
+    if (!code) return;
     navigator.clipboard.writeText(code);
     setCopiedCode(true);
     setTimeout(() => setCopiedCode(false), 2500);
@@ -234,7 +235,8 @@ export default function AccountPage({
 
   // Copy Referral Link
   const handleCopyLink = () => {
-    const code = currentUser?.loyaltyCode || 'ESHOP-EU2026';
+    const code = currentUser?.loyaltyCode;
+    if (!code) return;
     const link = `https://eshopstore.shop?ref=${code}`;
     navigator.clipboard.writeText(link);
     setCopiedLink(true);
@@ -640,7 +642,7 @@ export default function AccountPage({
                           </span>
                           <span className="order-date-text">Commandé le {orderDate}</span>
                           <span className="carrier-pill">
-                            <Truck size={13} /> {order.carrier || 'Colissimo Europe'}
+                            <Truck size={13} /> {order.carrier || 'Transporteur communiqué à l\'expédition'}
                           </span>
                         </div>
                         <div className="order-header-right">
@@ -733,7 +735,7 @@ export default function AccountPage({
                         <button
                           className="account-btn-action outline return-trigger-btn"
                           onClick={() => setReturnOrderModal(order)}
-                          title="Faire une demande de retour ou SAV (garantie 30 jours UE)"
+                          title="Faire une demande de retour ou SAV (rétractation 14 jours UE)"
                         >
                           <RotateCcw size={14} />
                           <span>Retour / SAV</span>
@@ -822,7 +824,7 @@ export default function AccountPage({
                   <input
                     id="acc-address"
                     type="text"
-                    placeholder="15 Rue de Rivoli, Bâtiment B, Apt 4"
+                    placeholder="12 Rue Exemple, Bâtiment B, Apt 4"
                     value={profileForm.address}
                     onChange={(e) => setProfileForm({ ...profileForm, address: e.target.value })}
                   />
@@ -900,7 +902,7 @@ export default function AccountPage({
             <div className="account-section-header">
               <div>
                 <h2>Club Privilège & Programme Parrainage</h2>
-                <p>Chaque commande vous rapporte des points échangeables contre des remises immédiates.</p>
+                <p>Chaque commande payée vous rapporte des points, crédités après confirmation du paiement et échangeables contre des bons d'achat.</p>
               </div>
               <button
                 className="account-btn-open-loyalty"
@@ -924,7 +926,7 @@ export default function AccountPage({
 
                 <div className="balance-progress-box">
                   <div className="progress-labels">
-                    <span>Objectif prochain bon : 100 pts (-10€)</span>
+                    <span>Objectif prochain bon : 100 pts (5 €)</span>
                     <span>{(currentUser?.loyaltyPoints ?? 0)} / 100</span>
                   </div>
                   <div className="progress-bar-track">
@@ -936,24 +938,26 @@ export default function AccountPage({
                 </div>
 
                 <div className="balance-tiers-list">
-                  <div className={`tier-row ${(currentUser?.loyaltyPoints ?? 0) >= 50 ? 'active' : ''}`}>
-                    <span className="tier-points">50 pts</span>
-                    <span className="tier-benefit">Bon de remise de 5,00 €</span>
-                    <span className={`tier-tag ${(currentUser?.loyaltyPoints ?? 0) >= 50 ? 'unlocked' : ''}`}>
-                      {(currentUser?.loyaltyPoints ?? 0) >= 50 ? 'Débloqué ✓' : '50 pts requis'}
-                    </span>
-                  </div>
                   <div className={`tier-row ${(currentUser?.loyaltyPoints ?? 0) >= 100 ? 'active' : ''}`}>
                     <span className="tier-points">100 pts</span>
-                    <span className="tier-benefit">Bon de remise de 10,00 €</span>
+                    <span className="tier-benefit">Bon d'achat de 5,00 € (dès 25 € d'achat)</span>
                     <span className={`tier-tag ${(currentUser?.loyaltyPoints ?? 0) >= 100 ? 'unlocked' : ''}`}>
-                      {(currentUser?.loyaltyPoints ?? 0) >= 100 ? 'Débloqué ✓' : 'À portée'}
+                      {(currentUser?.loyaltyPoints ?? 0) >= 100 ? 'Échangeable' : '100 pts requis'}
                     </span>
                   </div>
-                  <div className="tier-row">
+                  <div className={`tier-row ${(currentUser?.loyaltyPoints ?? 0) >= 200 ? 'active' : ''}`}>
                     <span className="tier-points">200 pts</span>
-                    <span className="tier-benefit">Bon VIP de 25,00 € + FDP offerts</span>
-                    <span className="tier-tag">VIP</span>
+                    <span className="tier-benefit">Bon d'achat de 10,00 € (dès 40 € d'achat)</span>
+                    <span className={`tier-tag ${(currentUser?.loyaltyPoints ?? 0) >= 200 ? 'unlocked' : ''}`}>
+                      {(currentUser?.loyaltyPoints ?? 0) >= 200 ? 'Échangeable' : '200 pts requis'}
+                    </span>
+                  </div>
+                  <div className={`tier-row ${(currentUser?.loyaltyPoints ?? 0) >= 350 ? 'active' : ''}`}>
+                    <span className="tier-points">350 pts</span>
+                    <span className="tier-benefit">Bon d'achat de 20,00 € (dès 60 € d'achat)</span>
+                    <span className={`tier-tag ${(currentUser?.loyaltyPoints ?? 0) >= 350 ? 'unlocked' : ''}`}>
+                      {(currentUser?.loyaltyPoints ?? 0) >= 350 ? 'Échangeable' : '350 pts requis'}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -964,9 +968,9 @@ export default function AccountPage({
                   <Sparkles size={15} color="#ec4899" />
                   <span>PARRAINEZ VOS PROCHES</span>
                 </div>
-                <h3>Offrez 5,00 €, recevez 5,00 € !</h3>
+                <h3>Parrainez vos proches, gagnez des points</h3>
                 <p>
-                  Partagez votre code personnel avec vos amis ou votre famille. Ils obtiennent 5 € de réduction immédiate dès 25 € d'achats, et vous recevez 50 points de fidélité à la validation de leur colis !
+                  Partagez votre code personnel avec vos amis ou votre famille : vous gagnez des points de fidélité lorsque votre filleul passe une commande payée.
                 </p>
 
                 <div className="referral-code-box">
@@ -1015,7 +1019,7 @@ export default function AccountPage({
               <div>
                 <h2>Mes Retours & SAV Client</h2>
                 <p>
-                  Gérez vos demandes de rétractation et SAV sous garantie 30 jours UE. Téléchargez vos étiquettes Colissimo prépayées et suivez l'acheminement jusqu'au remboursement.
+                  Gérez vos demandes de rétractation (14 jours, UE) et SAV. Étiquette et adresse de retour envoyées après validation de votre demande.
                 </p>
               </div>
             </div>
@@ -1032,7 +1036,7 @@ export default function AccountPage({
                 </div>
                 <h3>Vous n'avez aucun retour en cours</h3>
                 <p>
-                  Tous vos achats sur Eshop bénéficient de la <strong>garantie 30 jours satisfait ou remboursé</strong>. Si un article ne vous convient pas, vous pouvez demander un retour prépayé directement depuis votre commande.
+                  Vous disposez du <strong>droit de rétractation légal de 14 jours</strong> après réception. Si un article ne vous convient pas, vous pouvez demander un retour directement depuis votre commande.
                 </p>
                 <button
                   className="account-btn-cta"
@@ -1095,7 +1099,7 @@ export default function AccountPage({
                         <div className={`return-progress-line ${currentStepIdx >= 2 ? 'active' : ''}`} />
                         <div className={`return-progress-step ${currentStepIdx >= 2 ? 'completed' : ''}`}>
                           <div className="step-circle">2</div>
-                          <span className="step-label">Étiquette prête</span>
+                          <span className="step-label">Demande validée</span>
                         </div>
                         <div className={`return-progress-line ${currentStepIdx >= 3 ? 'active' : ''}`} />
                         <div className={`return-progress-step ${currentStepIdx >= 3 ? 'completed' : ''}`}>
@@ -1153,9 +1157,9 @@ export default function AccountPage({
                             </span>
                           </div>
                           <div className="meta-detail-row">
-                            <span className="meta-label">N° Suivi Colissimo Retour :</span>
+                            <span className="meta-label">N° de suivi retour :</span>
                             <span className="meta-value font-mono font-bold text-slate-800">
-                              {ret.returnLabelBarcode || '8R9283748293FR'}
+                              {ret.returnLabelBarcode || 'Communiqué après validation'}
                             </span>
                           </div>
                         </div>
@@ -1168,7 +1172,7 @@ export default function AccountPage({
                           onClick={() => setViewingReturnLabelRma(ret)}
                         >
                           <Printer size={15} />
-                          <span>Voir / Imprimer l'étiquette Colissimo</span>
+                          <span>Voir ma demande de retour</span>
                         </button>
                       </footer>
                     </article>
@@ -1290,14 +1294,14 @@ export default function AccountPage({
                   <div className="session-dot active" />
                   <div>
                     <strong>Session active sécurisée</strong>
-                    <p className="session-desc">Connecté avec jeton chiffré 256-bit (expiration automatique sous 30 jours).</p>
+                    <p className="session-desc">Session sécurisée par cookie httpOnly côté serveur.</p>
                   </div>
                 </div>
 
                 <div className="security-tips-box">
                   <ShieldCheck size={18} color="#059669" />
                   <p>
-                    Vos coordonnées bancaires ne sont jamais stockées sur nos serveurs. Tous les paiements bénéficient de l'authentification 3D Secure v2.
+                    Vos coordonnées bancaires ne sont jamais stockées sur nos serveurs : les paiements sont traités par Stripe.
                   </p>
                 </div>
 

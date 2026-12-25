@@ -23,21 +23,27 @@ export default function LoyaltyModal({
   loyaltyState,
   onClaimReward,
   onApplyPromoCode,
+  currentUser = null,
+  onOpenAuth,
   lang = 'fr'
 }) {
   const [activeTab, setActiveTab] = useState('referral'); // 'referral' | 'rewards'
   const [copiedCode, setCopiedCode] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const [copiedCoupon, setCopiedCoupon] = useState(null);
+  const [claimMessage, setClaimMessage] = useState('');
+  const [claimingId, setClaimingId] = useState(null);
 
   if (!isOpen) return null;
 
   const t = TRANSLATIONS[lang]?.loyalty || TRANSLATIONS.fr.loyalty;
 
-  const referralLink = `https://eshopstore.shop?ref=${loyaltyState.referralCode}`;
+  const referralCode = loyaltyState.referralCode || '';
+  const referralLink = referralCode ? `https://eshopstore.shop?ref=${referralCode}` : 'https://eshopstore.shop';
 
   const handleCopyCode = () => {
-    navigator.clipboard.writeText(loyaltyState.referralCode);
+    if (!referralCode) return;
+    navigator.clipboard.writeText(referralCode);
     setCopiedCode(true);
     setTimeout(() => setCopiedCode(false), 2500);
   };
@@ -56,14 +62,14 @@ export default function LoyaltyModal({
 
   // WhatsApp share
   const whatsappShareText = encodeURIComponent(
-    `Hello ! Découvre eshopstore.shop, la boutique de gadgets pratiques du quotidien. Profite de 10 € offerts avec mon code parrainage ${loyaltyState.referralCode} : ${referralLink}`
+    `Hello ! Découvre eshopstore.shop, la boutique de gadgets pratiques du quotidien. Utilise mon code parrainage ${referralCode} lors de ta première commande : ${referralLink}`
   );
   const whatsappUrl = `https://api.whatsapp.com/send?text=${whatsappShareText}`;
 
   // Email share
-  const emailSubject = encodeURIComponent('10 € offerts sur eshopstore.shop !');
+  const emailSubject = encodeURIComponent('Découvre eshopstore.shop !');
   const emailBody = encodeURIComponent(
-    `Bonjour,\n\nJe t'invite à découvrir la boutique eshopstore.shop spécialisée dans les gadgets utiles expédiés depuis l'Europe.\n\nUtilise mon code parrainage ${loyaltyState.referralCode} pour bénéficier de 10 € offerts sur ta première commande :\n${referralLink}\n\nÀ bientôt !`
+    `Bonjour,\n\nJe t'invite à découvrir la boutique eshopstore.shop spécialisée dans les gadgets utiles.\n\nUtilise mon code parrainage ${referralCode} lors de ta première commande :\n${referralLink}\n\nÀ bientôt !`
   );
   const emailUrl = `mailto:?subject=${emailSubject}&body=${emailBody}`;
 
@@ -119,6 +125,26 @@ export default function LoyaltyModal({
 
         {/* Content Body */}
         <div className="loyalty-modal-body">
+          {!currentUser && (
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '10px', padding: '0.75rem 1rem', marginBottom: '1rem', fontSize: '0.875rem' }}>
+              <span>{lang === 'fr' ? 'Connectez-vous pour voir vos points et échanger vos récompenses.' : lang === 'de' ? 'Melden Sie sich an, um Ihre Punkte zu sehen und Prämien einzulösen.' : lang === 'es' ? 'Inicia sesión para ver tus puntos y canjear recompensas.' : 'Sign in to see your points and redeem rewards.'}</span>
+              {onOpenAuth && (
+                <button type="button" className="btn btn-primary" onClick={onOpenAuth}>
+                  {lang === 'fr' ? 'Se connecter' : lang === 'de' ? 'Anmelden' : lang === 'es' ? 'Iniciar sesión' : 'Sign in'}
+                </button>
+              )}
+            </div>
+          )}
+          {currentUser && !currentUser.emailVerified && (
+            <div role="status" style={{ background: '#fff7ed', border: '1px solid #fed7aa', borderRadius: '10px', padding: '0.75rem 1rem', marginBottom: '1rem', fontSize: '0.875rem', color: '#7c2d12' }}>
+              {lang === 'fr' ? 'Vérifiez votre adresse e-mail pour échanger vos points.' : lang === 'de' ? 'Bestätigen Sie Ihre E-Mail-Adresse, um Punkte einzulösen.' : lang === 'es' ? 'Verifica tu correo electrónico para canjear tus puntos.' : 'Verify your email address to redeem your points.'}
+            </div>
+          )}
+          {claimMessage && (
+            <div role="status" style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '0.75rem 1rem', marginBottom: '1rem', fontSize: '0.875rem' }}>
+              {claimMessage}
+            </div>
+          )}
           {activeTab === 'referral' ? (
             /* TAB 1: PARRAINAGE */
             <div className="referral-tab-content">
@@ -138,8 +164,8 @@ export default function LoyaltyModal({
                 <div className="referral-box">
                   <label className="referral-box-label">{t.yourCodeLabel}</label>
                   <div className="referral-input-group">
-                    <span className="referral-code-highlight">{loyaltyState.referralCode}</span>
-                    <button className="copy-action-btn" onClick={handleCopyCode}>
+                    <span className="referral-code-highlight">{referralCode || '—'}</span>
+                    <button className="copy-action-btn" onClick={handleCopyCode} disabled={!referralCode}>
                       {copiedCode ? (
                         <>
                           <Check size={15} color="#059669" />
@@ -250,7 +276,6 @@ export default function LoyaltyModal({
                 <h4 className="rewards-section-title">{t.rewardsCatalogLabel}</h4>
                 <div className="rewards-cards-grid">
                   {LOYALTY_REWARDS.map((reward) => {
-                    const isClaimed = loyaltyState.claimedCoupons?.includes(reward.code);
                     const canAfford = loyaltyState.points >= reward.pointsRequired;
                     const rewardTitle = reward.title[lang] || reward.title.fr;
                     const rewardDesc = reward.description[lang] || reward.description.fr;
@@ -258,7 +283,7 @@ export default function LoyaltyModal({
                     return (
                       <div
                         key={reward.id}
-                        className={`reward-tier-card ${isClaimed ? 'is-claimed' : canAfford ? 'is-available' : 'is-locked'}`}
+                        className={`reward-tier-card ${canAfford ? 'is-available' : 'is-locked'}`}
                       >
                         <div className="reward-tier-header">
                           <div className="reward-tier-icon">
@@ -274,41 +299,76 @@ export default function LoyaltyModal({
                         </div>
 
                         <div className="reward-tier-action">
-                          {isClaimed ? (
-                            <div className="claimed-badge-row">
-                              <span className="claimed-code-pill">Code : <strong>{reward.code}</strong></span>
-                              <button
-                                className="apply-coupon-btn"
-                                onClick={() => {
-                                  onApplyPromoCode?.(reward.code);
-                                  onClose();
-                                }}
-                              >
-                                Appliquer au panier ➔
-                              </button>
-                            </div>
-                          ) : (
-                            <button
-                              className={`claim-reward-btn ${canAfford ? 'can-claim' : 'disabled'}`}
-                              disabled={!canAfford}
-                              onClick={() => onClaimReward?.(reward)}
-                            >
-                              {canAfford ? (
-                                <>
-                                  <Sparkles size={14} />
-                                  <span>{t.claimBtn} {reward.pointsRequired} pts</span>
-                                </>
-                              ) : (
-                                <span>{t.notEnoughPoints} ({reward.pointsRequired} pts)</span>
-                              )}
-                            </button>
-                          )}
+                          <button
+                            className={`claim-reward-btn ${canAfford && currentUser?.emailVerified ? 'can-claim' : 'disabled'}`}
+                            disabled={!canAfford || claimingId === reward.id}
+                            onClick={async () => {
+                              setClaimMessage('');
+                              setClaimingId(reward.id);
+                              try {
+                                const res = await onClaimReward?.(reward);
+                                if (res?.success) {
+                                  setClaimMessage(res.code
+                                    ? (lang === 'fr' ? `Bon d'achat généré : ${res.code} (appliqué au panier si éligible).` : `Voucher generated: ${res.code}`)
+                                    : (lang === 'fr' ? 'Récompense échangée.' : 'Reward redeemed.'));
+                                } else {
+                                  setClaimMessage(res?.error || (lang === 'fr' ? "L'échange n'a pas pu être effectué." : 'Redemption failed.'));
+                                }
+                              } finally {
+                                setClaimingId(null);
+                              }
+                            }}
+                          >
+                            {canAfford ? (
+                              <>
+                                <Sparkles size={14} />
+                                <span>{t.claimBtn} {reward.pointsRequired} pts</span>
+                              </>
+                            ) : (
+                              <span>{t.notEnoughPoints} ({reward.pointsRequired} pts)</span>
+                            )}
+                          </button>
                         </div>
                       </div>
                     );
                   })}
                 </div>
               </div>
+
+              {Array.isArray(loyaltyState.claimedCoupons) && loyaltyState.claimedCoupons.length > 0 && (
+                <div className="points-history-section">
+                  <h4 className="rewards-section-title">{t.claimedBtn || 'Codes débloqués :'}</h4>
+                  <div className="points-history-list">
+                    {loyaltyState.claimedCoupons.map((coupon, i) => {
+                      const code = typeof coupon === 'string' ? coupon : coupon.code;
+                      if (!code) return null;
+                      return (
+                        <div key={`${code}-${i}`} className="points-history-row">
+                          <span className="history-label"><strong>{code}</strong></span>
+                          <span style={{ display: 'flex', gap: '0.5rem' }}>
+                            <button type="button" className="copy-action-btn" onClick={() => handleCopyCoupon(code)}>
+                              {copiedCoupon === code ? <Check size={14} color="#059669" /> : <Copy size={14} />}
+                            </button>
+                            <button
+                              type="button"
+                              className="apply-coupon-btn"
+                              onClick={async () => {
+                                const res = await onApplyPromoCode?.(code);
+                                setClaimMessage(res?.valid
+                                  ? (res.message || (lang === 'fr' ? 'Code appliqué au panier.' : 'Code applied to cart.'))
+                                  : (res?.message || (lang === 'fr' ? 'Code non applicable pour le moment.' : 'Code not applicable right now.')));
+                                if (res?.valid) onClose();
+                              }}
+                            >
+                              {lang === 'fr' ? 'Appliquer au panier' : 'Apply to cart'}
+                            </button>
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
 
               {/* History Table */}
               <div className="points-history-section">
@@ -334,7 +394,7 @@ export default function LoyaltyModal({
         {/* Footer */}
         <div className="loyalty-modal-footer">
           <p className="loyalty-footer-note">
-            💡 1 € dépensé = 1 point fidélité. Les points n'expirent jamais et sont valables sur tout le catalogue.
+            💡 1 € dépensé = 1 point fidélité, crédité après confirmation du paiement. Parrainage : vous gagnez des points lorsque votre filleul passe une commande payée.
           </p>
         </div>
       </div>

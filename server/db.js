@@ -10,187 +10,215 @@ const DB_PATH = process.env.DATABASE_FILE
   ? path.resolve(process.cwd(), process.env.DATABASE_FILE)
   : path.join(__dirname, 'eshop.db');
 
-// Ensure directory for database exists
 const dbDir = path.dirname(DB_PATH);
-if (!fs.existsSync(dbDir)) {
-  fs.mkdirSync(dbDir, { recursive: true });
-}
+if (!fs.existsSync(dbDir)) fs.mkdirSync(dbDir, { recursive: true });
 
 export const db = new DatabaseSync(DB_PATH);
 
-// Initialize schema
+// WAL for concurrent readers, enforced FKs, busy timeout for write contention.
+try { db.exec('PRAGMA journal_mode = WAL;'); } catch { /* in-memory/read-only */ }
+db.exec('PRAGMA foreign_keys = ON;');
+db.exec('PRAGMA busy_timeout = 5000;');
+
+/**
+ * Run fn inside BEGIN IMMEDIATE. node:sqlite is synchronous, so nothing in
+ * this process interleaves inside fn. Do not nest transactions.
+ */
+export function withTransaction(fn) {
+  db.exec('BEGIN IMMEDIATE;');
+  try {
+    const result = fn();
+    db.exec('COMMIT;');
+    return result;
+  } catch (err) {
+    try { db.exec('ROLLBACK;'); } catch { /* already rolled back */ }
+    throw err;
+  }
+}
+
+function addColumnIfMissing(table, column, definition) {
+  const cols = db.prepare(`PRAGMA table_info(${table})`).all();
+  if (cols.length === 0) return;
+  if (!cols.some((col) => col.name === column)) {
+    db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`);
+  }
+}
+
 export function initDatabase() {
   db.exec(`
     CREATE TABLE IF NOT EXISTS products (
-      id TEXT PRIMARY KEY,
-      sku TEXT,
-      slug TEXT,
-      name TEXT NOT NULL,
-      category TEXT NOT NULL,
-      subcategory TEXT,
-      price REAL NOT NULL,
-      original_price REAL,
-      stock INTEGER DEFAULT 50,
-      rating REAL DEFAULT 4.8,
-      reviews_count INTEGER DEFAULT 120,
-      image TEXT NOT NULL,
-      image_display_mode TEXT DEFAULT 'contain',
-      is_best_seller INTEGER DEFAULT 0,
-      is_new INTEGER DEFAULT 0,
-      short_description TEXT,
-      details_json TEXT
+      id TEXT PRIMARY KEY, sku TEXT, slug TEXT, name TEXT NOT NULL,
+      category TEXT NOT NULL, subcategory TEXT, price REAL NOT NULL,
+      original_price REAL, stock INTEGER DEFAULT 50,
+      rating REAL DEFAULT 0, reviews_count INTEGER DEFAULT 0,
+      image TEXT NOT NULL, image_display_mode TEXT DEFAULT 'contain',
+      is_best_seller INTEGER DEFAULT 0, is_new INTEGER DEFAULT 0,
+      short_description TEXT, details_json TEXT
     );
-
     CREATE TABLE IF NOT EXISTS orders (
-      order_number TEXT PRIMARY KEY,
-      customer_email TEXT NOT NULL,
-      customer_first_name TEXT,
-      customer_last_name TEXT,
-      shipping_address TEXT NOT NULL,
-      postal_code TEXT NOT NULL,
-      city TEXT NOT NULL,
-      country_code TEXT NOT NULL,
-      subtotal REAL NOT NULL,
-      discount_amount REAL DEFAULT 0,
-      discount_code TEXT,
-      shipping_fee REAL DEFAULT 0,
-      total_amount REAL NOT NULL,
-      carrier TEXT NOT NULL,
-      estimated_delivery TEXT NOT NULL,
-      status TEXT NOT NULL,
-      tracking_steps_json TEXT NOT NULL,
-      created_at TEXT NOT NULL
+      order_number TEXT PRIMARY KEY, customer_email TEXT NOT NULL,
+      customer_first_name TEXT, customer_last_name TEXT,
+      shipping_address TEXT NOT NULL, postal_code TEXT NOT NULL,
+      city TEXT NOT NULL, country_code TEXT NOT NULL,
+      subtotal REAL NOT NULL, discount_amount REAL DEFAULT 0,
+      discount_code TEXT, shipping_fee REAL DEFAULT 0,
+      total_amount REAL NOT NULL, carrier TEXT NOT NULL,
+      estimated_delivery TEXT NOT NULL, status TEXT NOT NULL,
+      tracking_steps_json TEXT NOT NULL, created_at TEXT NOT NULL,
+      payment_status TEXT DEFAULT 'unpaid', stripe_session_id TEXT,
+      stripe_payment_intent_id TEXT, stripe_checkout_url TEXT,
+      paid_at TEXT, expires_at TEXT, stock_reserved INTEGER DEFAULT 0,
+      idempotency_key TEXT, user_id INTEGER, referral_code TEXT
     );
-
     CREATE TABLE IF NOT EXISTS order_items (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      order_number TEXT NOT NULL,
-      product_id TEXT NOT NULL,
-      product_name TEXT NOT NULL,
-      product_image TEXT,
-      variant TEXT,
-      unit_price REAL NOT NULL,
+      id INTEGER PRIMARY KEY AUTOINCREMENT, order_number TEXT NOT NULL,
+      product_id TEXT NOT NULL, product_name TEXT NOT NULL,
+      product_image TEXT, variant TEXT, unit_price REAL NOT NULL,
       quantity INTEGER NOT NULL,
       FOREIGN KEY (order_number) REFERENCES orders (order_number)
     );
-
     CREATE TABLE IF NOT EXISTS loyalty_accounts (
-      referral_code TEXT PRIMARY KEY,
-      email TEXT,
-      points INTEGER DEFAULT 50,
-      referrals_count INTEGER DEFAULT 0,
-      claimed_coupons_json TEXT DEFAULT '[]',
-      created_at TEXT NOT NULL
+      referral_code TEXT PRIMARY KEY, email TEXT,
+      points INTEGER DEFAULT 0, referrals_count INTEGER DEFAULT 0,
+      claimed_coupons_json TEXT DEFAULT '[]', created_at TEXT NOT NULL,
+      user_id INTEGER
     );
-
     CREATE TABLE IF NOT EXISTS loyalty_history (
-      id TEXT PRIMARY KEY,
-      referral_code TEXT NOT NULL,
-      label TEXT NOT NULL,
-      points INTEGER NOT NULL,
-      type TEXT NOT NULL,
-      date TEXT NOT NULL,
+      id TEXT PRIMARY KEY, referral_code TEXT NOT NULL, label TEXT NOT NULL,
+      points INTEGER NOT NULL, type TEXT NOT NULL, date TEXT NOT NULL,
       FOREIGN KEY (referral_code) REFERENCES loyalty_accounts (referral_code)
     );
-
     CREATE TABLE IF NOT EXISTS promo_codes (
-      code TEXT PRIMARY KEY,
-      discount_percent INTEGER,
-      fixed_discount REAL,
-      min_amount REAL,
-      is_free_shipping INTEGER DEFAULT 0,
-      description TEXT,
-      badge TEXT,
-      is_active INTEGER DEFAULT 1
+      code TEXT PRIMARY KEY, discount_percent INTEGER, fixed_discount REAL,
+      min_amount REAL, is_free_shipping INTEGER DEFAULT 0,
+      description TEXT, badge TEXT, is_active INTEGER DEFAULT 1,
+      max_uses INTEGER, used_count INTEGER DEFAULT 0,
+      max_uses_per_email INTEGER, expires_at TEXT, starts_at TEXT,
+      owner_email TEXT, source TEXT DEFAULT 'seed'
     );
-
+    CREATE TABLE IF NOT EXISTS promo_redemptions (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL,
+      order_number TEXT NOT NULL UNIQUE, email TEXT,
+      status TEXT NOT NULL DEFAULT 'reserved'
+        CHECK (status IN ('reserved', 'redeemed')),
+      created_at TEXT NOT NULL
+    );
     CREATE TABLE IF NOT EXISTS newsletter (
-      email TEXT PRIMARY KEY,
-      promo_code TEXT,
-      created_at TEXT NOT NULL
+      email TEXT PRIMARY KEY, promo_code TEXT, created_at TEXT NOT NULL
     );
-
     CREATE TABLE IF NOT EXISTS users (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      email TEXT UNIQUE NOT NULL,
-      password_hash TEXT NOT NULL,
-      salt TEXT NOT NULL,
-      first_name TEXT NOT NULL,
-      last_name TEXT NOT NULL,
-      phone TEXT DEFAULT '',
-      shipping_address TEXT DEFAULT '',
-      postal_code TEXT DEFAULT '',
-      city TEXT DEFAULT '',
-      country_code TEXT DEFAULT 'FR',
-      role TEXT DEFAULT 'customer',
-      loyalty_code TEXT,
-      created_at TEXT NOT NULL
+      id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT UNIQUE NOT NULL,
+      password_hash TEXT NOT NULL, salt TEXT NOT NULL,
+      first_name TEXT NOT NULL, last_name TEXT NOT NULL,
+      phone TEXT DEFAULT '', shipping_address TEXT DEFAULT '',
+      postal_code TEXT DEFAULT '', city TEXT DEFAULT '',
+      country_code TEXT DEFAULT 'FR', role TEXT DEFAULT 'customer',
+      loyalty_code TEXT, created_at TEXT NOT NULL,
+      email_verified INTEGER DEFAULT 0,
+      email_verification_token_hash TEXT,
+      email_verification_expires_at TEXT
     );
-
     CREATE TABLE IF NOT EXISTS sessions (
-      token TEXT PRIMARY KEY,
-      user_id INTEGER NOT NULL,
-      created_at TEXT NOT NULL,
-      expires_at TEXT NOT NULL,
+      token TEXT PRIMARY KEY, user_id INTEGER NOT NULL,
+      created_at TEXT NOT NULL, expires_at TEXT NOT NULL,
       FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
     );
-
     CREATE TABLE IF NOT EXISTS product_reviews (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      product_id TEXT NOT NULL,
-      author_name TEXT NOT NULL,
-      author_email TEXT,
+      id INTEGER PRIMARY KEY AUTOINCREMENT, product_id TEXT NOT NULL,
+      author_name TEXT NOT NULL, author_email TEXT,
       rating INTEGER NOT NULL CHECK (rating >= 1 AND rating <= 5),
-      title TEXT,
-      comment TEXT NOT NULL,
-      is_verified_buyer INTEGER DEFAULT 1,
-      order_number TEXT,
-      helpful_count INTEGER DEFAULT 0,
-      country_code TEXT DEFAULT 'FR',
-      photos_json TEXT DEFAULT '[]',
-      created_at TEXT NOT NULL,
+      title TEXT, comment TEXT NOT NULL,
+      is_verified_buyer INTEGER DEFAULT 0, order_number TEXT,
+      helpful_count INTEGER DEFAULT 0, country_code TEXT DEFAULT 'FR',
+      photos_json TEXT DEFAULT '[]', created_at TEXT NOT NULL,
       FOREIGN KEY (product_id) REFERENCES products (id)
     );
-
     CREATE TABLE IF NOT EXISTS order_returns (
-      id TEXT PRIMARY KEY,
-      order_number TEXT NOT NULL,
-      customer_email TEXT NOT NULL,
-      customer_name TEXT NOT NULL,
-      reason TEXT NOT NULL,
-      details TEXT,
-      items_json TEXT NOT NULL,
-      refund_mode TEXT NOT NULL,
-      return_label_barcode TEXT NOT NULL,
-      status TEXT NOT NULL DEFAULT 'En attente de dépôt',
-      refund_amount REAL NOT NULL,
-      created_at TEXT NOT NULL,
-      updated_at TEXT NOT NULL,
+      id TEXT PRIMARY KEY, order_number TEXT NOT NULL,
+      customer_email TEXT NOT NULL, customer_name TEXT NOT NULL,
+      reason TEXT NOT NULL, details TEXT, items_json TEXT NOT NULL,
+      refund_mode TEXT NOT NULL, return_label_barcode TEXT,
+      status TEXT NOT NULL DEFAULT 'En attente de validation',
+      refund_amount REAL NOT NULL, created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL, stripe_refund_id TEXT,
+      refund_status TEXT DEFAULT 'pending',
       FOREIGN KEY (order_number) REFERENCES orders (order_number)
     );
   `);
 
-  // Migration for existing tables: add photos_json if missing
-  try {
-    const prCols = db.prepare("PRAGMA table_info(product_reviews)").all();
-    if (!prCols.some(col => col.name === 'photos_json')) {
-      db.prepare("ALTER TABLE product_reviews ADD COLUMN photos_json TEXT DEFAULT '[]'").run();
+  // Migrations for pre-existing databases (all idempotent).
+  addColumnIfMissing('product_reviews', 'photos_json', "TEXT DEFAULT '[]'");
+  addColumnIfMissing('products', 'slug', 'TEXT');
+  addColumnIfMissing('orders', 'payment_status', "TEXT DEFAULT 'unpaid'");
+  addColumnIfMissing('orders', 'stripe_session_id', 'TEXT');
+  addColumnIfMissing('orders', 'stripe_payment_intent_id', 'TEXT');
+  addColumnIfMissing('orders', 'stripe_checkout_url', 'TEXT');
+  addColumnIfMissing('orders', 'paid_at', 'TEXT');
+  addColumnIfMissing('orders', 'expires_at', 'TEXT');
+  addColumnIfMissing('orders', 'stock_reserved', 'INTEGER DEFAULT 0');
+  addColumnIfMissing('orders', 'idempotency_key', 'TEXT');
+  addColumnIfMissing('orders', 'user_id', 'INTEGER');
+  addColumnIfMissing('orders', 'referral_code', 'TEXT');
+  addColumnIfMissing('promo_codes', 'max_uses', 'INTEGER');
+  addColumnIfMissing('promo_codes', 'used_count', 'INTEGER DEFAULT 0');
+  addColumnIfMissing('promo_codes', 'max_uses_per_email', 'INTEGER');
+  addColumnIfMissing('promo_codes', 'expires_at', 'TEXT');
+  addColumnIfMissing('promo_codes', 'starts_at', 'TEXT');
+  addColumnIfMissing('promo_codes', 'owner_email', 'TEXT');
+  addColumnIfMissing('promo_codes', 'source', "TEXT DEFAULT 'seed'");
+  addColumnIfMissing('users', 'email_verified', 'INTEGER DEFAULT 0');
+  addColumnIfMissing('users', 'email_verification_token_hash', 'TEXT');
+  addColumnIfMissing('users', 'email_verification_expires_at', 'TEXT');
+  addColumnIfMissing('loyalty_accounts', 'user_id', 'INTEGER');
+  addColumnIfMissing('order_returns', 'stripe_refund_id', 'TEXT');
+  addColumnIfMissing('order_returns', 'refund_status', "TEXT DEFAULT 'pending'");
+
+  // Legacy order_returns.return_label_barcode was NOT NULL; we no longer
+  // fabricate barcodes, so rebuild once to make it nullable.
+  const returnCols = db.prepare('PRAGMA table_info(order_returns)').all();
+  const barcodeCol = returnCols.find((col) => col.name === 'return_label_barcode');
+  if (barcodeCol && barcodeCol.notnull === 1) {
+    db.exec('PRAGMA foreign_keys = OFF;');
+    try {
+      withTransaction(() => {
+        db.exec(`
+          CREATE TABLE order_returns_new (
+            id TEXT PRIMARY KEY, order_number TEXT NOT NULL,
+            customer_email TEXT NOT NULL, customer_name TEXT NOT NULL,
+            reason TEXT NOT NULL, details TEXT, items_json TEXT NOT NULL,
+            refund_mode TEXT NOT NULL, return_label_barcode TEXT,
+            status TEXT NOT NULL DEFAULT 'En attente de validation',
+            refund_amount REAL NOT NULL, created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL, stripe_refund_id TEXT,
+            refund_status TEXT DEFAULT 'pending',
+            FOREIGN KEY (order_number) REFERENCES orders (order_number)
+          );
+          INSERT INTO order_returns_new (
+            id, order_number, customer_email, customer_name, reason, details,
+            items_json, refund_mode, return_label_barcode, status,
+            refund_amount, created_at, updated_at, stripe_refund_id, refund_status
+          ) SELECT
+            id, order_number, customer_email, customer_name, reason, details,
+            items_json, refund_mode, return_label_barcode, status,
+            refund_amount, created_at, updated_at, stripe_refund_id, refund_status
+          FROM order_returns;
+          DROP TABLE order_returns;
+          ALTER TABLE order_returns_new RENAME TO order_returns;
+        `);
+      });
+    } finally {
+      db.exec('PRAGMA foreign_keys = ON;');
     }
-  } catch (migErr) {
-    console.warn('Migration product_reviews.photos_json check:', migErr.message);
   }
 
-  // Migration for existing tables: add slug to products if missing
-  try {
-    const prodCols = db.prepare("PRAGMA table_info(products)").all();
-    if (!prodCols.some(col => col.name === 'slug')) {
-      db.prepare("ALTER TABLE products ADD COLUMN slug TEXT").run();
-    }
-    db.exec(`
-      CREATE INDEX IF NOT EXISTS idx_products_slug ON products(slug);
-      CREATE INDEX IF NOT EXISTS idx_products_sku ON products(sku);
-    `);
-  } catch (migErr) {
-    console.warn('Migration products.slug check:', migErr.message);
-  }
+  db.exec(`
+    CREATE INDEX IF NOT EXISTS idx_products_slug ON products(slug);
+    CREATE INDEX IF NOT EXISTS idx_products_sku ON products(sku);
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_orders_idempotency_key
+      ON orders(idempotency_key) WHERE idempotency_key IS NOT NULL;
+    CREATE INDEX IF NOT EXISTS idx_promo_redemptions_code_email
+      ON promo_redemptions(code, email);
+    CREATE INDEX IF NOT EXISTS idx_orders_status_expires
+      ON orders(status, expires_at);
+  `);
 }

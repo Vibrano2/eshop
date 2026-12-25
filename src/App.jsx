@@ -55,8 +55,7 @@ import CompareFloatingBar from './components/CompareFloatingBar';
 import CookieBanner from './components/CookieBanner';
 
 // Services & API
-import { apiGetMe, apiLogout, apiVerifyCheckoutSession } from './services/api';
-import { onFirebaseAuthStateChange, firebaseSignOutUser } from './services/firebase';
+import { apiGetMe, apiLogout, apiVerifyCheckoutSession, apiValidatePromo, apiClaimLoyaltyReward, apiFetchLoyaltyMe, apiResendVerification, sanitizeStaticProduct } from './services/api';
 import { injectBreadcrumbJsonLd, clearBreadcrumbJsonLd } from './services/seo';
 import {
   trackPageView,
@@ -71,8 +70,7 @@ import {
 import { PRODUCTS } from './data/products';
 import { MAIN_CATEGORIES, getCategoryById, getCategoryName } from './data/categories';
 import { TRANSLATIONS } from './data/translations';
-import { validatePromoCode } from './data/promoCodes';
-import { INITIAL_LOYALTY_STATE, calculatePointsForAmount } from './data/loyalty';
+import { INITIAL_LOYALTY_STATE } from './data/loyalty';
 import {
   isEligibleProduct,
   getNewArrivals,
@@ -80,6 +78,10 @@ import {
   getDealOfTheWeek,
   getRecentlyViewed
 } from './utils/productCatalog';
+
+// Static catalogue has no trustworthy rating/review/stock data: strip those
+// fields for display (real aggregates come from the products API).
+const CATALOG_PRODUCTS = PRODUCTS.map(sanitizeStaticProduct);
 
 const VALID_CATEGORY_SLUGS = [
   'pet-care',
@@ -185,15 +187,15 @@ const findProductFromPath = (pathname) => {
   } else if (clean.startsWith('product/')) {
     slug = clean.slice('product/'.length);
   }
-  return PRODUCTS.find((p) => (p.slug && p.slug.toLowerCase() === slug) || (p.id && p.id.toLowerCase() === slug)) || null;
+  return CATALOG_PRODUCTS.find((p) => (p.slug && p.slug.toLowerCase() === slug) || (p.id && p.id.toLowerCase() === slug)) || null;
 };
 
 // Safe cart migration & hydration helper against authoritative PRODUCTS catalog
 const hydrateAndMigrateCart = (rawList) => {
   if (!Array.isArray(rawList) || rawList.length === 0) return [];
-  const idMap = new Map(PRODUCTS.map((p) => [p.id, p]));
-  const slugMap = new Map(PRODUCTS.filter((p) => p.slug).map((p) => [p.slug, p]));
-  const skuMap = new Map(PRODUCTS.filter((p) => p.sku).map((p) => [p.sku, p]));
+  const idMap = new Map(CATALOG_PRODUCTS.map((p) => [p.id, p]));
+  const slugMap = new Map(CATALOG_PRODUCTS.filter((p) => p.slug).map((p) => [p.slug, p]));
+  const skuMap = new Map(CATALOG_PRODUCTS.filter((p) => p.sku).map((p) => [p.sku, p]));
 
   const migrated = [];
   for (const item of rawList) {
@@ -203,9 +205,8 @@ const hydrateAndMigrateCart = (rawList) => {
 
     if (canonicalProd) {
       const qty = Math.max(1, Math.min(99, parseInt(item.quantity, 10) || 1));
-      const availableStock = canonicalProd.stock !== undefined ? canonicalProd.stock : 50;
-      if (availableStock <= 0) continue;
-      const clampedQty = Math.min(qty, availableStock);
+      // Static catalogue stock is not live data; server validates at checkout.
+      const clampedQty = qty;
 
       const itemKey = item.selectedSize || item.selectedColor
         ? `${canonicalProd.id}-${item.selectedSize || ''}-${item.selectedColor || ''}`
@@ -266,12 +267,7 @@ export default function App() {
       return 'home';
     }
     if (isAdminPath(path)) {
-      try {
-        const saved = JSON.parse(localStorage.getItem('eshop_user') || 'null');
-        if (saved && saved.role === 'admin') {
-          return 'admin';
-        }
-      } catch {}
+      // Server session (/api/auth/me) decides admin access after restore.
       return 'home';
     }
     if (path === 'account' || path === 'mon-compte') {
@@ -392,14 +388,10 @@ export default function App() {
   };
 
   // Authenticated User State persisted across page refresh
-  const [currentUser, setCurrentUser] = useState(() => {
-    try {
-      const saved = localStorage.getItem('eshop_user');
-      return saved ? JSON.parse(saved) : null;
-    } catch {
-      return null;
-    }
-  });
+  // Session authority is the server cookie only; the cached profile in
+  // localStorage never resurrects a session on its own.
+  const [currentUser, setCurrentUser] = useState(null);
+  const [verifyResendMsg, setVerifyResendMsg] = useState('');
 
   // Cart state persisted in localStorage with safe catalog migration
   const [cartItems, setCartItems] = useState(() => {
@@ -762,7 +754,7 @@ export default function App() {
   const handleToggleCompare = (productId) => {
     setCompareList((prev) => {
       if (prev.includes(productId)) {
-        const prod = PRODUCTS.find((p) => p.id === productId);
+        const prod = CATALOG_PRODUCTS.find((p) => p.id === productId);
         showCompareToast(`« ${prod?.name || 'Produit'} » retiré du comparateur`);
         return prev.filter((id) => id !== productId);
       }
@@ -770,7 +762,7 @@ export default function App() {
         showCompareToast('Limite atteinte : vous pouvez comparer jusqu\'à 4 produits simultanément.');
         return prev;
       }
-      const prod = PRODUCTS.find((p) => p.id === productId);
+      const prod = CATALOG_PRODUCTS.find((p) => p.id === productId);
       showCompareToast(`« ${prod?.name || 'Produit'} » ajouté au comparateur (${prev.length + 1}/4)`);
       return [...prev, productId];
     });
@@ -819,74 +811,51 @@ export default function App() {
     return () => document.removeEventListener('mouseleave', handleMouseLeave);
   }, [cartItems.length, isCheckoutOpen, isAbandonedCartOpen]);
 
-  const handleApplyDiscountAndCheckout = (code = 'REVIENS10') => {
-    handleApplyPromo(code);
+  const handleApplyDiscountAndCheckout = () => {
     setIsAbandonedCartOpen(false);
     setIsCheckoutOpen(true);
   };
 
-  const handleApplyDiscountAndStay = (code = 'REVIENS10') => {
-    handleApplyPromo(code);
+  const handleApplyDiscountAndStay = () => {
     setIsAbandonedCartOpen(false);
-    showCompareToast('Remise de -10% appliquée à votre panier !');
   };
 
 
 
-  // Restore & verify authenticated session on app load (Firebase + Local)
+  // Restore session from the server cookie only (single auth authority).
   useEffect(() => {
     let isMounted = true;
-
-    // 1. Listen to Firebase Auth (Email, Google, Apple)
-    const unsubscribeFirebase = onFirebaseAuthStateChange((fbUser) => {
-      if (!isMounted) return;
-      if (fbUser) {
-        setCurrentUser(fbUser);
-        try {
-          localStorage.setItem('eshop_user', JSON.stringify(fbUser));
-        } catch {}
-        if (fbUser.loyaltyPoints !== undefined) {
-          setLoyaltyState((prev) => ({
-            ...prev,
-            points: fbUser.loyaltyPoints,
-            referralCode: fbUser.loyaltyCode || prev.referralCode
-          }));
-        }
-      }
-    });
-
-    // 2. Also verify and refresh session from server if token exists
     apiGetMe()
       .then((user) => {
-        if (isMounted) {
-          if (user) {
-            setCurrentUser(user);
-            try {
-              localStorage.setItem('eshop_user', JSON.stringify(user));
-            } catch {}
+        if (!isMounted) return;
+        if (user) {
+          setCurrentUser(user);
+          setLoyaltyState((prev) => ({
+            ...prev,
+            points: user.loyaltyPoints ?? 0,
+            referralCode: user.loyaltyCode || ''
+          }));
+          if (user.role === 'admin' && isAdminPath(window.location.pathname)) {
+            setActiveView('admin');
+          }
+          apiFetchLoyaltyMe().then((account) => {
+            if (!isMounted || !account) return;
             setLoyaltyState((prev) => ({
               ...prev,
-              points: user.loyaltyPoints ?? 0,
-              referralCode: user.loyaltyCode || prev.referralCode
+              points: account.points ?? account.loyaltyPoints ?? prev.points,
+              referralCode: account.referralCode || account.code || account.loyaltyCode || prev.referralCode,
+              claimedCoupons: account.claimedCoupons || prev.claimedCoupons || [],
+              referralsCount: account.referralsCount ?? prev.referralsCount,
+              history: account.history || prev.history
             }));
-          } else {
-            // Unauthenticated or expired session: clear any stale user data
-            setCurrentUser(null);
-            try {
-              localStorage.removeItem('eshop_user');
-            } catch {}
-            setLoyaltyState(INITIAL_LOYALTY_STATE);
-          }
+          });
+        } else {
+          setCurrentUser(null);
+          setLoyaltyState(INITIAL_LOYALTY_STATE);
         }
       })
       .catch((err) => console.warn('Could not restore session:', err));
-
-    return () => {
-      isMounted = false;
-      if (typeof unsubscribeFirebase === 'function') {
-        unsubscribeFirebase();
-      }
-    };
+    return () => { isMounted = false; };
   }, []);
 
   // Strict route protection: If current view or URL is admin but user is not admin, kick out immediately
@@ -914,16 +883,22 @@ export default function App() {
     setLoyaltyState((prev) => ({
       ...prev,
       points: user?.loyaltyPoints ?? 0,
-      referralCode: user?.loyaltyCode || prev.referralCode
+      referralCode: user?.loyaltyCode || ''
     }));
+    apiFetchLoyaltyMe().then((account) => {
+      if (!account) return;
+      setLoyaltyState((prev) => ({
+        ...prev,
+        points: account.points ?? account.loyaltyPoints ?? prev.points,
+        referralCode: account.referralCode || account.code || account.loyaltyCode || prev.referralCode,
+        claimedCoupons: account.claimedCoupons || prev.claimedCoupons || [],
+        referralsCount: account.referralsCount ?? prev.referralsCount,
+        history: account.history || prev.history
+      }));
+    });
   };
 
   const handleLogout = async () => {
-    try {
-      await firebaseSignOutUser();
-    } catch (e) {
-      // non-blocking
-    }
     await apiLogout();
     setCurrentUser(null);
     try {
@@ -937,29 +912,32 @@ export default function App() {
   };
 
   // Loyalty & Referral Program State persisted in localStorage
-  const [loyaltyState, setLoyaltyState] = useState(() => {
-    try {
-      const saved = localStorage.getItem('eshop_loyalty');
-      return saved ? JSON.parse(saved) : INITIAL_LOYALTY_STATE;
-    } catch {
-      return INITIAL_LOYALTY_STATE;
-    }
-  });
+  const [loyaltyState, setLoyaltyState] = useState(INITIAL_LOYALTY_STATE);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem('eshop_loyalty', JSON.stringify(loyaltyState));
-    } catch (err) {
-      console.error(err);
+  const handleClaimReward = async (reward) => {
+    if (!currentUser) {
+      return { success: false, status: 401, error: 'Connectez-vous pour échanger vos points.' };
     }
-  }, [loyaltyState]);
-
-  const handleClaimReward = (reward) => {
-    if (loyaltyState.points < reward.pointsRequired) return;
+    if (!currentUser.emailVerified) {
+      return { success: false, status: 403, error: 'Vérifiez votre adresse e-mail pour échanger vos points.' };
+    }
+    const res = await apiClaimLoyaltyReward(reward.id);
+    if (!res.success) {
+      return {
+        success: false,
+        status: res.status,
+        error: res.status === 401
+          ? 'Connectez-vous pour échanger vos points.'
+          : res.status === 403
+            ? 'Vérifiez votre adresse e-mail pour échanger vos points.'
+            : (res.error || "L'échange n'a pas pu être effectué.")
+      };
+    }
+    const voucherCode = res.code || null;
     setLoyaltyState((prev) => ({
       ...prev,
-      points: prev.points - reward.pointsRequired,
-      claimedCoupons: [...(prev.claimedCoupons || []), reward.code],
+      points: res.points ?? prev.points,
+      claimedCoupons: res.claimedCoupons || [...(prev.claimedCoupons || []), ...(voucherCode ? [voucherCode] : [])],
       history: [
         {
           id: `claim-${Date.now()}`,
@@ -971,9 +949,11 @@ export default function App() {
         ...prev.history
       ]
     }));
-    handleApplyPromo(reward.code);
+    if (voucherCode) {
+      await handleApplyPromo(voucherCode);
+    }
+    return { success: true, code: voucherCode, points: res.points };
   };
-
 
   // Promo code in cart & checkout
   const [discountCode, setDiscountCode] = useState('');
@@ -1008,30 +988,33 @@ export default function App() {
     }
   }, [wishlist]);
 
-  // Auto-recalculate promo discount when cart subtotal changes
+  // Re-validate the applied promo server-side when the cart subtotal changes
   useEffect(() => {
-    if (discountCode) {
-      const res = validatePromoCode(discountCode, cartSubtotal);
+    if (!discountCode) return undefined;
+    let cancelled = false;
+    apiValidatePromo(discountCode, cartSubtotal, currentUser?.email).then((res) => {
+      if (cancelled) return;
       if (res.valid) {
-        setDiscountAmount(res.discountAmount);
-        setIsPromoFreeShipping(res.isFreeShipping);
-        setPromoMessage(res.message);
+        setDiscountAmount(res.discountAmount || 0);
+        setIsPromoFreeShipping(Boolean(res.isFreeShipping));
+        setPromoMessage(res.message || '');
       } else {
-        // Condition no longer met after item removal
         setDiscountCode('');
         setDiscountAmount(0);
         setIsPromoFreeShipping(false);
-        setPromoMessage('');
+        setPromoMessage(res.message || '');
       }
-    }
-  }, [cartSubtotal, discountCode]);
+    });
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cartSubtotal]);
 
   // Cart operations with variant support and canonical ID resolution
   const handleAddToCart = (product, quantity = 1, variant = null) => {
     if (!product) return;
     const safeQty = Math.max(1, parseInt(quantity, 10) || 1);
     // Resolve canonical product from authoritative catalog
-    const canonicalProd = PRODUCTS.find((p) => p.id === product.id || p.slug === product.id || p.sku === product.id) || product;
+    const canonicalProd = CATALOG_PRODUCTS.find((p) => p.id === product.id || p.slug === product.id || p.sku === product.id) || product;
     const itemKey = variant && (variant.size || variant.color)
       ? `${canonicalProd.id}-${variant.size || ''}-${variant.color || ''}`
       : canonicalProd.id;
@@ -1092,13 +1075,19 @@ export default function App() {
     );
   };
 
-  const handleApplyPromo = (code) => {
-    const res = validatePromoCode(code, cartSubtotal);
+  const handleApplyPromo = async (code, email) => {
+    const trimmed = String(code || '').trim();
+    if (!trimmed) return { valid: false, message: '' };
+    const res = await apiValidatePromo(trimmed, cartSubtotal, email || currentUser?.email);
     if (res.valid) {
-      setDiscountCode(res.code);
-      setDiscountAmount(res.discountAmount);
-      setIsPromoFreeShipping(res.isFreeShipping);
-      setPromoMessage(res.message);
+      setDiscountCode(res.code || trimmed);
+      setDiscountAmount(res.discountAmount || 0);
+      setIsPromoFreeShipping(Boolean(res.isFreeShipping));
+      setPromoMessage(res.message || '');
+    } else {
+      setDiscountAmount(0);
+      setIsPromoFreeShipping(false);
+      setPromoMessage(res.message || 'Code promo invalide.');
     }
     return res;
   };
@@ -1298,27 +1287,22 @@ export default function App() {
     handleOpenCheckout(1);
   };
 
+  // Only invoked after payment is verified paid (Stripe). Loyalty points are
+  // credited server-side; refresh the profile instead of inventing a balance.
   const handleOrderSuccess = (order) => {
     if (order) {
       trackPurchase(order);
     }
-    const earned = calculatePointsForAmount(order?.totalAmount || finalCheckoutAmount);
-    if (earned > 0) {
-      setLoyaltyState((prev) => ({
-        ...prev,
-        points: prev.points + earned,
-        history: [
-          {
-            id: `order-${order?.orderNumber || Date.now()}`,
-            date: new Date().toLocaleDateString('fr-FR'),
-            label: `Commande ${order?.orderNumber || ''}`,
-            points: earned,
-            type: 'credit'
-          },
-          ...prev.history
-        ]
-      }));
-    }
+    apiGetMe().then((user) => {
+      if (user) {
+        setCurrentUser(user);
+        setLoyaltyState((prev) => ({
+          ...prev,
+          points: user.loyaltyPoints ?? prev.points,
+          referralCode: user.loyaltyCode || prev.referralCode
+        }));
+      }
+    });
     setCartItems([]);
     setDiscountCode('');
     setDiscountAmount(0);
@@ -1420,17 +1404,17 @@ export default function App() {
   // =========================================================================
   // Homepage Synchronized Product Slices (Zero overlap between Best Sellers, Deal, New Arrivals)
   // =========================================================================
-  const featuredProducts = getFeaturedProducts(PRODUCTS, 8);
+  const featuredProducts = getFeaturedProducts(CATALOG_PRODUCTS, 8);
   const bestSellerIds = featuredProducts.map((p) => p.id);
 
-  const dealProduct = getDealOfTheWeek(PRODUCTS, bestSellerIds);
+  const dealProduct = getDealOfTheWeek(CATALOG_PRODUCTS, bestSellerIds);
   const excludedFromNew = dealProduct ? [...bestSellerIds, dealProduct.id] : bestSellerIds;
 
-  const newArrivals = getNewArrivals(PRODUCTS, 4, excludedFromNew);
+  const newArrivals = getNewArrivals(CATALOG_PRODUCTS, 4, excludedFromNew);
 
-  const recentlyViewedProducts = getRecentlyViewed(PRODUCTS, recentlyViewedIds, 8);
+  const recentlyViewedProducts = getRecentlyViewed(CATALOG_PRODUCTS, recentlyViewedIds, 8);
   const wishlistProducts = useMemo(
-    () => PRODUCTS.filter((p) => wishlist.includes(p.id)),
+    () => CATALOG_PRODUCTS.filter((p) => wishlist.includes(p.id)),
     [wishlist]
   );
 
@@ -1491,6 +1475,35 @@ export default function App() {
         onToggleDarkMode={handleToggleDarkMode}
       />
 
+      {currentUser && !currentUser.emailVerified && (
+        <div className="container" role="status" style={{ marginTop: '0.75rem' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center', justifyContent: 'space-between', background: '#fff7ed', border: '1px solid #fed7aa', borderRadius: '10px', padding: '0.75rem 1rem', color: '#7c2d12', fontSize: '0.875rem' }}>
+            <span>
+              {currentLang === 'de'
+                ? 'Bitte bestätigen Sie Ihre E-Mail-Adresse, um Punkte einzulösen und alle Kontofunktionen zu nutzen.'
+                : currentLang === 'es'
+                  ? 'Verifica tu dirección de correo electrónico para canjear puntos y usar todas las funciones de tu cuenta.'
+                  : currentLang === 'en'
+                    ? 'Please verify your email address to redeem loyalty points and use all account features.'
+                    : 'Vérifiez votre adresse e-mail pour échanger vos points de fidélité et utiliser toutes les fonctions de votre compte.'}
+              {verifyResendMsg ? ` ${verifyResendMsg}` : ''}
+            </span>
+            <button
+              type="button"
+              onClick={async () => {
+                const res = await apiResendVerification();
+                setVerifyResendMsg(res.success
+                  ? (currentLang === 'fr' ? 'E-mail de vérification renvoyé.' : 'Verification email resent.')
+                  : (res.error || 'Envoi impossible pour le moment.'));
+              }}
+              style={{ background: '#ea580c', color: '#fff', border: 'none', borderRadius: '8px', padding: '0.45rem 0.9rem', fontWeight: 600, cursor: 'pointer' }}
+            >
+              {currentLang === 'de' ? 'E-Mail erneut senden' : currentLang === 'es' ? 'Reenviar correo' : currentLang === 'en' ? 'Resend verification email' : "Renvoyer l'e-mail de vérification"}
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Main Content */}
       <main>
         {activeView === 'admin' ? (
@@ -1530,7 +1543,7 @@ export default function App() {
              DEDICATED CATALOGUE / CATEGORY VIEW (/shop, /mode, ...)
              ======================================================== */
           <CataloguePage
-            products={PRODUCTS}
+            products={CATALOG_PRODUCTS}
             initialCategory={selectedCategory}
             initialSubcategory={selectedSubcategory}
             initialSearch={searchQuery}
@@ -1644,12 +1657,12 @@ export default function App() {
               </div>
             </section>
 
-            {/* 4. Best Sellers (8 curated non-overlapping gadgets) */}
+            {/* 4. Featured selection (8 curated non-overlapping gadgets) */}
             <section className="homepage-section section-bg-surface" id="best-sellers-section">
               <div className="container">
                 <SectionHeader
-                  title={ts.featuredProducts || 'Best Sellers'}
-                  subtitle={ts.featuredProductsSub || 'Everyday problem-solvers customers across Europe reorder most.'}
+                  title={ts.featuredProducts || 'Sélection'}
+                  subtitle={ts.featuredProductsSub || 'Une sélection de gadgets pratiques du quotidien.'}
                   actionText={ts.viewAll || 'View all'}
                   onAction={() => handleOpenShop('all')}
                 />
@@ -1861,6 +1874,8 @@ export default function App() {
             loyaltyState={loyaltyState}
             onClaimReward={handleClaimReward}
             onApplyPromoCode={(c) => handleApplyPromo(c)}
+            currentUser={currentUser}
+            onOpenAuth={() => { setIsLoyaltyOpen(false); handleOpenAuth('login'); }}
             lang={currentLang}
           />
         </Suspense>
@@ -1895,7 +1910,7 @@ export default function App() {
       {/* Floating Product Comparison Bar */}
       <CompareFloatingBar
         compareList={compareList}
-        products={PRODUCTS}
+        products={CATALOG_PRODUCTS}
         onOpenCompare={() => setIsCompareModalOpen(true)}
         onRemoveItem={handleRemoveCompareItem}
         onClearAll={handleClearCompare}
@@ -1908,7 +1923,7 @@ export default function App() {
             isOpen={isCompareModalOpen}
             onClose={() => setIsCompareModalOpen(false)}
             compareList={compareList}
-            products={PRODUCTS}
+            products={CATALOG_PRODUCTS}
             onAddToCart={(prod) => {
               handleAddToCart(prod, 1);
               showCompareToast(`« ${prod.name} » ajouté au panier !`);

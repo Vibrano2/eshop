@@ -21,11 +21,15 @@ import {
   Sun,
   Moon
 } from 'lucide-react';
-import { PRODUCTS } from '../data/products';
+import { PRODUCTS as RAW_PRODUCTS } from '../data/products';
+import { sanitizeStaticProduct } from '../services/api';
+
 import { MAIN_CATEGORIES, getCategoryById, getCategoryName, getSubcategoryName } from '../data/categories';
 import { TRANSLATIONS } from '../data/translations';
 import { formatPrice } from '../utils/formatPrice';
 import { getProductName, getProductShortDescription } from '../utils/localizeProduct';
+
+const PRODUCTS = RAW_PRODUCTS.map(sanitizeStaticProduct);
 
 export default function Header({
   cartCount,
@@ -276,10 +280,12 @@ export default function Header({
                               <span className="suggestion-title">{pickName}</span>
                               <div className="suggestion-meta-row">
                                 <span className="suggestion-category">{pickCat}</span>
-                                <span className="suggestion-rating">
-                                  <Star size={11} fill="#f59e0b" color="#f59e0b" />
-                                  <span>{pick.rating}</span>
-                                </span>
+                                {pick.reviewCount > 0 && pick.rating > 0 && (
+                                  <span className="suggestion-rating">
+                                    <Star size={11} fill="#f59e0b" color="#f59e0b" />
+                                    <span>{pick.rating}</span>
+                                  </span>
+                                )}
                               </div>
                             </div>
                             <span className="suggestion-price">{formatPrice(pick.price)}</span>
@@ -321,10 +327,12 @@ export default function Header({
                               <div className="suggestion-meta-row">
                                 <span className="suggestion-category">{itemCat}</span>
                                 <span className="suggestion-stock-tag">{t.nav?.inStockEU || '✓ In stock'}</span>
-                                <span className="suggestion-rating">
-                                  <Star size={11} fill="#f59e0b" color="#f59e0b" />
-                                  <span>{item.rating}</span>
-                                </span>
+                                {item.reviewCount > 0 && item.rating > 0 && (
+                                  <span className="suggestion-rating">
+                                    <Star size={11} fill="#f59e0b" color="#f59e0b" />
+                                    <span>{item.rating}</span>
+                                  </span>
+                                )}
                               </div>
                             </div>
                             <div className="suggestion-price-col">

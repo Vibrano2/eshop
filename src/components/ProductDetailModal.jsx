@@ -25,10 +25,11 @@ import {
   Maximize2,
   Trash2
 } from 'lucide-react';
-import { PRODUCTS } from '../data/products';
+import { PRODUCTS as RAW_PRODUCTS } from '../data/products';
+import { sanitizeStaticProduct } from '../services/api';
+
 import { getCategoryById, getCategoryName } from '../data/categories';
 import { apiFetchProductReviews, apiSubmitProductReview, apiVoteReviewHelpful } from '../services/api';
-import { firebaseSubmitReview } from '../services/firebase';
 import { updatePageSEO, injectProductJsonLd, injectBreadcrumbJsonLd, clearProductJsonLd, clearBreadcrumbJsonLd } from '../services/seo';
 import { formatPrice } from '../utils/formatPrice';
 import { TRANSLATIONS } from '../data/translations';
@@ -39,6 +40,8 @@ import {
   getProductSpecs,
   getProductFaq
 } from '../utils/localizeProduct';
+
+const PRODUCTS = RAW_PRODUCTS.map(sanitizeStaticProduct);
 
 /**
  * Compresses an image file in the browser using HTML5 Canvas
@@ -173,10 +176,10 @@ export default function ProductDetailModal({
   // Reviews state
   const [reviews, setReviews] = useState([]);
   const [reviewStats, setReviewStats] = useState({
-    averageRating: product?.rating || 4.8,
-    totalReviews: product?.reviews_count || product?.reviewsCount || 0,
+    averageRating: null,
+    totalReviews: 0,
     distribution: { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 },
-    recommendationRate: 98
+    recommendationRate: null
   });
   const [isLoadingReviews, setIsLoadingReviews] = useState(false);
   const [showReviewForm, setShowReviewForm] = useState(false);
@@ -287,10 +290,17 @@ export default function ProductDetailModal({
   // Fetch reviews when product changes
   useEffect(() => {
     if (!product?.id) return;
+    setReviews([]);
+    setReviewStats({
+      averageRating: null,
+      totalReviews: 0,
+      distribution: { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 },
+      recommendationRate: null
+    });
     setIsLoadingReviews(true);
     apiFetchProductReviews(product.id)
       .then((data) => {
-        if (data && data.success) {
+        if (data) {
           setReviews(data.reviews || []);
           if (data.stats) {
             setReviewStats(data.stats);
@@ -369,25 +379,7 @@ export default function ProductDetailModal({
       };
       const res = await apiSubmitProductReview(product.id, payload);
       if (res && res.success) {
-        // Synchronize review to Firestore
-        try {
-          firebaseSubmitReview({
-            product_id: product.id,
-            product_name: product.name,
-            rating: reviewForm.rating,
-            title: reviewForm.title,
-            comment: reviewForm.comment,
-            author_name: reviewForm.authorName,
-            author_email: reviewForm.authorEmail,
-            order_number: reviewForm.orderNumber || null,
-            photos: reviewPhotos,
-            created_at_iso: new Date().toISOString()
-          });
-        } catch (fbErr) {
-          console.warn('[Firestore] Sync review failed:', fbErr.message);
-        }
-
-        setReviewSuccessMsg(res.message || 'Votre avis vérifié avec photos a été publié avec succès !');
+        setReviewSuccessMsg(res.message || 'Votre avis a été enregistré.');
         if (res.review) {
           setReviews((prev) => [res.review, ...prev]);
         }
@@ -439,9 +431,15 @@ export default function ProductDetailModal({
     ? PRODUCTS.find((p) => p.id === product.bundleWith)
     : null;
 
-  const discountPercent = product.compareAtPrice
+  const discountPercent = product.compareAtPrice && product.compareAtPrice > product.price
     ? Math.round(((product.compareAtPrice - product.price) / product.compareAtPrice) * 100)
     : 0;
+  const hasReviews = reviewStats.totalReviews > 0 && reviewStats.averageRating != null;
+  const displayBadge = product.badge === 'Best Seller'
+    ? (lang === 'fr' ? 'Sélection' : lang === 'de' ? 'Auswahl' : lang === 'es' ? 'Selección' : 'Featured')
+    : product.badge === 'New'
+      ? (tp.newBadge || 'New')
+      : null;
 
   const handleAddToCartWithVariants = () => {
     const variantInfo = {
@@ -585,7 +583,7 @@ export default function ProductDetailModal({
               >
                 <Truck size={16} />
                 <span>
-                  {tpd.inStockEU || 'Auf Lager in unseren EU-Lagern — Versandfertig in 24h'}
+                  {lang === 'fr' ? 'Livraison suivie en Europe (5 à 9 jours ouvrés)' : lang === 'de' ? 'Versand mit Tracking in Europa (5–9 Werktage)' : lang === 'es' ? 'Envío con seguimiento en Europa (5–9 días laborables)' : 'Tracked delivery in Europe (5–9 business days)'}
                 </span>
               </div>
             </div>
@@ -597,14 +595,20 @@ export default function ProductDetailModal({
                 <span className="pdp-category-tag">
                   {catObj ? getCategoryName(catObj, lang) : (product.categoryLabel || product.category)}
                 </span>
-                <div className="product-rating">
-                  <Star size={14} className="stars-icon" />
-                  <span style={{ fontWeight: 700 }}>{product.rating.toFixed(1)}</span>
-                  <span>({product.reviewCount} {tp.reviews || 'reviews'})</span>
-                </div>
-                {product.badge && (
+                {hasReviews ? (
+                  <div className="product-rating">
+                    <Star size={14} className="stars-icon" />
+                    <span style={{ fontWeight: 700 }}>{Number(reviewStats.averageRating).toFixed(1)}</span>
+                    <span>({reviewStats.totalReviews} {tp.reviews || 'reviews'})</span>
+                  </div>
+                ) : (
+                  <span style={{ fontSize: '0.8125rem', color: '#64748b' }}>
+                    {lang === 'fr' ? 'Aucun avis pour le moment' : lang === 'de' ? 'Noch keine Bewertungen' : lang === 'es' ? 'Aún no hay opiniones' : 'No reviews yet'}
+                  </span>
+                )}
+                {displayBadge && (
                   <span className="product-badge" style={{ position: 'static' }}>
-                    {product.badge}
+                    {displayBadge}
                   </span>
                 )}
               </div>
@@ -890,20 +894,24 @@ export default function ProductDetailModal({
                 }}>
                   <div style={{ textAlign: 'center' }}>
                     <div style={{ fontSize: '2.25rem', fontWeight: 900, color: '#1e3a8a', lineHeight: 1 }}>
-                      {Number(reviewStats.averageRating || 4.8).toFixed(1)}
+                      {hasReviews ? Number(reviewStats.averageRating).toFixed(1) : '—'}
                     </div>
-                    <div style={{ display: 'flex', justifyContent: 'center', gap: '2px', margin: '0.35rem 0' }}>
-                      {[1, 2, 3, 4, 5].map((star) => (
-                        <Star
-                          key={star}
-                          size={16}
-                          fill={star <= Math.round(reviewStats.averageRating || 5) ? '#f59e0b' : 'none'}
-                          color="#f59e0b"
-                        />
-                      ))}
-                    </div>
+                    {hasReviews && (
+                      <div style={{ display: 'flex', justifyContent: 'center', gap: '2px', margin: '0.35rem 0' }}>
+                        {[1, 2, 3, 4, 5].map((star) => (
+                          <Star
+                            key={star}
+                            size={16}
+                            fill={star <= Math.round(reviewStats.averageRating) ? '#f59e0b' : 'none'}
+                            color="#f59e0b"
+                          />
+                        ))}
+                      </div>
+                    )}
                     <div style={{ fontSize: '0.75rem', color: '#64748b' }}>
-                      Sur {reviewStats.totalReviews} avis
+                      {hasReviews
+                        ? `${reviewStats.totalReviews} ${tp.reviews || 'avis'}`
+                        : (lang === 'fr' ? 'Aucun avis pour le moment' : lang === 'de' ? 'Noch keine Bewertungen' : lang === 'es' ? 'Aún no hay opiniones' : 'No reviews yet')}
                     </div>
                   </div>
 
@@ -913,7 +921,7 @@ export default function ProductDetailModal({
                       const count = reviewStats.distribution?.[starNum] || 0;
                       const pct = reviewStats.totalReviews > 0
                         ? Math.round((count / reviewStats.totalReviews) * 100)
-                        : starNum === 5 ? 85 : starNum === 4 ? 15 : 0;
+                        : 0;
                       return (
                         <div key={starNum} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.75rem' }}>
                           <span style={{ width: '22px', textAlign: 'right', fontWeight: 600, color: '#475569' }}>

@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { X, ShieldCheck, FileText, RotateCcw, Building2, HelpCircle, Truck } from 'lucide-react';
 import { TRANSLATIONS } from '../data/translations';
+import { useLegal, legalPlaceholder, legalEntityLines, legalReturnsLines } from '../hooks/useLegal';
 
 export default function LegalPagesModal({ isOpen, onClose, initialTab = 'cgv', lang = 'de' }) {
   const [activeTab, setActiveTab] = useState(initialTab);
+  const legal = useLegal();
   React.useEffect(() => {
     setActiveTab(initialTab);
   }, [initialTab]);
@@ -122,6 +124,17 @@ export default function LegalPagesModal({ isOpen, onClose, initialTab = 'cgv', l
               <p>{tl.retractation?.p1}</p>
               <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.retractation?.p2Title}</h4>
               <p>{tl.retractation?.p2}</p>
+              {legalReturnsLines(legal).length > 0 ? (
+                <p>{legalReturnsLines(legal).join(', ')}</p>
+              ) : (
+                <p>{lang === 'fr'
+                  ? 'Étiquette et adresse de retour envoyées après validation de votre demande.'
+                  : lang === 'de'
+                    ? 'Retourenlabel und Rücksendeadresse werden nach Prüfung Ihrer Anfrage übermittelt.'
+                    : lang === 'es'
+                      ? 'La etiqueta y la dirección de devolución se enviarán tras validar tu solicitud.'
+                      : 'Return label and address are sent after your request is validated.'}</p>
+              )}
               <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.retractation?.p3Title}</h4>
               <p>{tl.retractation?.p3}</p>
             </div>
@@ -147,7 +160,21 @@ export default function LegalPagesModal({ isOpen, onClose, initialTab = 'cgv', l
                 {tl.mentions?.title || 'Legal Notice / Imprint'}
               </h2>
               <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.mentions?.p1Title}</h4>
-              <p>{tl.mentions?.p1}</p>
+              {legal?.configured ? (
+                <div>
+                  {legalEntityLines(legal).map((line, i) => (
+                    <p key={i} style={{ margin: '0 0 0.25rem' }}>{line}</p>
+                  ))}
+                  {legalReturnsLines(legal).length > 0 && (
+                    <p style={{ marginTop: '0.75rem' }}>
+                      {lang === 'fr' ? 'Adresse de retour : ' : lang === 'de' ? 'Rücksendeadresse: ' : lang === 'es' ? 'Dirección de devolución: ' : 'Returns address: '}
+                      {legalReturnsLines(legal).join(', ')}
+                    </p>
+                  )}
+                </div>
+              ) : (
+                <p>{legalPlaceholder(lang)}</p>
+              )}
               <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.mentions?.p2Title}</h4>
               <p>{tl.mentions?.p2}</p>
             </div>

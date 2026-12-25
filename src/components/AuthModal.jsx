@@ -11,15 +11,8 @@ import {
   Loader2,
   ArrowRight,
   ShieldCheck,
-  Gift
 } from 'lucide-react';
 import { apiLogin, apiRegister } from '../services/api';
-import {
-  firebaseSignIn,
-  firebaseSignUp,
-  firebaseSignInWithGoogle,
-  firebaseSignInWithApple
-} from '../services/firebase';
 import { TRANSLATIONS } from '../data/translations';
 
 export default function AuthModal({
@@ -68,54 +61,6 @@ export default function AuthModal({
 
   if (!isOpen) return null;
 
-  // Google OAuth Popup SignIn
-  const handleGoogleSignIn = async () => {
-    setErrorMessage('');
-    setSuccessMessage('');
-    setLoading(true);
-
-    try {
-      const res = await firebaseSignInWithGoogle();
-      if (res && res.success) {
-        setSuccessMessage(`Bienvenue, ${res.user?.firstName || 'Client'} !`);
-        setTimeout(() => {
-          if (onAuthSuccess) onAuthSuccess(res.user);
-          onClose();
-        }, 600);
-      } else {
-        setErrorMessage(res?.error || 'Connexion Google interrompue.');
-      }
-    } catch (err) {
-      setErrorMessage('Erreur lors de la connexion Google.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // Apple OAuth Popup SignIn
-  const handleAppleSignIn = async () => {
-    setErrorMessage('');
-    setSuccessMessage('');
-    setLoading(true);
-
-    try {
-      const res = await firebaseSignInWithApple();
-      if (res && res.success) {
-        setSuccessMessage(`Bienvenue, ${res.user?.firstName || 'Client'} !`);
-        setTimeout(() => {
-          if (onAuthSuccess) onAuthSuccess(res.user);
-          onClose();
-        }, 600);
-      } else {
-        setErrorMessage(res?.error || 'Connexion Apple interrompue.');
-      }
-    } catch (err) {
-      setErrorMessage('Erreur lors de la connexion Apple.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const handleLoginSubmit = async (e) => {
     e.preventDefault();
     setErrorMessage('');
@@ -128,31 +73,15 @@ export default function AuthModal({
 
     setLoading(true);
     try {
-      // 1. Prioritize Firebase Auth
-      const fbRes = await firebaseSignIn({
-        email: loginEmail.trim(),
-        password: loginPassword
-      });
-
-      if (fbRes && fbRes.success) {
-        setSuccessMessage(`Bienvenue, ${fbRes.user?.firstName || 'Client'} !`);
-        setTimeout(() => {
-          if (onAuthSuccess) onAuthSuccess(fbRes.user);
-          onClose();
-        }, 600);
-        return;
-      }
-
-      // 2. Fallback to local / demo backend if Firebase fails
       const res = await apiLogin(loginEmail.trim(), loginPassword);
-      if (res && res.success) {
+      if (res && res.success && res.user) {
         setSuccessMessage(`Bienvenue, ${res.user?.firstName || 'Client'} !`);
         setTimeout(() => {
           if (onAuthSuccess) onAuthSuccess(res.user);
           onClose();
         }, 600);
       } else {
-        setErrorMessage(fbRes?.error || res?.error || 'Adresse email ou mot de passe incorrect.');
+        setErrorMessage(res?.error || 'Adresse email ou mot de passe incorrect.');
       }
     } catch (err) {
       setErrorMessage('Erreur réseau. Veuillez réessayer.');
@@ -181,52 +110,26 @@ export default function AuthModal({
 
     setLoading(true);
     try {
-      // 1. Create user in Firebase Auth & Firestore
-      const fbRes = await firebaseSignUp({
-        email: regEmail.trim(),
-        password: regPassword,
-        firstName: regFirstName.trim(),
-        lastName: regLastName.trim(),
-        phone: regPhone.trim()
-      });
-
-      if (fbRes && fbRes.success) {
-        setSuccessMessage('Compte créé avec succès ! 50 points de bienvenue offerts 🎁');
-        try {
-          await apiRegister({
-            email: regEmail.trim(),
-            password: regPassword,
-            firstName: regFirstName.trim(),
-            lastName: regLastName.trim(),
-            city: regCity.trim()
-          });
-        } catch (e) {
-          // background sync
-        }
-        setTimeout(() => {
-          if (onAuthSuccess) onAuthSuccess(fbRes.user);
-          onClose();
-        }, 800);
-        return;
-      }
-
-      // 2. Fallback to local registration if Firebase fails
       const res = await apiRegister({
         email: regEmail.trim(),
         password: regPassword,
         firstName: regFirstName.trim(),
         lastName: regLastName.trim(),
+        phone: regPhone.trim(),
         city: regCity.trim()
       });
-
-      if (res && res.success) {
-        setSuccessMessage('Compte créé avec succès ! 50 points de bienvenue offerts 🎁');
+      if (res && res.success && res.user) {
+        setSuccessMessage(
+          res.user.emailVerified
+            ? 'Compte créé avec succès !'
+            : 'Compte créé ! Vérifiez votre adresse e-mail pour activer toutes les fonctions de votre compte.'
+        );
         setTimeout(() => {
           if (onAuthSuccess) onAuthSuccess(res.user);
           onClose();
         }, 800);
       } else {
-        setErrorMessage(fbRes?.error || res?.error || 'Impossible de créer le compte.');
+        setErrorMessage(res?.error || 'Impossible de créer le compte.');
       }
     } catch (err) {
       setErrorMessage('Erreur réseau. Veuillez réessayer.');
@@ -264,7 +167,7 @@ export default function AuthModal({
           <p className="auth-subtitle">
             {mode === 'login'
               ? (ta.loginSubtitle || 'Greifen Sie auf Ihre Bestellungen und Treuepunkte zu.')
-              : (ta.registerSubtitle || 'Erstellen Sie Ihr Konto in wenigen Sekunden und erhalten Sie 50 Treuepunkte.')}
+              : (ta.registerSubtitle || 'Erstellen Sie Ihr Konto in wenigen Sekunden.')}
           </p>
         </div>
 
@@ -289,7 +192,6 @@ export default function AuthModal({
             }}
           >
             {ta.registerBtn || (lang === 'fr' ? 'Créer un compte' : lang === 'en' ? 'Create Account' : 'Registrieren')}
-            <span className="auth-tab-badge">+50 pts</span>
           </button>
         </div>
 
@@ -299,8 +201,8 @@ export default function AuthModal({
             <button
               type="button"
               className="auth-social-btn auth-google-btn"
-              onClick={handleGoogleSignIn}
-              disabled={loading}
+              disabled
+              aria-disabled="true"
               title={ta.googleBtn || 'Google'}
             >
               <svg className="google-icon" width="18" height="18" viewBox="0 0 24 24">
@@ -327,8 +229,8 @@ export default function AuthModal({
             <button
               type="button"
               className="auth-social-btn auth-apple-btn"
-              onClick={handleAppleSignIn}
-              disabled={loading}
+              disabled
+              aria-disabled="true"
               title={ta.appleBtn || 'Apple'}
             >
               <svg className="apple-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -338,6 +240,15 @@ export default function AuthModal({
             </button>
           </div>
 
+          <p style={{ textAlign: 'center', fontSize: '0.78rem', color: '#64748b', margin: '0.5rem 0 0' }}>
+            {lang === 'fr'
+              ? 'Connexion Google / Apple indisponible pour le moment — utilisez votre adresse e-mail.'
+              : lang === 'de'
+                ? 'Google-/Apple-Anmeldung derzeit nicht verfügbar — bitte mit E-Mail anmelden.'
+                : lang === 'es'
+                  ? 'Inicio de sesión con Google / Apple no disponible por el momento: usa tu correo electrónico.'
+                  : 'Google / Apple sign-in is currently unavailable — please use your email address.'}
+          </p>
           <div className="auth-divider">
             <span>{ta.orDivider || (lang === 'fr' ? 'ou avec votre adresse e-mail' : lang === 'en' ? 'or with your email' : 'oder mit Ihrer E-Mail')}</span>
           </div>
@@ -431,7 +342,7 @@ export default function AuthModal({
                   setErrorMessage('');
                 }}
               >
-                {lang === 'fr' ? 'Créer un compte (+50 pts offerts)' : lang === 'en' ? 'Create an account (+50 pts gift)' : 'Konto erstellen (+50 Punkte)'}
+                {lang === 'fr' ? 'Créer un compte' : lang === 'en' ? 'Create an account' : 'Konto erstellen'}
               </button>
             </div>
           </form>
@@ -440,14 +351,6 @@ export default function AuthModal({
         {/* REGISTER FORM */}
         {mode === 'register' && (
           <form onSubmit={handleRegisterSubmit} className="auth-form">
-            <div className="auth-welcome-gift-card">
-              <Gift size={20} color="#ec4899" />
-              <div>
-                <strong>{lang === 'fr' ? '50 points de bienvenue offerts' : lang === 'en' ? '50 Welcome Points Gift' : '50 Willkommens-Treuepunkte'}</strong>
-                <p>{lang === 'fr' ? "Cumulables dès votre première commande pour débloquer des bons d'achat." : lang === 'en' ? 'Valid on your first order to unlock discount vouchers.' : 'Sofort aktivierbar zur Einlösung bei Ihrer nächsten Bestellung.'}</p>
-              </div>
-            </div>
-
             <div className="auth-row-2">
               <div className="auth-form-group">
                 <label htmlFor="reg-first-name">{ta.firstName || 'Vorname'}</label>

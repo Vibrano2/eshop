@@ -1,16 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import { Star, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { TESTIMONIALS } from '../data/testimonials';
-import { PRODUCTS } from '../data/products';
+import { PRODUCTS as RAW_PRODUCTS } from '../data/products';
+import { sanitizeStaticProduct } from '../services/api';
+
 import { TRANSLATIONS } from '../data/translations';
 import { getProductName } from '../utils/localizeProduct';
+
+const PRODUCTS = RAW_PRODUCTS.map(sanitizeStaticProduct);
 
 export default function ReviewsSection({ lang = 'de' }) {
   const [liveReviews, setLiveReviews] = useState([]);
 
   useEffect(() => {
     let active = true;
-    fetch('/api/reviews/recent')
+    fetch('/api/reviews/recent', { credentials: 'include' })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (active && data?.success && Array.isArray(data.reviews) && data.reviews.length > 0) {
@@ -33,7 +37,7 @@ export default function ReviewsSection({ lang = 'de' }) {
           id: rev.id,
           name: rev.author_name,
           location: rev.country_code || 'EU',
-          rating: Number(rev.rating) || 5,
+          rating: Number(rev.rating) || 0,
           verified: Boolean(rev.is_verified_buyer),
           title: rev.title || '',
           text: rev.comment,
@@ -69,6 +73,11 @@ export default function ReviewsSection({ lang = 'de' }) {
           </p>
         </div>
 
+        {itemsToRender.length === 0 ? (
+          <p className="section-subtitle" style={{ textAlign: 'center' }}>
+            {lang === 'fr' ? 'Aucun avis pour le moment.' : lang === 'de' ? 'Noch keine Bewertungen.' : lang === 'es' ? 'Aún no hay opiniones.' : 'No reviews yet.'}
+          </p>
+        ) : (
         <div className="reviews-grid">
           {itemsToRender.map((item) => (
             <article key={item.id} className="review-card">
@@ -106,6 +115,7 @@ export default function ReviewsSection({ lang = 'de' }) {
             </article>
           ))}
         </div>
+        )}
       </div>
     </section>
   );

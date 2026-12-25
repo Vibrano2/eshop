@@ -1,11 +1,11 @@
 // Loyalty & Referral Program Data & Utilities
+// Reward voucher codes are generated server-side on claim; none are static.
 
 export const LOYALTY_REWARDS = [
   {
     id: 'reward-5',
     pointsRequired: 100,
     discountAmount: 5.0,
-    code: 'FIDELITE5',
     minSubtotal: 25.0,
     title: {
       fr: 'Bon d’achat de 5 €',
@@ -22,7 +22,6 @@ export const LOYALTY_REWARDS = [
     id: 'reward-10',
     pointsRequired: 200,
     discountAmount: 10.0,
-    code: 'FIDELITE10',
     minSubtotal: 40.0,
     title: {
       fr: 'Bon d’achat de 10 €',
@@ -39,7 +38,6 @@ export const LOYALTY_REWARDS = [
     id: 'reward-20',
     pointsRequired: 350,
     discountAmount: 20.0,
-    code: 'FIDELITE20',
     minSubtotal: 60.0,
     title: {
       fr: 'Bon d’achat VIP de 20 €',

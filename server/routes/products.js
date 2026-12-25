@@ -3,12 +3,26 @@ import { db } from '../db.js';
 
 const router = Router();
 
-// Helper to format product row
+// Rating/reviewsCount always come from the real product_reviews
+// aggregate (0 when there are no reviews) — never from catalogue data.
+// details_json is also stripped of any legacy invented social proof.
+const PRODUCT_SELECT = `
+  SELECT p.*,
+         COALESCE(ROUND(AVG(r.rating), 1), 0) AS real_rating,
+         COUNT(r.id) AS real_reviews_count
+  FROM products p
+  LEFT JOIN product_reviews r ON r.product_id = p.id
+`;
+
 function formatProduct(row) {
   let details = {};
   try {
     details = JSON.parse(row.details_json || '{}');
-  } catch {}
+  } catch { details = {}; }
+  delete details.rating;
+  delete details.reviewsCount;
+  delete details.reviewCount;
+  delete details.customerReviews;
 
   return {
     id: row.id,
@@ -20,8 +34,8 @@ function formatProduct(row) {
     price: row.price,
     originalPrice: row.original_price,
     stock: row.stock,
-    rating: row.rating,
-    reviewsCount: row.reviews_count,
+    rating: row.real_reviews_count > 0 ? Number(row.real_rating) : 0,
+    reviewsCount: Number(row.real_reviews_count) || 0,
     image: row.image,
     imageDisplayMode: row.image_display_mode,
     isBestSeller: Boolean(row.is_best_seller),
@@ -34,69 +48,58 @@ function formatProduct(row) {
 // GET /api/products
 router.get('/', (req, res) => {
   try {
-    const {
-      category,
-      subcategory,
-      q,
-      minPrice,
-      maxPrice,
-      sort = 'popular',
-      limit = 120,
-      page = 1
-    } = req.query;
-
+    const { category, subcategory, q, minPrice, maxPrice, sort = 'popular' } = req.query;
     const conditions = [];
     const params = [];
 
-    if (category && category !== 'all') {
+    if (typeof category === 'string' && category && category !== 'all') {
       if (category === 'tech' || category === 'technologie') {
-        conditions.push("(category = 'tech' OR category = 'technologie')");
+        conditions.push("(p.category = 'tech' OR p.category = 'technologie')");
       } else if (category === 'voyage-auto' || category === 'voyage' || category === 'auto') {
-        conditions.push("(category = 'voyage-auto' OR category = 'voyage' OR category = 'auto')");
+        conditions.push("(p.category = 'voyage-auto' OR p.category = 'voyage' OR p.category = 'auto')");
       } else {
-        conditions.push('category = ?');
+        conditions.push('p.category = ?');
         params.push(category);
       }
     }
-
-    if (subcategory) {
-      conditions.push('subcategory = ?');
+    if (typeof subcategory === 'string' && subcategory) {
+      conditions.push('p.subcategory = ?');
       params.push(subcategory);
     }
-
-    if (minPrice) {
-      conditions.push('price >= ?');
+    if (minPrice !== undefined && Number.isFinite(Number(minPrice))) {
+      conditions.push('p.price >= ?');
       params.push(Number(minPrice));
     }
-
-    if (maxPrice) {
-      conditions.push('price <= ?');
+    if (maxPrice !== undefined && Number.isFinite(Number(maxPrice))) {
+      conditions.push('p.price <= ?');
       params.push(Number(maxPrice));
     }
-
-    if (q && q.trim()) {
-      conditions.push('(LOWER(name) LIKE ? OR LOWER(category) LIKE ? OR LOWER(subcategory) LIKE ? OR LOWER(short_description) LIKE ?)');
-      const term = `%${q.toLowerCase().trim()}%`;
+    if (typeof q === 'string' && q.trim()) {
+      conditions.push(
+        "(LOWER(p.name) LIKE ? ESCAPE '\\' OR LOWER(p.category) LIKE ? ESCAPE '\\' " +
+        "OR LOWER(p.subcategory) LIKE ? ESCAPE '\\' OR LOWER(p.short_description) LIKE ? ESCAPE '\\')"
+      );
+      const term = `%${q.toLowerCase().trim().replace(/[\\%_]/g, '\\$&')}%`;
       params.push(term, term, term, term);
     }
 
-    let whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+    const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
 
-    let orderBy = "ORDER BY CASE WHEN json_extract(details_json, '$.isCurated') = 1 THEN 0 ELSE 1 END ASC, is_best_seller DESC, rating DESC";
-    if (sort === 'price-asc') orderBy = 'ORDER BY price ASC';
-    if (sort === 'price-desc') orderBy = 'ORDER BY price DESC';
-    if (sort === 'rating') orderBy = 'ORDER BY rating DESC';
-    if (sort === 'new') orderBy = 'ORDER BY is_new DESC, rowid DESC';
+    let orderBy = "ORDER BY CASE WHEN json_extract(p.details_json, '$.isCurated') = 1 THEN 0 ELSE 1 END ASC, p.is_best_seller DESC, real_rating DESC, real_reviews_count DESC";
+    if (sort === 'price-asc') orderBy = 'ORDER BY p.price ASC';
+    if (sort === 'price-desc') orderBy = 'ORDER BY p.price DESC';
+    if (sort === 'rating') orderBy = 'ORDER BY real_rating DESC, real_reviews_count DESC';
+    if (sort === 'new') orderBy = 'ORDER BY p.is_new DESC, p.rowid DESC';
 
-    const countStmt = db.prepare(`SELECT count(*) as total FROM products ${whereClause}`);
-    const total = countStmt.get(...params).total;
-
-    const parsedLimit = Math.min(200, Math.max(1, Number(limit) || 50));
-    const parsedPage = Math.max(1, Number(page) || 1);
+    const total = db.prepare(`SELECT COUNT(*) AS total FROM products p ${whereClause}`)
+      .get(...params).total;
+    const parsedLimit = Math.min(200, Math.max(1, Number(req.query.limit) || 50));
+    const parsedPage = Math.max(1, Number(req.query.page) || 1);
     const offset = (parsedPage - 1) * parsedLimit;
 
-    const listQuery = `SELECT * FROM products ${whereClause} ${orderBy} LIMIT ? OFFSET ?`;
-    const rows = db.prepare(listQuery).all(...params, parsedLimit, offset);
+    const rows = db.prepare(
+      `${PRODUCT_SELECT} ${whereClause} GROUP BY p.id ${orderBy} LIMIT ? OFFSET ?`
+    ).all(...params, parsedLimit, offset);
 
     res.json({
       success: true,
@@ -114,24 +117,22 @@ router.get('/', (req, res) => {
 // GET /api/products/:id (also matches by slug or sku)
 router.get('/:id', (req, res) => {
   try {
-    const { id } = req.params;
-    const cleanLookup = String(id || '').trim();
-    const row = db.prepare('SELECT * FROM products WHERE id = ? OR slug = ? OR sku = ?').get(cleanLookup, cleanLookup, cleanLookup);
-
+    const cleanLookup = String(req.params.id || '').trim();
+    const row = db.prepare(
+      `${PRODUCT_SELECT} WHERE p.id = ? OR p.slug = ? OR p.sku = ? GROUP BY p.id`
+    ).get(cleanLookup, cleanLookup, cleanLookup);
     if (!row) {
       return res.status(404).json({ success: false, error: 'Product not found' });
     }
-
     const product = formatProduct(row);
-
-    // Fetch related products in the same category
-    const relatedRows = db.prepare('SELECT * FROM products WHERE category = ? AND id != ? LIMIT 4').all(row.category, id);
+    const relatedRows = db.prepare(
+      `${PRODUCT_SELECT} WHERE p.category = ? AND p.id != ? GROUP BY p.id LIMIT 4`
+    ).all(row.category, row.id);
     product.relatedProducts = relatedRows.map(formatProduct);
-
-    res.json({ success: true, product });
+    return res.json({ success: true, product });
   } catch (err) {
     console.error('Error fetching product by id:', err);
-    res.status(500).json({ success: false, error: 'Failed to retrieve product' });
+    return res.status(500).json({ success: false, error: 'Failed to retrieve product' });
   }
 });
 

@@ -5,7 +5,7 @@
  */
 
 const DEFAULT_TITLE = "eshopstore.shop — Gadgets Pratiques du Quotidien | Livraison Rapide UE";
-const DEFAULT_DESC = "Découvrez notre sélection de gadgets innovants et astucieux pour la maison, la voiture, les animaux et le voyage. Expédition rapide depuis l'Union Européenne en 2 à 5 jours.";
+const DEFAULT_DESC = "Découvrez notre sélection de gadgets innovants et astucieux pour la maison, la voiture, les animaux et le voyage. Livraison suivie en Europe en 5 à 9 jours ouvrés.";
 const DEFAULT_IMAGE = "https://eshopstore.shop/og-image.png";
 const BASE_URL = "https://eshopstore.shop";
 
@@ -92,8 +92,12 @@ export function injectProductJsonLd(product, reviews = [], customUrl = null) {
   }
 
   const priceFormatted = Number(product.price || 0).toFixed(2);
-  const ratingValue = Number(product.rating || 4.8).toFixed(1);
-  const reviewCount = Number(product.reviewCount || product.reviews_count || product.reviewsCount || Math.max(1, reviews.length));
+  // Only real API aggregates may feed aggregateRating; static catalogue
+  // ratings are zeroed, so zero/absent counts omit the block entirely.
+  const reviewCount = Number(product.reviewCount || product.reviews_count || product.reviewsCount || 0);
+  const ratingValue = reviewCount > 0 && Number(product.rating) > 0
+    ? Number(product.rating).toFixed(1)
+    : null;
   const productUrl = customUrl ? toAbsoluteUrl(customUrl) : `${BASE_URL}/${product.category || 'products'}?product=${product.id}`;
 
   const rawImages = [
@@ -123,12 +127,13 @@ export function injectProductJsonLd(product, reviews = [], customUrl = null) {
       "url": productUrl,
       "priceCurrency": "EUR",
       "price": priceFormatted,
-      "priceValidUntil": "2027-12-31",
       "itemCondition": "https://schema.org/NewCondition",
-      "availability": (product.stock ?? 50) > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      ...(typeof product.stock === 'number'
+        ? { "availability": product.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock" }
+        : {}),
       "seller": {
         "@type": "Organization",
-        "name": "ESHOP EUROPE COMMERCE SAS"
+        "name": "EshopStore"
       },
       "shippingDetails": {
         "@type": "OfferShippingDetails",
@@ -161,36 +166,41 @@ export function injectProductJsonLd(product, reviews = [], customUrl = null) {
         "@type": "MerchantReturnPolicy",
         "applicableCountry": "EU",
         "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-        "merchantReturnDays": 30,
+        "merchantReturnDays": 14,
         "returnMethod": "https://schema.org/ReturnByMail",
         "returnFees": "https://schema.org/FreeReturn"
       }
     },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": ratingValue,
-      "reviewCount": reviewCount,
-      "bestRating": "5",
-      "worstRating": "1"
-    }
+    ...(ratingValue ? {
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": ratingValue,
+        "reviewCount": reviewCount,
+        "bestRating": "5",
+        "worstRating": "1"
+      }
+    } : {})
   };
 
   // Add individual reviews if available
   if (reviews && reviews.length > 0) {
-    schemaData.review = reviews.slice(0, 5).map((r) => ({
-      "@type": "Review",
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": String(r.rating || 5),
-        "bestRating": "5"
-      },
-      "author": {
-        "@type": "Person",
-        "name": r.author_name || "Client Vérifié"
-      },
-      "datePublished": (r.created_at || new Date().toISOString()).split('T')[0],
-      "reviewBody": r.comment || r.title || "Produit conforme et de bonne qualité."
-    }));
+    schemaData.review = reviews
+      .filter((r) => Number(r.rating) > 0 && (r.comment || r.title))
+      .slice(0, 5)
+      .map((r) => ({
+        "@type": "Review",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": String(r.rating),
+          "bestRating": "5"
+        },
+        "author": {
+          "@type": "Person",
+          "name": r.author_name || "Client"
+        },
+        ...(r.created_at ? { "datePublished": r.created_at.split('T')[0] } : {}),
+        "reviewBody": r.comment || r.title
+      }));
   }
 
   scriptEl.textContent = JSON.stringify(schemaData, null, 2);

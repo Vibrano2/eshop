@@ -1,21 +1,18 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { formatPrice } from '../utils/formatPrice';
 import {
   X,
-  Timer,
-  Tag,
   ArrowRight,
   ShieldCheck,
   Truck,
   RotateCcw,
-  Sparkles,
-  ShoppingBag,
-  Percent,
-  Check
+  ShoppingBag
 } from 'lucide-react';
 
-const INITIAL_SECONDS = 15 * 60; // 15 minutes countdown
-
+/**
+ * Exit-intent cart reminder. No invented discount code, countdown or
+ * reservation claim: it simply reminds the shopper of their cart.
+ */
 export default function AbandonedCartModal({
   isOpen,
   onClose,
@@ -24,38 +21,15 @@ export default function AbandonedCartModal({
   onApplyDiscountAndCheckout,
   onApplyDiscountAndStay
 }) {
-  const [secondsLeft, setSecondsLeft] = useState(INITIAL_SECONDS);
-  const [copied, setCopied] = useState(false);
-
-  // Live countdown timer
   useEffect(() => {
-    if (!isOpen) return;
-
-    const interval = setInterval(() => {
-      setSecondsLeft((prev) => {
-        if (prev <= 1) {
-          clearInterval(interval);
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, [isOpen]);
-
-  // Close on Escape key
-  useEffect(() => {
+    if (!isOpen) return undefined;
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape' && isOpen) {
-        onClose();
-      }
+      if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  // Lock body scroll when open
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
@@ -69,20 +43,6 @@ export default function AbandonedCartModal({
 
   if (!isOpen || items.length === 0) return null;
 
-  const minutes = Math.floor(secondsLeft / 60);
-  const seconds = secondsLeft % 60;
-  const formattedTime = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
-  const progressPercent = (secondsLeft / INITIAL_SECONDS) * 100;
-
-  const discountAmount = subtotal * 0.10;
-  const discountedTotal = Math.max(0, subtotal - discountAmount);
-
-  const handleCopyCode = () => {
-    navigator.clipboard.writeText('REVIENS10');
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
-  };
-
   return (
     <div
       className="abandoned-cart-overlay animate-fade-in"
@@ -95,71 +55,33 @@ export default function AbandonedCartModal({
         className="abandoned-cart-modal"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Urgent Top Progress Bar */}
-        <div className="countdown-progress-bar-wrap">
-          <div
-            className="countdown-progress-bar-fill"
-            style={{ width: `${progressPercent}%` }}
-          />
-        </div>
-
-        {/* Close Button */}
         <button
           type="button"
           className="abandoned-cart-close-btn"
           onClick={onClose}
-          aria-label="Fermer l'offre"
+          aria-label="Fermer"
         >
           <X size={20} />
         </button>
 
         <div className="abandoned-cart-content">
-          {/* Header Badge & Title */}
           <div className="abandoned-header-center">
             <div className="abandoned-gift-pill">
-              <Sparkles size={16} />
-              <span>Cadeau Exclusif de Bienvenue</span>
+              <ShoppingBag size={16} />
+              <span>Votre panier</span>
             </div>
 
             <h2 id="abandoned-cart-title" className="abandoned-cart-heading">
-              Attendez ! Ne repartez pas sans vos articles 🎁
+              Vous avez des articles dans votre panier
             </h2>
 
             <p className="abandoned-cart-sub">
-              Vos articles sont réservés dans votre panier. Profitez exceptionnellement de{' '}
-              <strong>-10% supplémentaires immédiats</strong> pour finaliser votre commande.
+              Souhaitez-vous finaliser votre commande ou continuer vos achats ?
+              Si vous avez un code promo personnel (newsletter ou fidélité), il sera
+              validé dans votre panier.
             </p>
           </div>
 
-          {/* Live Countdown Card */}
-          <div className="abandoned-countdown-box">
-            <div className="countdown-clock-row">
-              <Timer size={18} className="countdown-pulse-icon" />
-              <span className="countdown-text">Offre valable pendant encore :</span>
-              <span className="countdown-timer-digits">{formattedTime}</span>
-            </div>
-          </div>
-
-          {/* Coupon Display Card */}
-          <div className="abandoned-coupon-banner">
-            <div className="coupon-code-wrap">
-              <Tag size={16} className="coupon-tag-icon" />
-              <span className="coupon-code-value">REVIENS10</span>
-              <button
-                type="button"
-                className="coupon-copy-btn"
-                onClick={handleCopyCode}
-                title="Copier le code promo"
-              >
-                {copied ? <Check size={14} color="#10b981" /> : 'Copier'}
-              </button>
-            </div>
-            <span className="coupon-benefit-text">
-              -10% de remise immédiate sur votre panier
-            </span>
-          </div>
-
-          {/* Cart Preview & Calculation */}
           <div className="abandoned-cart-preview-box">
             <div className="preview-items-row">
               {items.slice(0, 3).map((item) => (
@@ -186,63 +108,44 @@ export default function AbandonedCartModal({
             </div>
 
             <div className="preview-pricing-col">
-              <div className="pricing-line">
-                <span className="pricing-label">Sous-total initial :</span>
-                <span className="pricing-val old-price">{formatPrice(subtotal)}</span>
-              </div>
-              <div className="pricing-line discount-line">
-                <span className="pricing-label">Réduction immédiate (-10%) :</span>
-                <span className="pricing-val discount-val">-{formatPrice(discountAmount)}</span>
-              </div>
               <div className="pricing-line total-line">
-                <span className="pricing-label">Nouveau total :</span>
-                <span className="pricing-val new-total">{formatPrice(discountedTotal)}</span>
+                <span className="pricing-label">Sous-total :</span>
+                <span className="pricing-val new-total">{formatPrice(subtotal)}</span>
               </div>
             </div>
           </div>
 
-          {/* Action Buttons */}
           <div className="abandoned-actions-stack">
             <button
               type="button"
               className="btn btn-primary abandoned-primary-btn"
-              onClick={() => onApplyDiscountAndCheckout('REVIENS10')}
+              onClick={() => onApplyDiscountAndCheckout?.()}
             >
-              <Percent size={18} />
-              <span>Valider mes -10% et commander ({formatPrice(discountedTotal)})</span>
+              <span>Finaliser ma commande ({formatPrice(subtotal)})</span>
               <ArrowRight size={18} />
             </button>
 
             <button
               type="button"
               className="abandoned-secondary-btn"
-              onClick={() => onApplyDiscountAndStay('REVIENS10')}
+              onClick={() => onApplyDiscountAndStay?.()}
             >
-              <span>Appliquer les -10% et continuer mes achats</span>
-            </button>
-
-            <button
-              type="button"
-              className="abandoned-refuse-btn"
-              onClick={onClose}
-            >
-              Non merci, je préfère payer le prix fort
+              <span>Continuer mes achats</span>
             </button>
           </div>
 
-          {/* Reassurance Pillars Footer */}
           <div className="abandoned-reassurance-row">
             <div className="reassurance-mini-pill">
               <Truck size={14} color="#059669" />
-              <span>Expédition 2-4j UE</span>
+              <span>Livraison suivie 5–9 j ouvrés</span>
             </div>
             <div className="reassurance-mini-pill">
               <ShieldCheck size={14} color="#059669" />
-              <span>Paiement 3D-Secure</span>
+              <span>Paiement sécurisé Stripe</span>
             </div>
             <div className="reassurance-mini-pill">
               <RotateCcw size={14} color="#059669" />
-              <span>30j satisfait ou remboursé</span>
+              <span>Rétractation 14 jours (UE)</span>
             </div>
           </div>
         </div>

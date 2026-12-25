@@ -206,8 +206,11 @@ export default function ProductCompareModal({
                                   'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200&auto=format&fit=crop&q=80';
                               }}
                             />
-                            {product.badge && (
-                              <span className="matrix-badge">{product.badge}</span>
+                            {product.badge === 'Best Seller' && (
+                              <span className="matrix-badge">Sélection</span>
+                            )}
+                            {product.badge === 'New' && (
+                              <span className="matrix-badge">Nouveau</span>
                             )}
                           </div>
 
@@ -256,18 +259,22 @@ export default function ProductCompareModal({
                   {/* Row: Note & Avis vérifiés */}
                   <tr className={highlightDiffs && isRatingDifferent ? 'diff-highlight-row' : ''}>
                     <td className="matrix-label-col">
-                      <strong>Note & Avis vérifiés</strong>
-                      <span className="label-sub">Moyenne clients UE</span>
+                      <strong>Note & Avis</strong>
+                      <span className="label-sub">Avis clients publiés</span>
                     </td>
                     {comparedProducts.map((p) => (
                       <td key={p.id} className="matrix-data-cell">
-                        <div className="matrix-rating-row">
-                          <Star size={15} fill="#f59e0b" color="#f59e0b" />
-                          <span className="rating-num">
-                            <strong>{p.rating.toFixed(1)}</strong> / 5
-                          </span>
-                          <span className="reviews-num">({p.reviewCount} avis)</span>
-                        </div>
+                        {(p.reviewCount ?? p.reviewsCount ?? 0) > 0 && p.rating > 0 ? (
+                          <div className="matrix-rating-row">
+                            <Star size={15} fill="#f59e0b" color="#f59e0b" />
+                            <span className="rating-num">
+                              <strong>{Number(p.rating).toFixed(1)}</strong> / 5
+                            </span>
+                            <span className="reviews-num">({p.reviewCount ?? p.reviewsCount} avis)</span>
+                          </div>
+                        ) : (
+                          <span className="reviews-num">Aucun avis pour le moment</span>
+                        )}
                       </td>
                     ))}
                   </tr>
@@ -276,22 +283,22 @@ export default function ProductCompareModal({
                   <tr className={highlightDiffs && isStockDifferent ? 'diff-highlight-row' : ''}>
                     <td className="matrix-label-col">
                       <strong>Disponibilité & Expédition</strong>
-                      <span className="label-sub">Entrepôts situés en France & UE</span>
+                      <span className="label-sub">Livraison suivie en Europe</span>
                     </td>
                     {comparedProducts.map((p) => (
                       <td key={p.id} className="matrix-data-cell">
                         <div className="matrix-stock-info">
-                          {p.stock && p.stock > 0 ? (
+                          {typeof p.stock === 'number' && p.stock <= 0 ? (
+                            <span className="stock-tag-out">Rupture temporaire</span>
+                          ) : (
                             <span className="stock-tag-available">
                               <Check size={13} />
-                              <span>En stock ({p.stock} ex.)</span>
+                              <span>{typeof p.stock === 'number' ? `En stock (${p.stock} ex.)` : 'Disponible'}</span>
                             </span>
-                          ) : (
-                            <span className="stock-tag-out">Rupture temporaire</span>
                           )}
                           <div className="shipping-delay-tag">
                             <Truck size={13} />
-                            <span>{p.shippingEU || 'Expédition 2-4 jours UE'}</span>
+                            <span>{p.shippingEU || 'Livraison 5-9 jours ouvrés'}</span>
                           </div>
                         </div>
                       </td>
@@ -407,7 +414,7 @@ export default function ProductCompareModal({
                           </div>
                           <div className="guarantee-item">
                             <RotateCcw size={14} color="#2563eb" />
-                            <span>30 jours satisfait ou remboursé</span>
+                            <span>Rétractation 14 jours (UE)</span>
                           </div>
                         </div>
                       </td>

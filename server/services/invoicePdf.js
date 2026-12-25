@@ -1,4 +1,5 @@
 import PDFDocument from 'pdfkit';
+import { getLegalIdentity } from './legal.js';
 
 /**
  * Generates an official European tax invoice PDF document
@@ -32,10 +33,18 @@ export function generateInvoicePdf(order, items, outputStream) {
       })
     : new Date().toLocaleDateString('fr-FR');
 
-  const totalTtc = Number(order.total_amount || order.totalAmount || 0);
-  const discountAmount = Number(order.discount_amount || order.discountAmount || 0);
-  const shippingFee = Number(order.shipping_fee || order.shippingFee || 0);
-  const subtotal = Number(order.subtotal || totalTtc);
+  const num = (v, fallback = 0) => {
+    const n = Number(v);
+    return Number.isFinite(n) ? n : fallback;
+  };
+  // Prices are TTC with 20% VAT included. The stored total already
+  // reflects the discount and shipping; the discount is shown for
+  // information only and is never subtracted a second time.
+  const totalTtc = num(order.total_amount ?? order.totalAmount, 0);
+  const discountAmount = num(order.discount_amount ?? order.discountAmount, 0);
+  const shippingFee = num(order.shipping_fee ?? order.shippingFee, 0);
+  const subtotal = num(order.subtotal, totalTtc);
+  const legal = getLegalIdentity();
 
   // European VAT calculations (Standard French 20% included in B2C retail prices)
   const totalHt = totalTtc / 1.20;
@@ -48,7 +57,7 @@ export function generateInvoicePdf(order, items, outputStream) {
   const postalCode = order.postal_code || order.postalCode || order.customer?.postalCode || '';
   const city = order.city || order.customer?.city || '';
   const countryCode = order.country_code || order.countryCode || order.customer?.country || 'FR';
-  const carrier = order.carrier || (countryCode === 'FR' ? 'Colissimo Suivi' : 'DHL Express Europe');
+  const carrier = order.carrier || '';
 
   // --- TOP ACCENT BANNER ---
   doc
@@ -64,13 +73,13 @@ export function generateInvoicePdf(order, items, outputStream) {
     .fillColor('#1e3a8a')
     .text('eshop', 40, y, { continued: true })
     .fillColor('#2563eb')
-    .text('-store.eu', { continued: false });
+    .text('store.shop', { continued: false });
 
   doc
     .font('Helvetica')
     .fontSize(8.5)
     .fillColor('#64748b')
-    .text('Plateforme Logistique & E-commerce Européenne', 40, y + 26);
+    .text('Boutique en ligne', 40, y + 26);
 
   // --- INVOICE METADATA BADGE (Right aligned) ---
   const boxX = 350;
@@ -85,7 +94,7 @@ export function generateInvoicePdf(order, items, outputStream) {
     .font('Helvetica-Bold')
     .fontSize(11)
     .fillColor('#1e3a8a')
-    .text('FACTURE ACQUITTÉE', boxX + 12, y + 4);
+    .text(legal.configured ? 'FACTURE ACQUITTÉE' : 'FACTURE — NON OFFICIELLE', boxX + 12, y + 4);
 
   // Green "Payé" pill
   doc
@@ -132,20 +141,42 @@ export function generateInvoicePdf(order, items, outputStream) {
     .fillColor('#2563eb')
     .text('ÉMETTEUR / VENDEUR', 50, y + 10);
 
-  doc
-    .font('Helvetica-Bold')
-    .fontSize(9.5)
-    .fillColor('#0f172a')
-    .text('ESHOP EUROPE COMMERCE SAS', 50, y + 23);
+  if (legal.configured) {
+    const sellerName = [legal.companyName, legal.legalForm].filter(Boolean).join(' ');
+    const sellerAddress = [legal.address, [legal.postalCode, legal.city].filter(Boolean).join(' '), legal.country]
+      .filter(Boolean).join(', ');
+    const sellerIds = [
+      legal.siret ? `SIRET : ${legal.siret}` : null,
+      legal.rcs ? `RCS : ${legal.rcs}` : null
+    ].filter(Boolean).join(' • ');
+    doc
+      .font('Helvetica-Bold')
+      .fontSize(9.5)
+      .fillColor('#0f172a')
+      .text(sellerName, 50, y + 23, { width: 235 });
 
-  doc
-    .font('Helvetica')
-    .fontSize(8)
-    .fillColor('#475569')
-    .text('15 Rue de Rivoli, 75001 Paris, France', 50, y + 36)
-    .text('SIRET : 912 345 678 00019 • RCS Paris B 912 345 678', 50, y + 48)
-    .text('N° TVA intracommunautaire : FR 82 912 345 678', 50, y + 60)
-    .text('Support : facturation@eshopstore.shop', 50, y + 72);
+    doc
+      .font('Helvetica')
+      .fontSize(8)
+      .fillColor('#475569')
+      .text(sellerAddress, 50, y + 36, { width: 235 })
+      .text(sellerIds, 50, y + 48, { width: 235 })
+      .text(`N° TVA intracommunautaire : ${legal.vatNumber}`, 50, y + 60, { width: 235 })
+      .text(legal.supportEmail ? `Support : ${legal.supportEmail}` : '', 50, y + 72, { width: 235 });
+  } else {
+    doc
+      .font('Helvetica-Bold')
+      .fontSize(9.5)
+      .fillColor('#b91c1c')
+      .text('Identité légale à configurer (LEGAL_*)', 50, y + 23, { width: 235 });
+
+    doc
+      .font('Helvetica')
+      .fontSize(8)
+      .fillColor('#475569')
+      .text('Document non officiel — ne pas utiliser comme facture.', 50, y + 40, { width: 235 })
+      .text(legal.supportEmail ? `Support : ${legal.supportEmail}` : '', 50, y + 56, { width: 235 });
+  }
 
   // Customer Card
   doc
@@ -162,16 +193,16 @@ export function generateInvoicePdf(order, items, outputStream) {
     .font('Helvetica-Bold')
     .fontSize(9.5)
     .fillColor('#0f172a')
-    .text(`${firstName} ${lastName}`.trim() || 'Client Vérifié', 315, y + 23);
+    .text(`${firstName} ${lastName}`.trim() || 'Client', 315, y + 23);
 
   doc
     .font('Helvetica')
     .fontSize(8)
     .fillColor('#475569')
-    .text(shippingAddress || 'Adresse enregistrée', 315, y + 36)
+    .text(shippingAddress || '—', 315, y + 36)
     .text(`${postalCode} ${city} (${countryCode})`.trim(), 315, y + 48)
-    .text(`Email : ${customerEmail || 'client@eshopstore.shop'}`, 315, y + 60)
-    .text(`Acheminement : ${carrier}`, 315, y + 72);
+    .text(`Email : ${customerEmail || '—'}`, 315, y + 60)
+    .text(carrier ? `Acheminement : ${carrier}` : '', 315, y + 72);
 
   y += 105;
 
@@ -186,7 +217,7 @@ export function generateInvoicePdf(order, items, outputStream) {
     .fillColor('#1e40af')
     .text('RÈGLEMENT SÉCURISÉ :', 50, y + 7, { continued: true })
     .font('Helvetica')
-    .text(` Carte Bancaire • Authentification 3D Secure v2 DSP2 validée • Transaction acquittée`, { continued: false });
+    .text(` Carte bancaire • Commande acquittée`, { continued: false });
 
   y += 34;
 
@@ -231,8 +262,8 @@ export function generateInvoicePdf(order, items, outputStream) {
     }
 
     const title = item.product_name || item.name || 'Article Eshop';
-    const qty = Number(item.quantity || 1);
-    const unitTtc = Number(item.unit_price || item.price || 0);
+    const qty = Math.max(1, Math.round(num(item.quantity, 1)) || 1);
+    const unitTtc = num(item.unit_price ?? item.unitPrice ?? item.price, 0);
     const unitHt = unitTtc / 1.20;
     const lineTotalTtc = unitTtc * qty;
 
@@ -264,9 +295,12 @@ export function generateInvoicePdf(order, items, outputStream) {
   const summaryX = 330;
   const summaryWidth = 225;
 
+  const summaryLines = 4 + (discountAmount > 0 ? 1 : 0);
+  const summaryHeight = 10 + summaryLines * 16 + 8 + 26 + 10;
+
   // Summary background
   doc
-    .roundedRect(summaryX, y, summaryWidth, 125, 4)
+    .roundedRect(summaryX, y, summaryWidth, summaryHeight, 4)
     .fillAndStroke('#f8fafc', '#e2e8f0');
 
   let sY = y + 10;
@@ -289,12 +323,13 @@ export function generateInvoicePdf(order, items, outputStream) {
     sY += 16;
   };
 
-  renderSummaryLine('Sous-total Brut HT :', `${totalHt.toFixed(2)} €`);
+  renderSummaryLine('Sous-total articles TTC :', `${subtotal.toFixed(2)} €`);
   if (discountAmount > 0) {
-    renderSummaryLine(`Remise commerciale appliquée :`, `-${discountAmount.toFixed(2)} €`);
+    renderSummaryLine('Remise appliquée :', `-${discountAmount.toFixed(2)} €`);
   }
-  renderSummaryLine('Frais de port (Colissimo / DHL) :', shippingFee > 0 ? `${shippingFee.toFixed(2)} €` : 'Offert (0.00 €)');
-  renderSummaryLine('Montant TVA (20.00%) :', `${tvaAmount.toFixed(2)} €`);
+  renderSummaryLine('Frais de livraison :', shippingFee > 0 ? `${shippingFee.toFixed(2)} €` : 'Offert (0.00 €)');
+  renderSummaryLine('Total HT :', `${totalHt.toFixed(2)} €`);
+  renderSummaryLine('Dont TVA (20 % incluse) :', `${tvaAmount.toFixed(2)} €`);
 
   // Divider
   doc
@@ -325,7 +360,7 @@ export function generateInvoicePdf(order, items, outputStream) {
 
   // --- VAT REGULATION NOTICE (Left side opposite of totals) ---
   doc
-    .roundedRect(40, y, 275, 125, 4)
+    .roundedRect(40, y, 275, summaryHeight, 4)
     .fillAndStroke('#f8fafc', '#e2e8f0');
 
   doc
@@ -339,9 +374,9 @@ export function generateInvoicePdf(order, items, outputStream) {
     .fontSize(7.5)
     .fillColor('#475569')
     .text(`Base d'imposition HT : ${totalHt.toFixed(2)} €`, 50, y + 26)
-    .text(`Taux applicable : 20.00% (Régime standard France / UE)`, 50, y + 38)
+    .text(`Taux applicable : 20 % (TVA incluse dans les prix TTC)`, 50, y + 38)
     .text(`Montant total de la TVA collectée : ${tvaAmount.toFixed(2)} €`, 50, y + 50)
-    .text(`Exonération de taxe selon directive européenne applicable aux particuliers.`, 50, y + 64, { width: 255 })
+    .text(`La remise éventuelle est déjà incluse dans le total TTC.`, 50, y + 64, { width: 255 })
     .text(`Acquitté par carte bancaire le ${orderDate}. Aucun escompte pour paiement anticipé.`, 50, y + 84, { width: 255 });
 
   // --- BOTTOM LEGAL FOOTER ---
@@ -354,20 +389,29 @@ export function generateInvoicePdf(order, items, outputStream) {
     .lineWidth(1)
     .stroke();
 
+  const footerLegalLine = legal.configured
+    ? [
+        [legal.companyName, legal.legalForm].filter(Boolean).join(' ')
+          + (legal.capital ? ` au capital de ${legal.capital}` : ''),
+        [legal.address, [legal.postalCode, legal.city].filter(Boolean).join(' '), legal.country]
+          .filter(Boolean).join(', '),
+        legal.siret ? `SIRET : ${legal.siret}` : null,
+        legal.rcs ? `RCS : ${legal.rcs}` : null,
+        legal.vatNumber ? `N° TVA intracommunautaire : ${legal.vatNumber}` : null
+      ].filter(Boolean).join(' • ')
+    : 'Identité légale à configurer (LEGAL_*) — document non officiel.';
+
   doc
     .font('Helvetica')
     .fontSize(7)
     .fillColor('#94a3b8')
-    .text(
-      'ESHOP EUROPE COMMERCE SAS • Société par Actions Simplifiée au capital de 50 000 € • Siège social : 15 Rue de Rivoli, 75001 Paris, France • RCS Paris 912 345 678 • N° TVA Intracommunautaire : FR 82 912 345 678.',
-      40,
-      footerY + 8,
-      { align: 'center', width: 515 }
-    );
+    .text(footerLegalLine, 40, footerY + 8, { align: 'center', width: 515 });
 
   doc
     .text(
-      'Facture acquittée générée électroniquement en conformité avec les articles L. 441-9 et suivants du Code de commerce. Droit de rétractation de 30 jours et garantie légale de conformité de 2 ans (art. L. 217-4 Code de la consommation).',
+      legal.configured
+        ? 'Facture générée électroniquement. Prix TTC, TVA de 20 % incluse.'
+        : 'Ce document ne constitue pas une facture officielle tant que l’identité légale du vendeur n’est pas configurée.',
       40,
       footerY + 24,
       { align: 'center', width: 515 }

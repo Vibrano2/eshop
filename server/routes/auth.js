@@ -2,20 +2,39 @@ import { Router } from 'express';
 import crypto from 'node:crypto';
 import { db } from '../db.js';
 import { authRateLimiter } from '../middleware/rateLimiter.js';
+import {
+  createSession,
+  getSessionToken,
+  hashSessionToken,
+  setSessionCookie,
+  clearSessionCookie,
+  requireAuth,
+  deleteSession,
+  deleteUserSessions
+} from '../services/session.js';
+import { sendVerificationEmail, isEmailConfigured } from '../services/email.js';
 
 const router = Router();
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const WELCOME_POINTS = 50;
+const VERIFICATION_TTL_MS = 24 * 60 * 60 * 1000;
 
-// Password hashing helper
+// Backwards-compatible name for the session middleware.
+export const authenticateToken = requireAuth;
+
+// --- Password hashing (scrypt, timing-safe verify) --------------------------
+
 function hashPassword(password, salt = null) {
   const s = salt || crypto.randomBytes(16).toString('hex');
   const hash = crypto.scryptSync(password, s, 64).toString('hex');
   return { salt: s, hash };
 }
 
-// Timing-safe password verification
 function verifyPassword(password, salt, storedHash) {
+  if (typeof password !== 'string' || typeof salt !== 'string' || typeof storedHash !== 'string') {
+    return false;
+  }
   const hash = crypto.scryptSync(password, salt, 64).toString('hex');
   const bufA = Buffer.from(hash, 'hex');
   const bufB = Buffer.from(storedHash, 'hex');
@@ -23,320 +42,415 @@ function verifyPassword(password, salt, storedHash) {
   return crypto.timingSafeEqual(bufA, bufB);
 }
 
-// Middleware to extract user from session token
-export function authenticateToken(req, res, next) {
-  const authHeader = req.headers['authorization'];
-  const token = authHeader && authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : null;
+// Dummy credentials so login takes the same time whether or not the
+// email is registered (no account-enumeration timing signal).
+const DUMMY_CREDENTIALS = hashPassword(crypto.randomBytes(32).toString('hex'));
 
-  if (!token) {
-    return res.status(401).json({ success: false, error: 'Jeton d’authentification manquant.' });
+// --- Validation helpers -----------------------------------------------------
+
+function bodyOf(req) {
+  return req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : {};
+}
+
+/** Optional string field: '' when absent, null when present but not a string. */
+function optionalString(value, maxLength) {
+  if (value === undefined || value === null) return '';
+  if (typeof value !== 'string') return null;
+  return value.trim().slice(0, maxLength);
+}
+
+function validEmail(value) {
+  return typeof value === 'string'
+    && value.trim().length <= 254
+    && EMAIL_REGEX.test(value.trim());
+}
+
+function validNewPassword(value) {
+  return typeof value === 'string' && value.length >= 8 && value.length <= 256;
+}
+
+// --- Loyalty ----------------------------------------------------------------
+
+function generateLoyaltyCode() {
+  // Crypto-random, not enumerable: ESHOP-EU + 10 unambiguous characters.
+  const alphabet = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  let suffix = '';
+  for (const byte of crypto.randomBytes(10)) {
+    suffix += alphabet[byte % alphabet.length];
   }
+  return `ESHOP-EU${suffix}`;
+}
 
-  try {
-    const session = db.prepare(`
-      SELECT * FROM sessions
-      WHERE token = ? AND expires_at > datetime('now')
-    `).get(token);
-
-    if (!session) {
-      return res.status(401).json({ success: false, error: 'Session expirée ou invalide. Veuillez vous reconnecter.' });
+function freshLoyaltyCode() {
+  for (let attempt = 0; attempt < 10; attempt++) {
+    const code = generateLoyaltyCode();
+    if (!db.prepare('SELECT 1 FROM loyalty_accounts WHERE referral_code = ?').get(code)) {
+      return code;
     }
-
-    const user = db.prepare(`
-      SELECT id, email, first_name, last_name, phone, shipping_address, postal_code, city, country_code, role, loyalty_code, created_at
-      FROM users WHERE id = ?
-    `).get(session.user_id);
-
-    if (!user) {
-      return res.status(401).json({ success: false, error: 'Utilisateur introuvable.' });
-    }
-
-    req.user = user;
-    req.sessionToken = token;
-    next();
-  } catch (err) {
-    console.error('Auth verification error:', err);
-    return res.status(500).json({ success: false, error: 'Erreur lors de la vérification de session.' });
   }
+  throw new Error('Could not generate a unique loyalty code');
+}
+
+function loyaltyPointsFor(code) {
+  if (!code) return 0;
+  const account = db.prepare('SELECT points FROM loyalty_accounts WHERE referral_code = ?').get(code);
+  return account ? account.points : 0;
+}
+
+/**
+ * Ensure the user has their own loyalty account (created fresh with 0
+ * points, never adopted from an existing account found by email).
+ * Returns the referral code.
+ */
+function ensureOwnLoyaltyAccount(user) {
+  if (user.loyalty_code) {
+    const existing = db.prepare('SELECT referral_code FROM loyalty_accounts WHERE referral_code = ?')
+      .get(user.loyalty_code);
+    if (existing) return user.loyalty_code;
+  }
+  const code = freshLoyaltyCode();
+  db.prepare(`
+    INSERT INTO loyalty_accounts (referral_code, email, points, referrals_count, claimed_coupons_json, created_at, user_id)
+    VALUES (?, ?, 0, 0, '[]', datetime('now'), ?)
+  `).run(code, user.email, user.id);
+  db.prepare('UPDATE users SET loyalty_code = ? WHERE id = ?').run(code, user.id);
+  return code;
+}
+
+/** Credit the one-time welcome points; the unique history id makes it once-ever. */
+function creditWelcomePointsOnce(user) {
+  const code = ensureOwnLoyaltyAccount(user);
+  const inserted = db.prepare(`
+    INSERT OR IGNORE INTO loyalty_history (id, referral_code, label, points, type, date)
+    VALUES (?, ?, 'Cadeau de bienvenue', ?, 'credit', date('now'))
+  `).run(`welcome-${user.id}`, code, WELCOME_POINTS);
+  if (inserted.changes > 0) {
+    db.prepare('UPDATE loyalty_accounts SET points = points + ? WHERE referral_code = ?')
+      .run(WELCOME_POINTS, code);
+    return true;
+  }
+  return false;
+}
+
+// --- Email verification -----------------------------------------------------
+
+function issueVerificationToken(userId) {
+  const token = crypto.randomBytes(32).toString('hex');
+  const expiresAt = new Date(Date.now() + VERIFICATION_TTL_MS).toISOString();
+  db.prepare(`
+    UPDATE users
+    SET email_verification_token_hash = ?, email_verification_expires_at = ?
+    WHERE id = ?
+  `).run(hashSessionToken(token), expiresAt, userId);
+  return token;
+}
+
+async function dispatchVerificationEmail(user) {
+  const token = issueVerificationToken(user.id);
+  return sendVerificationEmail({ email: user.email, firstName: user.first_name, token });
+}
+
+// --- Profile shape ----------------------------------------------------------
+
+function profileOf(user, { includeOrdersCount = false } = {}) {
+  const profile = {
+    id: user.id,
+    email: user.email,
+    firstName: user.first_name,
+    lastName: user.last_name,
+    phone: user.phone || '',
+    address: user.shipping_address || '',
+    postalCode: user.postal_code || '',
+    city: user.city || '',
+    countryCode: user.country_code || 'FR',
+    role: user.role,
+    loyaltyCode: user.loyalty_code || null,
+    loyaltyPoints: loyaltyPointsFor(user.loyalty_code),
+    emailVerified: Boolean(user.email_verified)
+  };
+  if (includeOrdersCount) {
+    const row = db.prepare('SELECT count(*) as count FROM orders WHERE customer_email = ?').get(user.email);
+    profile.ordersCount = row ? row.count : 0;
+  }
+  return profile;
 }
 
 // POST /api/auth/register
-router.post('/register', authRateLimiter, (req, res) => {
+router.post('/register', authRateLimiter, async (req, res) => {
   try {
-    const {
-      email,
-      password,
-      firstName,
-      lastName,
-      phone = '',
-      address = '',
-      postalCode = '',
-      city = '',
-      countryCode = 'FR'
-    } = req.body;
+    const body = bodyOf(req);
+    const { email, password, firstName, lastName } = body;
 
-    if (!email || typeof email !== 'string' || !EMAIL_REGEX.test(email.trim())) {
+    if (!validEmail(email)) {
       return res.status(400).json({ success: false, error: 'Adresse e-mail invalide.' });
     }
-
-    if (!password || typeof password !== 'string' || password.length < 8) {
-      return res.status(400).json({ success: false, error: 'Le mot de passe doit contenir au moins 8 caractères.' });
+    if (!validNewPassword(password)) {
+      return res.status(400).json({ success: false, error: 'Le mot de passe doit contenir entre 8 et 256 caractères.' });
     }
-
-    if (!firstName || typeof firstName !== 'string' || !lastName || typeof lastName !== 'string') {
+    const safeFirstName = optionalString(firstName, 60);
+    const safeLastName = optionalString(lastName, 60);
+    if (!safeFirstName || !safeLastName) {
       return res.status(400).json({ success: false, error: 'Le prénom et le nom sont requis.' });
     }
+    const safePhone = optionalString(body.phone, 30);
+    const safeAddress = optionalString(body.address ?? body.shippingAddress, 120);
+    const safePostalCode = optionalString(body.postalCode, 20);
+    const safeCity = optionalString(body.city, 60);
+    const rawCountry = body.countryCode === undefined || body.countryCode === null || body.countryCode === ''
+      ? 'FR'
+      : body.countryCode;
+    const safeCountryCode = typeof rawCountry === 'string' ? rawCountry.trim().toUpperCase() : null;
+    if (safePhone === null || safeAddress === null || safePostalCode === null || safeCity === null
+      || !safeCountryCode || !/^[A-Z]{2}$/.test(safeCountryCode)) {
+      return res.status(400).json({ success: false, error: 'Certains champs du profil sont invalides.' });
+    }
 
-    const safeFirstName = firstName.trim().slice(0, 60);
-    const safeLastName = lastName.trim().slice(0, 60);
-    const safePhone = String(phone || '').trim().slice(0, 30);
-    const safeAddress = String(address || '').trim().slice(0, 120);
-    const safePostalCode = String(postalCode || '').trim().slice(0, 20);
-    const safeCity = String(city || '').trim().slice(0, 60);
-    const safeCountryCode = String(countryCode || 'FR').trim().toUpperCase().slice(0, 2);
-
-    const normalizedEmail = email.trim().toLowerCase().slice(0, 100);
-
-    // Check if email already registered
+    const normalizedEmail = email.trim().toLowerCase();
     const existing = db.prepare('SELECT id FROM users WHERE email = ?').get(normalizedEmail);
     if (existing) {
       return res.status(409).json({ success: false, error: 'Cette adresse e-mail est déjà associée à un compte.' });
     }
 
-    // Generate unique loyalty code & account with 50 welcome points
-    let activeLoyaltyCode = `ESHOP-EU${Math.floor(1000 + Math.random() * 9000)}-${Date.now().toString(36).slice(-4).toUpperCase()}`;
-    const existingLoyalty = db.prepare('SELECT referral_code, points FROM loyalty_accounts WHERE email = ?').get(normalizedEmail);
+    const { salt, hash } = hashPassword(password);
+    // Always a fresh loyalty account with 0 points owned by this user.
+    // An existing loyalty account with the same email is never adopted:
+    // the email is unverified at this point. Welcome points are credited
+    // only after email verification.
+    const loyaltyCode = freshLoyaltyCode();
 
-    let points = 50;
-
-    if (!existingLoyalty) {
-      // Ensure unique referral_code collision avoidance loop
-      let attempts = 0;
-      while (db.prepare('SELECT 1 FROM loyalty_accounts WHERE referral_code = ?').get(activeLoyaltyCode) && attempts < 5) {
-        activeLoyaltyCode = `ESHOP-EU${Math.floor(1000 + Math.random() * 9000)}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
-        attempts++;
-      }
-
+    let userId;
+    db.exec('BEGIN IMMEDIATE;');
+    try {
+      const result = db.prepare(`
+        INSERT INTO users (
+          email, password_hash, salt, first_name, last_name, phone,
+          shipping_address, postal_code, city, country_code, role, loyalty_code,
+          email_verified, created_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'customer', ?, 0, datetime('now'))
+      `).run(
+        normalizedEmail, hash, salt, safeFirstName, safeLastName, safePhone,
+        safeAddress, safePostalCode, safeCity, safeCountryCode, loyaltyCode
+      );
+      userId = Number(result.lastInsertRowid);
       db.prepare(`
-        INSERT INTO loyalty_accounts (referral_code, email, points, referrals_count, claimed_coupons_json, created_at)
-        VALUES (?, ?, 50, 0, '[]', datetime('now'))
-      `).run(activeLoyaltyCode, normalizedEmail);
-
-      db.prepare(`
-        INSERT INTO loyalty_history (id, referral_code, label, points, type, date)
-        VALUES (?, ?, 'Cadeau de bienvenue', 50, 'credit', date('now'))
-      `).run(`h-${Date.now()}`, activeLoyaltyCode);
-    } else {
-      activeLoyaltyCode = existingLoyalty.referral_code;
-      points = existingLoyalty.points;
+        INSERT INTO loyalty_accounts (referral_code, email, points, referrals_count, claimed_coupons_json, created_at, user_id)
+        VALUES (?, ?, 0, 0, '[]', datetime('now'), ?)
+      `).run(loyaltyCode, normalizedEmail, userId);
+      db.exec('COMMIT;');
+    } catch (txErr) {
+      try { db.exec('ROLLBACK;'); } catch { /* already rolled back */ }
+      throw txErr;
     }
 
-    // Hash password
-    const { salt, hash } = hashPassword(password);
+    const user = db.prepare('SELECT * FROM users WHERE id = ?').get(userId);
+    const emailResult = await dispatchVerificationEmail(user);
+    const { token } = createSession(userId);
+    setSessionCookie(res, token);
 
-    // Insert user
-    const insertUserStmt = db.prepare(`
-      INSERT INTO users (
-        email, password_hash, salt, first_name, last_name, phone,
-        shipping_address, postal_code, city, country_code, role, loyalty_code, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'customer', ?, datetime('now'))
-    `);
-
-    const result = insertUserStmt.run(
-      normalizedEmail,
-      hash,
-      salt,
-      safeFirstName,
-      safeLastName,
-      safePhone,
-      safeAddress,
-      safePostalCode,
-      safeCity,
-      safeCountryCode,
-      activeLoyaltyCode
-    );
-
-    const userId = result.lastInsertRowid;
-
-    // Create session token (30 days validity)
-    const token = crypto.randomBytes(32).toString('hex');
-    const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
-
-    db.prepare(`
-      INSERT INTO sessions (token, user_id, created_at, expires_at)
-      VALUES (?, ?, datetime('now'), ?)
-    `).run(token, userId, expiresAt);
-
-    const userProfile = {
-      id: userId,
-      email: normalizedEmail,
-      firstName: safeFirstName,
-      lastName: safeLastName,
-      phone: safePhone,
-      address: safeAddress,
-      postalCode: safePostalCode,
-      city: safeCity,
-      countryCode: safeCountryCode,
-      role: 'customer',
-      loyaltyCode: activeLoyaltyCode,
-      loyaltyPoints: points
-    };
-
-    res.status(201).json({
+    return res.status(201).json({
       success: true,
       token,
-      user: userProfile,
-      message: 'Compte créé avec succès ! Vos 50 points fidélité de bienvenue ont été crédités.'
+      user: profileOf(user),
+      emailVerified: false,
+      verificationEmailSent: emailResult.success,
+      emailConfigured: emailResult.configured,
+      message: emailResult.success
+        ? 'Compte créé avec succès ! Vérifiez votre e-mail pour activer votre compte et recevoir vos 50 points de bienvenue.'
+        : 'Compte créé avec succès ! L’e-mail de vérification n’a pas pu être envoyé (service e-mail non configuré ou indisponible) ; vous pourrez le renvoyer depuis votre compte.'
     });
   } catch (err) {
     console.error('Registration error:', err);
-    res.status(500).json({ success: false, error: 'Une erreur est survenue lors de l’inscription.' });
+    return res.status(500).json({ success: false, error: 'Une erreur est survenue lors de l’inscription.' });
   }
 });
 
 // POST /api/auth/login
 router.post('/login', authRateLimiter, (req, res) => {
   try {
-    const { email, password } = req.body;
-
-    if (!email || !password) {
+    const { email, password } = bodyOf(req);
+    if (typeof email !== 'string' || typeof password !== 'string' || !email.trim() || !password
+      || password.length > 1024) {
       return res.status(400).json({ success: false, error: 'Veuillez saisir votre email et votre mot de passe.' });
     }
 
     const normalizedEmail = email.trim().toLowerCase();
-    const user = db.prepare(`
-      SELECT * FROM users WHERE email = ?
-    `).get(normalizedEmail);
+    const user = db.prepare('SELECT * FROM users WHERE email = ?').get(normalizedEmail);
 
-    if (!user) {
+    // Always run a scrypt verification, against dummy credentials when
+    // the account does not exist, so timing does not reveal registration.
+    const isValid = user
+      ? verifyPassword(password, user.salt, user.password_hash)
+      : verifyPassword(password, DUMMY_CREDENTIALS.salt, DUMMY_CREDENTIALS.hash);
+
+    if (!user || !isValid) {
       return res.status(401).json({ success: false, error: 'Adresse email ou mot de passe incorrect.' });
     }
 
-    const isValid = verifyPassword(password, user.salt, user.password_hash);
-    if (!isValid) {
-      return res.status(401).json({ success: false, error: 'Adresse email ou mot de passe incorrect.' });
-    }
+    const { token } = createSession(user.id);
+    setSessionCookie(res, token);
 
-    // Create session token (30 days)
-    const token = crypto.randomBytes(32).toString('hex');
-    const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
-
-    db.prepare(`
-      INSERT INTO sessions (token, user_id, created_at, expires_at)
-      VALUES (?, ?, datetime('now'), ?)
-    `).run(token, user.id, expiresAt);
-
-    // Fetch loyalty points
-    let points = 50;
-    if (user.loyalty_code) {
-      const loyalty = db.prepare('SELECT points FROM loyalty_accounts WHERE referral_code = ?').get(user.loyalty_code);
-      if (loyalty) points = loyalty.points;
-    }
-
-    // Orders count
-    const ordersCountRes = db.prepare('SELECT count(*) as count FROM orders WHERE customer_email = ?').get(user.email);
-
-    const userProfile = {
-      id: user.id,
-      email: user.email,
-      firstName: user.first_name,
-      lastName: user.last_name,
-      phone: user.phone || '',
-      address: user.shipping_address || '',
-      postalCode: user.postal_code || '',
-      city: user.city || '',
-      countryCode: user.country_code || 'FR',
-      role: user.role,
-      loyaltyCode: user.loyalty_code,
-      loyaltyPoints: points,
-      ordersCount: ordersCountRes ? ordersCountRes.count : 0
-    };
-
-    res.json({
+    return res.json({
       success: true,
       token,
-      user: userProfile,
+      user: profileOf(user, { includeOrdersCount: true }),
+      emailVerified: Boolean(user.email_verified),
       message: `Ravi de vous revoir, ${user.first_name} !`
     });
   } catch (err) {
     console.error('Login error:', err);
-    res.status(500).json({ success: false, error: 'Erreur lors de la connexion.' });
+    return res.status(500).json({ success: false, error: 'Erreur lors de la connexion.' });
+  }
+});
+
+// GET|POST /api/auth/verify-email
+function handleVerifyEmail(token, res) {
+  if (typeof token !== 'string' || !token.trim()) {
+    return res.status(400).json({ success: false, error: 'Jeton de vérification manquant.' });
+  }
+  const tokenHash = hashSessionToken(token.trim());
+  const user = db.prepare(
+    'SELECT * FROM users WHERE email_verification_token_hash = ?'
+  ).get(tokenHash);
+  if (!user) {
+    return res.status(400).json({ success: false, error: 'Lien de vérification invalide ou déjà utilisé.' });
+  }
+  const expiresAtMs = Date.parse(user.email_verification_expires_at || '');
+  if (!Number.isFinite(expiresAtMs) || expiresAtMs <= Date.now()) {
+    return res.status(400).json({
+      success: false,
+      error: 'Lien de vérification expiré. Demandez un nouvel e-mail de vérification depuis votre compte.'
+    });
+  }
+
+  let welcomePointsCredited = false;
+  db.exec('BEGIN IMMEDIATE;');
+  try {
+    db.prepare(`
+      UPDATE users
+      SET email_verified = 1,
+          email_verification_token_hash = NULL,
+          email_verification_expires_at = NULL
+      WHERE id = ?
+    `).run(user.id);
+    welcomePointsCredited = creditWelcomePointsOnce(user);
+    db.exec('COMMIT;');
+  } catch (txErr) {
+    try { db.exec('ROLLBACK;'); } catch { /* already rolled back */ }
+    throw txErr;
+  }
+
+  const updated = db.prepare('SELECT * FROM users WHERE id = ?').get(user.id);
+  return res.json({
+    success: true,
+    emailVerified: true,
+    welcomePointsCredited,
+    user: profileOf(updated),
+    message: welcomePointsCredited
+      ? 'Adresse e-mail vérifiée ! Vos 50 points de bienvenue ont été crédités.'
+      : 'Adresse e-mail vérifiée !'
+  });
+}
+
+router.get('/verify-email', (req, res) => {
+  try {
+    return handleVerifyEmail(req.query ? req.query.token : null, res);
+  } catch (err) {
+    console.error('Verify email error:', err);
+    return res.status(500).json({ success: false, error: 'Erreur lors de la vérification de l’e-mail.' });
+  }
+});
+
+router.post('/verify-email', authRateLimiter, (req, res) => {
+  try {
+    return handleVerifyEmail(bodyOf(req).token, res);
+  } catch (err) {
+    console.error('Verify email error:', err);
+    return res.status(500).json({ success: false, error: 'Erreur lors de la vérification de l’e-mail.' });
+  }
+});
+
+// POST /api/auth/resend-verification
+router.post('/resend-verification', requireAuth, authRateLimiter, async (req, res) => {
+  try {
+    const user = db.prepare('SELECT * FROM users WHERE id = ?').get(req.user.id);
+    if (!user) {
+      return res.status(401).json({ success: false, error: 'Utilisateur introuvable.' });
+    }
+    if (user.email_verified) {
+      return res.json({
+        success: true,
+        emailVerified: true,
+        verificationEmailSent: false,
+        emailConfigured: isEmailConfigured(),
+        message: 'Votre adresse e-mail est déjà vérifiée.'
+      });
+    }
+    const emailResult = await dispatchVerificationEmail(user);
+    if (!emailResult.success) {
+      return res.status(503).json({
+        success: false,
+        emailVerified: false,
+        verificationEmailSent: false,
+        emailConfigured: emailResult.configured,
+        error: emailResult.configured
+          ? 'L’e-mail de vérification n’a pas pu être envoyé. Réessayez plus tard.'
+          : 'Service e-mail non configuré : l’e-mail de vérification ne peut pas être envoyé.'
+      });
+    }
+    return res.json({
+      success: true,
+      emailVerified: false,
+      verificationEmailSent: true,
+      emailConfigured: true,
+      message: 'E-mail de vérification envoyé. Il expire dans 24 heures.'
+    });
+  } catch (err) {
+    console.error('Resend verification error:', err);
+    return res.status(500).json({ success: false, error: 'Erreur lors de l’envoi de l’e-mail de vérification.' });
   }
 });
 
 // GET /api/auth/me
-router.get('/me', authenticateToken, (req, res) => {
+router.get('/me', requireAuth, (req, res) => {
   try {
-    const user = req.user;
-
-    // Fetch up-to-date loyalty points
-    let points = 50;
-    if (user.loyalty_code) {
-      const loyalty = db.prepare('SELECT points FROM loyalty_accounts WHERE referral_code = ?').get(user.loyalty_code);
-      if (loyalty) points = loyalty.points;
-    }
-
-    // Orders count
-    const ordersCountRes = db.prepare('SELECT count(*) as count FROM orders WHERE customer_email = ?').get(user.email);
-
-    res.json({
+    return res.json({
       success: true,
-      user: {
-        id: user.id,
-        email: user.email,
-        firstName: user.first_name,
-        lastName: user.last_name,
-        phone: user.phone || '',
-        address: user.shipping_address || '',
-        postalCode: user.postal_code || '',
-        city: user.city || '',
-        countryCode: user.country_code || 'FR',
-        role: user.role,
-        loyaltyCode: user.loyalty_code,
-        loyaltyPoints: points,
-        ordersCount: ordersCountRes ? ordersCountRes.count : 0
-      }
+      user: profileOf(req.user, { includeOrdersCount: true }),
+      emailVerified: Boolean(req.user.email_verified)
     });
   } catch (err) {
     console.error('Me endpoint error:', err);
-    res.status(500).json({ success: false, error: 'Erreur lors de la récupération du profil.' });
+    return res.status(500).json({ success: false, error: 'Erreur lors de la récupération du profil.' });
   }
 });
 
 // POST /api/auth/logout
 router.post('/logout', (req, res) => {
   try {
-    const authHeader = req.headers['authorization'];
-    const token = authHeader && authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : null;
-
-    if (token) {
-      db.prepare('DELETE FROM sessions WHERE token = ?').run(token);
-    }
-
-    res.json({ success: true, message: 'Déconnexion réussie.' });
+    deleteSession(getSessionToken(req));
+    clearSessionCookie(res);
+    return res.json({ success: true, message: 'Déconnexion réussie.' });
   } catch (err) {
     console.error('Logout error:', err);
-    res.status(500).json({ success: false, error: 'Erreur lors de la déconnexion.' });
+    return res.status(500).json({ success: false, error: 'Erreur lors de la déconnexion.' });
   }
 });
 
 // GET /api/auth/orders
-router.get('/orders', authenticateToken, (req, res) => {
+router.get('/orders', requireAuth, (req, res) => {
   try {
-    const user = req.user;
-
     const orders = db.prepare(`
       SELECT * FROM orders
       WHERE customer_email = ?
       ORDER BY created_at DESC
-    `).all(user.email);
+    `).all(req.user.email);
 
     const ordersWithItems = orders.map((order) => {
       const items = db.prepare('SELECT * FROM order_items WHERE order_number = ?').all(order.order_number);
       let trackingSteps = [];
       try {
         trackingSteps = JSON.parse(order.tracking_steps_json || '[]');
-      } catch {}
+      } catch { /* keep empty */ }
 
       return {
         orderNumber: order.order_number,
@@ -360,32 +474,27 @@ router.get('/orders', authenticateToken, (req, res) => {
       };
     });
 
-    res.json({
-      success: true,
-      orders: ordersWithItems
-    });
+    return res.json({ success: true, orders: ordersWithItems });
   } catch (err) {
     console.error('Fetch user orders error:', err);
-    res.status(500).json({ success: false, error: 'Erreur lors de la récupération des commandes.' });
+    return res.status(500).json({ success: false, error: 'Erreur lors de la récupération des commandes.' });
   }
 });
 
 // GET /api/auth/returns
-router.get('/returns', authenticateToken, (req, res) => {
+router.get('/returns', requireAuth, (req, res) => {
   try {
-    const user = req.user;
-
     const returns = db.prepare(`
       SELECT * FROM order_returns
       WHERE customer_email = ?
       ORDER BY created_at DESC
-    `).all(user.email);
+    `).all(req.user.email);
 
     const parsedReturns = returns.map((ret) => {
       let items = [];
       try {
         items = JSON.parse(ret.items_json || '[]');
-      } catch {}
+      } catch { /* keep empty */ }
 
       return {
         id: ret.id,
@@ -404,102 +513,144 @@ router.get('/returns', authenticateToken, (req, res) => {
       };
     });
 
-    res.json({
-      success: true,
-      returns: parsedReturns
-    });
+    return res.json({ success: true, returns: parsedReturns });
   } catch (err) {
     console.error('Fetch user returns error:', err);
-    res.status(500).json({ success: false, error: 'Erreur lors de la récupération des retours.' });
+    return res.status(500).json({ success: false, error: 'Erreur lors de la récupération des retours.' });
   }
 });
 
 // PUT /api/auth/profile
-router.put('/profile', authenticateToken, (req, res) => {
+router.put('/profile', requireAuth, async (req, res) => {
   try {
-    const user = req.user;
-    const { firstName, lastName, phone, address, postalCode, city, countryCode } = req.body;
+    const body = bodyOf(req);
+    const updates = [];
+    const values = [];
 
-    db.prepare(`
-      UPDATE users
-      SET first_name = COALESCE(?, first_name),
-          last_name = COALESCE(?, last_name),
-          phone = COALESCE(?, phone),
-          shipping_address = COALESCE(?, shipping_address),
-          postal_code = COALESCE(?, postal_code),
-          city = COALESCE(?, city),
-          country_code = COALESCE(?, country_code)
-      WHERE id = ?
-    `).run(firstName, lastName, phone, address, postalCode, city, countryCode, user.id);
+    const stringFields = [
+      ['firstName', 'first_name', 60, true],
+      ['lastName', 'last_name', 60, true],
+      ['phone', 'phone', 30, false],
+      ['postalCode', 'postal_code', 20, false],
+      ['city', 'city', 60, false]
+    ];
+    for (const [field, column, maxLength, required] of stringFields) {
+      if (body[field] === undefined) continue;
+      const value = optionalString(body[field], maxLength);
+      if (value === null || (required && !value)) {
+        return res.status(400).json({ success: false, error: `Champ invalide : ${field}.` });
+      }
+      updates.push(`${column} = ?`);
+      values.push(value);
+    }
 
-    const updated = db.prepare('SELECT * FROM users WHERE id = ?').get(user.id);
+    const addressValue = body.address !== undefined ? body.address : body.shippingAddress;
+    if (addressValue !== undefined) {
+      const value = optionalString(addressValue, 120);
+      if (value === null) {
+        return res.status(400).json({ success: false, error: 'Champ invalide : address.' });
+      }
+      updates.push('shipping_address = ?');
+      values.push(value);
+    }
 
-    res.json({
+    if (body.countryCode !== undefined) {
+      const value = typeof body.countryCode === 'string' ? body.countryCode.trim().toUpperCase() : null;
+      if (!value || !/^[A-Z]{2}$/.test(value)) {
+        return res.status(400).json({ success: false, error: 'Code pays invalide.' });
+      }
+      updates.push('country_code = ?');
+      values.push(value);
+    }
+
+    let emailChanged = false;
+    if (body.email !== undefined) {
+      if (!validEmail(body.email)) {
+        return res.status(400).json({ success: false, error: 'Adresse e-mail invalide.' });
+      }
+      const normalizedEmail = body.email.trim().toLowerCase();
+      if (normalizedEmail !== req.user.email) {
+        const clash = db.prepare('SELECT id FROM users WHERE email = ? AND id <> ?')
+          .get(normalizedEmail, req.user.id);
+        if (clash) {
+          return res.status(409).json({ success: false, error: 'Cette adresse e-mail est déjà associée à un compte.' });
+        }
+        emailChanged = true;
+        updates.push('email = ?', 'email_verified = 0');
+        values.push(normalizedEmail);
+      }
+    }
+
+    if (updates.length > 0) {
+      db.prepare(`UPDATE users SET ${updates.join(', ')} WHERE id = ?`).run(...values, req.user.id);
+    }
+
+    const updated = db.prepare('SELECT * FROM users WHERE id = ?').get(req.user.id);
+
+    let verificationEmailSent = false;
+    let emailConfigured = isEmailConfigured();
+    if (emailChanged) {
+      // Keep the user's own loyalty account in sync with the new email,
+      // then restart the verification flow for the new address. Welcome
+      // points are once-ever, so re-verifying cannot re-credit them.
+      db.prepare('UPDATE loyalty_accounts SET email = ? WHERE user_id = ?')
+        .run(updated.email, updated.id);
+      const emailResult = await dispatchVerificationEmail(updated);
+      verificationEmailSent = emailResult.success;
+      emailConfigured = emailResult.configured;
+    }
+
+    return res.json({
       success: true,
-      user: {
-        id: updated.id,
-        email: updated.email,
-        firstName: updated.first_name,
-        lastName: updated.last_name,
-        phone: updated.phone,
-        address: updated.shipping_address,
-        postalCode: updated.postal_code,
-        city: updated.city,
-        countryCode: updated.country_code,
-        role: updated.role,
-        loyaltyCode: updated.loyalty_code
-      },
-      message: 'Profil mis à jour avec succès.'
+      user: profileOf(updated, { includeOrdersCount: true }),
+      emailVerified: Boolean(updated.email_verified),
+      verificationEmailSent,
+      emailConfigured,
+      message: emailChanged
+        ? 'Profil mis à jour. Vérifiez votre nouvelle adresse e-mail pour la confirmer.'
+        : 'Profil mis à jour avec succès.'
     });
   } catch (err) {
     console.error('Update profile error:', err);
-    res.status(500).json({ success: false, error: 'Erreur lors de la mise à jour du profil.' });
+    return res.status(500).json({ success: false, error: 'Erreur lors de la mise à jour du profil.' });
   }
 });
 
 // PUT /api/auth/password
-router.put('/password', authenticateToken, authRateLimiter, (req, res) => {
+router.put('/password', requireAuth, authRateLimiter, (req, res) => {
   try {
-    const user = req.user;
-    const { currentPassword, newPassword } = req.body;
-
-    if (!currentPassword || !newPassword) {
+    const { currentPassword, newPassword } = bodyOf(req);
+    if (typeof currentPassword !== 'string' || !currentPassword || currentPassword.length > 1024) {
       return res.status(400).json({ success: false, error: 'Veuillez renseigner le mot de passe actuel et le nouveau mot de passe.' });
     }
-
-    if (typeof newPassword !== 'string' || newPassword.length < 8) {
-      return res.status(400).json({ success: false, error: 'Le nouveau mot de passe doit comporter au moins 8 caractères.' });
+    if (!validNewPassword(newPassword)) {
+      return res.status(400).json({ success: false, error: 'Le nouveau mot de passe doit comporter entre 8 et 256 caractères.' });
     }
 
-    // Retrieve current stored credentials
-    const credentials = db.prepare('SELECT password_hash, salt FROM users WHERE id = ?').get(user.id);
+    const credentials = db.prepare('SELECT password_hash, salt FROM users WHERE id = ?').get(req.user.id);
     if (!credentials || !credentials.password_hash || !credentials.salt) {
       return res.status(400).json({ success: false, error: 'Impossible de vérifier les identifiants.' });
     }
-
-    const isValid = verifyPassword(currentPassword, credentials.salt, credentials.password_hash);
-    if (!isValid) {
+    if (!verifyPassword(currentPassword, credentials.salt, credentials.password_hash)) {
       return res.status(401).json({ success: false, error: 'Le mot de passe actuel est incorrect.' });
     }
 
-    // Hash new password
     const { salt: newSalt, hash: newHash } = hashPassword(newPassword);
+    db.prepare('UPDATE users SET password_hash = ?, salt = ? WHERE id = ?')
+      .run(newHash, newSalt, req.user.id);
 
-    db.prepare(`
-      UPDATE users
-      SET password_hash = ?, salt = ?
-      WHERE id = ?
-    `).run(newHash, newSalt, user.id);
+    // Revoke every other session; the current one stays valid.
+    const currentHash = req.sessionTokenHash || hashSessionToken(getSessionToken(req));
+    deleteUserSessions(req.user.id, currentHash);
 
-    res.json({
+    return res.json({
       success: true,
-      message: 'Votre mot de passe a été modifié avec succès.'
+      message: 'Votre mot de passe a été modifié avec succès. Les autres sessions ont été déconnectées.'
     });
   } catch (err) {
     console.error('Change password error:', err);
-    res.status(500).json({ success: false, error: 'Erreur lors du changement de mot de passe.' });
+    return res.status(500).json({ success: false, error: 'Erreur lors du changement de mot de passe.' });
   }
 });
 
 export default router;
-

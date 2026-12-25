@@ -12,27 +12,9 @@ export default function OrderTracking({ isOpen, onClose, initialOrderNumber = nu
   const [foundOrder, setFoundOrder] = useState(null);
   const [hasSearched, setHasSearched] = useState(false);
 
-  // Check recent order from localStorage automatically on open
   useEffect(() => {
-    if (!isOpen) return;
-    try {
-      const orders = JSON.parse(localStorage.getItem('eshop_orders') || '[]');
-      if (initialOrderNumber) {
-        const match = orders.find(
-          (o) => o.orderNumber.toLowerCase() === initialOrderNumber.trim().toLowerCase()
-        );
-        if (match) {
-          setFoundOrder(match);
-          setOrderQuery(initialOrderNumber);
-          return;
-        }
-      }
-      if (orders.length > 0) {
-        setFoundOrder(orders[0]);
-        setOrderQuery(orders[0].orderNumber);
-      }
-    } catch (err) {
-      console.error(err);
+    if (isOpen && initialOrderNumber) {
+      setOrderQuery(initialOrderNumber);
     }
   }, [isOpen, initialOrderNumber]);
 
@@ -41,68 +23,21 @@ export default function OrderTracking({ isOpen, onClose, initialOrderNumber = nu
   const handleSearch = async (e) => {
     e.preventDefault();
     setHasSearched(true);
-
     const q = orderQuery.trim();
     if (!q) return;
-
-    // Try backend API first
-    try {
-      const apiTracking = await apiFetchOrderTracking(q.toUpperCase());
-      if (apiTracking) {
-        setFoundOrder({
-          orderNumber: apiTracking.orderNumber,
-          carrier: apiTracking.carrier,
-          status: apiTracking.status,
-          estimatedDelivery: apiTracking.estimatedDelivery,
-          trackingSteps: apiTracking.steps,
-          customer: { firstName: 'Client', lastName: 'Vérifié', city: 'Union Européenne', country: 'Europe' }
-        });
-        return;
-      }
-    } catch (err) {
-      console.warn('API tracking call failed:', err);
-    }
-
-    try {
-      const orders = JSON.parse(localStorage.getItem('eshop_orders') || '[]');
-      const match = orders.find(
-        (o) =>
-          o.orderNumber.toLowerCase() === q.toLowerCase() ||
-          o.customer?.email?.toLowerCase() === q.toLowerCase()
-      );
-
-      if (match) {
-        setFoundOrder(match);
-      } else {
-        // Fallback demo order if user typed a random query
-        if (q) {
-          setFoundOrder({
-            orderNumber: orderQuery.toUpperCase(),
-            date: '2026',
-            status: tt.steps?.shipped || 'In Transit EU',
-            customer: {
-              firstName: 'Customer',
-              lastName: 'Verified',
-              city: 'Berlin / Paris',
-              country: 'EU'
-            },
-            totalAmount: 39.80,
-            items: [
-              { name: 'Batterie externe magnétique sans fil', price: 29.90, quantity: 1 }
-            ],
-            trackingSteps: [
-              { title: tt.steps?.confirmed || 'Order Confirmed', date: 'Step 1', done: true },
-              { title: tt.steps?.preparing || 'Preparing in EU warehouse', date: 'Step 2', done: true },
-              { title: tt.steps?.shipped || 'Shipped with DHL/Colissimo', date: 'Step 3', done: true },
-              { title: tt.steps?.outForDelivery || 'Out for delivery', date: 'Step 4', done: false }
-            ]
-          });
-        } else {
-          setFoundOrder(null);
-        }
-      }
-    } catch (err) {
-      console.error(err);
+    // Server is the only source of tracking truth; no local/demo orders.
+    const apiTracking = await apiFetchOrderTracking(q.toUpperCase());
+    if (apiTracking) {
+      setFoundOrder({
+        orderNumber: apiTracking.orderNumber || q.toUpperCase(),
+        carrier: apiTracking.carrier || null,
+        status: apiTracking.status,
+        estimatedDelivery: apiTracking.estimatedDelivery,
+        trackingSteps: apiTracking.steps || apiTracking.trackingSteps || [],
+        items: apiTracking.items || []
+      });
+    } else {
+      setFoundOrder(null);
     }
   };
 
@@ -186,9 +121,15 @@ export default function OrderTracking({ isOpen, onClose, initialOrderNumber = nu
                 </div>
               </div>
 
+              {(foundOrder.carrier || foundOrder.estimatedDelivery) && (
+                <div style={{ fontSize: '0.8125rem', color: '#475569', marginBottom: '1rem' }}>
+                  {foundOrder.carrier && <div>{tt.carrierLabel || 'Carrier:'} <strong>{foundOrder.carrier}</strong></div>}
+                  {foundOrder.estimatedDelivery && <div>{tt.estDeliveryLabel || 'Estimated delivery:'} <strong>{foundOrder.estimatedDelivery}</strong></div>}
+                </div>
+              )}
               {/* Timeline */}
               <div className="tracking-timeline">
-                {foundOrder.trackingSteps.map((step, idx) => (
+                {(foundOrder.trackingSteps || []).map((step, idx) => (
                   <div
                     key={idx}
                     className={`timeline-step ${step.done ? 'completed' : 'active'}`}

@@ -1,8 +1,31 @@
 ---
+# cPanel Git deployment tasks.
+#
+# OWNER MUST VERIFY before relying on this (setup not visible from repo):
+#   1. DEPLOYPATH below is the Node app root configured in cPanel
+#      (Setup Node.js App), and the startup file is app.js.
+#   2. The cPanel Node.js version is 22+ (server/db.js uses node:sqlite;
+#      Node 20 will crash on boot).
+#   3. Real secrets live in the app's environment / a .env file inside
+#      DEPLOYPATH that is NOT in git. This deploy must never overwrite
+#      it: .env and *.db are excluded from the rsync path below, but the
+#      cp fallback copies everything in the checkout, so never commit
+#      .env or a database file.
+#   4. DATABASE_FILE points at a persistent path that survives deploys
+#      (ideally outside the docroot) and is backed up; a deploy copy
+#      must not replace the live orders/users DB.
+#   5. The frontend dist/ is built before deploy (CI artifact or
+#      `npm run build`); this file does not build anything.
+#
+# Copy behaviour: prefer rsync with excludes for VCS/deps/secrets/DBs so
+# the whole repo (incl. dead assets and scripts) is not blindly shipped;
+# fall back to the previous plain copy if rsync is unavailable, so the
+# deploy cannot fail just because rsync is missing. No --delete: stale
+# files are left in place, same as the old cp behaviour.
 deployment:
   tasks:
     - export DEPLOYPATH=/home/$USER/repositories/eshop
-    - /bin/cp -R * $DEPLOYPATH
+    - if command -v rsync >/dev/null 2>&1; then rsync -a --exclude='.git/' --exclude='.github/' --exclude='.agents/' --exclude='.preai/' --exclude='.cpanel.yml' --exclude='node_modules/' --exclude='.env' --exclude='.env.*' --exclude='*.db' --exclude='*.db-journal' --exclude='*.db-wal' --exclude='*.db-shm' ./ $DEPLOYPATH/; else /bin/cp -R * $DEPLOYPATH; fi
     - /bin/cp -f .htaccess $DEPLOYPATH/ 2>/dev/null || true
     - /bin/mkdir -p $DEPLOYPATH/tmp
     - /bin/touch $DEPLOYPATH/tmp/restart.txt

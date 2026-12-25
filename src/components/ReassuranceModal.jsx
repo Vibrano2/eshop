@@ -22,12 +22,12 @@ export default function ReassuranceModal({ isOpen, onClose, onOpenLegal, lang = 
       bgColor: '#eff6ff',
       borderColor: '#bfdbfe',
       title: tr.deliveryTitle || 'Schnelle EU-Lieferung',
-      subtitle: tr.deliverySubtitle || '2 bis 5 Werktage aus europäischen Lagern',
+      subtitle: tr.deliverySubtitle || '5 bis 9 Werktage mit Sendungsverfolgung',
       details: tr.deliveryDetails || [
-        'Versand innerhalb von 24h an Werktagen (Deutschland & Frankreich)',
-        'Sendungsverfolgung in Echtzeit (DHL, DPD, Colissimo)',
+        'Versand mit Sendungsverfolgung (5–9 Werktage in Europa)',
+        'Sendungsverfolgung per Tracking-Link nach Versand',
         'Versandkostenfrei ab 40 € Einkaufswert in ganz Europa',
-        'Sorgfältige Verpackung und Qualitätskontrolle vor dem Versand'
+        'Sorgfältige Verpackung Ihrer Bestellung'
       ]
     },
     {
@@ -39,7 +39,7 @@ export default function ReassuranceModal({ isOpen, onClose, onOpenLegal, lang = 
       subtitle: tr.paymentSubtitle || 'Vollständig verschlüsselte Transaktionen mit 3D Secure',
       details: tr.paymentDetails || [
         'Akzeptierte Karten: Visa, Mastercard, American Express',
-        'Express-Checkout: Apple Pay & Google Pay',
+        'Weitere Zahlungsarten je nach Verfügbarkeit bei Stripe',
         'Höchste Sicherheitsstufe nach PCI-DSS Standard',
         'Keine Speicherung Ihrer sensiblen Bankdaten auf unseren Servern'
       ]
@@ -64,7 +64,7 @@ export default function ReassuranceModal({ isOpen, onClose, onOpenLegal, lang = 
       bgColor: '#f5f3ff',
       borderColor: '#ddd6fe',
       title: tr.supportTitle || 'Reaktionsschneller Support',
-      subtitle: tr.supportSubtitle || 'Unser Team antwortet werktags innerhalb von 24 Stunden',
+      subtitle: tr.supportSubtitle || 'Unser Team antwortet werktags per E-Mail',
       details: tr.supportDetails || [
         'Persönlicher E-Mail-Support bei allen Fragen zur Bestellung',
         'Hilfe bei Sendungsverfolgung, Retouren und Produktauswahl',
