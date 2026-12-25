@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # server/db.js uses node:sqlite; tests must never touch a real DB.
-      DATABASE_FILE: ${{ runner.temp }}/eshop-test.db
+      DATABASE_FILE: /tmp/eshop-test.db
 
     steps:
       - name: Checkout Repository
@@ -48,7 +48,7 @@ jobs:
         env:
           # Separate throwaway DB: the catalog audit force-syncs and
           # creates ~3 pending orders per product.
-          DATABASE_FILE: ${{ runner.temp }}/eshop-catalog-audit.db
+          DATABASE_FILE: /tmp/eshop-catalog-audit.db
         run: npm run test:catalog
 
   build:
