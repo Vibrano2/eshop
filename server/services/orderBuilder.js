@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import { db, withTransaction } from '../db.js';
 import { validatePromo, reservePromo, releasePromo } from './promo.js';
+import { quoteShipping } from './shippingTax.js';
 
 /**
  * Shared pending-order construction for POST /api/orders and the Stripe
@@ -18,6 +19,51 @@ export class OrderValidationError extends Error {
     super(message);
     this.statusCode = statusCode;
   }
+}
+
+/**
+ * Signed guest access token for one order (tracking, summary, invoice).
+ * Issued only when ORDER_ACCESS_SECRET is set (>= 16 chars); without it
+ * no token exists and guests use order number + matching email. In
+ * production an unset secret therefore fails closed for tokens while
+ * the email path keeps working. Format: v1.<payload>.<hmac>.
+ */
+function orderAccessSecret() {
+  const secret = (process.env.ORDER_ACCESS_SECRET || '').trim();
+  return secret.length >= 16 ? secret : null;
+}
+
+export function issueOrderAccessToken(orderNumber, email) {
+  const secret = orderAccessSecret();
+  if (!secret || !orderNumber || !email) return null;
+  const payload = Buffer.from(JSON.stringify({
+    o: String(orderNumber),
+    e: String(email).trim().toLowerCase(),
+    exp: Math.floor(Date.now() / 1000) + 180 * 24 * 60 * 60
+  })).toString('base64url');
+  const signature = crypto.createHmac('sha256', secret)
+    .update(`v1.${payload}`).digest('base64url');
+  return `v1.${payload}.${signature}`;
+}
+
+export function verifyOrderAccessToken(token, orderNumber, email) {
+  const secret = orderAccessSecret();
+  if (!secret || typeof token !== 'string' || !token) return false;
+  const parts = token.split('.');
+  if (parts.length !== 3 || parts[0] !== 'v1') return false;
+  const expected = crypto.createHmac('sha256', secret)
+    .update(`v1.${parts[1]}`).digest('base64url');
+  const a = Buffer.from(parts[2]);
+  const b = Buffer.from(expected);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return false;
+  let payload;
+  try {
+    payload = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8'));
+  } catch { return false; }
+  if (!payload || payload.o !== String(orderNumber)) return false;
+  if (payload.e !== String(email || '').trim().toLowerCase()) return false;
+  if (!Number.isFinite(payload.exp) || payload.exp <= Math.floor(Date.now() / 1000)) return false;
+  return true;
 }
 
 function getEstimatedDeliveryRange(shippingMethod = 'standard') {
@@ -48,6 +94,14 @@ export function validateOrderInput({ items, customer, shippingMethod = 'standard
   }
   if (!customer || typeof customer !== 'object' || Array.isArray(customer)) {
     throw new OrderValidationError('Informations client manquantes.');
+  }
+  for (const field of ['email', 'firstName', 'lastName', 'address', 'postalCode', 'city', 'phone', 'country', 'countryCode']) {
+    if (customer[field] !== undefined && customer[field] !== null && typeof customer[field] !== 'string') {
+      throw new OrderValidationError('Informations client invalides.');
+    }
+  }
+  if (shippingMethod !== undefined && shippingMethod !== null && typeof shippingMethod !== 'string') {
+    throw new OrderValidationError('Mode de livraison invalide.');
   }
   const email = typeof customer.email === 'string' ? customer.email.trim().toLowerCase() : '';
   if (!EMAIL_REGEX.test(email)) {
@@ -191,6 +245,7 @@ function reconstructPendingOrder(order) {
     stripeSessionId: order.stripe_session_id || null,
     stripePaymentIntentId: order.stripe_payment_intent_id || null,
     stripeCheckoutUrl: order.stripe_checkout_url || null,
+    accessToken: issueOrderAccessToken(order.order_number, order.customer_email),
     trackingSteps: JSON.parse(order.tracking_steps_json || '[]')
   };
 }
@@ -230,6 +285,10 @@ export function buildAndSavePendingOrder({
   referralCode = null
 } = {}) {
   expireStalePendingOrders();
+  const productCols = db.prepare('PRAGMA table_info(products)').all();
+  if (productCols.length > 0 && !productCols.some((col) => col.name === 'is_active')) {
+    db.exec('ALTER TABLE products ADD COLUMN is_active INTEGER NOT NULL DEFAULT 1');
+  }
 
   const { mergedItems, safeCustomer, shippingMethod: normalizedMethod } =
     validateOrderInput({ items, customer, shippingMethod });
@@ -258,7 +317,7 @@ export function buildAndSavePendingOrder({
   const byCanonical = new Map();
   for (const item of mergedItems) {
     const dbProd = db.prepare(
-      'SELECT id, sku, slug, name, price, stock, image, details_json FROM products WHERE id = ? OR slug = ? OR sku = ?'
+      'SELECT id, sku, slug, name, price, stock, image, details_json, is_active FROM products WHERE id = ? OR slug = ? OR sku = ?'
     ).get(item.lookupId, item.lookupId, item.lookupId);
     if (!dbProd) {
       throw new OrderValidationError("Un article de votre panier n'est plus disponible. Mettez votre panier à jour puis réessayez.");
@@ -268,7 +327,7 @@ export function buildAndSavePendingOrder({
       const details = JSON.parse(dbProd.details_json || '{}');
       if (details.status) status = details.status;
     } catch { /* malformed details: treat as active */ }
-    if (status === 'archived' || status === 'inactive') {
+    if (dbProd.is_active === 0 || status === 'archived' || status === 'inactive') {
       throw new OrderValidationError(`L'article « ${dbProd.name} » n'est plus en vente actuellement. Veuillez retirer cet article pour finaliser votre commande.`);
     }
     const key = `${dbProd.id}\u0000${item.variant || ''}`;
@@ -313,8 +372,13 @@ export function buildAndSavePendingOrder({
     isFreeShippingPromo = result.isFreeShipping;
   }
 
-  const isFreeShipping = normalizedMethod === 'standard' && (serverSubtotal >= 40.0 || isFreeShippingPromo);
-  const serverShippingFee = normalizedMethod === 'priority' ? 6.90 : (isFreeShipping ? 0.0 : 3.90);
+  const shippingQuote = quoteShipping({
+    countryCode: safeCustomer.countryCode,
+    method: normalizedMethod,
+    subtotal: serverSubtotal,
+    isFreeShippingPromo
+  });
+  const serverShippingFee = shippingQuote.fee;
   const serverTotalAmount = Math.round(
     Math.max(0, serverSubtotal - serverDiscountAmount + serverShippingFee) * 100
   ) / 100;
@@ -416,6 +480,7 @@ export function buildAndSavePendingOrder({
     stripeSessionId: null,
     stripePaymentIntentId: null,
     stripeCheckoutUrl: null,
+    accessToken: issueOrderAccessToken(orderNumber, safeCustomer.email),
     trackingSteps
   };
 }

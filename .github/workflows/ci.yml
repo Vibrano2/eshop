@@ -41,6 +41,9 @@ jobs:
         run: npm audit --audit-level=high
         continue-on-error: true
 
+      - name: i18n parity (FR/EN/DE/ES)
+        run: npm run check:i18n
+
       - name: Run Unit, Security & Stripe Test Suite
         run: npm test
 

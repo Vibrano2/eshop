@@ -1,17 +1,44 @@
 import { Router } from 'express';
 import { db } from '../db.js';
+import { getShippingInfo } from '../services/shippingTax.js';
 
 const router = Router();
 
-// Rating/reviewsCount always come from the real product_reviews
-// aggregate (0 when there are no reviews) — never from catalogue data.
-// details_json is also stripped of any legacy invented social proof.
+// Lazy migration: products.is_active (admin deactivate). Existing rows
+// default to active; public listings exclude inactive products.
+let ensuredActive = false;
+export function ensureProductActiveColumn() {
+  if (ensuredActive) return;
+  const cols = db.prepare('PRAGMA table_info(products)').all();
+  if (cols.length > 0 && !cols.some((col) => col.name === 'is_active')) {
+    db.exec('ALTER TABLE products ADD COLUMN is_active INTEGER NOT NULL DEFAULT 1');
+  }
+  ensuredActive = true;
+}
+ensureProductActiveColumn();
+
+// Lazy migration: review moderation status. Existing rows default to
+// approved; new submissions are inserted as pending by reviews.js.
+let ensuredReviewStatus = false;
+function ensureReviewStatusColumn() {
+  if (ensuredReviewStatus) return;
+  const cols = db.prepare('PRAGMA table_info(product_reviews)').all();
+  if (cols.length > 0 && !cols.some((col) => col.name === 'status')) {
+    db.exec("ALTER TABLE product_reviews ADD COLUMN status TEXT NOT NULL DEFAULT 'approved'");
+  }
+  ensuredReviewStatus = true;
+}
+ensureReviewStatusColumn();
+
+// Rating/reviewsCount always come from APPROVED real reviews only
+// (0 when there are none), never from catalogue data. details_json is
+// also stripped of any legacy invented social proof.
 const PRODUCT_SELECT = `
   SELECT p.*,
          COALESCE(ROUND(AVG(r.rating), 1), 0) AS real_rating,
          COUNT(r.id) AS real_reviews_count
   FROM products p
-  LEFT JOIN product_reviews r ON r.product_id = p.id
+  LEFT JOIN product_reviews r ON r.product_id = p.id AND r.status = 'approved'
 `;
 
 function formatProduct(row) {
@@ -34,6 +61,7 @@ function formatProduct(row) {
     price: row.price,
     originalPrice: row.original_price,
     stock: row.stock,
+    isActive: row.is_active === undefined ? true : Boolean(row.is_active),
     rating: row.real_reviews_count > 0 ? Number(row.real_rating) : 0,
     reviewsCount: Number(row.real_reviews_count) || 0,
     image: row.image,
@@ -45,11 +73,128 @@ function formatProduct(row) {
   };
 }
 
+// Accent-insensitive, case-insensitive normalization for search:
+// "café" matches "cafe", "Écouteurs" matches "ecouteurs".
+export function normalizeSearchText(value) {
+  return String(value ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+}
+
+function matchesQuery(row, normalizedQuery) {
+  if (!normalizedQuery) return true;
+  const haystack = [
+    row.name,
+    row.category,
+    row.subcategory,
+    row.sku,
+    row.slug,
+    row.short_description
+  ].map(normalizeSearchText).join(' ');
+  // Every word must appear somewhere (AND semantics), wildcards in the
+  // query are literal text here, never LIKE patterns.
+  return normalizedQuery.split(/\s+/).filter(Boolean)
+    .every((word) => haystack.includes(word));
+}
+
+const SORT_ALIASES = {
+  popular: 'popular',
+  featured: 'popular',
+  'price-asc': 'price-asc',
+  price_asc: 'price-asc',
+  'price-desc': 'price-desc',
+  price_desc: 'price-desc',
+  rating: 'rating',
+  new: 'new',
+  newest: 'new'
+};
+
+function sortRows(rows, sort) {
+  const curated = (row) => {
+    try {
+      return JSON.parse(row.details_json || '{}').isCurated === 1 ? 0 : 1;
+    } catch { return 1; }
+  };
+  const sorted = [...rows];
+  if (sort === 'price-asc') sorted.sort((a, b) => a.price - b.price);
+  else if (sort === 'price-desc') sorted.sort((a, b) => b.price - a.price);
+  else if (sort === 'rating') {
+    sorted.sort((a, b) => (b.real_rating - a.real_rating)
+      || (b.real_reviews_count - a.real_reviews_count));
+  } else if (sort === 'new') {
+    sorted.sort((a, b) => (b.is_new - a.is_new) || (b.rowid - a.rowid));
+  } else {
+    sorted.sort((a, b) => (curated(a) - curated(b))
+      || (b.is_best_seller - a.is_best_seller)
+      || (b.real_rating - a.real_rating)
+      || (b.real_reviews_count - a.real_reviews_count));
+  }
+  return sorted;
+}
+
+function badQuery(res, message) {
+  return res.status(400).json({ success: false, error: message });
+}
+
+// GET /api/products/shipping-info — zones, rates, delivery estimate,
+// VAT rate and TTC note from the single shippingTax source.
+router.get('/shipping-info', (req, res) => {
+  try {
+    return res.json({ success: true, ...getShippingInfo() });
+  } catch (err) {
+    console.error('Error fetching shipping info:', err);
+    return res.status(500).json({ success: false, error: 'Erreur lors de la récupération des informations de livraison.' });
+  }
+});
+
+// GET /api/products/search/suggest?q= — top 8 accent-insensitive
+// suggestions (id, slug, name, price, image) for active products.
+router.get('/search/suggest', (req, res) => {
+  try {
+    const { q } = req.query;
+    if (q !== undefined && typeof q !== 'string') {
+      return badQuery(res, 'Recherche invalide.');
+    }
+    const normalized = normalizeSearchText(q || '');
+    if (!normalized) return res.json({ success: true, suggestions: [] });
+    const rows = db.prepare(`
+      SELECT id, slug, name, category, subcategory, sku, short_description, price, image
+      FROM products WHERE is_active = 1
+    `).all();
+    const suggestions = rows
+      .filter((row) => matchesQuery(row, normalized))
+      .slice(0, 8)
+      .map((row) => ({
+        id: row.id,
+        slug: row.slug || row.id,
+        name: row.name,
+        price: Number(row.price),
+        image: row.image
+      }));
+    return res.json({ success: true, suggestions });
+  } catch (err) {
+    console.error('Error fetching search suggestions:', err);
+    return res.status(500).json({ success: false, error: 'Erreur lors de la recherche.' });
+  }
+});
+
 // GET /api/products
 router.get('/', (req, res) => {
   try {
     const { category, subcategory, q, minPrice, maxPrice, sort = 'popular' } = req.query;
-    const conditions = [];
+    for (const [name, value] of Object.entries({ category, subcategory, q, sort })) {
+      if (value !== undefined && typeof value !== 'string') {
+        return badQuery(res, `Paramètre ${name} invalide.`);
+      }
+    }
+    const normalizedSort = SORT_ALIASES[String(sort).toLowerCase()];
+    if (!normalizedSort) {
+      return badQuery(res, 'Option de tri invalide.');
+    }
+
+    const conditions = ['p.is_active = 1'];
     const params = [];
 
     if (typeof category === 'string' && category && category !== 'all') {
@@ -66,67 +211,66 @@ router.get('/', (req, res) => {
       conditions.push('p.subcategory = ?');
       params.push(subcategory);
     }
-    if (minPrice !== undefined && Number.isFinite(Number(minPrice))) {
+    if (minPrice !== undefined) {
+      if (!Number.isFinite(Number(minPrice)) || Number(minPrice) < 0) {
+        return badQuery(res, 'Prix minimum invalide.');
+      }
       conditions.push('p.price >= ?');
       params.push(Number(minPrice));
     }
-    if (maxPrice !== undefined && Number.isFinite(Number(maxPrice))) {
+    if (maxPrice !== undefined) {
+      if (!Number.isFinite(Number(maxPrice)) || Number(maxPrice) < 0) {
+        return badQuery(res, 'Prix maximum invalide.');
+      }
       conditions.push('p.price <= ?');
       params.push(Number(maxPrice));
     }
-    if (typeof q === 'string' && q.trim()) {
-      conditions.push(
-        "(LOWER(p.name) LIKE ? ESCAPE '\\' OR LOWER(p.category) LIKE ? ESCAPE '\\' " +
-        "OR LOWER(p.subcategory) LIKE ? ESCAPE '\\' OR LOWER(p.short_description) LIKE ? ESCAPE '\\')"
-      );
-      const term = `%${q.toLowerCase().trim().replace(/[\\%_]/g, '\\$&')}%`;
-      params.push(term, term, term, term);
-    }
 
-    const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+    const whereClause = `WHERE ${conditions.join(' AND ')}`;
+    const rows = db.prepare(
+      `SELECT p.rowid AS rowid, p.*, COALESCE(ROUND(AVG(r.rating), 1), 0) AS real_rating,
+              COUNT(r.id) AS real_reviews_count
+       FROM products p
+       LEFT JOIN product_reviews r ON r.product_id = p.id AND r.status = 'approved'
+       ${whereClause} GROUP BY p.id`
+    ).all(...params);
 
-    let orderBy = "ORDER BY CASE WHEN json_extract(p.details_json, '$.isCurated') = 1 THEN 0 ELSE 1 END ASC, p.is_best_seller DESC, real_rating DESC, real_reviews_count DESC";
-    if (sort === 'price-asc') orderBy = 'ORDER BY p.price ASC';
-    if (sort === 'price-desc') orderBy = 'ORDER BY p.price DESC';
-    if (sort === 'rating') orderBy = 'ORDER BY real_rating DESC, real_reviews_count DESC';
-    if (sort === 'new') orderBy = 'ORDER BY p.is_new DESC, p.rowid DESC';
-
-    const total = db.prepare(`SELECT COUNT(*) AS total FROM products p ${whereClause}`)
-      .get(...params).total;
+    const normalizedQuery = normalizeSearchText(q || '');
+    const filtered = sortRows(
+      rows.filter((row) => matchesQuery(row, normalizedQuery)),
+      normalizedSort
+    );
+    const total = filtered.length;
     const parsedLimit = Math.min(200, Math.max(1, Number(req.query.limit) || 50));
     const parsedPage = Math.max(1, Number(req.query.page) || 1);
     const offset = (parsedPage - 1) * parsedLimit;
 
-    const rows = db.prepare(
-      `${PRODUCT_SELECT} ${whereClause} GROUP BY p.id ${orderBy} LIMIT ? OFFSET ?`
-    ).all(...params, parsedLimit, offset);
-
-    res.json({
+    return res.json({
       success: true,
       total,
       page: parsedPage,
       limit: parsedLimit,
-      products: rows.map(formatProduct)
+      products: filtered.slice(offset, offset + parsedLimit).map(formatProduct)
     });
   } catch (err) {
     console.error('Error fetching products:', err);
-    res.status(500).json({ success: false, error: 'Database query failed' });
+    return res.status(500).json({ success: false, error: 'Database query failed' });
   }
 });
 
-// GET /api/products/:id (also matches by slug or sku)
+// GET /api/products/:id (also matches by slug or sku; inactive = 404)
 router.get('/:id', (req, res) => {
   try {
     const cleanLookup = String(req.params.id || '').trim();
     const row = db.prepare(
-      `${PRODUCT_SELECT} WHERE p.id = ? OR p.slug = ? OR p.sku = ? GROUP BY p.id`
+      `${PRODUCT_SELECT} WHERE p.is_active = 1 AND (p.id = ? OR p.slug = ? OR p.sku = ?) GROUP BY p.id`
     ).get(cleanLookup, cleanLookup, cleanLookup);
     if (!row) {
       return res.status(404).json({ success: false, error: 'Product not found' });
     }
     const product = formatProduct(row);
     const relatedRows = db.prepare(
-      `${PRODUCT_SELECT} WHERE p.category = ? AND p.id != ? GROUP BY p.id LIMIT 4`
+      `${PRODUCT_SELECT} WHERE p.is_active = 1 AND p.category = ? AND p.id != ? GROUP BY p.id LIMIT 4`
     ).all(row.category, row.id);
     product.relatedProducts = relatedRows.map(formatProduct);
     return res.json({ success: true, product });

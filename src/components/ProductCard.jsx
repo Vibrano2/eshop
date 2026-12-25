@@ -15,9 +15,9 @@ export default function ProductCard({
   onToggleWishlist,
   isCompared = false,
   onToggleCompare,
-  lang = 'de'
+  lang = 'fr'
 }) {
-  const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.fr;
   const tp = t.product || {};
 
   const displayName = getProductName(product, lang);
@@ -47,10 +47,10 @@ export default function ProductCard({
     badgeText = `-${discountPercent}%`;
     badgeClass = 'badge-offer';
   } else if (product.isBestSeller) {
-    badgeText = tp.bestSeller || (lang === 'fr' ? 'Sélection' : lang === 'de' ? 'Auswahl' : lang === 'es' ? 'Selección' : 'Featured');
+    badgeText = tp.bestSeller || 'Sélection';
     badgeClass = 'badge-bestseller';
   } else if (product.isNew) {
-    badgeText = tp.newBadge || 'New';
+    badgeText = tp.newBadge || 'Nouveau';
     badgeClass = 'badge-new';
   }
 
@@ -117,13 +117,14 @@ export default function ProductCard({
         {/* Action stack: Wishlist, Compare, Quick View */}
         <button
           type="button"
-          className={`product-wishlist-btn ${isWishlisted ? 'active' : ''}`}
+          className={`product-wishlist-btn product-card-touch-target ${isWishlisted ? 'active' : ''}`}
+          aria-pressed={Boolean(isWishlisted)}
           onClick={(e) => {
             e.stopPropagation();
             onToggleWishlist?.(product.id);
           }}
-          title={tp.wishlistLabel || t.nav?.wishlist || 'Wishlist'}
-          aria-label={tp.wishlistLabel || t.nav?.wishlist || 'Wishlist'}
+          title={tp.wishlistLabel || t.nav?.wishlist || 'Favoris'}
+          aria-label={tp.wishlistLabel || t.nav?.wishlist || 'Favoris'}
         >
           <Heart size={15} fill={isWishlisted ? '#ef4444' : 'none'} color={isWishlisted ? '#ef4444' : '#64748b'} />
         </button>
@@ -131,13 +132,14 @@ export default function ProductCard({
         {onToggleCompare && (
           <button
             type="button"
-            className={`product-compare-btn ${isCompared ? 'active' : ''}`}
+            className={`product-compare-btn product-card-touch-target ${isCompared ? 'active' : ''}`}
+            aria-pressed={Boolean(isCompared)}
             onClick={(e) => {
               e.stopPropagation();
               onToggleCompare(product.id);
             }}
-            title={tp.compareLabel || 'Compare'}
-            aria-label={tp.compareLabel || 'Compare'}
+            title={tp.compareLabel || 'Comparer'}
+            aria-label={tp.compareLabel || 'Comparer'}
           >
             <ArrowLeftRight size={14} color={isCompared ? '#ffffff' : '#64748b'} />
           </button>
@@ -145,13 +147,13 @@ export default function ProductCard({
 
         <button
           type="button"
-          className="product-quickview-btn"
+          className="product-quickview-btn product-card-touch-target"
           onClick={(e) => {
             e.stopPropagation();
             onOpenDetails?.(product);
           }}
-          title={tp.quickView || 'Quick View'}
-          aria-label={tp.quickView || 'Quick View'}
+          title={tp.quickView || 'Aperçu rapide'}
+          aria-label={tp.quickView || 'Aperçu rapide'}
         >
           <Eye size={14} />
         </button>
@@ -159,12 +161,12 @@ export default function ProductCard({
 
       {/* Card Body */}
       <div className="product-card-body">
-        <span className="product-card-category">
+        <span className="product-card-category product-card-category-oneline">
           {localizedCatLabel}
         </span>
 
         <h3
-          className="product-card-title"
+          className="product-card-title product-card-title-clamp"
           onClick={() => onOpenDetails?.(product)}
           title={displayName}
         >
@@ -180,10 +182,8 @@ export default function ProductCard({
             <span className="review-count">({reviewCount})</span>
           </div>
         ) : (
-          <div className="product-card-rating">
-            <span className="review-count">
-              {lang === 'fr' ? 'Aucun avis pour le moment' : lang === 'de' ? 'Noch keine Bewertungen' : lang === 'es' ? 'Aún no hay opiniones' : 'No reviews yet'}
-            </span>
+          <div className="product-card-rating product-card-no-reviews">
+            <span className="review-count">{tp.noReviewsYet || 'Aucun avis pour le moment'}</span>
           </div>
         )}
 
@@ -192,14 +192,14 @@ export default function ProductCard({
           <span className={`product-stock-pill ${isOutOfStock ? 'stock-out' : isLowStock ? 'stock-low' : 'stock-in'}`}>
             <span className="stock-dot" />
             {isOutOfStock
-              ? (tp.outOfStock || 'Out of stock')
+              ? (tp.outOfStock || 'Rupture temporaire')
               : isLowStock
-                ? (tp.lowStock || 'Low stock')
-                : (tp.inStock || 'In stock')}
+                ? (tp.lowStock || 'Stock limité')
+                : (tp.inStock || 'En stock')}
           </span>
-          <span className="product-delivery-line">
-            <Truck size={12} />
-            {tp.deliveryEstimate || 'Delivered in 5 to 9 days'}
+          <span className="product-delivery-line product-card-delivery-wrap">
+            <Truck size={12} aria-hidden="true" />
+            <span>{tp.deliveryEstimate || 'Livré en 5 à 9 jours ouvrés'}</span>
           </span>
         </div>
 
@@ -212,7 +212,7 @@ export default function ProductCard({
             {discountPercent > 0 && (
               <div className="product-old-discount-row">
                 <span className="product-old-price">{formatPrice(product.compareAtPrice)}</span>
-                <span className="product-inline-discount">-{discountPercent}%</span>
+                <span className="product-inline-discount" aria-label={`${t.productDetail?.saveBadge || 'Économisez'} ${discountPercent}%`}>-{discountPercent}%</span>
               </div>
             )}
           </div>
@@ -220,13 +220,13 @@ export default function ProductCard({
           <button
             type="button"
             disabled={isOutOfStock}
-            className="product-quick-add-btn"
+            className="product-quick-add-btn product-card-add-labelled"
             onClick={() => onAddToCart?.(product)}
-            title={tp.addToCart || 'Add to Cart'}
-            aria-label={`${tp.addToCart || 'Add to Cart'}: ${displayName}`}
+            title={tp.addToCart || 'Ajouter au panier'}
+            aria-label={`${tp.addToCart || 'Ajouter au panier'} : ${displayName}`}
           >
             <ShoppingBag size={15} />
-            <span className="btn-text">{tp.addToCart || 'Add'}</span>
+            <span className="btn-text">{tp.addToCartShort || tp.addToCart || 'Ajouter'}</span>
           </button>
         </div>
       </div>

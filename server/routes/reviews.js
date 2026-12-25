@@ -1,20 +1,51 @@
 import { Router } from 'express';
+import crypto from 'node:crypto';
 import { db } from '../db.js';
 import { getSessionUser } from '../services/session.js';
 import { reviewsRateLimiter } from '../middleware/rateLimiter.js';
 
 const router = Router({ mergeParams: true });
 
-// Real-reviews policy: only genuine customer-submitted reviews exist.
+// Real-reviews policy: only genuine customer-submitted reviews exist,
+// and new submissions stay pending until an admin/support moderator
+// approves them. Public lists and aggregates count approved only.
 export function seedInitialReviews() {
   // Intentionally no-op.
 }
 
-// Aggregate stats from real reviews only. Zero reviews => null average
-// and null recommendation rate (never invented 4.8 / 100%).
+let ensured = false;
+export function ensureReviewModeration() {
+  if (ensured) return;
+  const cols = db.prepare('PRAGMA table_info(product_reviews)').all();
+  if (cols.length > 0) {
+    if (!cols.some((col) => col.name === 'status')) {
+      // Existing rows become approved; new inserts set pending.
+      db.exec("ALTER TABLE product_reviews ADD COLUMN status TEXT NOT NULL DEFAULT 'approved'");
+    }
+    if (!cols.some((col) => col.name === 'moderated_at')) {
+      db.exec('ALTER TABLE product_reviews ADD COLUMN moderated_at TEXT');
+    }
+    if (!cols.some((col) => col.name === 'moderated_by')) {
+      db.exec('ALTER TABLE product_reviews ADD COLUMN moderated_by TEXT');
+    }
+  }
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS review_helpful_votes (
+      review_id INTEGER NOT NULL,
+      voter_key TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      PRIMARY KEY (review_id, voter_key)
+    );
+  `);
+  ensured = true;
+}
+ensureReviewModeration();
+
+// Aggregate stats from APPROVED real reviews only. Zero reviews =>
+// null average and null recommendation rate (never invented values).
 function getProductReviewStats(productId) {
   const reviews = db.prepare(
-    'SELECT rating, photos_json FROM product_reviews WHERE product_id = ?'
+    "SELECT rating, photos_json FROM product_reviews WHERE product_id = ? AND status = 'approved'"
   ).all(productId);
   const total = reviews.length;
   const distribution = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
@@ -49,6 +80,16 @@ function getProductReviewStats(productId) {
   };
 }
 
+export function syncProductReviewAggregate(productId) {
+  const stats = getProductReviewStats(productId);
+  db.prepare('UPDATE products SET rating = ?, reviews_count = ? WHERE id = ?').run(
+    stats.averageRating ?? 0,
+    stats.totalReviews,
+    productId
+  );
+  return stats;
+}
+
 function formatReview(row) {
   if (!row) return null;
   let photos = [];
@@ -56,11 +97,33 @@ function formatReview(row) {
     photos = JSON.parse(row.photos_json || '[]');
     if (!Array.isArray(photos)) photos = [];
   } catch { photos = []; }
-  const { author_email, ...safeReview } = row;
+  const { author_email, moderated_by, ...safeReview } = row;
   return { ...safeReview, photos };
 }
 
-// GET /api/reviews/recent
+// Local rate limiter for helpful votes (per IP + path).
+const helpfulHits = new Map();
+function helpfulRateLimiter(req, res, next) {
+  const ip = req.ip || (req.socket && req.socket.remoteAddress) || 'unknown';
+  const key = `${ip}:helpful`;
+  const now = Date.now();
+  let record = helpfulHits.get(key);
+  if (!record || now - record.startTime > 10 * 60 * 1000) {
+    record = { count: 1, startTime: now };
+    helpfulHits.set(key, record);
+  } else {
+    record.count += 1;
+  }
+  if (record.count > 30) {
+    return res.status(429).json({
+      success: false,
+      error: 'Trop de votes. Veuillez réessayer plus tard.'
+    });
+  }
+  return next();
+}
+
+// GET /api/reviews/recent — approved only.
 router.get('/reviews/recent', (req, res) => {
   try {
     const rows = db.prepare(`
@@ -69,6 +132,7 @@ router.get('/reviews/recent', (req, res) => {
              p.name AS product_name, p.category AS product_category
       FROM product_reviews r
       LEFT JOIN products p ON p.id = r.product_id
+      WHERE r.status = 'approved'
       ORDER BY r.created_at DESC
       LIMIT 6
     `).all();
@@ -79,12 +143,12 @@ router.get('/reviews/recent', (req, res) => {
   }
 });
 
-// GET /api/products/:productId/reviews
+// GET /api/products/:productId/reviews — approved only.
 router.get('/:productId/reviews', (req, res) => {
   try {
     const { productId } = req.params;
     const rawReviews = db.prepare(
-      'SELECT * FROM product_reviews WHERE product_id = ? ORDER BY created_at DESC'
+      "SELECT * FROM product_reviews WHERE product_id = ? AND status = 'approved' ORDER BY created_at DESC"
     ).all(productId);
     res.json({
       success: true,
@@ -98,10 +162,13 @@ router.get('/:productId/reviews', (req, res) => {
   }
 });
 
-// POST /api/products/:productId/reviews
-// Verified-buyer is earned, never defaulted: the order must exist,
-// contain this product, be PAID, and belong to the author's email
-// (or to the authenticated user).
+/**
+ * POST /api/products/:productId/reviews
+ * Submission requires an authenticated session OR a verified paid
+ * order containing this product and matching the author email.
+ * Verified-buyer is earned, never defaulted. New reviews are pending
+ * moderation and are not public until approved.
+ */
 router.post('/:productId/reviews', reviewsRateLimiter, (req, res) => {
   try {
     const { productId } = req.params;
@@ -117,6 +184,15 @@ router.post('/:productId/reviews', reviewsRateLimiter, (req, res) => {
       photos = []
     } = body;
 
+    for (const [field, value] of Object.entries({ authorName, authorEmail, title, comment, orderNumber, countryCode })) {
+      if (value !== undefined && value !== null && typeof value !== 'string') {
+        return res.status(400).json({ success: false, error: `Champ ${field} invalide.` });
+      }
+    }
+    if (photos !== undefined && !Array.isArray(photos)) {
+      return res.status(400).json({ success: false, error: 'Photos invalides.' });
+    }
+
     const parsedRating = Number(rating);
     if (typeof authorName !== 'string' || !authorName.trim() ||
         typeof comment !== 'string' || !comment.trim() ||
@@ -124,6 +200,13 @@ router.post('/:productId/reviews', reviewsRateLimiter, (req, res) => {
       return res.status(400).json({
         success: false,
         error: 'Veuillez renseigner votre nom, un commentaire et une note entre 1 et 5 étoiles.'
+      });
+    }
+    if (comment.trim().length > 1000 || authorName.trim().length > 60
+        || (typeof title === 'string' && title.trim().length > 100)) {
+      return res.status(400).json({
+        success: false,
+        error: 'Votre avis dépasse la longueur maximale autorisée.'
       });
     }
 
@@ -171,15 +254,22 @@ router.post('/:productId/reviews', reviewsRateLimiter, (req, res) => {
       }
     }
 
+    if (!user && !isVerifiedBuyer) {
+      return res.status(403).json({
+        success: false,
+        error: 'Connectez-vous ou indiquez le numéro et l’email d’une commande payée contenant ce produit pour publier un avis.'
+      });
+    }
+
     const result = db.prepare(`
       INSERT INTO product_reviews (
         product_id, author_name, author_email, rating, title, comment,
-        is_verified_buyer, order_number, helpful_count, country_code, photos_json, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?)
+        is_verified_buyer, order_number, helpful_count, country_code, photos_json, created_at, status
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, 'pending')
     `).run(
       productId,
       safeAuthorName,
-      safeAuthorEmail,
+      safeAuthorEmail || (user && user.email ? user.email.toLowerCase() : null),
       parsedRating,
       safeTitle,
       safeComment,
@@ -190,23 +280,16 @@ router.post('/:productId/reviews', reviewsRateLimiter, (req, res) => {
       new Date().toISOString()
     );
 
-    // Keep the denormalized product columns in sync with REAL stats.
+    // Pending reviews do not move the public aggregate.
     const stats = getProductReviewStats(productId);
-    db.prepare('UPDATE products SET rating = ?, reviews_count = ? WHERE id = ?').run(
-      stats.averageRating ?? 0,
-      stats.totalReviews,
-      productId
-    );
-
     const newReviewRow = db.prepare('SELECT * FROM product_reviews WHERE id = ?')
       .get(result.lastInsertRowid);
     return res.status(201).json({
       success: true,
       review: formatReview(newReviewRow),
       stats,
-      message: isVerifiedBuyer
-        ? 'Votre avis d’acheteur vérifié a été publié avec succès. Merci pour votre retour !'
-        : 'Votre avis a été publié avec succès. Merci pour votre retour !'
+      status: 'pending',
+      message: 'Merci. Votre avis est en attente de modération et sera visible après validation.'
     });
   } catch (err) {
     console.error('Error submitting review:', err);
@@ -214,18 +297,41 @@ router.post('/:productId/reviews', reviewsRateLimiter, (req, res) => {
   }
 });
 
-// POST /api/reviews/:reviewId/helpful
-router.post('/reviews/:reviewId/helpful', (req, res) => {
+// POST /api/reviews/:reviewId/helpful — one vote per voter (signed-in
+// user id, otherwise a hash of the client IP). Repeat votes return
+// the current count without incrementing.
+router.post('/reviews/:reviewId/helpful', helpfulRateLimiter, (req, res) => {
   try {
-    const { reviewId } = req.params;
-    const result = db.prepare(
-      'UPDATE product_reviews SET helpful_count = helpful_count + 1 WHERE id = ?'
-    ).run(reviewId);
-    if (result.changes === 0) {
+    const reviewId = Number(req.params.reviewId);
+    if (!Number.isInteger(reviewId) || reviewId < 1) {
       return res.status(404).json({ success: false, error: 'Avis introuvable.' });
     }
+    const review = db.prepare(
+      "SELECT id, helpful_count FROM product_reviews WHERE id = ? AND status = 'approved'"
+    ).get(reviewId);
+    if (!review) {
+      return res.status(404).json({ success: false, error: 'Avis introuvable.' });
+    }
+    let user = null;
+    try { user = getSessionUser(req); } catch { user = null; }
+    const ip = req.ip || (req.socket && req.socket.remoteAddress) || 'unknown';
+    const voterKey = user
+      ? `user:${user.id}`
+      : `ip:${crypto.createHash('sha256').update(String(ip)).digest('hex')}`;
+    const inserted = db.prepare(`
+      INSERT OR IGNORE INTO review_helpful_votes (review_id, voter_key, created_at)
+      VALUES (?, ?, ?)
+    `).run(reviewId, voterKey, new Date().toISOString());
+    if (inserted.changes > 0) {
+      db.prepare('UPDATE product_reviews SET helpful_count = helpful_count + 1 WHERE id = ?')
+        .run(reviewId);
+    }
     const updated = db.prepare('SELECT helpful_count FROM product_reviews WHERE id = ?').get(reviewId);
-    return res.json({ success: true, helpfulCount: updated.helpful_count });
+    return res.json({
+      success: true,
+      helpfulCount: updated.helpful_count,
+      alreadyVoted: inserted.changes === 0
+    });
   } catch (err) {
     console.error('Error voting helpful:', err);
     return res.status(500).json({ success: false, error: 'Erreur de mise à jour du vote.' });

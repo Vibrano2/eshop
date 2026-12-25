@@ -5,7 +5,35 @@ import { TRANSLATIONS } from '../data/translations';
 export default function WhyChooseUs({ onOpenReassurance, lang = 'de' }) {
   const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
   const tw = t.whyChooseUs || {};
-  const points = tw.points || [];
+  // Honest copy override: products may carry a brand shown on the product
+  // page, so never claim the range is unbranded or free of brand pricing.
+  const honestSubtitle = lang === 'fr'
+    ? 'Des prix clairs, des délais annoncés honnêtement et des produits pratiques pour le quotidien en Europe.'
+    : lang === 'de'
+      ? 'Klare Preise, ehrliche Lieferzeiten und praktische Alltagsprodukte für Europa.'
+      : lang === 'es'
+        ? 'Precios claros, plazos anunciados con honestidad y productos prácticos para el día a día en Europa.'
+        : 'Clear pricing, honest delivery timelines, and practical everyday products for Europe.';
+  const honestFirstPoint = lang === 'fr'
+    ? {
+        title: 'Sélectionnés pour leur utilité',
+        desc: 'Des accessoires fonctionnels pour la maison, l’auto, vos animaux et le rangement. La marque, quand elle existe, est indiquée sur la fiche produit.'
+      }
+    : lang === 'de'
+      ? {
+          title: 'Nach Nutzen ausgewählt',
+          desc: 'Funktionale Alltagshelfer für Zuhause, Auto, Haustiere und Ordnung. Eine Marke, falls vorhanden, steht auf der Produktseite.'
+        }
+      : lang === 'es'
+        ? {
+            title: 'Elegidos por su utilidad',
+            desc: 'Accesorios funcionales para el hogar, el coche, tus mascotas y el orden. La marca, cuando existe, se indica en la ficha del producto.'
+          }
+        : {
+            title: 'Selected for usefulness',
+            desc: 'Functional everyday gadgets for home, pet care, car, and travel. The brand, where there is one, is shown on the product page.'
+          };
+  const points = (tw.points || []).map((pt, idx) => (idx === 0 ? honestFirstPoint : pt));
 
   const icons = [
     <Award key="award" size={22} color="#2272FF" />,
@@ -18,11 +46,11 @@ export default function WhyChooseUs({ onOpenReassurance, lang = 'de' }) {
     <section className="why-choose-section">
       <div className="container">
         <div className="section-header-centered">
-          <h2 className="section-title" style={{ marginBottom: '0.45rem' }}>
+          <h2 className="section-title why-choose-title">
             {tw.title || 'Why Shop with EshopStore?'}
           </h2>
-          <p className="section-subtitle" style={{ margin: '0 auto' }}>
-            {tw.subtitle}
+          <p className="section-subtitle why-choose-subtitle">
+            {honestSubtitle}
           </p>
         </div>
 
@@ -39,7 +67,7 @@ export default function WhyChooseUs({ onOpenReassurance, lang = 'de' }) {
         </div>
 
         {onOpenReassurance && (
-          <div style={{ textAlign: 'center', marginTop: '2rem' }}>
+          <div className="why-choose-cta-wrap">
             <button
               type="button"
               className="btn-blue-outline"

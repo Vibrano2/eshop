@@ -18,9 +18,37 @@ process.env.STRIPE_WEBHOOK_SECRET = `whsec_${crypto.randomBytes(16).toString('he
 delete process.env.STRIPE_SECRET_KEY;
 process.env.CLIENT_URL = 'https://allowed.example';
 delete process.env.TRUST_PROXY;
+// SMS OTP: dummy KYA env (transport is mocked below, no real SMS/network),
+// runtime pepper, raised per-IP OTP caps so the suite is not throttled.
+process.env.KYA_API_KEY = `kya_test_${crypto.randomBytes(12).toString('hex')}`;
+process.env.KYA_SENDER_ID = 'ESHOPSTORE';
+process.env.OTP_PEPPER = crypto.randomBytes(24).toString('hex');
+process.env.AUTH_RATE_MAX = '100';
+process.env.GENERAL_RATE_MAX = '10000';
+process.env.OTP_REQUEST_RATE_MAX = '100';
+process.env.OTP_VERIFY_RATE_MAX = '100';
+process.env.OTP_IP_HOURLY_MAX = '1000';
 
 const { default: app } = await import('../index.js');
 const { db } = await import('../db.js');
+const { setSmsFetchForTests } = await import('../services/kyaSms.js');
+
+// Mock KYA transport: captures every request, never touches the network.
+const smsSent = [];
+let smsShouldFail = false;
+setSmsFetchForTests(async (url, options) => {
+  smsSent.push({ url, options, body: JSON.parse(options.body) });
+  if (smsShouldFail) {
+    return { ok: false, status: 400, json: async () => ({ reason: 'error', errors: { to: ['invalid'] } }) };
+  }
+  return { ok: true, status: 200, json: async () => ({ reason: 'success', data: [{ messageId: 'mock-1' }] }) };
+});
+function lastSmsCode() {
+  const message = smsSent[smsSent.length - 1].body.message;
+  const match = message.match(/\b(\d{6})\b/);
+  assert.ok(match, 'SMS message carries a 6-digit code');
+  return match[1];
+}
 
 let server;
 let baseUrl;
@@ -338,15 +366,15 @@ describe('4. Promo & loyalty abuse blocked', () => {
     assert.equal((await stolen.json()).valid, false);
   });
 
-  test('newsletter issues unique owner-bound code, repeat returns same', async () => {
+  test('newsletter double opt-in: no promo before confirmation, honest 503 unconfigured', async () => {
     const email = `news.${Date.now()}@example.com`;
     const res = await post('/api/newsletter', { email });
-    assert.ok([200, 201].includes(res.status));
+    // Email provider is unconfigured in this suite: honest 503, nothing
+    // written, no promo code issued. Full confirm flow is covered in
+    // features-auth.test.js with a mocked sender.
+    assert.equal(res.status, 503);
     const data = await res.json();
-    assert.ok(data.promoCode);
-    assert.notEqual(data.promoCode, 'BIENVENUE10');
-    const again = await (await post('/api/newsletter', { email })).json();
-    assert.equal(again.promoCode, data.promoCode);
+    assert.equal(data.promoCode, undefined);
     assert.equal((await post('/api/newsletter', { email: 'invalid' })).status, 400);
   });
 });
@@ -552,14 +580,14 @@ describe('8. Reviews: real aggregates only', () => {
       assert.equal(beforeData.stats.averageRating, null);
       assert.equal(beforeData.stats.recommendationRate, null);
     }
+    // Unauthenticated submission without a verified paid order is refused;
+    // authenticated/verified + moderation flow is covered in
+    // features-commerce.test.js.
     const submit = await post(`/api/products/${prod.id}/reviews`, {
       authorName: 'Client', authorEmail: 'confidential@example.com', rating: 5,
       title: 'Bien', comment: 'Produit correct.'
     });
-    assert.equal(submit.status, 201);
-    const data = await submit.json();
-    assert.equal(data.review.author_email, undefined);
-    assert.equal(data.review.is_verified_buyer, 0);
+    assert.equal(submit.status, 403);
     const list = await (await fetch(`${baseUrl}/api/products/${prod.id}/reviews`)).json();
     for (const r of list.reviews) assert.equal(r.author_email, undefined);
     const product = await (await fetch(`${baseUrl}/api/products/${prod.id}`)).json();
@@ -571,5 +599,191 @@ describe('8. Reviews: real aggregates only', () => {
     assert.equal(data.total, 117);
     const invented = data.products.filter((p) => p.reviewsCount > 0 && p.rating > 0);
     assert.ok(invented.length <= 1, `invented social proof remains on ${invented.length} products`);
+  });
+});
+
+describe('9. Phone OTP login via KYA SMS (mocked transport)', () => {
+  let phoneCounter = 0;
+  const freshPhone = () => `+336${String(10000000 + (++phoneCounter)).slice(-8)}`;
+  const requestOtp = (phone, headers = {}) => post('/api/auth/phone/request-otp', { phone, lang: 'fr' }, headers);
+  const verifyOtp = (phone, code, headers = {}) => post('/api/auth/phone/verify-otp', { phone, code }, headers);
+
+  test('config reports configured; KYA request shape is the verified one', async () => {
+    const cfg = await (await fetch(`${baseUrl}/api/auth/phone/config`)).json();
+    assert.equal(cfg.smsConfigured, true);
+    const phone = freshPhone();
+    const before = smsSent.length;
+    const res = await requestOtp(phone);
+    assert.equal(res.status, 200);
+    const data = await res.json();
+    assert.equal(data.success, true);
+    assert.equal(data.code, undefined, 'code never returned to client');
+    assert.equal(smsSent.length, before + 1);
+    const sent = smsSent[smsSent.length - 1];
+    assert.equal(sent.url, 'https://route.kyasms.com/api/v3/sms/send');
+    assert.equal(sent.options.headers.APIKEY, process.env.KYA_API_KEY);
+    assert.match(sent.options.headers['User-Agent'], /EshopStore/);
+    assert.equal(sent.body.from, 'ESHOPSTORE');
+    assert.deepEqual(sent.body.to, [phone.slice(1)], 'recipient digits, no plus');
+    assert.equal(sent.body.type, 'text');
+    assert.match(sent.body.message, /EshopStore/);
+    // Code hashed at rest, never stored in clear.
+    const row = db.prepare('SELECT code_hash FROM phone_otps WHERE phone_e164 = ?').get(phone);
+    assert.ok(row.code_hash && row.code_hash !== lastSmsCode());
+    assert.equal(row.code_hash.length, 64);
+  });
+
+  test('happy path creates phone-only account, session cookie, /me works', async () => {
+    const phone = freshPhone();
+    assert.equal((await requestOtp(phone)).status, 200);
+    const res = await verifyOtp(phone, lastSmsCode());
+    assert.equal(res.status, 200);
+    const setCookie = res.headers.get('set-cookie') || '';
+    assert.match(setCookie, /eshop_session=/);
+    assert.match(setCookie, /HttpOnly/i);
+    const data = await res.json();
+    assert.equal(data.created, true);
+    assert.equal(data.user.phone, phone);
+    assert.equal(data.user.phoneVerified, true);
+    assert.equal(data.user.email, '');
+    assert.equal(data.user.loyaltyPoints, 0);
+    const me = await fetch(`${baseUrl}/api/auth/me`, { headers: { Authorization: `Bearer ${data.token}` } });
+    assert.equal(me.status, 200);
+    assert.equal((await me.json()).user.id, data.user.id);
+    // Second login (after cooldown backdate) reuses the same account.
+    db.prepare('UPDATE phone_otps SET created_at = ? WHERE phone_e164 = ?')
+      .run(new Date(Date.now() - 120000).toISOString(), phone);
+    assert.equal((await requestOtp(phone)).status, 200);
+    const again = await (await verifyOtp(phone, lastSmsCode())).json();
+    assert.equal(again.created, false);
+    assert.equal(again.user.id, data.user.id);
+  });
+
+  test('wrong, reused and expired codes are rejected', async () => {
+    const phone = freshPhone();
+    await requestOtp(phone);
+    const code = lastSmsCode();
+    const wrong = code === '000000' ? '111111' : '000000';
+    const badRes = await verifyOtp(phone, wrong);
+    assert.equal(badRes.status, 400);
+    assert.equal((await badRes.json()).attemptsRemaining, 4);
+    assert.equal((await verifyOtp(phone, code)).status, 200);
+    assert.equal((await verifyOtp(phone, code)).status, 400, 'single-use');
+
+    const phone2 = freshPhone();
+    await requestOtp(phone2);
+    const code2 = lastSmsCode();
+    db.prepare('UPDATE phone_otps SET expires_at = ? WHERE phone_e164 = ?')
+      .run(new Date(Date.now() - 60000).toISOString(), phone2);
+    assert.equal((await verifyOtp(phone2, code2)).status, 400, 'expired');
+  });
+
+  test('attempt cap locks the code even for the right answer', async () => {
+    const phone = freshPhone();
+    await requestOtp(phone);
+    const code = lastSmsCode();
+    const wrong = code === '000000' ? '111111' : '000000';
+    for (let i = 0; i < 5; i++) {
+      assert.equal((await verifyOtp(phone, wrong)).status, 400);
+    }
+    assert.equal((await verifyOtp(phone, code)).status, 400, 'locked after 5 attempts');
+  });
+
+  test('resend cooldown, then hourly per-phone cap', async () => {
+    const phone = freshPhone();
+    assert.equal((await requestOtp(phone)).status, 200);
+    const cooled = await requestOtp(phone);
+    assert.equal(cooled.status, 429);
+    assert.ok((await cooled.json()).retryAfterSeconds > 0);
+    // Backdate past cooldown repeatedly until the hourly cap (5) bites.
+    for (let i = 0; i < 4; i++) {
+      db.prepare('UPDATE phone_otps SET created_at = ? WHERE phone_e164 = ?')
+      .run(new Date(Date.now() - 120000).toISOString(), phone);
+      assert.equal((await requestOtp(phone)).status, 200);
+    }
+    db.prepare('UPDATE phone_otps SET created_at = ? WHERE phone_e164 = ?')
+      .run(new Date(Date.now() - 120000).toISOString(), phone);
+    assert.equal((await requestOtp(phone)).status, 429, 'hourly cap');
+  });
+
+  test('E.164 validation rejects national/garbage numbers, accepts 00 prefix', async () => {
+    for (const bad of ['0612345678', '+0123456789', 'abc', '+33', 33612345678, null]) {
+      assert.equal((await requestOtp(bad)).status, 400, String(bad));
+    }
+    const phone = freshPhone();
+    assert.equal((await requestOtp(`00${phone.slice(1)}`)).status, 200);
+    assert.equal((await verifyOtp(phone, lastSmsCode())).status, 200);
+  });
+
+  test('unconfigured KYA fails closed 503, no SMS attempted', async () => {
+    const saved = process.env.KYA_API_KEY;
+    delete process.env.KYA_API_KEY;
+    try {
+      const cfg = await (await fetch(`${baseUrl}/api/auth/phone/config`)).json();
+      assert.equal(cfg.smsConfigured, false);
+      const before = smsSent.length;
+      const res = await requestOtp(freshPhone());
+      assert.equal(res.status, 503);
+      assert.equal((await res.json()).smsConfigured, false);
+      assert.equal(smsSent.length, before, 'no send attempted');
+    } finally {
+      process.env.KYA_API_KEY = saved;
+    }
+  });
+
+  test('KYA failure is honest 502 and the code is unusable', async () => {
+    const phone = freshPhone();
+    smsShouldFail = true;
+    try {
+      const res = await requestOtp(phone);
+      assert.equal(res.status, 502);
+    } finally {
+      smsShouldFail = false;
+    }
+    assert.equal((await verifyOtp(phone, lastSmsCode())).status, 400);
+  });
+
+  test('logged-in linking binds phone; other account conflict 409', async () => {
+    const owner = await registerUser();
+    const phone = freshPhone();
+    const auth = { Authorization: `Bearer ${owner.token}` };
+    assert.equal((await requestOtp(phone, auth)).status, 200);
+    const linked = await verifyOtp(phone, lastSmsCode(), auth);
+    assert.equal(linked.status, 200);
+    const linkedData = await linked.json();
+    assert.equal(linkedData.user.id, owner.user.id);
+    assert.equal(linkedData.user.phoneVerified, true);
+    assert.equal(linkedData.user.email, owner.email);
+
+    // Another logged-in account cannot take the bound number (no SMS sent).
+    const stranger = await registerUser();
+    const before = smsSent.length;
+    const conflict = await requestOtp(phone, { Authorization: `Bearer ${stranger.token}` });
+    assert.equal(conflict.status, 409);
+    assert.equal(smsSent.length, before);
+
+    // Anonymous OTP login now lands on the owner's account, not a new one.
+    db.prepare('UPDATE phone_otps SET created_at = ? WHERE phone_e164 = ?')
+      .run(new Date(Date.now() - 120000).toISOString(), phone);
+    assert.equal((await requestOtp(phone)).status, 200);
+    const login = await (await verifyOtp(phone, lastSmsCode())).json();
+    assert.equal(login.user.id, owner.user.id);
+    assert.equal(login.created, false);
+  });
+
+  test('profile phone edit clears verification; unchanged keeps it', async () => {
+    const phone = freshPhone();
+    await requestOtp(phone);
+    const { token } = await (await verifyOtp(phone, lastSmsCode())).json();
+    const put = (body) => fetch(`${baseUrl}/api/auth/profile`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify(body)
+    });
+    const same = await (await put({ phone })).json();
+    assert.equal(same.user.phoneVerified, true);
+    const changed = await (await put({ phone: '+33699999999' })).json();
+    assert.equal(changed.user.phoneVerified, false);
+    assert.equal(changed.user.phone, '+33699999999');
   });
 });

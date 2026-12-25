@@ -115,7 +115,7 @@ export default function DealOfTheWeek({ product, onAddToCart, onOpenDetails, lan
               {displayName}
             </h2>
 
-            <p className="deal-week-desc">
+            <p className="deal-week-desc deal-week-desc--wrap">
               {displayDesc}
             </p>
 
@@ -137,7 +137,10 @@ export default function DealOfTheWeek({ product, onAddToCart, onOpenDetails, lan
                   <Clock size={14} />
                   <span>{ts.dealEndsIn || 'Offer ends in'}</span>
                 </div>
-                <div className="deal-countdown-row" aria-label="Countdown">
+                <div
+                  className="deal-countdown-row deal-countdown-row--wrap"
+                  aria-label={lang === 'fr' ? 'Compte à rebours' : lang === 'de' ? 'Countdown' : lang === 'es' ? 'Cuenta atrás' : 'Countdown'}
+                >
                   <div className="deal-countdown-unit">
                     <strong>{String(timeLeft.days).padStart(2, '0')}</strong>
                     <span>{unitLabels.d}</span>
@@ -166,7 +169,7 @@ export default function DealOfTheWeek({ product, onAddToCart, onOpenDetails, lan
               </div>
             )}
 
-            <div className="deal-week-actions">
+            <div className="deal-week-actions deal-week-actions--mobile-wrap">
               <button
                 type="button"
                 className="btn btn-primary"

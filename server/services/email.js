@@ -88,7 +88,14 @@ function emailConfig() {
 
 /** True only when a real email provider (Resend or SMTP) is configured. */
 export function isEmailConfigured() {
-  return emailConfig().configured;
+  return Boolean(testSender) || emailConfig().configured;
+}
+
+// Test-only transport hook (same pattern as kyaSms setSmsFetchForTests):
+// captures mail without network. Never set outside tests.
+let testSender = null;
+export function setEmailSenderForTests(fn) {
+  testSender = typeof fn === 'function' ? fn : null;
 }
 
 let cachedTransporter = null;
@@ -104,7 +111,11 @@ function getTransporter(config) {
   return cachedTransporter;
 }
 
-async function sendEmail({ to, subject, html, text }) {
+export async function sendEmail({ to, subject, html, text }) {
+  if (testSender) {
+    await testSender({ to, subject, html, text });
+    return { success: true, configured: true, messageId: 'test-transport' };
+  }
   const config = emailConfig();
   if (!config.configured) {
     return { success: false, configured: false, error: 'Service email non configuré.' };
@@ -492,4 +503,123 @@ export async function sendVerificationEmail({ email, firstName, token } = {}) {
     html,
     text
   });
+}
+
+// --- Password reset and newsletter (double opt-in) --------------------------
+// French-first templates. All interpolated values escaped, legal footer
+// from the legal service (honest placeholder until LEGAL_* is configured).
+
+function simpleEmailHtml({ title, bodyHtml }) {
+  return `
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${escapeHtml(title)} - eshopstore.shop</title></head>
+<body style="margin: 0; padding: 24px; background-color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #0f172a;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+    <tr><td align="center">
+      <table role="presentation" width="100%" style="max-width: 560px; background-color: #ffffff; border-radius: 16px; border: 1px solid #e2e8f0; padding: 32px 28px;">
+        <tr><td>
+          <h1 style="margin: 0 0 12px 0; font-size: 20px; font-weight: 800;">${escapeHtml(title)}</h1>
+          ${bodyHtml}
+          <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #f1f5f9; font-size: 11px; color: #94a3b8; line-height: 1.6;">
+            ${legalFooterHtml()}
+          </div>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`.trim();
+}
+
+function ctaButton(url, label) {
+  return `<p style="margin: 0 0 16px 0; text-align: center;">
+            <a href="${escapeHtml(url)}" style="display: inline-block; background-color: #2563eb; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 14px 28px; border-radius: 10px;">${escapeHtml(label)}</a>
+          </p>`;
+}
+
+function para(text) {
+  return `<p style="margin: 0 0 16px 0; font-size: 14px; color: #475569; line-height: 1.5;">${text}</p>`;
+}
+
+/** Password reset link (1 hour, single use). Link opens the shop with ?reset=. */
+export async function sendPasswordResetEmail({ email, firstName, token } = {}) {
+  if (!email || typeof email !== 'string' || !token || typeof token !== 'string') {
+    return { success: false, configured: isEmailConfigured(), error: 'Destinataire ou jeton manquant.' };
+  }
+  const resetUrl = `${publicBaseUrl()}/?reset=${encodeURIComponent(token)}`;
+  const greetingName = typeof firstName === 'string' && firstName.trim() ? firstName.trim() : 'Client';
+  const html = simpleEmailHtml({
+    title: 'Réinitialisez votre mot de passe',
+    bodyHtml: [
+      para(`Bonjour <strong>${escapeHtml(greetingName)}</strong>, vous avez demandé la réinitialisation de votre mot de passe. Cliquez sur le bouton ci-dessous pour en choisir un nouveau. Ce lien est valable 1 heure et ne peut être utilisé qu'une seule fois.`),
+      ctaButton(resetUrl, 'Choisir un nouveau mot de passe'),
+      para("Si vous n'êtes pas à l'origine de cette demande, ignorez simplement cet e-mail : votre mot de passe actuel reste valable.")
+    ].join('\n')
+  });
+  const text = [
+    `Bonjour ${greetingName},`,
+    '',
+    'Réinitialisez votre mot de passe en ouvrant ce lien (valable 1 heure, usage unique) :',
+    resetUrl,
+    '',
+    "Si vous n'êtes pas à l'origine de cette demande, ignorez simplement cet e-mail.",
+    '',
+    legalFooterText()
+  ].join('\n');
+  return sendEmail({ to: email, subject: 'Réinitialisation de votre mot de passe • eshopstore.shop', html, text });
+}
+
+/** Newsletter double opt-in confirmation link (48 hours). No promo before confirmation. */
+export async function sendNewsletterConfirmEmail({ email, token } = {}) {
+  if (!email || typeof email !== 'string' || !token || typeof token !== 'string') {
+    return { success: false, configured: isEmailConfigured(), error: 'Destinataire ou jeton manquant.' };
+  }
+  const confirmUrl = `${publicBaseUrl()}/api/newsletter/confirm?token=${encodeURIComponent(token)}`;
+  const html = simpleEmailHtml({
+    title: 'Confirmez votre inscription',
+    bodyHtml: [
+      para("Vous avez demandé à recevoir notre newsletter. Confirmez votre inscription en cliquant sur le bouton ci-dessous. Ce lien est valable 48 heures. Votre code de bienvenue personnel vous sera remis après confirmation."),
+      ctaButton(confirmUrl, 'Confirmer mon inscription'),
+      para("Si vous n'êtes pas à l'origine de cette demande, ignorez simplement cet e-mail : aucune inscription ne sera créée.")
+    ].join('\n')
+  });
+  const text = [
+    'Confirmez votre inscription à la newsletter en ouvrant ce lien (valable 48 heures) :',
+    confirmUrl,
+    '',
+    "Votre code de bienvenue personnel vous sera remis après confirmation.",
+    "Si vous n'êtes pas à l'origine de cette demande, ignorez simplement cet e-mail.",
+    '',
+    legalFooterText()
+  ].join('\n');
+  return sendEmail({ to: email, subject: 'Confirmez votre inscription à la newsletter • eshopstore.shop', html, text });
+}
+
+/** Welcome email after newsletter confirmation: promo code + unsubscribe link. */
+export async function sendNewsletterWelcomeEmail({ email, promoCode, unsubscribeToken } = {}) {
+  if (!email || typeof email !== 'string') {
+    return { success: false, configured: isEmailConfigured(), error: 'Destinataire manquant.' };
+  }
+  const unsubscribeUrl = unsubscribeToken
+    ? `${publicBaseUrl()}/api/newsletter/unsubscribe?token=${encodeURIComponent(unsubscribeToken)}`
+    : null;
+  const promoHtml = promoCode
+    ? para(`Voici votre code de bienvenue personnel : <strong>${escapeHtml(promoCode)}</strong> (-10 %, usage unique, valable 90 jours, réservé à cette adresse e-mail).`)
+    : para('Votre inscription est confirmée. Bienvenue !');
+  const unsubHtml = unsubscribeUrl
+    ? `<p style="margin: 0; font-size: 12px; color: #94a3b8; line-height: 1.5;">Vous pouvez vous désinscrire à tout moment : <a href="${escapeHtml(unsubscribeUrl)}" style="color: #2563eb;">se désinscrire</a>.</p>`
+    : '';
+  const html = simpleEmailHtml({
+    title: 'Bienvenue dans la newsletter',
+    bodyHtml: [promoHtml, unsubHtml].join('\n')
+  });
+  const lines = ['Bienvenue dans la newsletter !', ''];
+  if (promoCode) {
+    lines.push(`Votre code de bienvenue personnel : ${promoCode} (-10 %, usage unique, valable 90 jours, réservé à cette adresse e-mail).`, '');
+  }
+  if (unsubscribeUrl) lines.push('Se désinscrire :', unsubscribeUrl, '');
+  lines.push(legalFooterText());
+  return sendEmail({ to: email, subject: 'Bienvenue ! Votre code de bienvenue • eshopstore.shop', html, text: lines.join('\n') });
 }

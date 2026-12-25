@@ -1,16 +1,93 @@
 /**
- * Google Analytics 4 (GA4) Integration & E-Commerce Event Service
- * Compliant with Google Tag Manager / gtag.js and Google Consent Mode v2
+ * Google Analytics 4 (GA4) integration, consent gated and fail closed.
+ *
+ * - No hardcoded measurement ID fallback: without VITE_GA_MEASUREMENT_ID at
+ *   build time, analytics is fully disabled (no script, no events).
+ * - The gtag.js script is only loaded after the visitor stored analytics
+ *   consent (eshop_cookie_consent.analytics === true, set by CookieBanner).
+ * - trackEvent() is a no-op unless both the ID and consent are present.
  */
 
-export const GA_MEASUREMENT_ID = (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_GA_MEASUREMENT_ID) || 'G-GN043LN7C5';
+// Empty string when unset: fail closed, never fall back to a baked-in ID.
+export const GA_MEASUREMENT_ID =
+  (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_GA_MEASUREMENT_ID) || '';
+
+const CONSENT_STORAGE_KEY = 'eshop_cookie_consent';
+let gaLoaded = false;
+
+export function hasAnalyticsConsent() {
+  try {
+    if (typeof window === 'undefined') return false;
+    const saved = window.localStorage.getItem(CONSENT_STORAGE_KEY);
+    if (!saved) return false;
+    const parsed = JSON.parse(saved);
+    return Boolean(parsed && typeof parsed === 'object' && parsed.analytics === true);
+  } catch {
+    return false;
+  }
+}
+
+export function isAnalyticsEnabled() {
+  return Boolean(GA_MEASUREMENT_ID) && hasAnalyticsConsent();
+}
 
 /**
- * Dispatch generic GA4 event safely
+ * Load gtag.js once, only when an ID is configured and consent is stored.
+ * Safe to call repeatedly and on every route change; returns whether GA is on.
+ * Coordinator note: CookieBanner should call initAnalytics() right after
+ * saveConsent() so consent granted mid-session starts GA immediately instead
+ * of on the next tracked event.
+ */
+export function initAnalytics() {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return false;
+  if (!isAnalyticsEnabled()) return false;
+  if (gaLoaded) return true;
+  gaLoaded = true;
+
+  window.dataLayer = window.dataLayer || [];
+  if (typeof window.gtag !== 'function') {
+    window.gtag = function gtag() {
+      window.dataLayer.push(arguments);
+    };
+  }
+  // Consent Mode v2: default denied, then grant analytics only (the stored
+  // consent we just checked). Ad storage stays denied unless marketing
+  // consent exists, which this module does not grant on its own.
+  window.gtag('consent', 'default', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied'
+  });
+  let marketing = false;
+  try {
+    const parsed = JSON.parse(window.localStorage.getItem(CONSENT_STORAGE_KEY) || '{}');
+    marketing = parsed.marketing === true;
+  } catch {}
+  window.gtag('consent', 'update', {
+    analytics_storage: 'granted',
+    ad_storage: marketing ? 'granted' : 'denied',
+    ad_user_data: marketing ? 'granted' : 'denied',
+    ad_personalization: marketing ? 'granted' : 'denied'
+  });
+  window.gtag('js', new Date());
+  window.gtag('config', GA_MEASUREMENT_ID, { anonymize_ip: true });
+
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`;
+  document.head.appendChild(script);
+  return true;
+}
+
+/**
+ * Dispatch generic GA4 event safely. No-op without ID + consent.
  */
 export function trackEvent(action, params = {}) {
   try {
-    if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+    if (typeof window === 'undefined') return;
+    if (!initAnalytics()) return;
+    if (typeof window.gtag === 'function') {
       window.gtag('event', action, params);
     }
   } catch (err) {
@@ -22,6 +99,7 @@ export function trackEvent(action, params = {}) {
  * Track SPA Page Views
  */
 export function trackPageView(pagePath, pageTitle) {
+  if (typeof window === 'undefined') return;
   trackEvent('page_view', {
     page_path: pagePath || window.location.pathname,
     page_title: pageTitle || document.title,

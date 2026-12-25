@@ -90,6 +90,152 @@ export default function AdminDashboard({ onNavigateHome, currentUser, onAuthSucc
   const [returnSearch, setReturnSearch] = useState('');
   const [updatingReturnId, setUpdatingReturnId] = useState(null);
 
+  // Commerce tab state (products/promos/customers/reviews/shipping/audit).
+  // Fetched directly here with credentials; api.js is untouched.
+  const [commerceProducts, setCommerceProducts] = useState([]);
+  const [commercePromos, setCommercePromos] = useState([]);
+  const [commerceCustomers, setCommerceCustomers] = useState([]);
+  const [commerceReviews, setCommerceReviews] = useState([]);
+  const [commerceShipping, setCommerceShipping] = useState([]);
+  const [commerceAudit, setCommerceAudit] = useState([]);
+  const [commerceLoading, setCommerceLoading] = useState(false);
+  const [commerceError, setCommerceError] = useState('');
+  const [promoForm, setPromoForm] = useState({
+    code: '', discountPercent: '', fixedDiscount: '', minAmount: '',
+    maxUses: '', maxUsesPerEmail: '', expiresAt: ''
+  });
+
+  const commerceFetch = async (url, options = {}) => {
+    const res = await fetch(url, {
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+      ...options
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data || data.success === false) {
+      throw new Error((data && data.error) || 'Erreur serveur.');
+    }
+    return data;
+  };
+
+  const loadCommerce = async () => {
+    setCommerceLoading(true);
+    setCommerceError('');
+    try {
+      const [productsData, promosData, customersData, reviewsData, shippingData, auditData] = await Promise.all([
+        commerceFetch('/api/admin/products?limit=100'),
+        commerceFetch('/api/admin/promos?limit=100'),
+        commerceFetch('/api/admin/customers?limit=100'),
+        commerceFetch('/api/admin/reviews?status=pending&limit=100'),
+        commerceFetch('/api/admin/shipping-rates'),
+        commerceFetch('/api/admin/audit-log?limit=50')
+      ]);
+      setCommerceProducts(productsData.products || []);
+      setCommercePromos(promosData.promos || []);
+      setCommerceCustomers(customersData.customers || []);
+      setCommerceReviews(reviewsData.reviews || []);
+      setCommerceShipping(shippingData.rates || []);
+      setCommerceAudit(auditData.entries || []);
+    } catch (err) {
+      setCommerceError(err.message || 'Erreur de chargement du commerce.');
+    } finally {
+      setCommerceLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (activeTab === 'commerce' && currentUser?.role === 'admin') {
+      loadCommerce();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeTab, currentUser?.role]);
+
+  const handleCommerceProductSave = async (prod) => {
+    try {
+      const price = Number(document.getElementById(`price-${prod.id}`)?.value);
+      const stock = Number(document.getElementById(`stock-${prod.id}`)?.value);
+      await commerceFetch(`/api/admin/products/${encodeURIComponent(prod.id)}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ price, stock })
+      });
+      showToast(`Produit ${prod.name} mis à jour.`);
+      loadCommerce();
+    } catch (err) {
+      setCommerceError(err.message);
+    }
+  };
+
+  const handleCommerceProductToggle = async (prod) => {
+    try {
+      const isActive = !(prod.isActive === false || prod.is_active === 0);
+      await commerceFetch(`/api/admin/products/${encodeURIComponent(prod.id)}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ isActive: !isActive })
+      });
+      showToast(isActive ? 'Produit désactivé.' : 'Produit réactivé.');
+      loadCommerce();
+    } catch (err) {
+      setCommerceError(err.message);
+    }
+  };
+
+  const handleCommercePromoCreate = async (e) => {
+    e.preventDefault();
+    try {
+      const body = { code: promoForm.code.trim() };
+      if (promoForm.discountPercent) body.discountPercent = Number(promoForm.discountPercent);
+      if (promoForm.fixedDiscount) body.fixedDiscount = Number(promoForm.fixedDiscount);
+      if (promoForm.minAmount) body.minAmount = Number(promoForm.minAmount);
+      if (promoForm.maxUses) body.maxUses = Number(promoForm.maxUses);
+      if (promoForm.maxUsesPerEmail) body.maxUsesPerEmail = Number(promoForm.maxUsesPerEmail);
+      if (promoForm.expiresAt) body.expiresAt = promoForm.expiresAt;
+      await commerceFetch('/api/admin/promos', { method: 'POST', body: JSON.stringify(body) });
+      setPromoForm({ code: '', discountPercent: '', fixedDiscount: '', minAmount: '', maxUses: '', maxUsesPerEmail: '', expiresAt: '' });
+      showToast('Code promo créé.');
+      loadCommerce();
+    } catch (err) {
+      setCommerceError(err.message);
+    }
+  };
+
+  const handleCommercePromoDeactivate = async (code) => {
+    try {
+      await commerceFetch(`/api/admin/promos/${encodeURIComponent(code)}`, { method: 'DELETE' });
+      showToast(`Code ${code} désactivé.`);
+      loadCommerce();
+    } catch (err) {
+      setCommerceError(err.message);
+    }
+  };
+
+  const handleCommerceReviewModerate = async (id, status) => {
+    try {
+      await commerceFetch(`/api/admin/reviews/${id}/moderate`, {
+        method: 'PATCH',
+        body: JSON.stringify({ status })
+      });
+      showToast(status === 'approved' ? 'Avis approuvé.' : 'Avis rejeté.');
+      loadCommerce();
+    } catch (err) {
+      setCommerceError(err.message);
+    }
+  };
+
+  const handleCommerceShippingSave = async (rate) => {
+    try {
+      const fee = Number(document.getElementById(`ship-fee-${rate.id}`)?.value);
+      const freeRaw = document.getElementById(`ship-free-${rate.id}`)?.value;
+      await commerceFetch(`/api/admin/shipping-rates/${rate.id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ fee, freeThreshold: freeRaw === '' ? null : Number(freeRaw) })
+      });
+      showToast('Tarif de livraison mis à jour.');
+      loadCommerce();
+    } catch (err) {
+      setCommerceError(err.message);
+    }
+  };
+
   const showToast = (msg) => {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(''), 3500);
@@ -538,6 +684,15 @@ export default function AdminDashboard({ onNavigateHome, currentUser, onAuthSucc
             <RotateCcw size={18} />
             <span>Retours & SAV (RMA)</span>
             <span className="admin-count-pill">{returns.length}</span>
+          </button>
+
+          <button
+            className={`admin-tab-item ${activeTab === 'commerce' ? 'active' : ''}`}
+            onClick={() => setActiveTab('commerce')}
+            style={{ minHeight: 44 }}
+          >
+            <Package size={18} />
+            <span>Commerce</span>
           </button>
         </nav>
 
@@ -1177,6 +1332,163 @@ export default function AdminDashboard({ onNavigateHome, currentUser, onAuthSucc
                 </tbody>
               </table>
             </div>
+          </div>
+        )}
+        {activeTab === 'commerce' && (
+          <div className="admin-tab-content" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', minWidth: 0, boxSizing: 'border-box' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', justifyContent: 'space-between' }}>
+              <h2 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800 }}>Commerce : produits, promos, clients, avis, livraison, audit</h2>
+              <button type="button" onClick={loadCommerce} disabled={commerceLoading} style={{ minHeight: 44, padding: '0.5rem 1rem', borderRadius: 8, border: '1px solid #cbd5e1', background: '#fff', cursor: 'pointer', fontWeight: 600 }}>
+                {commerceLoading ? 'Chargement...' : 'Actualiser'}
+              </button>
+            </div>
+            {commerceError && (
+              <p style={{ color: '#b91c1c', background: '#fef2f2', padding: '0.75rem', borderRadius: 8, margin: 0 }}>{commerceError}</p>
+            )}
+
+            <section style={{ minWidth: 0 }}>
+              <h3 style={{ margin: '0 0 0.75rem' }}>Produits : prix, stock, actif</h3>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                {commerceProducts.slice(0, 30).map((prod) => (
+                  <div key={prod.id} style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', border: '1px solid #e2e8f0', borderRadius: 10, padding: '0.6rem', boxSizing: 'border-box' }}>
+                    <span style={{ flex: '1 1 160px', minWidth: 0, overflowWrap: 'anywhere', fontWeight: 600, fontSize: '0.875rem' }}>
+                      {prod.name} {prod.isActive === false || prod.is_active === 0 ? '(inactif)' : ''}
+                    </span>
+                    <label style={{ fontSize: '0.8125rem' }}>
+                      Prix EUR
+                      <input type="number" step="0.01" min="0" defaultValue={prod.price} id={`price-${prod.id}`} style={{ display: 'block', minHeight: 44, width: 110, boxSizing: 'border-box' }} />
+                    </label>
+                    <label style={{ fontSize: '0.8125rem' }}>
+                      Stock
+                      <input type="number" step="1" min="0" defaultValue={prod.stock} id={`stock-${prod.id}`} style={{ display: 'block', minHeight: 44, width: 90, boxSizing: 'border-box' }} />
+                    </label>
+                    <button type="button" style={{ minHeight: 44, padding: '0.5rem 0.9rem', borderRadius: 8, border: 'none', background: '#2563eb', color: '#fff', cursor: 'pointer', fontWeight: 700 }} onClick={() => handleCommerceProductSave(prod)}>
+                      Enregistrer
+                    </button>
+                    <button type="button" style={{ minHeight: 44, padding: '0.5rem 0.9rem', borderRadius: 8, border: '1px solid #cbd5e1', background: '#fff', cursor: 'pointer', fontWeight: 600 }} onClick={() => handleCommerceProductToggle(prod)}>
+                      {prod.isActive === false || prod.is_active === 0 ? 'Réactiver' : 'Désactiver'}
+                    </button>
+                  </div>
+                ))}
+                {commerceProducts.length === 0 && <p style={{ color: '#64748b' }}>Aucun produit chargé.</p>}
+              </div>
+            </section>
+
+            <section style={{ minWidth: 0 }}>
+              <h3 style={{ margin: '0 0 0.75rem' }}>Codes promo</h3>
+              <form onSubmit={handleCommercePromoCreate} style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.75rem' }}>
+                <input required placeholder="CODE" value={promoForm.code} onChange={(e) => setPromoForm({ ...promoForm, code: e.target.value })} style={{ minHeight: 44, flex: '1 1 130px', minWidth: 0, boxSizing: 'border-box' }} />
+                <input type="number" min="1" max="90" placeholder="% remise" value={promoForm.discountPercent} onChange={(e) => setPromoForm({ ...promoForm, discountPercent: e.target.value })} style={{ minHeight: 44, width: 110, boxSizing: 'border-box' }} />
+                <input type="number" min="0" step="0.01" placeholder="Montant fixe" value={promoForm.fixedDiscount} onChange={(e) => setPromoForm({ ...promoForm, fixedDiscount: e.target.value })} style={{ minHeight: 44, width: 130, boxSizing: 'border-box' }} />
+                <input type="number" min="0" step="0.01" placeholder="Panier min." value={promoForm.minAmount} onChange={(e) => setPromoForm({ ...promoForm, minAmount: e.target.value })} style={{ minHeight: 44, width: 120, boxSizing: 'border-box' }} />
+                <input type="number" min="1" placeholder="Usages max" value={promoForm.maxUses} onChange={(e) => setPromoForm({ ...promoForm, maxUses: e.target.value })} style={{ minHeight: 44, width: 120, boxSizing: 'border-box' }} />
+                <input type="number" min="1" placeholder="Max / email" value={promoForm.maxUsesPerEmail} onChange={(e) => setPromoForm({ ...promoForm, maxUsesPerEmail: e.target.value })} style={{ minHeight: 44, width: 120, boxSizing: 'border-box' }} />
+                <input type="date" aria-label="Date d’expiration" value={promoForm.expiresAt} onChange={(e) => setPromoForm({ ...promoForm, expiresAt: e.target.value })} style={{ minHeight: 44, boxSizing: 'border-box' }} />
+                <button type="submit" style={{ minHeight: 44, padding: '0.5rem 1rem', borderRadius: 8, border: 'none', background: '#2563eb', color: '#fff', cursor: 'pointer', fontWeight: 700 }}>
+                  Créer le code
+                </button>
+              </form>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+                {commercePromos.map((promo) => (
+                  <div key={promo.code} style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', border: '1px solid #e2e8f0', borderRadius: 10, padding: '0.6rem', boxSizing: 'border-box' }}>
+                    <strong style={{ overflowWrap: 'anywhere' }}>{promo.code}</strong>
+                    <span style={{ fontSize: '0.8125rem', color: '#475569' }}>
+                      {promo.discountPercent ? `-${promo.discountPercent}%` : promo.fixedDiscount ? `-${promo.fixedDiscount} EUR` : promo.isFreeShipping ? 'Livraison offerte' : ''}
+                      {' · '}utilisé {promo.usedCount}{promo.maxUses ? ` / ${promo.maxUses}` : ''}
+                      {promo.expiresAt ? ` · expire ${promo.expiresAt}` : ''}
+                      {promo.isActive ? '' : ' · inactif'}
+                    </span>
+                    {promo.isActive && (
+                      <button type="button" style={{ minHeight: 44, padding: '0.5rem 0.9rem', borderRadius: 8, border: '1px solid #cbd5e1', background: '#fff', cursor: 'pointer', fontWeight: 600 }} onClick={() => handleCommercePromoDeactivate(promo.code)}>
+                        Désactiver
+                      </button>
+                    )}
+                  </div>
+                ))}
+                {commercePromos.length === 0 && <p style={{ color: '#64748b' }}>Aucun code promo.</p>}
+              </div>
+            </section>
+
+            <section style={{ minWidth: 0 }}>
+              <h3 style={{ margin: '0 0 0.75rem' }}>Avis en attente de modération</h3>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                {commerceReviews.map((rev) => (
+                  <div key={rev.id} style={{ border: '1px solid #e2e8f0', borderRadius: 10, padding: '0.75rem', boxSizing: 'border-box' }}>
+                    <div style={{ fontWeight: 700, overflowWrap: 'anywhere' }}>
+                      {rev.rating}/5 · {rev.authorName} · {rev.productName || rev.productId}
+                      {rev.isVerifiedBuyer ? ' · achat vérifié' : ''}
+                    </div>
+                    {rev.title && <div style={{ fontWeight: 600 }}>{rev.title}</div>}
+                    <p style={{ margin: '0.35rem 0', color: '#475569', overflowWrap: 'anywhere' }}>{rev.comment}</p>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                      <button type="button" style={{ minHeight: 44, padding: '0.5rem 1rem', borderRadius: 8, border: 'none', background: '#059669', color: '#fff', cursor: 'pointer', fontWeight: 700 }} onClick={() => handleCommerceReviewModerate(rev.id, 'approved')}>
+                        Approuver
+                      </button>
+                      <button type="button" style={{ minHeight: 44, padding: '0.5rem 1rem', borderRadius: 8, border: 'none', background: '#dc2626', color: '#fff', cursor: 'pointer', fontWeight: 700 }} onClick={() => handleCommerceReviewModerate(rev.id, 'rejected')}>
+                        Rejeter
+                      </button>
+                    </div>
+                  </div>
+                ))}
+                {commerceReviews.length === 0 && <p style={{ color: '#64748b' }}>Aucun avis en attente.</p>}
+              </div>
+            </section>
+
+            <section style={{ minWidth: 0 }}>
+              <h3 style={{ margin: '0 0 0.75rem' }}>Clients</h3>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+                {commerceCustomers.map((cust) => (
+                  <div key={cust.id} style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', border: '1px solid #e2e8f0', borderRadius: 10, padding: '0.6rem', boxSizing: 'border-box' }}>
+                    <strong style={{ overflowWrap: 'anywhere' }}>{cust.email || `Client ${cust.id}`}</strong>
+                    <span style={{ fontSize: '0.8125rem', color: '#475569' }}>
+                      {[cust.firstName, cust.lastName].filter(Boolean).join(' ')} · {cust.role}
+                      {cust.emailVerified ? ' · email vérifié' : ''}
+                    </span>
+                  </div>
+                ))}
+                {commerceCustomers.length === 0 && <p style={{ color: '#64748b' }}>Aucun client chargé.</p>}
+              </div>
+            </section>
+
+            <section style={{ minWidth: 0 }}>
+              <h3 style={{ margin: '0 0 0.75rem' }}>Tarifs de livraison</h3>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                {commerceShipping.map((rate) => (
+                  <div key={rate.id} style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', border: '1px solid #e2e8f0', borderRadius: 10, padding: '0.6rem', boxSizing: 'border-box' }}>
+                    <span style={{ flex: '1 1 170px', minWidth: 0, overflowWrap: 'anywhere', fontWeight: 600, fontSize: '0.875rem' }}>
+                      {rate.zoneName} ({rate.countryCode}) · {rate.method === 'priority' ? 'Prioritaire' : 'Standard'}
+                      {rate.isActive ? '' : ' · inactif'}
+                    </span>
+                    <label style={{ fontSize: '0.8125rem' }}>
+                      Tarif EUR
+                      <input type="number" step="0.01" min="0" defaultValue={rate.fee} id={`ship-fee-${rate.id}`} style={{ display: 'block', minHeight: 44, width: 110, boxSizing: 'border-box' }} />
+                    </label>
+                    <label style={{ fontSize: '0.8125rem' }}>
+                      Offerte dès
+                      <input type="number" step="0.01" min="0" defaultValue={rate.freeThreshold ?? ''} id={`ship-free-${rate.id}`} style={{ display: 'block', minHeight: 44, width: 110, boxSizing: 'border-box' }} />
+                    </label>
+                    <button type="button" style={{ minHeight: 44, padding: '0.5rem 0.9rem', borderRadius: 8, border: 'none', background: '#2563eb', color: '#fff', cursor: 'pointer', fontWeight: 700 }} onClick={() => handleCommerceShippingSave(rate)}>
+                      Enregistrer
+                    </button>
+                  </div>
+                ))}
+                {commerceShipping.length === 0 && <p style={{ color: '#64748b' }}>Aucun tarif chargé.</p>}
+              </div>
+            </section>
+
+            <section style={{ minWidth: 0 }}>
+              <h3 style={{ margin: '0 0 0.75rem' }}>Journal d’audit</h3>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+                {commerceAudit.map((entry) => (
+                  <div key={entry.id} style={{ border: '1px solid #e2e8f0', borderRadius: 10, padding: '0.6rem', boxSizing: 'border-box', fontSize: '0.8125rem', overflowWrap: 'anywhere' }}>
+                    <strong>{entry.action}</strong> · {entry.entityType} {entry.entityId || ''}
+                    {' · '}{entry.actorEmail || entry.actorRole || ''}
+                    {' · '}{entry.createdAt ? new Date(entry.createdAt).toLocaleString('fr-FR') : ''}
+                  </div>
+                ))}
+                {commerceAudit.length === 0 && <p style={{ color: '#64748b' }}>Aucune entrée d’audit.</p>}
+              </div>
+            </section>
           </div>
         )}
       </div>

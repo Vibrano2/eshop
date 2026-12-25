@@ -52,8 +52,12 @@ if (fs.existsSync(tempDir)) fs.rmSync(tempDir, { recursive: true, force: true })
 fs.mkdirSync(tempDir, { recursive: true });
 
 try {
-  // 2. Copy root configuration files
-  const rootFiles = ['app.js', 'package.json', 'package-lock.json', '.env.example'];
+  // 2. Copy root configuration files.
+  // .env.example is deliberately NOT shipped into the docroot package: env
+  // values belong in the server environment, and the template only invites
+  // a real .env to be dropped next to it. scripts/ and src/assets/ are
+  // never copied by this packager (build-time only / dead weight).
+  const rootFiles = ['app.js', 'package.json', 'package-lock.json'];
   for (const file of rootFiles) {
     const src = path.join(rootDir, file);
     if (fs.existsSync(src)) {
@@ -71,23 +75,33 @@ try {
     copyDirSync(path.join(rootDir, 'dist'), path.join(tempDir, 'dist'));
     // Also copy all dist files directly to tempDir root so index.html and assets/ live at document root
     copyDirSync(path.join(rootDir, 'dist'), tempDir, (name) => {
-      if (['app.js', 'package.json', 'package-lock.json', '.env.example', '.htaccess'].includes(name)) {
+      if (['app.js', 'package.json', 'package-lock.json', '.env.example', '.env', '.htaccess'].includes(name)) {
         return false;
       }
       return true;
     });
   }
 
-  // 4. Copy server (exclude *.db and *.db-journal)
+  // 4. Copy server (exclude databases and the test suite)
   if (fs.existsSync(path.join(rootDir, 'server'))) {
     copyDirSync(
       path.join(rootDir, 'server'),
       path.join(tempDir, 'server'),
-      (name) => !name.endsWith('.db') && !name.endsWith('.db-journal')
+      (name, srcPath) =>
+        !name.endsWith('.db') &&
+        !name.endsWith('.db-journal') &&
+        !name.endsWith('.db-wal') &&
+        !name.endsWith('.db-shm') &&
+        !name.endsWith('.test.js') &&
+        path.basename(path.dirname(srcPath)) !== 'test'
     );
   }
 
-  // 5. Copy src/data for catalog sync
+  // 5. Copy src/data for catalog sync (server/services/catalogSync.js imports
+  // src/data/products.js at runtime, so the path must stay). It must be
+  // blocked from direct HTTP access in public/.htaccess:
+  //   RewriteRule ^src($|/) - [F,L]
+  // (coordinator-owned file; see slice C report).
   if (fs.existsSync(path.join(rootDir, 'src', 'data'))) {
     copyDirSync(path.join(rootDir, 'src', 'data'), path.join(tempDir, 'src', 'data'));
   }

@@ -144,7 +144,7 @@ export function HowOrderingWorks({ lang = 'en' }) {
                     {copy.steps.map((step) => {
                         const Icon = step.icon;
                         return (
-                            <div key={step.num} className="how-step-card">
+                            <div key={step.num} className="how-step-card how-step-card--mobile-wrap">
                                 <div className="how-step-top">
                                     <div className="how-step-icon-badge" aria-hidden="true">
                                         <Icon size={22} />

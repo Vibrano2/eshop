@@ -58,10 +58,13 @@ export default function Header({
   onOpenAccount,
   onOpenProduct,
   isDarkMode = false,
-  onToggleDarkMode
+  onToggleDarkMode,
+  onOpenSearch,
+  onMobileMenuChange
 }) {
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const [expandedMobileCats, setExpandedMobileCats] = useState({});
@@ -73,6 +76,24 @@ export default function Header({
 
   const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
   const currentLangObj = TRANSLATIONS[lang] || TRANSLATIONS.de;
+
+  const menuLabel = lang === 'fr' ? 'Menu principal' : lang === 'de' ? 'Hauptmenü' : lang === 'es' ? 'Menú principal' : 'Main menu';
+  const mainNavLabel = lang === 'fr' ? 'Navigation principale' : lang === 'de' ? 'Hauptnavigation' : lang === 'es' ? 'Navegación principal' : 'Main navigation';
+  const closeLabel = lang === 'fr' ? 'Fermer' : lang === 'de' ? 'Schließen' : lang === 'es' ? 'Cerrar' : 'Close';
+  const searchLabel = lang === 'fr' ? 'Rechercher' : lang === 'de' ? 'Suchen' : lang === 'es' ? 'Buscar' : 'Search';
+  const shortSearchPlaceholder = lang === 'fr' ? 'Rechercher…' : lang === 'de' ? 'Suchen…' : lang === 'es' ? 'Buscar…' : 'Search…';
+  const subcategoriesLabel = (catName) => (lang === 'fr'
+    ? `Sous-catégories de ${catName}`
+    : lang === 'de'
+      ? `Unterkategorien für ${catName}`
+      : lang === 'es'
+        ? `Subcategorías de ${catName}`
+        : `Subcategories for ${catName}`);
+
+  // Let the parent suppress floating UI (chat) while the drawer is open.
+  useEffect(() => {
+    onMobileMenuChange?.(isMobileMenuOpen);
+  }, [isMobileMenuOpen, onMobileMenuChange]);
 
   // Search filter across localized name, category, subcategory, keywords, shortDescription
   const suggestions = React.useMemo(() => {
@@ -151,7 +172,7 @@ export default function Header({
 
   const modeCategory = MAIN_CATEGORIES.find((c) => c.id === 'mode');
 
-  // Localized popular search trends (100% generic unbranded gadgets)
+  // Localized popular search trends
   const SEARCH_TRENDS = lang === 'fr'
     ? ['Air Fryer', 'Poils animaux', 'Rangement valise', 'Support voiture', 'Chargeur magnétique', 'Brosse visage']
     : lang === 'es'
@@ -173,7 +194,8 @@ export default function Header({
           <button
             className="mobile-menu-trigger"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Menu principal"
+            aria-label={menuLabel}
+            aria-expanded={isMobileMenuOpen}
           >
             {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -386,12 +408,42 @@ export default function Header({
 
           {/* Header Action Items (clean: Language, Account, Wishlist, Cart) */}
           <div className="header-actions-group">
+            {/* Mobile search: visible without opening the menu. Uses the
+                parent handler when provided, else expands a search row. */}
+            <button
+              type="button"
+              className="header-mobile-search-btn"
+              onClick={() => {
+                if (onOpenSearch) onOpenSearch();
+                else setIsMobileSearchOpen((prev) => !prev);
+              }}
+              title={searchLabel}
+              aria-label={searchLabel}
+              aria-expanded={onOpenSearch ? undefined : isMobileSearchOpen}
+            >
+              <Search size={20} />
+            </button>
+
+            {/* Mobile account for guests (logged-in users already have a
+                mobile avatar button below). */}
+            {!currentUser && (
+              <button
+                type="button"
+                className="header-mobile-account-btn"
+                onClick={() => onOpenAuth && onOpenAuth('login')}
+                title={t.nav?.login || 'Sign In'}
+                aria-label={t.nav?.login || 'Sign In'}
+              >
+                <User size={20} />
+              </button>
+            )}
             {/* Language Selector Dropdown */}
-            <div className="header-lang-wrapper header-desktop-control" ref={langMenuRef}>
+            <div className="header-lang-wrapper header-lang-wrapper--mobile-visible" ref={langMenuRef}>
               <button
                 className="action-pill-lang"
                 onClick={() => setIsLangMenuOpen((prev) => !prev)}
                 title={t.nav?.language || 'Language'}
+                aria-label={t.nav?.language || 'Language'}
                 aria-expanded={isLangMenuOpen}
               >
                 <Globe size={15} />
@@ -557,10 +609,44 @@ export default function Header({
         </div>
       </div>
 
+      {/* Expanded mobile search row (only when no onOpenSearch handler) */}
+      {isMobileSearchOpen && !onOpenSearch && (
+        <div className="container header-mobile-search-row">
+          <form
+            className="search-form-modern header-mobile-search-form"
+            onSubmit={(e) => {
+              handleSearchSubmit(e);
+              setIsMobileSearchOpen(false);
+            }}
+          >
+            <Search size={18} className="search-icon-modern" aria-hidden="true" />
+            <input
+              type="search"
+              className="search-input-modern header-mobile-search-input"
+              placeholder={shortSearchPlaceholder}
+              value={searchQuery}
+              autoFocus
+              onChange={(e) => setSearchQuery(e.target.value)}
+              aria-label={searchLabel}
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                className="search-clear-btn"
+                onClick={() => setSearchQuery('')}
+                aria-label={lang === 'fr' ? 'Effacer la recherche' : lang === 'de' ? 'Suche löschen' : lang === 'es' ? 'Borrar búsqueda' : 'Clear search'}
+              >
+                ✕
+              </button>
+            )}
+          </form>
+        </div>
+      )}
+
       {/* Secondary Navigation Bar (Desktop) with 7 Main Categories & Dropdown Menus */}
       <nav
         className="header-secondary-nav"
-        aria-label="Hauptnavigation"
+        aria-label={mainNavLabel}
       >
         <div className="container">
           <ul className="secondary-nav-list">
@@ -569,7 +655,7 @@ export default function Header({
                 className={`secondary-nav-link ${activeView === 'home' ? 'active' : ''}`}
                 onClick={onNavigateHome}
               >
-                {t.nav?.home || 'Startseite'}
+                {t.nav?.home || (lang === 'fr' ? 'Accueil' : lang === 'de' ? 'Startseite' : lang === 'es' ? 'Inicio' : 'Home')}
               </button>
             </li>
 
@@ -617,7 +703,7 @@ export default function Header({
                             onOpenShop(cat.id);
                           }}
                         >
-                          {t.sections?.viewAll || 'Alle anzeigen'} →
+                          {t.sections?.viewAll || (lang === 'fr' ? 'Tout afficher' : lang === 'de' ? 'Alle anzeigen' : lang === 'es' ? 'Ver todo' : 'View all')} →
                         </button>
                       </div>
                       <div className="category-dropdown-grid">
@@ -650,7 +736,7 @@ export default function Header({
                 className="secondary-nav-link"
                 onClick={onOpenAbout}
               >
-                {t.nav?.about || 'Über uns'}
+                {t.nav?.about || (lang === 'fr' ? 'À propos' : lang === 'de' ? 'Über uns' : lang === 'es' ? 'Nosotros' : 'About')}
               </button>
             </li>
           </ul>
@@ -664,9 +750,10 @@ export default function Header({
             <div className="mobile-nav-header">
               <span className="mobile-nav-title">{t.nav?.menu || 'Menu'}</span>
               <button
-                className="close-drawer-btn"
+                type="button"
+                className="close-drawer-btn mobile-drawer-close-btn"
                 onClick={() => setIsMobileMenuOpen(false)}
-                aria-label={t.nav?.close || 'Close'}
+                aria-label={t.nav?.close || closeLabel}
               >
                 <X size={20} />
               </button>
@@ -684,11 +771,12 @@ export default function Header({
                   <div className="search-input-wrapper">
                     <Search size={16} className="search-icon" />
                     <input
-                      type="text"
-                      className="search-input"
-                      placeholder={t.nav?.searchPlaceholder || 'Search products...'}
+                      type="search"
+                      className="search-input mobile-drawer-search-input"
+                      placeholder={shortSearchPlaceholder}
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
+                      aria-label={searchLabel}
                     />
                   </div>
                 </form>
@@ -775,7 +863,7 @@ export default function Header({
                       <User size={18} />
                       <span>{t.nav?.login || 'Sign In'}</span>
                     </button>
-                    <div className="mobile-user-actions" style={{ marginTop: '0.65rem' }}>
+                    <div className="mobile-user-actions mobile-user-actions--spaced">
                       <button
                         className="mobile-user-btn"
                         onClick={() => {
@@ -802,7 +890,7 @@ export default function Header({
               </div>
 
               {/* Category Navigation with Expandable Subcategories */}
-              <div className="mobile-nav-section-title">{t.nav?.allCategories || 'Kategorien'}</div>
+              <div className="mobile-nav-section-title">{t.nav?.allCategories || (lang === 'fr' ? 'Catégories' : lang === 'de' ? 'Kategorien' : lang === 'es' ? 'Categorías' : 'Categories')}</div>
               <ul className="mobile-nav-links">
                 <li>
                   <button
@@ -811,7 +899,7 @@ export default function Header({
                       setIsMobileMenuOpen(false);
                     }}
                   >
-                    {t.nav?.home || 'Startseite'}
+                    {t.nav?.home || (lang === 'fr' ? 'Accueil' : lang === 'de' ? 'Startseite' : lang === 'es' ? 'Inicio' : 'Home')}
                   </button>
                 </li>
                 <li>
@@ -821,7 +909,7 @@ export default function Header({
                       setIsMobileMenuOpen(false);
                     }}
                   >
-                    {t.nav?.shop || 'Alle Produkte'}
+                    {t.nav?.shop || (lang === 'fr' ? 'Tous les produits' : lang === 'de' ? 'Alle Produkte' : lang === 'es' ? 'Todos los productos' : 'All products')}
                   </button>
                 </li>
               </ul>
@@ -855,7 +943,8 @@ export default function Header({
                                 [cat.id]: !prev[cat.id]
                               }));
                             }}
-                            aria-label={`Unterkategorien für ${catName}`}
+                            aria-label={subcategoriesLabel(catName)}
+                            aria-expanded={isExpanded}
                           >
                             <ChevronDown
                               size={16}
@@ -890,7 +979,7 @@ export default function Header({
                 })}
               </div>
 
-              <div style={{ marginTop: '0.75rem' }}>
+              <div className="mobile-nav-about-wrap">
                 <ul className="mobile-nav-links">
                   <li>
                     <button
@@ -899,7 +988,7 @@ export default function Header({
                         setIsMobileMenuOpen(false);
                       }}
                     >
-                      {t.nav?.about || 'Über uns'}
+                      {t.nav?.about || (lang === 'fr' ? 'À propos' : lang === 'de' ? 'Über uns' : lang === 'es' ? 'Nosotros' : 'About')}
                     </button>
                   </li>
                 </ul>

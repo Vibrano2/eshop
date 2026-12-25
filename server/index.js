@@ -14,6 +14,9 @@ import authRouter from './routes/auth.js';
 import adminRouter from './routes/admin.js';
 import paymentRouter from './routes/payment.js';
 import reviewsRouter, { seedInitialReviews } from './routes/reviews.js';
+import accountRouter from './routes/account.js';
+import alertsRouter from './routes/alerts.js';
+import clientErrorsRouter from './routes/clientErrors.js';
 import { syncCatalog } from './services/catalogSync.js';
 import { getLegalIdentity } from './services/legal.js';
 
@@ -129,6 +132,9 @@ app.use('/api/orders', ordersRouter);
 app.use('/api/loyalty', loyaltyRouter);
 app.use('/api/promo', promoRouter);
 app.use('/api/newsletter', newsletterRouter);
+app.use('/api/account', accountRouter);
+app.use('/api/alerts', alertsRouter);
+app.use('/api/client-errors', clientErrorsRouter);
 
 // 404 Handler for undefined /api routes
 app.use('/api', (req, res) => {
@@ -138,11 +144,28 @@ app.use('/api', (req, res) => {
 // Serve compiled Vite production frontend if dist exists
 if (fs.existsSync(distPath)) {
   console.log(`📦 Serving static frontend from: ${distPath}`);
-  app.use(express.static(distPath));
+  app.use(express.static(distPath, {
+    setHeaders: (res, filePath) => {
+      if (/\/assets\//.test(filePath)) {
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      } else if (/\.(?:png|jpe?g|webp|svg|ico)$/i.test(filePath)) {
+        res.setHeader('Cache-Control', 'public, max-age=2592000');
+      } else if (/\.(?:html|webmanifest)$/i.test(filePath) || filePath.endsWith('sw.js')) {
+        res.setHeader('Cache-Control', 'no-cache');
+      }
+    }
+  }));
 
-  // SPA Fallback: Any non-API route returns index.html for React router / SPA
+  // SPA fallback for page routes only: missing asset files 404 honestly
+  // instead of returning index.html with a 200.
   app.use((req, res) => {
-    res.sendFile(path.join(distPath, 'index.html'));
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      return res.status(404).json({ success: false, error: 'Introuvable' });
+    }
+    if (/\.[a-z0-9]{2,5}$/i.test(req.path)) {
+      return res.status(404).type('text/plain').send('Not found');
+    }
+    return res.sendFile(path.join(distPath, 'index.html'));
   });
 }
 

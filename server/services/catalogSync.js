@@ -78,6 +78,10 @@ export function ensureEnvAdmin() {
  */
 export function syncCatalog({ force = false } = {}) {
   initDatabase();
+  const productCols = db.prepare('PRAGMA table_info(products)').all();
+  if (productCols.length > 0 && !productCols.some((col) => col.name === 'admin_managed')) {
+    db.exec('ALTER TABLE products ADD COLUMN admin_managed INTEGER NOT NULL DEFAULT 0');
+  }
 
   const productsList = readJsonCatalogue('products.json');
   const promosList = readJsonCatalogue('promoCodes.json');
@@ -110,6 +114,7 @@ export function syncCatalog({ force = false } = {}) {
       is_new = excluded.is_new,
       short_description = excluded.short_description,
       details_json = excluded.details_json
+    WHERE products.admin_managed = 0
   `);
 
   const activeIds = [];
@@ -166,6 +171,7 @@ export function syncCatalog({ force = false } = {}) {
       db.prepare(`
         DELETE FROM products
         WHERE id NOT IN (${placeholders})
+          AND COALESCE(admin_managed, 0) = 0
           AND id NOT IN (SELECT DISTINCT product_id FROM order_items)
           AND id NOT IN (SELECT DISTINCT product_id FROM product_reviews)
       `).run(...activeIds);

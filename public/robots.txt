@@ -1,9 +1,18 @@
 # robots.txt for https://eshopstore.shop
 User-agent: *
 Allow: /
+Disallow: /api/
 Disallow: /admin
-Disallow: /api/admin/
-Disallow: /api/auth/
+Disallow: /account
+Disallow: /mon-compte
+Disallow: /cart
+Disallow: /panier
+Disallow: /checkout
+Disallow: /payment
+Disallow: /paiement
+Disallow: /order-success
+Disallow: /order-tracking
+Disallow: /tracking
+Disallow: /suivi
 
-# Sitemap location
 Sitemap: https://eshopstore.shop/sitemap.xml

@@ -1,5 +1,6 @@
 import React from 'react';
 import { AlertCircle, RefreshCw, Home, RotateCcw, ChevronDown } from 'lucide-react';
+import { reportClientError } from '../services/errorMonitoring.js';
 
 export default class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -14,6 +15,7 @@ export default class ErrorBoundary extends React.Component {
   componentDidCatch(error, errorInfo) {
     // Always log to console for debugging across environments
     console.error('[ErrorBoundary caught error]:', error, errorInfo);
+    reportClientError(error, 'react');
   }
 
   handleReload = () => {

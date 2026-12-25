@@ -7,11 +7,45 @@ import { getSessionUser } from '../services/session.js';
 import { getLegalIdentity } from '../services/legal.js';
 import {
   buildAndSavePendingOrder,
-  OrderValidationError
+  OrderValidationError,
+  issueOrderAccessToken,
+  verifyOrderAccessToken
 } from '../services/orderBuilder.js';
 import { orderRateLimiter } from '../middleware/rateLimiter.js';
 
 const router = Router();
+
+// Lazy migration: carrier tracking number set by admin fulfilment.
+{
+  const cols = db.prepare('PRAGMA table_info(orders)').all();
+  if (cols.length > 0 && !cols.some((col) => col.name === 'tracking_number')) {
+    db.exec('ALTER TABLE orders ADD COLUMN tracking_number TEXT');
+  }
+}
+
+// Guest order access (tracking/summary) is rate limited per IP so
+// order numbers cannot be enumerated. req.ip only, never raw
+// X-Forwarded-For.
+const guestAccessHits = new Map();
+function guestAccessRateLimiter(req, res, next) {
+  const ip = req.ip || (req.socket && req.socket.remoteAddress) || 'unknown';
+  const now = Date.now();
+  let record = guestAccessHits.get(ip);
+  if (!record || now - record.startTime > 10 * 60 * 1000) {
+    record = { count: 1, startTime: now };
+    guestAccessHits.set(ip, record);
+  } else {
+    record.count += 1;
+  }
+  if (record.count > 30) {
+    return res.status(429).json({
+      success: false,
+      error: 'Trop de demandes de suivi. Veuillez réessayer plus tard.'
+    });
+  }
+  return next();
+}
+
 
 // Authorize access to an order (admin, owner session, or guest who
 // supplies the exact order email).
@@ -27,16 +61,26 @@ function verifyOrderAccess(order, req) {
       return { allowed: true, user };
     }
   }
-  const candidateRaw = req.query.email
-    || req.headers['x-order-email']
+  const candidateRaw = req.headers['x-order-email']
     || req.body?.customerEmail
     || req.body?.email
+    || req.query.email
     || '';
   const candidateEmail = typeof candidateRaw === 'string'
     ? candidateRaw.trim().toLowerCase()
     : '';
   if (candidateEmail && candidateEmail === order.customer_email.toLowerCase()) {
     return { allowed: true, guest: true };
+  }
+  const tokenRaw = req.headers['x-order-access-token']
+    || req.body?.accessToken
+    || req.body?.token
+    || req.query.token
+    || req.query.accessToken
+    || '';
+  if (typeof tokenRaw === 'string' && tokenRaw
+      && verifyOrderAccessToken(tokenRaw, order.order_number, order.customer_email)) {
+    return { allowed: true, guest: true, viaToken: true };
   }
   return { allowed: false };
 }
@@ -90,6 +134,7 @@ router.post('/', orderRateLimiter, (req, res) => {
         carrier: pending.carrier,
         status: 'en_attente_de_paiement',
         paymentStatus: 'unpaid',
+        accessToken: pending.accessToken || null,
         expiresAt: pending.expiresAt,
         trackingSteps: pending.trackingSteps
       },
@@ -158,6 +203,7 @@ router.post('/:orderNumber/resend-confirmation', async (req, res) => {
     }
     return res.json({
       success: true,
+      accessToken: issueOrderAccessToken(order.order_number, order.customer_email),
       message: `Email de confirmation renvoyé à ${order.customer_email}.`
     });
   } catch (err) {
@@ -195,21 +241,26 @@ router.get('/:orderNumber', (req, res) => {
   }
 });
 
-// GET /api/orders/:orderNumber/track — public, no PII.
-router.get('/:orderNumber/track', (req, res) => {
+// GET /api/orders/:orderNumber/track
+// No longer public by order number alone: requires the matching
+// order email, a signed access token, or the owner/admin session.
+// Unknown order and wrong credentials return the same generic 404.
+router.get('/:orderNumber/track', guestAccessRateLimiter, (req, res) => {
   try {
     const { orderNumber } = req.params;
-    const order = db.prepare(
-      'SELECT order_number, carrier, estimated_delivery, status, payment_status, tracking_steps_json FROM orders WHERE order_number = ?'
-    ).get(orderNumber);
-    if (!order) {
-      return res.status(404).json({ success: false, error: 'Numéro de colis inconnu' });
+    const order = db.prepare('SELECT * FROM orders WHERE order_number = ?').get(orderNumber);
+    if (!order || !verifyOrderAccess(order, req).allowed) {
+      return res.status(404).json({
+        success: false,
+        error: 'Commande introuvable. Vérifiez le numéro de commande et l’adresse email utilisée.'
+      });
     }
     return res.json({
       success: true,
       tracking: {
         orderNumber: order.order_number,
         carrier: order.carrier,
+        trackingNumber: order.tracking_number || null,
         status: order.status,
         paymentStatus: order.payment_status,
         estimatedDelivery: order.estimated_delivery,
@@ -222,8 +273,68 @@ router.get('/:orderNumber/track', (req, res) => {
   }
 });
 
-// GET /api/orders/:orderNumber/invoice.pdf — paid orders only.
-router.get('/:orderNumber/invoice.pdf', (req, res) => {
+// GET /api/orders/:orderNumber/summary
+// Compact customer summary (totals, items, returns status) for the
+// owner session, matching email, or signed access token. Generic
+// 404 for unknown order or wrong credentials.
+router.get('/:orderNumber/summary', guestAccessRateLimiter, (req, res) => {
+  try {
+    const { orderNumber } = req.params;
+    const order = db.prepare('SELECT * FROM orders WHERE order_number = ?').get(orderNumber);
+    if (!order || !verifyOrderAccess(order, req).allowed) {
+      return res.status(404).json({
+        success: false,
+        error: 'Commande introuvable. Vérifiez le numéro de commande et l’adresse email utilisée.'
+      });
+    }
+    const items = db.prepare('SELECT * FROM order_items WHERE order_number = ?').all(orderNumber);
+    const returns = db.prepare(
+      'SELECT id, status, refund_status, refund_amount, created_at, updated_at FROM order_returns WHERE order_number = ? ORDER BY created_at DESC'
+    ).all(orderNumber);
+    return res.json({
+      success: true,
+      summary: {
+        orderNumber: order.order_number,
+        status: order.status,
+        paymentStatus: order.payment_status,
+        carrier: order.carrier,
+        trackingNumber: order.tracking_number || null,
+        estimatedDelivery: order.estimated_delivery,
+        subtotal: Number(order.subtotal),
+        discountAmount: Number(order.discount_amount || 0),
+        shippingFee: Number(order.shipping_fee || 0),
+        totalAmount: Number(order.total_amount),
+        items: items.map((item) => ({
+          productId: item.product_id,
+          name: item.product_name,
+          image: item.product_image,
+          variant: item.variant,
+          unitPrice: Number(item.unit_price),
+          quantity: item.quantity
+        })),
+        returns: returns.map((ret) => ({
+          id: ret.id,
+          status: ret.status,
+          refundStatus: ret.refund_status,
+          refundAmount: Number(ret.refund_amount),
+          createdAt: ret.created_at,
+          updatedAt: ret.updated_at
+        })),
+        accessToken: issueOrderAccessToken(order.order_number, order.customer_email),
+        createdAt: order.created_at
+      }
+    });
+  } catch (err) {
+    console.error('Error retrieving order summary:', err);
+    return res.status(500).json({ success: false, error: 'Erreur lors de la récupération de la commande' });
+  }
+});
+
+// Invoice PDF, paid orders only. Prefer the x-order-email or
+// x-order-access-token header, or a POST body { email } /
+// { accessToken }, so credentials stay out of URLs and logs. The
+// legacy ?email= query form still works for compatibility.
+function handleInvoicePdf(req, res) {
   try {
     const { orderNumber } = req.params;
     const order = db.prepare('SELECT * FROM orders WHERE order_number = ?').get(orderNumber);
@@ -254,7 +365,9 @@ router.get('/:orderNumber/invoice.pdf', (req, res) => {
     }
     return undefined;
   }
-});
+}
+router.get('/:orderNumber/invoice.pdf', handleInvoicePdf);
+router.post('/:orderNumber/invoice.pdf', handleInvoicePdf);
 
 // Statuses from which a paid order may be returned. Requiring strictly
 // 'Livrée' would break the existing flow (admins move orders through
@@ -298,6 +411,12 @@ router.post('/:orderNumber/returns', (req, res) => {
     }
     if (!Array.isArray(items) || items.length === 0) {
       return res.status(400).json({ success: false, error: 'Veuillez sélectionner au moins un article à retourner.' });
+    }
+    if (details !== '' && typeof details !== 'string') {
+      return res.status(400).json({ success: false, error: 'Détails du retour invalides.' });
+    }
+    if (typeof refundMode !== 'string') {
+      return res.status(400).json({ success: false, error: 'Mode de remboursement invalide.' });
     }
     if (!reason || typeof reason !== 'string' || !reason.trim()) {
       return res.status(400).json({ success: false, error: 'Veuillez spécifier le motif du retour.' });
@@ -382,7 +501,14 @@ router.post('/:orderNumber/returns', (req, res) => {
     refundAmount = Math.round(refundAmount * 100) / 100;
     const normalizedRefundMode = refundMode === 'original_payment' ? 'original_payment' : 'store_credit';
 
-    const rmaId = `RMA-${crypto.randomBytes(5).toString('hex').toUpperCase()}`;
+    let rmaId = null;
+    for (let attempt = 0; attempt < 20 && !rmaId; attempt++) {
+      const candidate = `RMA-${crypto.randomInt(100000, 1000000)}-${crypto.randomInt(100, 1000)}`;
+      if (!db.prepare('SELECT 1 FROM order_returns WHERE id = ?').get(candidate)) {
+        rmaId = candidate;
+      }
+    }
+    if (!rmaId) rmaId = `RMA-${Date.now().toString().slice(-6)}-${crypto.randomInt(100, 1000)}`;
     const nowIso = new Date().toISOString();
     const customerName = `${order.customer_first_name || ''} ${order.customer_last_name || ''}`.trim() || 'Client';
 

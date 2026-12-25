@@ -19,11 +19,11 @@ function apiError(data, status) {
 }
 
 /** Core request helper: cookie credentials on every call. Throws on !ok. */
-async function request(path, { method = 'GET', body } = {}) {
+async function request(path, { method = 'GET', body, headers: extraHeaders } = {}) {
   const res = await fetch(`${API_BASE}${path}`, {
     method,
     credentials: 'include',
-    headers: body !== undefined ? { 'Content-Type': 'application/json' } : undefined,
+    headers: { ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}), ...(extraHeaders || {}) },
     body: body !== undefined ? JSON.stringify(body) : undefined
   });
   const data = await parseJson(res);
@@ -122,11 +122,13 @@ export function apiGetInvoicePdfUrl(orderNumber) {
   return `${API_BASE}/orders/${encodeURIComponent(orderNumber)}/invoice.pdf`;
 }
 
-export async function apiDownloadInvoicePdf(orderNumber, customerEmail = '') {
-  let url = apiGetInvoicePdfUrl(orderNumber);
-  if (customerEmail) url += `?email=${encodeURIComponent(customerEmail)}`;
+export async function apiDownloadInvoicePdf(orderNumber, customerEmail = '', accessToken = '') {
+  // Email/token travel in headers, never in the URL (logs/history).
+  const headers = {};
+  if (customerEmail) headers['x-order-email'] = customerEmail;
+  if (accessToken) headers['x-order-access-token'] = accessToken;
   try {
-    const res = await fetch(url, { credentials: 'include' });
+    const res = await fetch(apiGetInvoicePdfUrl(orderNumber), { credentials: 'include', headers });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const blob = await res.blob();
     const blobUrl = window.URL.createObjectURL(blob);
@@ -165,14 +167,26 @@ export async function apiCreatePaymentIntent(payload) {
   return requestResult('/payment/create-intent', { method: 'POST', body: safePayload });
 }
 
-export async function apiFetchOrderTracking(orderNumber) {
+export async function apiFetchOrderTracking(orderNumber, { email = '', accessToken = '' } = {}) {
   try {
-    const data = await request(`/orders/${encodeURIComponent(orderNumber)}/track`);
+    const headers = {};
+    if (email) headers['x-order-email'] = email;
+    if (accessToken) headers['x-order-access-token'] = accessToken;
+    const data = await request(`/orders/${encodeURIComponent(orderNumber)}/track`, { headers });
     return data.tracking || null;
   } catch (err) {
     console.warn('[API] Tracking unavailable:', err.message);
     return null;
   }
+}
+
+/** Server-persisted wishlist/compare for signed-in users (ownership server-side). */
+export async function apiFetchSavedList(kind) {
+  const data = await request(`/account/${kind}`);
+  return data.items || data.productIds || [];
+}
+export async function apiSaveSavedList(kind, productIds) {
+  return requestResult(`/account/${kind}`, { method: 'PUT', body: { productIds } });
 }
 
 /** Promo validation is server-only. Failure = honest error, no local discount. */
@@ -303,6 +317,26 @@ export async function apiLogout() {
 
 export async function apiResendVerification() {
   return requestResult('/auth/resend-verification', { method: 'POST', body: {} });
+}
+
+// Phone OTP login (KYA SMS server-side; honest 503 when unconfigured)
+export async function apiPhoneOtpConfig() {
+  try {
+    const data = await request('/auth/phone/config');
+    return { smsConfigured: Boolean(data.smsConfigured) };
+  } catch {
+    return { smsConfigured: false };
+  }
+}
+
+export async function apiRequestPhoneOtp(phone, lang) {
+  return requestResult('/auth/phone/request-otp', { method: 'POST', body: { phone, lang } });
+}
+
+export async function apiVerifyPhoneOtp(phone, code) {
+  const data = await requestResult('/auth/phone/verify-otp', { method: 'POST', body: { phone, code } });
+  if (data.success && data.user) cacheUserProfile(data.user);
+  return data;
 }
 
 export async function apiGetUserOrders() {

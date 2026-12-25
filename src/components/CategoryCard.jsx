@@ -8,16 +8,11 @@ export default function CategoryCard({ category, onSelect, lang = 'de' }) {
   const discoverText = lang === 'de' ? 'Entdecken' : lang === 'es' ? 'Explorar' : lang === 'fr' ? 'Découvrir' : 'Explore';
 
   return (
-    <div
-      className="category-card-modern"
+    <button
+      type="button"
+      className="category-card-modern category-card-modern--mobile-2col"
       onClick={() => onSelect(category.id)}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          onSelect(category.id);
-        }
-      }}
+      aria-label={`${categoryName}. ${discoverText}`}
     >
       <div className="category-card-image-wrapper">
         <img
@@ -39,10 +34,10 @@ export default function CategoryCard({ category, onSelect, lang = 'de' }) {
         </div>
 
         <div className="category-card-cta">
-          <span>{discoverText}</span>
+          <span className="category-card-cta-label">{discoverText}</span>
           <ArrowRight size={14} className="category-card-arrow" />
         </div>
       </div>
-    </div>
+    </button>
   );
 }

@@ -1,67 +1,113 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://eshopstore.shop/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/"/>
   </url>
 
   <url>
     <loc>https://eshopstore.shop/shop</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/shop?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/shop?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/shop?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/shop?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/shop"/>
   </url>
 
   <url>
     <loc>https://eshopstore.shop/pet-care</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/pet-care?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/pet-care?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/pet-care?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/pet-care?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/pet-care"/>
   </url>
 
   <url>
     <loc>https://eshopstore.shop/car-travel</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/car-travel?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/car-travel?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/car-travel?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/car-travel?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/car-travel"/>
   </url>
 
   <url>
     <loc>https://eshopstore.shop/home-kitchen</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/home-kitchen?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/home-kitchen?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/home-kitchen?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/home-kitchen?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/home-kitchen"/>
   </url>
 
   <url>
     <loc>https://eshopstore.shop/beauty-personal-care</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/beauty-personal-care?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/beauty-personal-care?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/beauty-personal-care?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/beauty-personal-care?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/beauty-personal-care"/>
   </url>
 
   <url>
     <loc>https://eshopstore.shop/sports-fitness</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/sports-fitness?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/sports-fitness?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/sports-fitness?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/sports-fitness?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/sports-fitness"/>
   </url>
 
   <url>
     <loc>https://eshopstore.shop/smart-accessories</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/smart-accessories?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/smart-accessories?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/smart-accessories?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/smart-accessories?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/smart-accessories"/>
   </url>
 
   <url>
     <loc>https://eshopstore.shop/organizers-storage</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/organizers-storage?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/organizers-storage?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/organizers-storage?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/organizers-storage?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/organizers-storage"/>
   </url>
 
   <url>
@@ -69,6 +115,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/batterie-externe-magnetique-sans-fil?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/batterie-externe-magnetique-sans-fil?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/batterie-externe-magnetique-sans-fil?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/batterie-externe-magnetique-sans-fil?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/batterie-externe-magnetique-sans-fil"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/batterie-externe-compacte-10000-hero-v2.jpg</image:loc>
       <image:title>Magnetic Wireless Power Bank 10,000mAh</image:title>
@@ -80,6 +131,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/mini-imprimante-thermique-bluetooth?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/mini-imprimante-thermique-bluetooth?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/mini-imprimante-thermique-bluetooth?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/mini-imprimante-thermique-bluetooth?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/mini-imprimante-thermique-bluetooth"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/mini-imprimante-thermique.jpg</image:loc>
       <image:title>Inkless Pocket Bluetooth Thermal Printer</image:title>
@@ -91,6 +147,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/souffleur-air-electrique-rechargeable?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/souffleur-air-electrique-rechargeable?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/souffleur-air-electrique-rechargeable?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/souffleur-air-electrique-rechargeable?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/souffleur-air-electrique-rechargeable"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/souffleur-air-electrique-rechargeable-hero.jpg</image:loc>
       <image:title>Cordless Compressed Air Duster Blower</image:title>
@@ -102,6 +163,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/support-telephone-magnetique-voiture?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/support-telephone-magnetique-voiture?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/support-telephone-magnetique-voiture?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/support-telephone-magnetique-voiture?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/support-telephone-magnetique-voiture"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/support-telephone-voiture.jpg</image:loc>
       <image:title>Magnetic Car Dashboard Phone Mount</image:title>
@@ -113,6 +179,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/chargeur-rapide-multiport-usb-c?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/chargeur-rapide-multiport-usb-c?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/chargeur-rapide-multiport-usb-c?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/chargeur-rapide-multiport-usb-c?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/chargeur-rapide-multiport-usb-c"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/chargeur-65w-gan.jpg</image:loc>
       <image:title>65W 3-Port GaN USB-C Fast Wall Charger</image:title>
@@ -124,6 +195,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/mini-machine-sceller-sachets?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/mini-machine-sceller-sachets?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/mini-machine-sceller-sachets?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/mini-machine-sceller-sachets?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/mini-machine-sceller-sachets"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/mini-machine-sceller-sachets-hero.jpg</image:loc>
       <image:title>Rechargeable Mini Bag Sealer &amp; Cutter</image:title>
@@ -135,6 +211,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/blender-portable-rechargeable?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/blender-portable-rechargeable?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/blender-portable-rechargeable?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/blender-portable-rechargeable?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/blender-portable-rechargeable"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/blender-portable-rechargeable-hero.jpg</image:loc>
       <image:title>USB-C Portable Cordless Smoothie Blender</image:title>
@@ -146,6 +227,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/lunch-box-electrique-chauffante?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/lunch-box-electrique-chauffante?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/lunch-box-electrique-chauffante?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/lunch-box-electrique-chauffante?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/lunch-box-electrique-chauffante"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/lunch-box-electrique-chauffante-hero-v2.jpg</image:loc>
       <image:title>Electric Heated Travel Lunch Box (12V/24V/220V)</image:title>
@@ -157,6 +243,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/brosse-nettoyage-electrique-rotative?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/brosse-nettoyage-electrique-rotative?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/brosse-nettoyage-electrique-rotative?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/brosse-nettoyage-electrique-rotative?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/brosse-nettoyage-electrique-rotative"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/brosse-nettoyage-electrique-hero.jpg</image:loc>
       <image:title>Cordless Rotary Electric Spin Scrubber</image:title>
@@ -168,6 +259,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/lampe-led-detecteur-mouvement?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/lampe-led-detecteur-mouvement?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/lampe-led-detecteur-mouvement?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/lampe-led-detecteur-mouvement?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/lampe-led-detecteur-mouvement"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/reglette-led-detecteur-mouvement.jpg</image:loc>
       <image:title>Rechargeable Motion-Sensor Under-Cabinet LED Bar</image:title>
@@ -179,6 +275,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/rasoir-anti-bouloches-rechargeable?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/rasoir-anti-bouloches-rechargeable?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/rasoir-anti-bouloches-rechargeable?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/rasoir-anti-bouloches-rechargeable?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/rasoir-anti-bouloches-rechargeable"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/rouleau-anti-peluches.jpg</image:loc>
       <image:title>Rechargeable Electric Fabric Lint Shaver</image:title>
@@ -190,6 +291,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/rouleau-glace-visage?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/rouleau-glace-visage?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/rouleau-glace-visage?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/rouleau-glace-visage?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/rouleau-glace-visage"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/rouleau-glace-visage.jpg</image:loc>
       <image:title>Reusable Cryo Cooling Facial Ice Roller</image:title>
@@ -201,6 +307,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/masseur-cuir-chevelu?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/masseur-cuir-chevelu?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/masseur-cuir-chevelu?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/masseur-cuir-chevelu?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/masseur-cuir-chevelu"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/masseur-cuir-chevelu.jpg</image:loc>
       <image:title>Soft Silicone Scalp Exfoliating Massager Brush</image:title>
@@ -212,6 +323,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/kit-de-boucles-sans-chaleur?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/kit-de-boucles-sans-chaleur?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/kit-de-boucles-sans-chaleur?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/kit-de-boucles-sans-chaleur?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/kit-de-boucles-sans-chaleur"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/rouleau-boucles-sans-chaleur.jpg</image:loc>
       <image:title>Heatless Satin Curling Ribbon Overnight Set</image:title>
@@ -223,6 +339,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/defroisseur-vapeur-portable?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/defroisseur-vapeur-portable?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/defroisseur-vapeur-portable?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/defroisseur-vapeur-portable?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/defroisseur-vapeur-portable"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/defroisseur-vapeur-portable-hero-v2.jpg</image:loc>
       <image:title>Fast-Heat Portable Garment Steamer</image:title>
@@ -234,6 +355,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/aspirateur-voiture-sans-fil-4-en-1?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/aspirateur-voiture-sans-fil-4-en-1?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/aspirateur-voiture-sans-fil-4-en-1?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/aspirateur-voiture-sans-fil-4-en-1?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/aspirateur-voiture-sans-fil-4-en-1"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/aspirateur-voiture-sans-fil.jpg</image:loc>
       <image:title>4-in-1 Cordless Handheld Car Vacuum</image:title>
@@ -245,6 +371,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/sac-voyage-pliable-extensible?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/sac-voyage-pliable-extensible?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/sac-voyage-pliable-extensible?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/sac-voyage-pliable-extensible?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/sac-voyage-pliable-extensible"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/sac-voyage-pliable-extensible-hero.jpg</image:loc>
       <image:title>Expandable Foldable Carry-On Weekender Bag</image:title>
@@ -256,6 +387,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/organisateurs-de-voyage-compressibles?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/organisateurs-de-voyage-compressibles?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/organisateurs-de-voyage-compressibles?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/organisateurs-de-voyage-compressibles?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/organisateurs-de-voyage-compressibles"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/cubes-rangement-valise.jpg</image:loc>
       <image:title>Compressible Mesh Packing Cubes Set</image:title>
@@ -267,6 +403,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/pese-bagage-numerique?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/pese-bagage-numerique?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/pese-bagage-numerique?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/pese-bagage-numerique?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/pese-bagage-numerique"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/pese-bagages-electronique.jpg</image:loc>
       <image:title>Digital Handheld Luggage Scale (50 kg)</image:title>
@@ -278,6 +419,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/ventilateur-cou-rechargeable?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/ventilateur-cou-rechargeable?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/ventilateur-cou-rechargeable?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/ventilateur-cou-rechargeable?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/ventilateur-cou-rechargeable"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/ventilateur-cou-rechargeable-hero-v2.jpg</image:loc>
       <image:title>Bladeless USB-C Rechargeable Neck Fan</image:title>
@@ -289,6 +435,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/organisateur-maquillage?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/organisateur-maquillage?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/organisateur-maquillage?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/organisateur-maquillage?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/organisateur-maquillage"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/organisateur-maquillage.jpg</image:loc>
       <image:title>360° Rotating Adjustable Vanity Organizer</image:title>
@@ -300,6 +451,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/brosse-nettoyante-visage?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/brosse-nettoyante-visage?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/brosse-nettoyante-visage?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/brosse-nettoyante-visage?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/brosse-nettoyante-visage"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/brosse-nettoyante-visage.jpg</image:loc>
       <image:title>Waterproof Sonic Silicone Facial Cleansing Brush</image:title>
@@ -311,6 +467,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/support-ordinateur-portable?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/support-ordinateur-portable?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/support-ordinateur-portable?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/support-ordinateur-portable?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/support-ordinateur-portable"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/support-ordinateur-portable.jpg</image:loc>
       <image:title>Foldable Aluminum Ergonomic Laptop Stand</image:title>
@@ -322,6 +483,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/hub-usb-c-7en1?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/hub-usb-c-7en1?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/hub-usb-c-7en1?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/hub-usb-c-7en1?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/hub-usb-c-7en1"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/hub-usb-c-7en1.jpg</image:loc>
       <image:title>7-in-1 Aluminum USB-C Multiport Hub</image:title>
@@ -333,6 +499,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/ecouteurs-bluetooth-pro?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/ecouteurs-bluetooth-pro?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/ecouteurs-bluetooth-pro?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/ecouteurs-bluetooth-pro?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/ecouteurs-bluetooth-pro"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/ecouteurs-bluetooth-pro.jpg</image:loc>
       <image:title>Compact ANC Wireless Earbuds with USB-C Case</image:title>
@@ -344,6 +515,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/organisateur-cables?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/organisateur-cables?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/organisateur-cables?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/organisateur-cables?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/organisateur-cables"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/organisateur-cables-hero.jpg</image:loc>
       <image:title>Magnetic Weighted Desk Cable Holders (Set)</image:title>
@@ -355,6 +531,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/repose-pieds-ergonomique?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/repose-pieds-ergonomique?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/repose-pieds-ergonomique?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/repose-pieds-ergonomique?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/repose-pieds-ergonomique"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/repose-pieds-ergonomique.jpg</image:loc>
       <image:title>Ergonomic Memory Foam Under-Desk Footrest</image:title>
@@ -366,6 +547,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/doublures-silicone-airfryer?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/doublures-silicone-airfryer?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/doublures-silicone-airfryer?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/doublures-silicone-airfryer?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/doublures-silicone-airfryer"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/doublures-silicone-airfryer.jpg</image:loc>
       <image:title>Reusable Silicone Air Fryer Liners (2-Pack)</image:title>
@@ -377,6 +563,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/pulverisateur-huile?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/pulverisateur-huile?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/pulverisateur-huile?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/pulverisateur-huile?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/pulverisateur-huile"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/pulverisateur-huile.jpg</image:loc>
       <image:title>Glass Olive Oil Sprayer Mister Bottle</image:title>
@@ -388,6 +579,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/accessoires-airfryer?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/accessoires-airfryer?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/accessoires-airfryer?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/accessoires-airfryer?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/accessoires-airfryer"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/accessoires-airfryer.jpg</image:loc>
       <image:title>8-Piece Universal Air Fryer Accessory Kit</image:title>
@@ -399,6 +595,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/organisateur-sous-evier?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/organisateur-sous-evier?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/organisateur-sous-evier?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/organisateur-sous-evier?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/organisateur-sous-evier"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/organisateur-sous-evier.jpg</image:loc>
       <image:title>2-Tier Pull-Out Under-Sink Cabinet Organizer</image:title>
@@ -410,6 +611,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/brosse-anti-poils?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/brosse-anti-poils?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/brosse-anti-poils?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/brosse-anti-poils?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/brosse-anti-poils"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/brosse-anti-poils.jpg</image:loc>
       <image:title>Self-Cleaning Pet Hair Remover Brush</image:title>
@@ -421,6 +627,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/nettoyeur-pattes-chiens?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/nettoyeur-pattes-chiens?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/nettoyeur-pattes-chiens?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/nettoyeur-pattes-chiens?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/nettoyeur-pattes-chiens"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/nettoyeur-pattes-chiens.jpg</image:loc>
       <image:title>Silicone Dog Paw Washer Cup</image:title>
@@ -432,6 +643,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/gourde-portable-chiens?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/gourde-portable-chiens?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/gourde-portable-chiens?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/gourde-portable-chiens?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/gourde-portable-chiens"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/gourde-portable-chiens.jpg</image:loc>
       <image:title>Leak-Proof Portable Dog Water Bottle</image:title>
@@ -443,6 +659,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/gamelle-pliable?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/gamelle-pliable?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/gamelle-pliable?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/gamelle-pliable?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/gamelle-pliable"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/gamelle-pliable.jpg</image:loc>
       <image:title>Collapsible Silicone Travel Pet Bowl</image:title>
@@ -454,6 +675,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/housse-siege-animaux?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/housse-siege-animaux?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/housse-siege-animaux?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/housse-siege-animaux?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/housse-siege-animaux"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/housse-siege-animaux.jpg</image:loc>
       <image:title>Waterproof Backseat Pet Cover Hammock</image:title>
@@ -465,6 +691,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/bandeaux-fitness?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/bandeaux-fitness?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/bandeaux-fitness?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/bandeaux-fitness?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/bandeaux-fitness"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/bandes-resistance.jpg</image:loc>
       <image:title>Non-Slip Fabric Resistance Bands (3-Pack)</image:title>
@@ -476,6 +707,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/ceinture-course?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/ceinture-course?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/ceinture-course?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/ceinture-course?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/ceinture-course"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/ceinture-course.jpg</image:loc>
       <image:title>Bounce-Free Slim Running Waist Belt</image:title>
@@ -487,6 +723,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/sac-sport-compact?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/sac-sport-compact?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/sac-sport-compact?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/sac-sport-compact?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/sac-sport-compact"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/sac-sport-compact-hero.jpg</image:loc>
       <image:title>Compact Gym Duffel with Shoe Compartment</image:title>
@@ -498,6 +739,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/bouteille-eau-pliable?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/bouteille-eau-pliable?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/bouteille-eau-pliable?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/bouteille-eau-pliable?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/bouteille-eau-pliable"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/bouteille-eau-pliable.jpg</image:loc>
       <image:title>600 ml Collapsible BPA-Free Silicone Water Bottle</image:title>
@@ -509,6 +755,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/sacoche-velo?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/sacoche-velo?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/sacoche-velo?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/sacoche-velo?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/sacoche-velo"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/sacoche-velo.jpg</image:loc>
       <image:title>Waterproof Touchscreen Bike Frame Bag</image:title>
@@ -520,6 +771,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/organisateur-coffre?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/organisateur-coffre?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/organisateur-coffre?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/organisateur-coffre?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/organisateur-coffre"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/organisateur-coffre.jpg</image:loc>
       <image:title>Reinforced Foldable Car Trunk Organizer</image:title>
@@ -531,6 +787,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/organisateur-entre-sieges?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/organisateur-entre-sieges?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/organisateur-entre-sieges?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/organisateur-entre-sieges?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/organisateur-entre-sieges"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/organisateur-entre-sieges.jpg</image:loc>
       <image:title>Car Seat Gap Filler Organizers (Pair)</image:title>
@@ -542,6 +803,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/camera-surveillance-wifi?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/camera-surveillance-wifi?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/camera-surveillance-wifi?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/camera-surveillance-wifi?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/camera-surveillance-wifi"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/camera-surveillance-wifi.jpg</image:loc>
       <image:title>360° Pan-Tilt Wi-Fi Indoor/Outdoor Camera</image:title>
@@ -553,6 +819,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/sonnette-video-connectee?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/sonnette-video-connectee?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/sonnette-video-connectee?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/sonnette-video-connectee?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/sonnette-video-connectee"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/sonnette-video-connectee.jpg</image:loc>
       <image:title>Wireless HD Video Doorbell with Indoor Chime</image:title>
@@ -564,6 +835,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/prise-connectee-wifi?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/prise-connectee-wifi?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/prise-connectee-wifi?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/prise-connectee-wifi?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/prise-connectee-wifi"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/prise-connectee-wifi.jpg</image:loc>
       <image:title>Wi-Fi Smart Plug with Energy Meter (EU)</image:title>
@@ -575,6 +851,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/detecteur-mouvement-connecte?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/detecteur-mouvement-connecte?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/detecteur-mouvement-connecte?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/detecteur-mouvement-connecte?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/detecteur-mouvement-connecte"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/detecteur-mouvement-connecte.jpg</image:loc>
       <image:title>Wireless Wi-Fi Smart Motion Sensor</image:title>
@@ -586,6 +867,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/trousse-toilette-suspendue?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/trousse-toilette-suspendue?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/trousse-toilette-suspendue?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/trousse-toilette-suspendue?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/trousse-toilette-suspendue"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/trousse-toilette-suspendue.jpg</image:loc>
       <image:title>Hanging Foldable Travel Toiletry Bag</image:title>
@@ -597,6 +883,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/oreiller-voyage-memoire?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/oreiller-voyage-memoire?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/oreiller-voyage-memoire?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/oreiller-voyage-memoire?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/oreiller-voyage-memoire"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/oreiller-voyage-memoire.jpg</image:loc>
       <image:title>Ergonomic Memory Foam Travel Neck Pillow</image:title>
@@ -608,6 +899,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/organisateur-bureau?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/organisateur-bureau?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/organisateur-bureau?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/organisateur-bureau?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/organisateur-bureau"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/organisateur-bureau.jpg</image:loc>
       <image:title>360° Rotating Multi-Slot Desk Caddy</image:title>
@@ -619,6 +915,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/parapluie-compact?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/parapluie-compact?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/parapluie-compact?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/parapluie-compact?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/parapluie-compact"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/parapluie-compact-hero.jpg</image:loc>
       <image:title>Windproof Ultra-Compact Travel Umbrella</image:title>
@@ -630,6 +931,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/chargeur-sans-fil-induction?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/chargeur-sans-fil-induction?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/chargeur-sans-fil-induction?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/chargeur-sans-fil-induction?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/chargeur-sans-fil-induction"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/chargeur-sans-fil-induction.jpg</image:loc>
       <image:title>15W Slim Qi Wireless Charging Pad</image:title>
@@ -641,6 +947,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/mini-microphone-sans-fil?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/mini-microphone-sans-fil?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/mini-microphone-sans-fil?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/mini-microphone-sans-fil?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/mini-microphone-sans-fil"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/mini-microphone-sans-fil-hero.jpg</image:loc>
       <image:title>Plug-and-Play Wireless Clip-On Lavalier Mic</image:title>
@@ -652,6 +963,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/support-telephone-bureau-pliable?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/support-telephone-bureau-pliable?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/support-telephone-bureau-pliable?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/support-telephone-bureau-pliable?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/support-telephone-bureau-pliable"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/support-telephone-bureau-pliable.jpg</image:loc>
       <image:title>Adjustable Foldable Aluminum Desk Phone Stand</image:title>
@@ -663,6 +979,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/tapis-souris-xxl-ergonomique?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/tapis-souris-xxl-ergonomique?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/tapis-souris-xxl-ergonomique?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/tapis-souris-xxl-ergonomique?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/tapis-souris-xxl-ergonomique"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/tapis-souris-xxl-ergonomique-setup.jpg</image:loc>
       <image:title>Waterproof PU Leather XXL Desk Mat</image:title>
@@ -674,6 +995,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/souris-sans-fil-ergonomique?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/souris-sans-fil-ergonomique?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/souris-sans-fil-ergonomique?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/souris-sans-fil-ergonomique?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/souris-sans-fil-ergonomique"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/souris-sans-fil-ergonomique.jpg</image:loc>
       <image:title>Silent Dual-Mode Bluetooth &amp; 2.4G Wireless Mouse</image:title>
@@ -685,6 +1011,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/lampe-led-bureau-tactile?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/lampe-led-bureau-tactile?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/lampe-led-bureau-tactile?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/lampe-led-bureau-tactile?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/lampe-led-bureau-tactile"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/lampe-led-bureau-tactile-hero.jpg</image:loc>
       <image:title>Dimmable Touch LED Desk Lamp with USB Port</image:title>
@@ -696,6 +1027,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/webcam-full-hd-1080p?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/webcam-full-hd-1080p?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/webcam-full-hd-1080p?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/webcam-full-hd-1080p?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/webcam-full-hd-1080p"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/webcam-full-hd-1080p.jpg</image:loc>
       <image:title>Full HD 1080p USB Webcam with Privacy Cover</image:title>
@@ -707,6 +1043,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/bandeau-spa-velours?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/bandeau-spa-velours?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/bandeau-spa-velours?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/bandeau-spa-velours?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/bandeau-spa-velours"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/bandeau-spa-velours-hero.jpg</image:loc>
       <image:title>Plush Microfiber Spa Skincare Headband</image:title>
@@ -718,6 +1059,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/miroir-led-tactile?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/miroir-led-tactile?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/miroir-led-tactile?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/miroir-led-tactile?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/miroir-led-tactile"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/miroir-led-tactile-hero.jpg</image:loc>
       <image:title>Touch-Dimmable LED Tabletop Vanity Mirror</image:title>
@@ -729,6 +1075,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/gua-sha-quartz-rose?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/gua-sha-quartz-rose?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/gua-sha-quartz-rose?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/gua-sha-quartz-rose?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/gua-sha-quartz-rose"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/gua-sha-quartz-rose.jpg</image:loc>
       <image:title>Natural Rose Quartz Gua Sha Sculpting Stone</image:title>
@@ -740,6 +1091,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/trousse-maquillage-voyage?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/trousse-maquillage-voyage?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/trousse-maquillage-voyage?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/trousse-maquillage-voyage?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/trousse-maquillage-voyage"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/trousse-maquillage-voyage-open.jpg</image:loc>
       <image:title>Wide-Open Partitioned Travel Cosmetic Bag</image:title>
@@ -751,6 +1107,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/bonnet-satin-cheveux?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/bonnet-satin-cheveux?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/bonnet-satin-cheveux?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/bonnet-satin-cheveux?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/bonnet-satin-cheveux"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/bonnet-satin-cheveux.jpg</image:loc>
       <image:title>Double-Layered Satin Hair Sleep Bonnet</image:title>
@@ -762,6 +1123,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/kit-pinceaux-maquillage?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/kit-pinceaux-maquillage?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/kit-pinceaux-maquillage?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/kit-pinceaux-maquillage?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/kit-pinceaux-maquillage"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/kit-pinceaux-maquillage.jpg</image:loc>
       <image:title>8-Piece Soft Travel Makeup Brush Set</image:title>
@@ -773,6 +1139,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/vaporisateur-parfum-rechargeable?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/vaporisateur-parfum-rechargeable?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/vaporisateur-parfum-rechargeable?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/vaporisateur-parfum-rechargeable?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/vaporisateur-parfum-rechargeable"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/vaporisateur-parfum-rechargeable-hero.jpg</image:loc>
       <image:title>5 ml Refillable Pocket Perfume Atomizer</image:title>
@@ -784,6 +1155,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/brosse-demelante-anti-casse?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/brosse-demelante-anti-casse?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/brosse-demelante-anti-casse?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/brosse-demelante-anti-casse?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/brosse-demelante-anti-casse"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/brosse-demelante-anti-casse.jpg</image:loc>
       <image:title>Flexible Vented Anti-Breakage Detangling Brush</image:title>
@@ -795,6 +1171,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/sac-banane-multipoche?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/sac-banane-multipoche?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/sac-banane-multipoche?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/sac-banane-multipoche?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/sac-banane-multipoche"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/sac-banane.jpg</image:loc>
       <image:title>Water-Repellent Multi-Pocket Sling Bag</image:title>
@@ -806,6 +1187,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/sac-a-dos-urbain-pc?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/sac-a-dos-urbain-pc?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/sac-a-dos-urbain-pc?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/sac-a-dos-urbain-pc?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/sac-a-dos-urbain-pc"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/sac-a-dos-urbain.jpg</image:loc>
       <image:title>Anti-Theft Commuter Backpack (15.6-Inch)</image:title>
@@ -817,6 +1203,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/separateurs-tiroirs-modulables?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/separateurs-tiroirs-modulables?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/separateurs-tiroirs-modulables?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/separateurs-tiroirs-modulables?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/separateurs-tiroirs-modulables"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/separateurs-tiroirs-modulables.jpg</image:loc>
       <image:title>Expandable Modular Drawer Dividers (4-Pack)</image:title>
@@ -828,6 +1219,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/range-epices-rotatif?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/range-epices-rotatif?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/range-epices-rotatif?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/range-epices-rotatif?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/range-epices-rotatif"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/range-epices-rotatif.jpg</image:loc>
       <image:title>360° Rotating Lazy Susan Spice Organizer</image:title>
@@ -839,6 +1235,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/distributeur-savon-automatique?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/distributeur-savon-automatique?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/distributeur-savon-automatique?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/distributeur-savon-automatique?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/distributeur-savon-automatique"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/distributeur-savon-automatique.jpg</image:loc>
       <image:title>Touchless Infrared Automatic Soap Dispenser</image:title>
@@ -850,6 +1251,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/porte-eponge-evier-inox?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/porte-eponge-evier-inox?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/porte-eponge-evier-inox?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/porte-eponge-evier-inox?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/porte-eponge-evier-inox"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/porte-eponge-evier-inox.jpg</image:loc>
       <image:title>Telescopic Stainless Kitchen Sink Caddy</image:title>
@@ -861,6 +1267,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/boites-hermetiques-lot4?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/boites-hermetiques-lot4?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/boites-hermetiques-lot4?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/boites-hermetiques-lot4?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/boites-hermetiques-lot4"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/boites-hermetiques-lot4-hero.jpg</image:loc>
       <image:title>Airtight Pantry Storage Containers (4-Pack)</image:title>
@@ -872,6 +1283,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/balle-interactive-chat?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/balle-interactive-chat?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/balle-interactive-chat?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/balle-interactive-chat?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/balle-interactive-chat"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/balle-interactive-chat.jpg</image:loc>
       <image:title>360° Smart Rolling Interactive Cat Ball</image:title>
@@ -883,6 +1299,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/jouet-distributeur-friandises?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/jouet-distributeur-friandises?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/jouet-distributeur-friandises?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/jouet-distributeur-friandises?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/jouet-distributeur-friandises"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/jouet-distributeur-friandises-hero.jpg</image:loc>
       <image:title>Slow-Feeder Treat Dispensing Dog Ball</image:title>
@@ -894,6 +1315,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/ceinture-securite-chien-auto?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/ceinture-securite-chien-auto?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/ceinture-securite-chien-auto?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/ceinture-securite-chien-auto?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/ceinture-securite-chien-auto"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/ceinture-securite-chien-auto.jpg</image:loc>
       <image:title>Elastic Shock-Absorbing Dog Car Seatbelt</image:title>
@@ -905,6 +1331,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/tapis-gamelle-silicone?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/tapis-gamelle-silicone?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/tapis-gamelle-silicone?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/tapis-gamelle-silicone?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/tapis-gamelle-silicone"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/tapis-gamelle-silicone.jpg</image:loc>
       <image:title>Waterproof Raised-Edge Silicone Pet Mat</image:title>
@@ -916,6 +1347,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/coupe-griffes-led-animaux?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/coupe-griffes-led-animaux?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/coupe-griffes-led-animaux?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/coupe-griffes-led-animaux?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/coupe-griffes-led-animaux"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/coupe-griffes-led-animaux.jpg</image:loc>
       <image:title>LED Pet Nail Clipper with Safety Guard</image:title>
@@ -927,6 +1363,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/distributeur-sacs-dejections?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/distributeur-sacs-dejections?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/distributeur-sacs-dejections?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/distributeur-sacs-dejections?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/distributeur-sacs-dejections"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/distributeur-sacs-dejections-hero.jpg</image:loc>
       <image:title>Leash Waste Bag Dispenser + 6 Rolls</image:title>
@@ -938,6 +1379,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/chargeur-voiture-usb-c-60w?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/chargeur-voiture-usb-c-60w?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/chargeur-voiture-usb-c-60w?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/chargeur-voiture-usb-c-60w?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/chargeur-voiture-usb-c-60w"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/chargeur-voiture-usb-c.jpg</image:loc>
       <image:title>60W Dual-Port USB-C Fast Car Charger</image:title>
@@ -949,6 +1395,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/chiffons-microfibres-auto-lot3?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/chiffons-microfibres-auto-lot3?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/chiffons-microfibres-auto-lot3?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/chiffons-microfibres-auto-lot3?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/chiffons-microfibres-auto-lot3"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/chiffons-microfibres-auto-lot3.jpg</image:loc>
       <image:title>800 GSM Plush Auto Microfiber Cloths (3-Pack)</image:title>
@@ -960,6 +1411,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/mini-poubelle-voiture-etanche?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/mini-poubelle-voiture-etanche?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/mini-poubelle-voiture-etanche?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/mini-poubelle-voiture-etanche?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/mini-poubelle-voiture-etanche"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/mini-poubelle-voiture-etanche-hero.jpg</image:loc>
       <image:title>Leak-Proof Car Mini Trash Bin with Lid</image:title>
@@ -971,6 +1427,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/organisateur-dossier-siege-auto?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/organisateur-dossier-siege-auto?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/organisateur-dossier-siege-auto?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/organisateur-dossier-siege-auto?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/organisateur-dossier-siege-auto"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/organisateur-dossier-siege-auto-hero.jpg</image:loc>
       <image:title>Car Backseat Organizer with Tablet Pocket</image:title>
@@ -982,6 +1443,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/pare-soleil-retractable-parebrise?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/pare-soleil-retractable-parebrise?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/pare-soleil-retractable-parebrise?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/pare-soleil-retractable-parebrise?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/pare-soleil-retractable-parebrise"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/pare-soleil-retractable-parebrise-installed.jpg</image:loc>
       <image:title>Foldable Umbrella Car Windshield Sunshade</image:title>
@@ -993,6 +1459,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/tapis-yoga-antiderapant-tpe?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/tapis-yoga-antiderapant-tpe?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/tapis-yoga-antiderapant-tpe?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/tapis-yoga-antiderapant-tpe?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/tapis-yoga-antiderapant-tpe"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/tapis-yoga-antiderapant-tpe.jpg</image:loc>
       <image:title>Eco TPE Non-Slip Yoga Mat with Alignment Guide</image:title>
@@ -1004,6 +1475,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/rouleau-massage-mousse-muscle?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/rouleau-massage-mousse-muscle?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/rouleau-massage-mousse-muscle?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/rouleau-massage-mousse-muscle?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/rouleau-massage-mousse-muscle"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/rouleau-mousse.jpg</image:loc>
       <image:title>High-Density Muscle Recovery Foam Roller</image:title>
@@ -1015,6 +1491,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/corde-a-sauter-roulements-acier?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/corde-a-sauter-roulements-acier?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/corde-a-sauter-roulements-acier?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/corde-a-sauter-roulements-acier?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/corde-a-sauter-roulements-acier"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/corde-a-sauter.jpg</image:loc>
       <image:title>Adjustable Ball-Bearing Speed Jump Rope</image:title>
@@ -1026,6 +1507,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/gants-fitness-respirants?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/gants-fitness-respirants?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/gants-fitness-respirants?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/gants-fitness-respirants?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/gants-fitness-respirants"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/gants-fitness-respirants-hero.jpg</image:loc>
       <image:title>Breathable Gym Training Gloves with Wrist Wrap</image:title>
@@ -1037,6 +1523,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/shaker-sport-inox?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/shaker-sport-inox?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/shaker-sport-inox?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/shaker-sport-inox?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/shaker-sport-inox"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/shaker-sport-inox.jpg</image:loc>
       <image:title>700 ml Leak-Proof Stainless Shaker Bottle</image:title>
@@ -1048,6 +1539,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/etiquettes-bagages-cuir-lot2?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/etiquettes-bagages-cuir-lot2?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/etiquettes-bagages-cuir-lot2?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/etiquettes-bagages-cuir-lot2?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/etiquettes-bagages-cuir-lot2"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/etiquettes-bagages-cuir.jpg</image:loc>
       <image:title>Privacy Flap PU Leather Luggage Tags (Pair)</image:title>
@@ -1059,6 +1555,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/organisateur-electronique-voyage?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/organisateur-electronique-voyage?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/organisateur-electronique-voyage?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/organisateur-electronique-voyage?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/organisateur-electronique-voyage"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/organisateur-electronique-voyage.jpg</image:loc>
       <image:title>Padded Travel Tech &amp; Cable Organizer Pouch</image:title>
@@ -1070,6 +1571,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/masque-sommeil-3d-occultant?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/masque-sommeil-3d-occultant?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/masque-sommeil-3d-occultant?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/masque-sommeil-3d-occultant?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/masque-sommeil-3d-occultant"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/masque-sommeil-3d-occultant.jpg</image:loc>
       <image:title>Contoured 3D Blackout Travel Sleep Mask</image:title>
@@ -1081,6 +1587,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/ampoule-connectee-wifi-rgb?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/ampoule-connectee-wifi-rgb?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/ampoule-connectee-wifi-rgb?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/ampoule-connectee-wifi-rgb?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/ampoule-connectee-wifi-rgb"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/ampoule-connectee-wifi-rgb.jpg</image:loc>
       <image:title>Wi-Fi E27 Smart Bulb (RGB + Warm/Cool White)</image:title>
@@ -1092,6 +1603,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/detecteur-ouverture-porte-fenetre?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/detecteur-ouverture-porte-fenetre?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/detecteur-ouverture-porte-fenetre?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/detecteur-ouverture-porte-fenetre?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/detecteur-ouverture-porte-fenetre"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/detecteur-ouverture-porte-fenetre.jpg</image:loc>
       <image:title>Smart Wi-Fi Door &amp; Window Contact Sensor</image:title>
@@ -1103,6 +1619,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/mini-camera-surveillance-aimant?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/mini-camera-surveillance-aimant?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/mini-camera-surveillance-aimant?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/mini-camera-surveillance-aimant?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/mini-camera-surveillance-aimant"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/mini-camera-surveillance-aimant.jpg</image:loc>
       <image:title>Compact Magnetic 1080p Night-Vision Mini Cam</image:title>
@@ -1114,6 +1635,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/porte-cartes-aluminium-anti-rfid?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/porte-cartes-aluminium-anti-rfid?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/porte-cartes-aluminium-anti-rfid?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/porte-cartes-aluminium-anti-rfid?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/porte-cartes-aluminium-anti-rfid"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/porte-cartes-aluminium-anti-rfid.jpg</image:loc>
       <image:title>Pop-Up Aluminum RFID Blocking Card Wallet</image:title>
@@ -1125,6 +1651,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/chargeur-magnetique-sans-fil-3-en-1?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/chargeur-magnetique-sans-fil-3-en-1?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/chargeur-magnetique-sans-fil-3-en-1?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/chargeur-magnetique-sans-fil-3-en-1?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/chargeur-magnetique-sans-fil-3-en-1"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/chargeur-magnetique-3-en-1-hero.jpg</image:loc>
       <image:title>Foldable 3-in-1 Magnetic Wireless Charging Stand</image:title>
@@ -1136,6 +1667,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/bouteille-eau-intelligente-temperature?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/bouteille-eau-intelligente-temperature?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/bouteille-eau-intelligente-temperature?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/bouteille-eau-intelligente-temperature?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/bouteille-eau-intelligente-temperature"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/bouteille-eau-intelligente-hero.jpg</image:loc>
       <image:title>Insulated Bottle with LED Temperature Lid</image:title>
@@ -1147,6 +1683,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/aspirateur-bureau-compact-sans-fil?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/aspirateur-bureau-compact-sans-fil?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/aspirateur-bureau-compact-sans-fil?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/aspirateur-bureau-compact-sans-fil?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/aspirateur-bureau-compact-sans-fil"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/aspirateur-bureau-compact-hero.jpg</image:loc>
       <image:title>Mini Cordless Desk &amp; Crumbs Vacuum</image:title>
@@ -1158,6 +1699,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/mini-compresseur-air-portatif?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/mini-compresseur-air-portatif?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/mini-compresseur-air-portatif?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/mini-compresseur-air-portatif?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/mini-compresseur-air-portatif"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/unsplash_11.jpg</image:loc>
       <image:title>Portable Rechargeable Tire Air Compressor</image:title>
@@ -1169,6 +1715,11 @@
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/reveil-lumineux-simulateur-aube?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/reveil-lumineux-simulateur-aube?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/reveil-lumineux-simulateur-aube?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/reveil-lumineux-simulateur-aube?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/reveil-lumineux-simulateur-aube"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/reveil-lumineux-simulateur-aube-hero.jpg</image:loc>
       <image:title>Sunrise Simulation Bedside Wake-Up Light</image:title>
@@ -1180,6 +1731,11 @@
     <lastmod>2026-10-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/bluetooth-tracker?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/bluetooth-tracker?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/bluetooth-tracker?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/bluetooth-tracker?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/bluetooth-tracker"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/bluetooth-tracker.png</image:loc>
       <image:title>Compact Key &amp; Luggage Bluetooth Finder</image:title>
@@ -1191,6 +1747,11 @@
     <lastmod>2026-10-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/external-ssd?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/external-ssd?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/external-ssd?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/external-ssd?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/external-ssd"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/external-ssd.png</image:loc>
       <image:title>Compact Portable USB-C External SSD</image:title>
@@ -1202,6 +1763,11 @@
     <lastmod>2026-10-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/hair-dryer?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/hair-dryer?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/hair-dryer?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/hair-dryer?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/hair-dryer"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/hair-dryer.png</image:loc>
       <image:title>Compact Ionic Fast-Dry Hair Dryer</image:title>
@@ -1213,6 +1779,11 @@
     <lastmod>2026-10-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/hdmi-cable?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/hdmi-cable?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/hdmi-cable?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/hdmi-cable?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/hdmi-cable"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/hdmi-cable.png</image:loc>
       <image:title>High-Speed Braided 4K HDMI Cable (2 m)</image:title>
@@ -1224,6 +1795,11 @@
     <lastmod>2026-10-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/high-capacity-power-bank?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/high-capacity-power-bank?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/high-capacity-power-bank?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/high-capacity-power-bank?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/high-capacity-power-bank"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/high-capacity-power-bank.png</image:loc>
       <image:title>20,000mAh High-Capacity USB-C Power Bank</image:title>
@@ -1235,6 +1811,11 @@
     <lastmod>2026-10-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/mechanical-keyboard?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/mechanical-keyboard?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/mechanical-keyboard?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/mechanical-keyboard?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/mechanical-keyboard"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/mechanical-keyboard.png</image:loc>
       <image:title>Compact Mechanical Tactile Desk Keyboard</image:title>
@@ -1246,6 +1827,11 @@
     <lastmod>2026-10-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/phone-case?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/phone-case?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/phone-case?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/phone-case?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/phone-case"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/phone-case.png</image:loc>
       <image:title>Shock-Absorbing Matte Protective Phone Case</image:title>
@@ -1257,6 +1843,11 @@
     <lastmod>2026-10-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/sd-card?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/sd-card?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/sd-card?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/sd-card?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/sd-card"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/sd-card.png</image:loc>
       <image:title>High-Speed SDXC Memory Card</image:title>
@@ -1268,6 +1859,11 @@
     <lastmod>2026-10-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/smart-body-scale?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/smart-body-scale?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/smart-body-scale?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/smart-body-scale?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/smart-body-scale"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/smart-body-scale.png</image:loc>
       <image:title>Tempered Glass Digital Body Composition Scale</image:title>
@@ -1279,6 +1875,11 @@
     <lastmod>2026-10-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/smart-led-bulb-set?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/smart-led-bulb-set?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/smart-led-bulb-set?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/smart-led-bulb-set?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/smart-led-bulb-set"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/smart-led-bulb-set.png</image:loc>
       <image:title>Wi-Fi Smart LED Bulb Multi-Room Set</image:title>
@@ -1290,6 +1891,11 @@
     <lastmod>2026-10-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/smart-plug?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/smart-plug?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/smart-plug?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/smart-plug?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/smart-plug"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/smart-plug.png</image:loc>
       <image:title>Compact App-Controlled Wi-Fi Smart Plug</image:title>
@@ -1301,6 +1907,11 @@
     <lastmod>2026-10-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/tempered-glass-screen-protector?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/tempered-glass-screen-protector?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/tempered-glass-screen-protector?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/tempered-glass-screen-protector?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/tempered-glass-screen-protector"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/tempered-glass-screen-protector.png</image:loc>
       <image:title>9H Tempered Glass Anti-Scratch Screen Shield</image:title>
@@ -1312,6 +1923,11 @@
     <lastmod>2026-10-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/usb-c-cable?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/usb-c-cable?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/usb-c-cable?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/usb-c-cable?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/usb-c-cable"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/usb-c-cable.png</image:loc>
       <image:title>Braided Nylon Fast-Charge USB-C Cable</image:title>
@@ -1323,6 +1939,11 @@
     <lastmod>2026-10-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/usb-c-laptop-charger?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/usb-c-laptop-charger?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/usb-c-laptop-charger?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/usb-c-laptop-charger?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/usb-c-laptop-charger"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/usb-c-laptop-charger.png</image:loc>
       <image:title>Universal 65W USB-C Laptop Power Adapter</image:title>
@@ -1334,6 +1955,11 @@
     <lastmod>2026-10-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/usb-c-to-hdmi-adapter?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/usb-c-to-hdmi-adapter?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/usb-c-to-hdmi-adapter?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/usb-c-to-hdmi-adapter?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/usb-c-to-hdmi-adapter"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/usb-c-to-hdmi-adapter.png</image:loc>
       <image:title>4K USB-C to HDMI Display Adapter</image:title>
@@ -1345,6 +1971,11 @@
     <lastmod>2026-10-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eshopstore.shop/products/usb-flash-drive?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshopstore.shop/products/usb-flash-drive?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eshopstore.shop/products/usb-flash-drive?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eshopstore.shop/products/usb-flash-drive?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/products/usb-flash-drive"/>
     <image:image>
       <image:loc>https://eshopstore.shop/products/usb-flash-drive.png</image:loc>
       <image:title>Dual USB-A &amp; USB-C Metal Flash Drive</image:title>

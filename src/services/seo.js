@@ -4,7 +4,7 @@
  * and Google Search Rich Snippet JSON-LD.
  */
 
-const DEFAULT_TITLE = "eshopstore.shop — Gadgets Pratiques du Quotidien | Livraison Rapide UE";
+const DEFAULT_TITLE = "eshopstore.shop | Gadgets Pratiques du Quotidien | Livraison Rapide UE";
 const DEFAULT_DESC = "Découvrez notre sélection de gadgets innovants et astucieux pour la maison, la voiture, les animaux et le voyage. Livraison suivie en Europe en 5 à 9 jours ouvrés.";
 const DEFAULT_IMAGE = "https://eshopstore.shop/og-image.png";
 const BASE_URL = "https://eshopstore.shop";
@@ -24,12 +24,16 @@ export function toAbsoluteUrl(pathOrUrl) {
 /**
  * Update document head metadata (Title, Meta Description, OG, Twitter, Canonical)
  */
+export const SUPPORTED_LANGS = ['fr', 'en', 'de', 'es'];
+const OG_LOCALES = { fr: 'fr_FR', en: 'en_GB', de: 'de_DE', es: 'es_ES' };
+
 export function updatePageSEO({
   title = DEFAULT_TITLE,
   description = DEFAULT_DESC,
   image = DEFAULT_IMAGE,
   url = BASE_URL,
-  type = 'website'
+  type = 'website',
+  lang = null
 } = {}) {
   if (typeof document === 'undefined') return;
 
@@ -73,6 +77,34 @@ export function updatePageSEO({
     document.head.appendChild(canonicalEl);
   }
   canonicalEl.setAttribute('href', absolutePageUrl);
+
+  // hreflang alternates: same path with the app's ?lang= pattern, x-default
+  // is the canonical path without a language parameter.
+  let canonicalPath = '/';
+  try {
+    canonicalPath = new URL(absolutePageUrl).pathname || '/';
+  } catch {}
+  const basePath = canonicalPath === '/' ? '/' : canonicalPath.replace(/\/+$/, '');
+  for (const code of [...SUPPORTED_LANGS, 'x-default']) {
+    let altEl = document.querySelector(`link[rel="alternate"][hreflang="${code}"]`);
+    if (!altEl) {
+      altEl = document.createElement('link');
+      altEl.setAttribute('rel', 'alternate');
+      altEl.setAttribute('hreflang', code);
+      document.head.appendChild(altEl);
+    }
+    altEl.setAttribute(
+      'href',
+      code === 'x-default' ? `${BASE_URL}${basePath}` : `${BASE_URL}${basePath}?lang=${code}`
+    );
+  }
+
+  const activeLang = SUPPORTED_LANGS.includes(lang)
+    ? lang
+    : SUPPORTED_LANGS.includes(document.documentElement.lang)
+      ? document.documentElement.lang
+      : 'fr';
+  setMeta('property', 'og:locale', OG_LOCALES[activeLang]);
 }
 
 /**
@@ -137,11 +169,6 @@ export function injectProductJsonLd(product, reviews = [], customUrl = null) {
       },
       "shippingDetails": {
         "@type": "OfferShippingDetails",
-        "shippingRate": {
-          "@type": "MonetaryAmount",
-          "value": "0.00",
-          "currency": "EUR"
-        },
         "shippingDestination": {
           "@type": "DefinedRegion",
           "addressCountry": ["FR", "BE", "DE", "ES", "IT"]
@@ -156,8 +183,8 @@ export function injectProductJsonLd(product, reviews = [], customUrl = null) {
           },
           "transitTime": {
             "@type": "QuantitativeValue",
-            "minValue": 2,
-            "maxValue": 5,
+            "minValue": 5,
+            "maxValue": 9,
             "unitCode": "DAY"
           }
         }
@@ -167,8 +194,7 @@ export function injectProductJsonLd(product, reviews = [], customUrl = null) {
         "applicableCountry": "EU",
         "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
         "merchantReturnDays": 14,
-        "returnMethod": "https://schema.org/ReturnByMail",
-        "returnFees": "https://schema.org/FreeReturn"
+        "returnMethod": "https://schema.org/ReturnByMail"
       }
     },
     ...(ratingValue ? {
@@ -211,6 +237,10 @@ export function injectProductJsonLd(product, reviews = [], customUrl = null) {
  */
 export function injectBreadcrumbJsonLd(crumbs = []) {
   if (typeof document === 'undefined') return;
+  if (!Array.isArray(crumbs) || crumbs.length === 0) {
+    clearBreadcrumbJsonLd();
+    return;
+  }
 
   const scriptId = 'schema-breadcrumbs-jsonld';
   let scriptEl = document.getElementById(scriptId);
@@ -259,4 +289,5 @@ export function clearBreadcrumbJsonLd() {
 export function resetSEO() {
   clearProductJsonLd();
   clearBreadcrumbJsonLd();
+  updatePageSEO();
 }

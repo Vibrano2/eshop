@@ -34,6 +34,395 @@ import ReturnRequestModal from './ReturnRequestModal';
 import { formatPrice } from '../utils/formatPrice';
 import { TRANSLATIONS } from '../data/translations';
 
+// --- Slice A: addresses, consent, sessions, GDPR export/delete -------------
+// Local strings (fr/en/de/es), French fallback. Direct /api/account calls
+// with the session cookie; no shared api.js changes needed.
+const ACCOUNT_STRINGS = {
+  fr: {
+    tab: 'Adresses et confidentialité', title: 'Adresses et confidentialité',
+    subtitle: 'Gérez vos adresses, vos préférences et vos données personnelles.',
+    addresses: 'Carnet d’adresses', addAddress: 'Ajouter une adresse', save: 'Enregistrer',
+    edit: 'Modifier', remove: 'Supprimer', cancel: 'Annuler', makeDefault: 'Adresse par défaut',
+    defaultBadge: 'Par défaut', label: 'Libellé', fullName: 'Nom complet', address: 'Adresse',
+    postalCode: 'Code postal', city: 'Ville', country: 'Pays (code, ex. FR)', phone: 'Téléphone (optionnel)',
+    noAddresses: 'Aucune adresse enregistrée.', maxAddresses: 'Maximum 10 adresses.',
+    consent: 'Préférences de consentement', marketing: 'E-mails marketing (offres et nouveautés)',
+    analytics: 'Mesure d’audience (statistiques anonymisées)',
+    sessions: 'Sessions actives', currentSession: 'Session actuelle', revoke: 'Révoquer',
+    created: 'Créée le', expires: 'Expire le', noSessions: 'Aucune session active.',
+    exportTitle: 'Exporter mes données', exportText: 'Téléchargez une copie de vos données personnelles au format JSON (profil, commandes, retours, avis, fidélité, adresses, favoris).',
+    exportBtn: 'Télécharger mes données',
+    deleteTitle: 'Supprimer mon compte',
+    deleteText: 'Votre compte et vos données personnelles seront supprimés. Vos commandes seront conservées de façon anonymisée pour la comptabilité. Cette action est définitive.',
+    deletePassword: 'Confirmez votre mot de passe', deleteBtn: 'Supprimer définitivement mon compte',
+    deleteConfirm: 'Cliquez à nouveau pour confirmer la suppression définitive.',
+    loading: 'Chargement...', networkError: 'Erreur réseau. Veuillez réessayer.',
+    saved: 'Enregistré.', deleted: 'Compte supprimé.'
+  },
+  en: {
+    tab: 'Addresses and privacy', title: 'Addresses and privacy',
+    subtitle: 'Manage your addresses, preferences and personal data.',
+    addresses: 'Address book', addAddress: 'Add an address', save: 'Save',
+    edit: 'Edit', remove: 'Delete', cancel: 'Cancel', makeDefault: 'Default address',
+    defaultBadge: 'Default', label: 'Label', fullName: 'Full name', address: 'Address',
+    postalCode: 'Postal code', city: 'City', country: 'Country (code, e.g. FR)', phone: 'Phone (optional)',
+    noAddresses: 'No saved addresses.', maxAddresses: 'Maximum 10 addresses.',
+    consent: 'Consent preferences', marketing: 'Marketing emails (offers and news)',
+    analytics: 'Audience measurement (anonymised statistics)',
+    sessions: 'Active sessions', currentSession: 'Current session', revoke: 'Revoke',
+    created: 'Created', expires: 'Expires', noSessions: 'No active sessions.',
+    exportTitle: 'Export my data', exportText: 'Download a copy of your personal data as JSON (profile, orders, returns, reviews, loyalty, addresses, wishlist).',
+    exportBtn: 'Download my data',
+    deleteTitle: 'Delete my account',
+    deleteText: 'Your account and personal data will be deleted. Orders are kept anonymised for accounting. This action is permanent.',
+    deletePassword: 'Confirm your password', deleteBtn: 'Permanently delete my account',
+    deleteConfirm: 'Click again to confirm permanent deletion.',
+    loading: 'Loading...', networkError: 'Network error. Please try again.',
+    saved: 'Saved.', deleted: 'Account deleted.'
+  },
+  de: {
+    tab: 'Adressen und Datenschutz', title: 'Adressen und Datenschutz',
+    subtitle: 'Verwalten Sie Ihre Adressen, Einstellungen und persönlichen Daten.',
+    addresses: 'Adressbuch', addAddress: 'Adresse hinzufügen', save: 'Speichern',
+    edit: 'Bearbeiten', remove: 'Löschen', cancel: 'Abbrechen', makeDefault: 'Standardadresse',
+    defaultBadge: 'Standard', label: 'Bezeichnung', fullName: 'Vollständiger Name', address: 'Adresse',
+    postalCode: 'Postleitzahl', city: 'Stadt', country: 'Land (Code, z. B. FR)', phone: 'Telefon (optional)',
+    noAddresses: 'Keine gespeicherten Adressen.', maxAddresses: 'Maximal 10 Adressen.',
+    consent: 'Einwilligungen', marketing: 'Marketing-E-Mails (Angebote und Neuheiten)',
+    analytics: 'Reichweitenmessung (anonymisierte Statistiken)',
+    sessions: 'Aktive Sitzungen', currentSession: 'Aktuelle Sitzung', revoke: 'Widerrufen',
+    created: 'Erstellt', expires: 'Läuft ab', noSessions: 'Keine aktiven Sitzungen.',
+    exportTitle: 'Meine Daten exportieren', exportText: 'Laden Sie eine Kopie Ihrer persönlichen Daten als JSON herunter (Profil, Bestellungen, Retouren, Bewertungen, Treueprogramm, Adressen, Wunschliste).',
+    exportBtn: 'Meine Daten herunterladen',
+    deleteTitle: 'Mein Konto löschen',
+    deleteText: 'Ihr Konto und Ihre persönlichen Daten werden gelöscht. Bestellungen bleiben anonymisiert für die Buchhaltung erhalten. Diese Aktion ist endgültig.',
+    deletePassword: 'Passwort bestätigen', deleteBtn: 'Mein Konto endgültig löschen',
+    deleteConfirm: 'Klicken Sie erneut, um die endgültige Löschung zu bestätigen.',
+    loading: 'Laden...', networkError: 'Netzwerkfehler. Bitte versuchen Sie es erneut.',
+    saved: 'Gespeichert.', deleted: 'Konto gelöscht.'
+  },
+  es: {
+    tab: 'Direcciones y privacidad', title: 'Direcciones y privacidad',
+    subtitle: 'Gestiona tus direcciones, preferencias y datos personales.',
+    addresses: 'Libreta de direcciones', addAddress: 'Añadir una dirección', save: 'Guardar',
+    edit: 'Editar', remove: 'Eliminar', cancel: 'Cancelar', makeDefault: 'Dirección predeterminada',
+    defaultBadge: 'Predeterminada', label: 'Etiqueta', fullName: 'Nombre completo', address: 'Dirección',
+    postalCode: 'Código postal', city: 'Ciudad', country: 'País (código, ej. FR)', phone: 'Teléfono (opcional)',
+    noAddresses: 'Ninguna dirección guardada.', maxAddresses: 'Máximo 10 direcciones.',
+    consent: 'Preferencias de consentimiento', marketing: 'Correos de marketing (ofertas y novedades)',
+    analytics: 'Medición de audiencia (estadísticas anonimizadas)',
+    sessions: 'Sesiones activas', currentSession: 'Sesión actual', revoke: 'Revocar',
+    created: 'Creada', expires: 'Caduca', noSessions: 'Ninguna sesión activa.',
+    exportTitle: 'Exportar mis datos', exportText: 'Descarga una copia de tus datos personales en JSON (perfil, pedidos, devoluciones, reseñas, fidelidad, direcciones, favoritos).',
+    exportBtn: 'Descargar mis datos',
+    deleteTitle: 'Eliminar mi cuenta',
+    deleteText: 'Tu cuenta y tus datos personales se eliminarán. Los pedidos se conservan anonimizados para la contabilidad. Esta acción es definitiva.',
+    deletePassword: 'Confirma tu contraseña', deleteBtn: 'Eliminar mi cuenta definitivamente',
+    deleteConfirm: 'Haz clic de nuevo para confirmar la eliminación definitiva.',
+    loading: 'Cargando...', networkError: 'Error de red. Inténtalo de nuevo.',
+    saved: 'Guardado.', deleted: 'Cuenta eliminada.'
+  }
+};
+
+async function accountRequest(path, { method = 'GET', body } = {}) {
+  const res = await fetch(`/api/account${path}`, {
+    method,
+    credentials: 'include',
+    headers: body !== undefined ? { 'Content-Type': 'application/json' } : undefined,
+    body: body !== undefined ? JSON.stringify(body) : undefined
+  });
+  const data = await res.json().catch(() => ({}));
+  return { status: res.status, ...data };
+}
+
+const privacyInputStyle = {
+  width: '100%', minHeight: 44, boxSizing: 'border-box', minWidth: 0,
+  padding: '0.6rem 0.75rem', border: '1px solid #cbd5e1', borderRadius: 10, font: 'inherit'
+};
+const privacyBtnStyle = {
+  minHeight: 44, padding: '0.6rem 1rem', borderRadius: 10, border: '1px solid #cbd5e1',
+  background: '#ffffff', color: '#0f172a', fontWeight: 600, cursor: 'pointer',
+  display: 'inline-flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap'
+};
+const privacyCardStyle = {
+  border: '1px solid #e2e8f0', borderRadius: 14, padding: '1rem', marginBottom: '1rem',
+  boxSizing: 'border-box', minWidth: 0
+};
+
+function AccountPrivacyTab({ lang, onLogout }) {
+  const s = ACCOUNT_STRINGS[lang] || ACCOUNT_STRINGS.fr;
+  const [addresses, setAddresses] = useState([]);
+  const [consent, setConsent] = useState({ marketingEmail: false, analytics: false });
+  const [sessions, setSessions] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [feedback, setFeedback] = useState('');
+  const [error, setError] = useState('');
+  const emptyForm = {
+    label: '', fullName: '', address: '', postalCode: '', city: '',
+    countryCode: 'FR', phone: '', isDefault: false
+  };
+  const [form, setForm] = useState(emptyForm);
+  const [editingId, setEditingId] = useState(null);
+  const [showForm, setShowForm] = useState(false);
+  const [deletePassword, setDeletePassword] = useState('');
+  const [deleteArmed, setDeleteArmed] = useState(false);
+  const [busy, setBusy] = useState(false);
+
+  const load = async () => {
+    setLoading(true);
+    try {
+      const [addrRes, consentRes, sessionsRes] = await Promise.all([
+        accountRequest('/addresses'),
+        accountRequest('/consent'),
+        accountRequest('/sessions')
+      ]);
+      if (addrRes.success) setAddresses(addrRes.addresses || []);
+      if (consentRes.success) setConsent(consentRes.consent);
+      if (sessionsRes.success) setSessions(sessionsRes.sessions || []);
+      if (!addrRes.success && !consentRes.success && !sessionsRes.success) {
+        setError(addrRes.error || s.networkError);
+      }
+    } catch {
+      setError(s.networkError);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => { load(); }, []);
+
+  const run = async (fn) => {
+    setBusy(true);
+    setError('');
+    setFeedback('');
+    try {
+      await fn();
+    } catch {
+      setError(s.networkError);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const submitAddress = (e) => {
+    e.preventDefault();
+    run(async () => {
+      const res = editingId
+        ? await accountRequest(`/addresses/${editingId}`, { method: 'PUT', body: form })
+        : await accountRequest('/addresses', { method: 'POST', body: form });
+      if (res.success) {
+        setAddresses(res.addresses || []);
+        setForm(emptyForm);
+        setEditingId(null);
+        setShowForm(false);
+        setFeedback(s.saved);
+      } else {
+        setError(res.error || s.networkError);
+      }
+    });
+  };
+
+  const toggleConsent = (field) => {
+    const next = { ...consent, [field]: !consent[field] };
+    setConsent(next);
+    run(async () => {
+      const res = await accountRequest('/consent', { method: 'PUT', body: { [field]: next[field] } });
+      if (res.success) setConsent(res.consent);
+      else { setConsent(consent); setError(res.error || s.networkError); }
+    });
+  };
+
+  const exportData = () => run(async () => {
+    const res = await fetch('/api/account/export', { credentials: 'include' });
+    if (!res.ok) { setError(s.networkError); return; }
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'mes-donnees-eshopstore.json';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    setFeedback(s.saved);
+  });
+
+  const deleteAccount = () => {
+    if (!deleteArmed) { setDeleteArmed(true); setFeedback(s.deleteConfirm); return; }
+    run(async () => {
+      const res = await accountRequest('', { method: 'DELETE', body: { password: deletePassword } });
+      if (res.success) {
+        setFeedback(s.deleted);
+        if (onLogout) onLogout();
+      } else {
+        setDeleteArmed(false);
+        setError(res.error || s.networkError);
+      }
+    });
+  };
+
+  const field = (name, label, props = {}) => (
+    <label style={{ display: 'block', flex: '1 1 160px', minWidth: 0 }}>
+      <span style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.3rem' }}>{label}</span>
+      <input
+        style={privacyInputStyle}
+        value={form[name]}
+        onChange={(e) => setForm({ ...form, [name]: e.target.value })}
+        {...props}
+      />
+    </label>
+  );
+
+  if (loading) return <div className="account-tab-content"><p>{s.loading}</p></div>;
+
+  return (
+    <div className="account-tab-content">
+      <div className="account-section-header">
+        <div>
+          <h2>{s.title}</h2>
+          <p>{s.subtitle}</p>
+        </div>
+      </div>
+      {feedback && <div className="account-alert success"><CheckCircle size={18} /><span>{feedback}</span></div>}
+      {error && <div className="account-alert error"><AlertCircle size={18} /><span>{error}</span></div>}
+
+      <section style={privacyCardStyle}>
+        <h3 style={{ marginTop: 0 }}>{s.addresses}</h3>
+        {addresses.length === 0 && <p>{s.noAddresses}</p>}
+        {addresses.map((addr) => (
+          <div key={addr.id} style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', alignItems: 'center', justifyContent: 'space-between', padding: '0.6rem 0', borderTop: '1px solid #f1f5f9', minWidth: 0 }}>
+            <div style={{ flex: '1 1 200px', minWidth: 0, overflowWrap: 'anywhere' }}>
+              <strong>{addr.label}</strong>
+              {addr.isDefault && <span style={{ marginLeft: '0.5rem', fontSize: '0.75rem', fontWeight: 700, color: '#059669' }}>{s.defaultBadge}</span>}
+              <div style={{ fontSize: '0.88rem', color: '#475569' }}>
+                {addr.fullName}, {addr.address}, {addr.postalCode} {addr.city} ({addr.countryCode})
+                {addr.phone ? `, ${addr.phone}` : ''}
+              </div>
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+              <button type="button" style={privacyBtnStyle} disabled={busy} onClick={() => {
+                setForm({
+                  label: addr.label, fullName: addr.fullName, address: addr.address,
+                  postalCode: addr.postalCode, city: addr.city, countryCode: addr.countryCode,
+                  phone: addr.phone || '', isDefault: addr.isDefault
+                });
+                setEditingId(addr.id);
+                setShowForm(true);
+              }}>{s.edit}</button>
+              <button type="button" style={privacyBtnStyle} disabled={busy} onClick={() => run(async () => {
+                const res = await accountRequest(`/addresses/${addr.id}`, { method: 'DELETE' });
+                if (res.success) setAddresses(res.addresses || []);
+                else setError(res.error || s.networkError);
+              })}>{s.remove}</button>
+            </div>
+          </div>
+        ))}
+        {!showForm && (
+          <button
+            type="button"
+            style={{ ...privacyBtnStyle, marginTop: '0.6rem' }}
+            disabled={busy || addresses.length >= 10}
+            onClick={() => { setForm(emptyForm); setEditingId(null); setShowForm(true); }}
+          >
+            {addresses.length >= 10 ? s.maxAddresses : s.addAddress}
+          </button>
+        )}
+        {showForm && (
+          <form onSubmit={submitAddress} style={{ display: 'flex', flexWrap: 'wrap', gap: '0.7rem', marginTop: '0.8rem' }}>
+            {field('label', s.label)}
+            {field('fullName', s.fullName, { required: true, autoComplete: 'name' })}
+            {field('address', s.address, { required: true, autoComplete: 'street-address' })}
+            {field('postalCode', s.postalCode, { required: true, autoComplete: 'postal-code' })}
+            {field('city', s.city, { required: true, autoComplete: 'address-level2' })}
+            {field('countryCode', s.country, { required: true, maxLength: 2, autoComplete: 'country' })}
+            {field('phone', s.phone, { type: 'tel', autoComplete: 'tel' })}
+            <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', minHeight: 44, flex: '1 1 200px' }}>
+              <input
+                type="checkbox"
+                checked={form.isDefault}
+                onChange={(e) => setForm({ ...form, isDefault: e.target.checked })}
+                style={{ width: 20, height: 20, flexShrink: 0 }}
+              />
+              <span>{s.makeDefault}</span>
+            </label>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', flex: '1 1 100%' }}>
+              <button type="submit" className="account-btn-save" style={{ minHeight: 44 }} disabled={busy}>{s.save}</button>
+              <button type="button" style={privacyBtnStyle} disabled={busy} onClick={() => { setShowForm(false); setEditingId(null); }}>{s.cancel}</button>
+            </div>
+          </form>
+        )}
+      </section>
+
+      <section style={privacyCardStyle}>
+        <h3 style={{ marginTop: 0 }}>{s.consent}</h3>
+        {[['marketingEmail', s.marketing], ['analytics', s.analytics]].map(([name, label]) => (
+          <label key={name} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', minHeight: 44, cursor: 'pointer', flexWrap: 'wrap' }}>
+            <input
+              type="checkbox"
+              checked={Boolean(consent[name])}
+              disabled={busy}
+              onChange={() => toggleConsent(name)}
+              style={{ width: 20, height: 20, flexShrink: 0 }}
+            />
+            <span>{label}</span>
+          </label>
+        ))}
+      </section>
+
+      <section style={privacyCardStyle}>
+        <h3 style={{ marginTop: 0 }}>{s.sessions}</h3>
+        {sessions.length === 0 && <p>{s.noSessions}</p>}
+        {sessions.map((session) => (
+          <div key={session.id} style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', alignItems: 'center', justifyContent: 'space-between', padding: '0.6rem 0', borderTop: '1px solid #f1f5f9', minWidth: 0 }}>
+            <div style={{ flex: '1 1 200px', minWidth: 0, overflowWrap: 'anywhere', fontSize: '0.88rem', color: '#475569' }}>
+              {session.isCurrent && <strong style={{ color: '#059669' }}>{s.currentSession}. </strong>}
+              {s.created} {String(session.createdAt || '').slice(0, 10)}. {s.expires} {String(session.expiresAt || '').slice(0, 10)}.
+            </div>
+            {!session.isCurrent && (
+              <button type="button" style={privacyBtnStyle} disabled={busy} onClick={() => run(async () => {
+                const res = await accountRequest(`/sessions/${session.id}`, { method: 'DELETE' });
+                if (res.success) setSessions(sessions.filter((x) => x.id !== session.id));
+                else setError(res.error || s.networkError);
+              })}>{s.revoke}</button>
+            )}
+          </div>
+        ))}
+      </section>
+
+      <section style={privacyCardStyle}>
+        <h3 style={{ marginTop: 0 }}>{s.exportTitle}</h3>
+        <p style={{ color: '#475569', fontSize: '0.92rem' }}>{s.exportText}</p>
+        <button type="button" style={privacyBtnStyle} disabled={busy} onClick={exportData}>
+          <Download size={16} /><span>{s.exportBtn}</span>
+        </button>
+      </section>
+
+      <section style={{ ...privacyCardStyle, borderColor: '#fecaca' }}>
+        <h3 style={{ marginTop: 0, color: '#b42318' }}>{s.deleteTitle}</h3>
+        <p style={{ color: '#475569', fontSize: '0.92rem' }}>{s.deleteText}</p>
+        <label style={{ display: 'block', maxWidth: 360, minWidth: 0 }}>
+          <span style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.3rem' }}>{s.deletePassword}</span>
+          <input
+            type="password"
+            autoComplete="current-password"
+            style={privacyInputStyle}
+            value={deletePassword}
+            onChange={(e) => { setDeletePassword(e.target.value); setDeleteArmed(false); }}
+          />
+        </label>
+        <button
+          type="button"
+          disabled={busy}
+          onClick={deleteAccount}
+          style={{ ...privacyBtnStyle, marginTop: '0.7rem', background: '#b42318', borderColor: '#b42318', color: '#ffffff' }}
+        >
+          {deleteArmed ? s.deleteConfirm : s.deleteBtn}
+        </button>
+      </section>
+    </div>
+  );
+}
+
 export default function AccountPage({
   currentUser,
   onUpdateUser,
@@ -194,8 +583,8 @@ export default function AccountPage({
       return;
     }
 
-    if (passwordForm.newPassword.length < 6) {
-      setPwErrorMsg('Le mot de passe doit comporter au moins 6 caractères.');
+    if (passwordForm.newPassword.length < 8) {
+      setPwErrorMsg('Le mot de passe doit comporter au moins 8 caractères.');
       return;
     }
 
@@ -503,6 +892,17 @@ export default function AccountPage({
             >
               <Lock size={18} />
               <span>{ta.tabs?.security || (lang === 'fr' ? 'Sécurité & Compte' : lang === 'en' ? 'Security & Account' : 'Sicherheit')}</span>
+            </button>
+
+            <button
+              role="tab"
+              aria-selected={activeTab === 'privacy'}
+              className={`account-tab-btn ${activeTab === 'privacy' ? 'active' : ''}`}
+              style={{ minHeight: 44 }}
+              onClick={() => setActiveTab('privacy')}
+            >
+              <ShieldCheck size={18} />
+              <span>{(ACCOUNT_STRINGS[lang] || ACCOUNT_STRINGS.fr).tab}</span>
             </button>
           </nav>
         </div>
@@ -1234,7 +1634,7 @@ export default function AccountPage({
                   </div>
 
                   <div className="form-group">
-                    <label htmlFor="pw-new">Nouveau mot de passe (min. 6 caractères) *</label>
+                    <label htmlFor="pw-new">Nouveau mot de passe (min. 8 caractères) *</label>
                     <div className="pw-input-wrapper">
                       <input
                         id="pw-new"
@@ -1317,6 +1717,11 @@ export default function AccountPage({
               </div>
             </div>
           </div>
+        )}
+
+        {/* TAB 5: ADDRESSES, CONSENT, SESSIONS, GDPR */}
+        {activeTab === 'privacy' && (
+          <AccountPrivacyTab lang={lang} onLogout={onLogout} />
         )}
           </>
         )}

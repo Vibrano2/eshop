@@ -9,6 +9,19 @@ const SITEMAP_FILE = path.resolve(process.cwd(), 'public/sitemap.xml');
 // Current date formatted as YYYY-MM-DD
 const today = new Date().toISOString().split('T')[0];
 
+const LANGS = ['fr', 'en', 'de', 'es'];
+
+// hreflang alternates for one canonical path, using the app's ?lang= pattern.
+function hreflangBlock(pathname) {
+  const lines = LANGS.map(
+    (code) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${DOMAIN}${pathname}?lang=${code}"/>`
+  );
+  lines.push(
+    `    <xhtml:link rel="alternate" hreflang="x-default" href="${DOMAIN}${pathname}"/>`
+  );
+  return `\n${lines.join('\n')}`;
+}
+
 function generateSitemapXml() {
   const urls = [];
 
@@ -17,7 +30,7 @@ function generateSitemapXml() {
     <loc>${DOMAIN}/</loc>
     <lastmod>${today}</lastmod>
     <changefreq>daily</changefreq>
-    <priority>1.0</priority>
+    <priority>1.0</priority>${hreflangBlock('/')}
   </url>`);
 
   // 2. Main Shop / Catalogue Page
@@ -25,7 +38,7 @@ function generateSitemapXml() {
     <loc>${DOMAIN}/shop</loc>
     <lastmod>${today}</lastmod>
     <changefreq>daily</changefreq>
-    <priority>0.9</priority>
+    <priority>0.9</priority>${hreflangBlock('/shop')}
   </url>`);
 
   // 3. Category Canonical Pages
@@ -35,7 +48,7 @@ function generateSitemapXml() {
     <loc>${DOMAIN}/${catSlug}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.8</priority>${hreflangBlock(`/${catSlug}`)}
   </url>`);
   }
 
@@ -71,12 +84,13 @@ function generateSitemapXml() {
     <loc>${DOMAIN}/products/${prodSlug}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>${imageBlock}
+    <priority>0.7</priority>${hreflangBlock(`/products/${prodSlug}`)}${imageBlock}
   </url>`);
   }
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls.join('\n\n')}
 </urlset>
@@ -87,4 +101,4 @@ const xml = generateSitemapXml();
 fs.writeFileSync(SITEMAP_FILE, xml, 'utf8');
 
 console.log(`✅ Production sitemap generated at: ${SITEMAP_FILE}`);
-console.log(`   Total URLs: ${PRODUCTS.length + MAIN_CATEGORIES.length + 2}`);
+console.log(`   Total URLs: ${(xml.match(/<url>/g) || []).length}`);

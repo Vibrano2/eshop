@@ -64,7 +64,7 @@ export default function HeroBanner({ onShopNow, onExploreFeatured, onOpenProduct
           {/* Left Content Column */}
           {/* Vertically Centered Content Column */}
           <div className="hero-content-modern">
-            <div className="hero-tag-modern">
+            <div className="hero-tag-modern hero-tag-modern--wrap">
               <span>{th.tag || 'Practical Everyday Essentials'}</span>
             </div>
 
@@ -76,13 +76,13 @@ export default function HeroBanner({ onShopNow, onExploreFeatured, onOpenProduct
               {th.subtitle}
             </p>
 
-            <div className="hero-cta-group">
+            <div className="hero-cta-group hero-cta-group--mobile-stack">
               <button
                 type="button"
                 className="btn-hero-primary"
                 onClick={() => onShopNow?.()}
               >
-                <span>{th.ctaShop || th.ctaPrimary || 'Shop Collections'}</span>
+                <span className="hero-cta-label">{th.ctaShop || th.ctaPrimary || 'Shop Collections'}</span>
                 <ArrowRight size={18} />
               </button>
 
@@ -91,7 +91,7 @@ export default function HeroBanner({ onShopNow, onExploreFeatured, onOpenProduct
                 className="btn-hero-secondary"
                 onClick={() => onExploreFeatured?.()}
               >
-                {th.ctaFeatured || th.ctaSecondary || 'Explore Best Sellers'}
+                <span className="hero-cta-label">{th.ctaFeatured || th.ctaSecondary || 'Explore Best Sellers'}</span>
               </button>
             </div>
           </div>

@@ -4,42 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GN043LN7C5"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      // Google Consent Mode v2 (RGPD / EU compliance default)
-      gtag('consent', 'default', {
-        'analytics_storage': 'denied',
-        'ad_storage': 'denied',
-        'ad_user_data': 'denied',
-        'ad_personalization': 'denied'
-      });
-
-      // Restore previously granted consent if user already accepted cookies
-      try {
-        var savedConsent = localStorage.getItem('eshop_cookie_consent');
-        if (savedConsent) {
-          var parsed = JSON.parse(savedConsent);
-          if (parsed && typeof parsed === 'object') {
-            gtag('consent', 'update', {
-              'analytics_storage': parsed.analytics ? 'granted' : 'denied',
-              'ad_storage': parsed.marketing ? 'granted' : 'denied',
-              'ad_user_data': parsed.marketing ? 'granted' : 'denied',
-              'ad_personalization': parsed.marketing ? 'granted' : 'denied'
-            });
-          }
-        }
-      } catch (e) {}
-
-      gtag('config', 'G-GN043LN7C5');
-    </script>
-    <title>eshopstore.shop — Gadgets Pratiques du Quotidien | Livraison Rapide UE</title>
-    <meta name="description" content="Découvrez notre sélection de gadgets innovants et astucieux pour la maison, la voiture, les animaux et le voyage. Expédition rapide depuis l'Union Européenne en 2 à 5 jours." />
+    <title>eshopstore.shop | Gadgets Pratiques du Quotidien | Livraison Rapide UE</title>
+    <meta name="description" content="Découvrez notre sélection de gadgets innovants et astucieux pour la maison, la voiture, les animaux et le voyage. Livraison suivie en Europe en 5 à 9 jours ouvrés." />
     <link rel="canonical" href="https://eshopstore.shop/" />
+    <link rel="alternate" hreflang="fr" href="https://eshopstore.shop/?lang=fr" />
+    <link rel="alternate" hreflang="en" href="https://eshopstore.shop/?lang=en" />
+    <link rel="alternate" hreflang="de" href="https://eshopstore.shop/?lang=de" />
+    <link rel="alternate" hreflang="es" href="https://eshopstore.shop/?lang=es" />
+    <link rel="alternate" hreflang="x-default" href="https://eshopstore.shop/" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <meta name="theme-color" content="#2272FF" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
@@ -47,7 +20,7 @@
     <!-- OpenGraph Social Metadata -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="eshopstore.shop" />
-    <meta property="og:title" content="eshopstore.shop — Practical Everyday Gadgets | Tracked EU Delivery" />
+    <meta property="og:title" content="eshopstore.shop | Practical Everyday Gadgets | Tracked EU Delivery" />
     <meta property="og:description" content="Practical unbranded gadgets for Pet Care, Car & Travel, Home & Kitchen, Beauty, Sports & Storage. Tracked EU delivery in 5 to 9 business days." />
     <meta property="og:url" content="https://eshopstore.shop/" />
     <meta property="og:locale" content="fr_FR" />
@@ -57,15 +30,15 @@
     <meta property="og:image" content="https://eshopstore.shop/og-image.png" />
     <meta property="og:image:secure_url" content="https://eshopstore.shop/og-image.png" />
     <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="eshopstore.shop — E-commerce & Gadgets Pratiques UE" />
+    <meta property="og:image:width" content="1254" />
+    <meta property="og:image:height" content="1254" />
+    <meta property="og:image:alt" content="eshopstore.shop | E-commerce & Gadgets Pratiques UE" />
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@eshop_store_eu" />
-    <meta name="twitter:title" content="eshopstore.shop — Gadgets Pratiques du Quotidien" />
-    <meta name="twitter:description" content="Sélection d'accessoires astucieux du quotidien avec livraison express 2-5 jours dans toute l'UE." />
+    <meta name="twitter:title" content="eshopstore.shop | Gadgets Pratiques du Quotidien" />
+    <meta name="twitter:description" content="Sélection d'accessoires astucieux du quotidien avec livraison suivie en 5 à 9 jours ouvrés dans l'UE." />
     <meta name="twitter:image" content="https://eshopstore.shop/og-image.png" />
 
     <!-- Schema.org Baseline JSON-LD (Organization & WebSite with Sitelinks Search) -->
@@ -76,40 +49,24 @@
         {
           "@type": "Organization",
           "@id": "https://eshopstore.shop/#organization",
-          "name": "ESHOP EUROPE COMMERCE SAS",
-          "url": "https://eshopstore.shop",
-          "logo": "https://eshopstore.shop/og-image.png",
-          "email": "support@eshopstore.shop",
-          "vatID": "FR 82 912 345 678",
-          "taxID": "912 345 678 00019",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "15 Rue de Rivoli",
-            "addressLocality": "Paris",
-            "postalCode": "75001",
-            "addressCountry": "FR"
-          },
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+33-1-89-54-20-26",
-            "contactType": "Customer Service",
-            "availableLanguage": ["French", "English", "German", "Spanish"],
-            "areaServed": "EU"
-          }
+          "name": "EshopStore",
+          "url": "https://eshopstore.shop/",
+          "logo": "https://eshopstore.shop/logo.png"
         },
         {
           "@type": "WebSite",
           "@id": "https://eshopstore.shop/#website",
-          "url": "https://eshopstore.shop",
-          "name": "eshopstore.shop",
-          "description": "Boutique en ligne européenne de gadgets pratiques et innovants du quotidien.",
-          "publisher": {
-            "@id": "https://eshopstore.shop/#organization"
-          },
-          "inLanguage": "fr-FR",
+          "url": "https://eshopstore.shop/",
+          "name": "EshopStore",
+          "description": "Boutique en ligne de gadgets pratiques et innovants du quotidien, livraison suivie en Europe.",
+          "publisher": { "@id": "https://eshopstore.shop/#organization" },
+          "inLanguage": ["fr", "en", "de", "es"],
           "potentialAction": {
             "@type": "SearchAction",
-            "target": "https://eshopstore.shop/?q={search_term_string}",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://eshopstore.shop/shop?q={search_term_string}"
+            },
             "query-input": "required name=search_term_string"
           }
         }
@@ -123,7 +80,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
     <!-- Apple Touch Icon -->
-    <link rel="apple-touch-icon" href="/og-image.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
   </head>
   <body>
     <div id="root"></div>

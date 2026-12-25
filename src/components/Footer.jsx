@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, Truck } from 'lucide-react';
+import { Mail, Truck, ExternalLink } from 'lucide-react';
 import { TRANSLATIONS } from '../data/translations';
 import { MAIN_CATEGORIES, getCategoryName } from '../data/categories';
 import { useLegal, legalPlaceholder, legalEntityLines } from '../hooks/useLegal';
@@ -27,6 +27,14 @@ export default function Footer({ onOpenLegal, onOpenTracking, onSelectCategory, 
       : lang === 'de'
         ? 'Versand in 5–9 Werktagen europaweit'
         : 'Tracked EU delivery in 5–9 business days';
+
+  const odrLabel = lang === 'fr'
+    ? 'Règlement en ligne des litiges (plateforme européenne ODR)'
+    : lang === 'de'
+      ? 'Online-Streitbeilegung (europäische OS-Plattform)'
+      : lang === 'es'
+        ? 'Resolución de litigios en línea (plataforma europea ODR)'
+        : 'Online dispute resolution (European ODR platform)';
 
   const legalSummary = tf.copyright || (
     lang === 'fr'
@@ -62,9 +70,9 @@ export default function Footer({ onOpenLegal, onOpenTracking, onSelectCategory, 
             </p>
             <div className="footer-meta-list">
               {legal?.supportEmail && (
-                <a href={`mailto:${legal.supportEmail}`} className="footer-meta-link">
+                <a href={`mailto:${legal.supportEmail}`} className="footer-meta-link footer-meta-link--wrap">
                   <Mail size={14} color="#2272FF" />
-                  <span>{legal.supportEmail}</span>
+                  <span className="footer-email-text">{legal.supportEmail}</span>
                 </a>
               )}
               <div className="footer-meta-item">
@@ -79,17 +87,17 @@ export default function Footer({ onOpenLegal, onOpenTracking, onSelectCategory, 
             <h3 className="footer-column-title">{tf.aboutTitle || 'About Us'}</h3>
             <ul className="footer-column-links">
               <li>
-                <button type="button" onClick={onOpenAbout || (() => onOpenLegal('mentions'))}>
+                <button type="button" className="footer-link-btn" onClick={onOpenAbout || (() => onOpenLegal('mentions'))}>
                   {tf.story || 'Our Story'}
                 </button>
               </li>
               <li>
-                <button type="button" onClick={onOpenReassurance || (() => onOpenLegal('cgv'))}>
+                <button type="button" className="footer-link-btn" onClick={onOpenReassurance || (() => onOpenLegal('cgv'))}>
                   {guaranteesLabel}
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => onOpenLegal('mentions')}>
+                <button type="button" className="footer-link-btn" onClick={() => onOpenLegal('mentions')}>
                   {tf.contact || 'Contact Us'}
                 </button>
               </li>
@@ -101,16 +109,16 @@ export default function Footer({ onOpenLegal, onOpenTracking, onSelectCategory, 
             <h3 className="footer-column-title">{tf.helpTitle || 'Customer Care'}</h3>
             <ul className="footer-column-links">
               <li>
-                <button type="button" onClick={() => onOpenLegal('faq')}>{tf.faq || 'FAQ'}</button>
+                <button type="button" className="footer-link-btn" onClick={() => onOpenLegal('faq')}>{tf.faq || 'FAQ'}</button>
               </li>
               <li>
-                <button type="button" onClick={() => onOpenLegal('shipping')}>{tf.deliveryTerms || 'Shipping & Delivery'}</button>
+                <button type="button" className="footer-link-btn" onClick={() => onOpenLegal('shipping')}>{tf.deliveryTerms || 'Shipping & Delivery'}</button>
               </li>
               <li>
-                <button type="button" onClick={() => onOpenLegal('retractation')}>{tf.returns14d || 'Returns & Withdrawal (14d)'}</button>
+                <button type="button" className="footer-link-btn" onClick={() => onOpenLegal('retractation')}>{tf.returns14d || 'Returns & Withdrawal (14d)'}</button>
               </li>
               <li>
-                <button type="button" onClick={onOpenTracking}>{tf.orderTracking || 'Track Your Order'}</button>
+                <button type="button" className="footer-link-btn" onClick={onOpenTracking}>{tf.orderTracking || 'Track Your Order'}</button>
               </li>
             </ul>
           </div>
@@ -120,10 +128,10 @@ export default function Footer({ onOpenLegal, onOpenTracking, onSelectCategory, 
             <h3 className="footer-column-title">{tf.infoTitle || 'Information & Policies'}</h3>
             <ul className="footer-column-links">
               <li>
-                <button type="button" onClick={() => onOpenLegal('cgv')}>{tf.cgv || 'Terms of Service'}</button>
+                <button type="button" className="footer-link-btn" onClick={() => onOpenLegal('cgv')}>{tf.cgv || 'Terms of Service'}</button>
               </li>
               <li>
-                <button type="button" onClick={() => onOpenLegal('rgpd')}>{tf.privacy || 'Privacy Policy (GDPR)'}</button>
+                <button type="button" className="footer-link-btn" onClick={() => onOpenLegal('rgpd')}>{tf.privacy || 'Privacy Policy (GDPR)'}</button>
               </li>
               <li>
                 <button
@@ -136,7 +144,7 @@ export default function Footer({ onOpenLegal, onOpenTracking, onSelectCategory, 
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => onOpenLegal('mentions')}>{tf.legal || 'Legal Notice'}</button>
+                <button type="button" className="footer-link-btn" onClick={() => onOpenLegal('mentions')}>{tf.legal || 'Legal Notice'}</button>
               </li>
             </ul>
           </div>
@@ -147,7 +155,7 @@ export default function Footer({ onOpenLegal, onOpenTracking, onSelectCategory, 
             <ul className="footer-column-links">
               {MAIN_CATEGORIES.map((cat) => (
                 <li key={cat.id}>
-                  <button type="button" onClick={() => onSelectCategory(cat.id)}>
+                  <button type="button" className="footer-link-btn" onClick={() => onSelectCategory(cat.id)}>
                     {getCategoryName(cat, lang)}
                   </button>
                 </li>
@@ -161,12 +169,23 @@ export default function Footer({ onOpenLegal, onOpenTracking, onSelectCategory, 
 
         {/* Footer Bottom Bar */}
         <div className="footer-bottom-flex">
-          <div className="footer-legal-copy">
-            <p className="copyright-text">
-              © {new Date().getFullYear()} <strong>eshopstore.shop</strong> — {legalSummary}
+          <div className="footer-legal-copy footer-legal-copy--wrap">
+            <p className="copyright-text copyright-text--wrap">
+              © {new Date().getFullYear()} <strong>eshopstore.shop</strong> : {legalSummary}
             </p>
-            <p className="copyright-text" style={{ marginTop: '0.25rem' }}>
+            <p className="copyright-text copyright-text--wrap footer-legal-placeholder">
               {legal?.configured ? legalEntityLines(legal).join(' • ') : legalPlaceholder(lang)}
+            </p>
+            <p className="footer-odr-row">
+              <a
+                href="https://ec.europa.eu/consumers/odr"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-odr-link"
+              >
+                <span className="footer-odr-link-text">{odrLabel}</span>
+                <ExternalLink size={13} aria-hidden="true" />
+              </a>
             </p>
           </div>
         </div>

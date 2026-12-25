@@ -34,8 +34,8 @@ const EU_COUNTRIES_DATA = [
     phonePlaceholder: '+33 6 12 34 56 78',
     names: { de: 'Frankreich', en: 'France', fr: 'France (Métropolitaine)', es: 'Francia' },
     minDays: 5,
-    maxDays: 8,
-    delays: { de: '5 bis 8 Werktage', en: '5 to 8 business days', fr: '5 à 8 jours ouvrés', es: '5 a 8 días laborables' },
+    maxDays: 9,
+    delays: { de: '5 bis 9 Werktage', en: '5 to 9 business days', fr: '5 à 9 jours ouvrés', es: '5 a 9 días laborables' },
     placeholders: {
       firstName: 'Jean',
       lastName: 'Dupont',
@@ -66,8 +66,8 @@ const EU_COUNTRIES_DATA = [
     phonePlaceholder: '+49 170 1234567',
     names: { de: 'Deutschland', en: 'Germany', fr: 'Allemagne (Deutschland)', es: 'Alemania' },
     minDays: 5,
-    maxDays: 8,
-    delays: { de: '5 bis 8 Werktage', en: '5 to 8 business days', fr: '5 à 8 jours ouvrés', es: '5 a 8 días laborables' },
+    maxDays: 9,
+    delays: { de: '5 bis 9 Werktage', en: '5 to 9 business days', fr: '5 à 9 jours ouvrés', es: '5 a 9 días laborables' },
     placeholders: {
       firstName: 'Max',
       lastName: 'Mustermann',
@@ -98,8 +98,8 @@ const EU_COUNTRIES_DATA = [
     phonePlaceholder: '+352 621 123 456',
     names: { de: 'Luxemburg', en: 'Luxembourg', fr: 'Luxembourg', es: 'Luxemburgo' },
     minDays: 5,
-    maxDays: 8,
-    delays: { de: '5 bis 8 Werktage', en: '5 to 8 business days', fr: '5 à 8 jours ouvrés', es: '5 a 8 días laborables' },
+    maxDays: 9,
+    delays: { de: '5 bis 9 Werktage', en: '5 to 9 business days', fr: '5 à 9 jours ouvrés', es: '5 a 9 días laborables' },
     placeholders: {
       firstName: 'Pierre',
       lastName: 'Schmit',
@@ -161,9 +161,9 @@ const EU_COUNTRIES_DATA = [
     dialCode: '+41',
     phonePlaceholder: '+41 79 123 45 67',
     names: { de: 'Schweiz', en: 'Switzerland', fr: 'Suisse', es: 'Suiza' },
-    minDays: 6,
+    minDays: 5,
     maxDays: 9,
-    delays: { de: '6 bis 9 Werktage', en: '6 to 9 business days', fr: '6 à 9 jours ouvrés', es: '6 a 9 días laborables' },
+    delays: { de: '5 bis 9 Werktage', en: '5 to 9 business days', fr: '5 à 9 jours ouvrés', es: '5 a 9 días laborables' },
     placeholders: {
       firstName: 'Thomas',
       lastName: 'Müller',
@@ -177,9 +177,9 @@ const EU_COUNTRIES_DATA = [
     dialCode: '+351',
     phonePlaceholder: '+351 912 345 678',
     names: { de: 'Portugal', en: 'Portugal', fr: 'Portugal', es: 'Portugal' },
-    minDays: 6,
+    minDays: 5,
     maxDays: 9,
-    delays: { de: '6 bis 9 Werktage', en: '6 to 9 business days', fr: '6 à 9 jours ouvrés', es: '6 a 9 días laborables' },
+    delays: { de: '5 bis 9 Werktage', en: '5 to 9 business days', fr: '5 à 9 jours ouvrés', es: '5 a 9 días laborables' },
     placeholders: {
       firstName: 'João',
       lastName: 'Silva',
@@ -300,8 +300,8 @@ export default function CheckoutModal({
   // Dynamic calculated delivery dates based on shipping method
   const deliveryDatesRange = useMemo(() => {
     const now = new Date();
-    const minOffset = shippingMethod === 'priority' ? 3 : selectedCountry.minDays;
-    const maxOffset = shippingMethod === 'priority' ? 5 : selectedCountry.maxDays;
+    const minOffset = selectedCountry.minDays;
+    const maxOffset = selectedCountry.maxDays;
     const startDate = new Date(now);
     startDate.setDate(now.getDate() + minOffset);
     const endDate = new Date(now);
@@ -331,7 +331,7 @@ export default function CheckoutModal({
 
   // Form, promo, order & UI states
   const [formErrors, setFormErrors] = useState({});
-  const [isSummaryExpanded, setIsSummaryExpanded] = useState(false);
+  const [isSummaryExpanded, setIsSummaryExpanded] = useState(true);
   const [createdOrder, setCreatedOrder] = useState(null);
   const [paymentUnavailable, setPaymentUnavailable] = useState(false);
   const [promoNotice, setPromoNotice] = useState('');
@@ -619,6 +619,25 @@ export default function CheckoutModal({
     }
 
     setFormErrors(errors);
+    const firstErrorField = ['email', 'firstName', 'lastName', 'address', 'postalCode', 'city']
+      .find((field) => errors[field]);
+    if (firstErrorField) {
+      const fieldIds = {
+        email: 'checkout-email',
+        firstName: 'checkout-firstname',
+        lastName: 'checkout-lastname',
+        address: 'checkout-address',
+        postalCode: 'checkout-postal',
+        city: 'checkout-city'
+      };
+      requestAnimationFrame(() => {
+        const el = document.getElementById(fieldIds[firstErrorField]);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.focus({ preventScroll: true });
+        }
+      });
+    }
     return Object.keys(errors).length === 0;
   };
 
@@ -782,7 +801,7 @@ export default function CheckoutModal({
     if (step !== 3 || !createdOrder) {
       return (
         <div className="modal-backdrop" onClick={onClose}>
-          <div className="checkout-modal" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '480px', textAlign: 'center', padding: '2.5rem 1.5rem' }}>
+          <div className="checkout-modal checkout-empty-modal" onClick={(e) => e.stopPropagation()} style={{ width: '100%', boxSizing: 'border-box', textAlign: 'center', padding: '2.5rem 1.5rem' }}>
             <button className="checkout-header-close" onClick={onClose} aria-label={t.common?.close || 'Fermer'}>
               <X size={20} />
             </button>
@@ -790,7 +809,7 @@ export default function CheckoutModal({
               <ShoppingBag size={32} color="#2563eb" />
             </div>
             <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.5rem', color: '#0f172a' }}>
-              {lang === 'fr' ? 'Votre panier est vide' : lang === 'en' ? 'Your cart is empty' : 'Ihr Warenkorb ist leer'}
+              {lang === 'fr' ? 'Votre panier est vide' : lang === 'en' ? 'Your cart is empty' : lang === 'es' ? 'Tu carrito está vacío' : 'Ihr Warenkorb ist leer'}
             </h3>
             <p style={{ color: '#64748b', fontSize: '0.9rem', lineHeight: 1.5, marginBottom: '1.5rem' }}>
               {lang === 'fr'
@@ -821,7 +840,8 @@ export default function CheckoutModal({
         {/* Step Indicator Header */}
         <div className="checkout-steps-bar">
           <div
-            className={`step-indicator ${step >= 1 ? 'active' : ''}`}
+            className={`step-indicator ${step === 1 ? 'active' : step > 1 ? 'completed' : ''}`}
+            aria-current={step === 1 ? 'step' : undefined}
             onClick={() => {
               if (step === 2) setStep(1);
             }}
@@ -829,17 +849,17 @@ export default function CheckoutModal({
             title={step === 2 ? (lang === 'fr' ? 'Revenir à la livraison' : 'Back to shipping') : undefined}
           >
             <span className="step-num">1</span>
-            <span>{tc.steps?.shipping || (lang === 'fr' ? 'Livraison UE' : lang === 'en' ? 'Shipping' : 'Versand')}</span>
+            <span>{tc.steps?.shipping || (lang === 'fr' ? 'Livraison UE' : lang === 'en' ? 'Shipping' : lang === 'es' ? 'Envío' : 'Versand')}</span>
           </div>
-          <span className="step-separator">—</span>
-          <div className={`step-indicator ${step >= 2 ? 'active' : ''}`}>
+          <span className="step-separator" aria-hidden="true">›</span>
+          <div className={`step-indicator ${step === 2 ? 'active' : step > 2 ? 'completed' : ''}`} aria-current={step === 2 ? 'step' : undefined}>
             <span className="step-num">2</span>
-            <span>{tc.steps?.payment || (lang === 'fr' ? 'Paiement' : lang === 'en' ? 'Payment' : 'Bezahlung')}</span>
+            <span>{tc.steps?.payment || (lang === 'fr' ? 'Paiement' : lang === 'en' ? 'Payment' : lang === 'es' ? 'Pago' : 'Bezahlung')}</span>
           </div>
-          <span className="step-separator">—</span>
-          <div className={`step-indicator ${step === 3 ? 'active' : ''}`}>
+          <span className="step-separator" aria-hidden="true">›</span>
+          <div className={`step-indicator ${step === 3 ? 'active' : ''}`} aria-current={step === 3 ? 'step' : undefined}>
             <span className="step-num">3</span>
-            <span>{lang === 'fr' ? 'Confirmation' : lang === 'en' ? 'Confirmation' : 'Bestätigung'}</span>
+            <span>{lang === 'fr' ? 'Confirmation' : lang === 'en' ? 'Confirmation' : lang === 'es' ? 'Confirmación' : 'Bestätigung'}</span>
           </div>
 
           <button
@@ -877,11 +897,11 @@ export default function CheckoutModal({
                   <UserCheck size={16} color="#10b981" />
                   <span>
                     {lang === 'fr' ? (
-                      <>Connecté en tant que <strong>{currentUser.firstName} {currentUser.lastName}</strong> — vos informations sont pré-remplies.</>
+                      <>Connecté en tant que <strong>{currentUser.firstName} {currentUser.lastName}</strong>  : vos informations sont pré-remplies.</>
                     ) : lang === 'en' ? (
-                      <>Signed in as <strong>{currentUser.firstName} {currentUser.lastName}</strong> — details prefilled.</>
+                      <>Signed in as <strong>{currentUser.firstName} {currentUser.lastName}</strong> : details prefilled.</>
                     ) : (
-                      <>Angemeldet als <strong>{currentUser.firstName} {currentUser.lastName}</strong> — Daten vorausgefüllt.</>
+                      <>Angemeldet als <strong>{currentUser.firstName} {currentUser.lastName}</strong> : Daten vorausgefüllt.</>
                     )}
                   </span>
                 </div>
@@ -897,6 +917,7 @@ export default function CheckoutModal({
                 </label>
                 <input
                   id="checkout-email"
+                  aria-invalid={Boolean(formErrors.email)}
                   type="email"
                   name="email"
                   className="form-input"
@@ -920,6 +941,7 @@ export default function CheckoutModal({
                   </label>
                   <input
                     id="checkout-firstname"
+                  aria-invalid={Boolean(formErrors.firstName)}
                     type="text"
                     name="firstName"
                     className="form-input"
@@ -941,6 +963,7 @@ export default function CheckoutModal({
                   </label>
                   <input
                     id="checkout-lastname"
+                  aria-invalid={Boolean(formErrors.lastName)}
                     type="text"
                     name="lastName"
                     className="form-input"
@@ -964,6 +987,7 @@ export default function CheckoutModal({
                 </label>
                 <input
                   id="checkout-address"
+                  aria-invalid={Boolean(formErrors.address)}
                   type="text"
                   name="address"
                   className="form-input"
@@ -987,6 +1011,7 @@ export default function CheckoutModal({
                   </label>
                   <input
                     id="checkout-postal"
+                  aria-invalid={Boolean(formErrors.postalCode)}
                     type="text"
                     name="postalCode"
                     className="form-input"
@@ -1008,6 +1033,7 @@ export default function CheckoutModal({
                   </label>
                   <input
                     id="checkout-city"
+                  aria-invalid={Boolean(formErrors.city)}
                     type="text"
                     name="city"
                     className="form-input"
@@ -1066,7 +1092,7 @@ export default function CheckoutModal({
                 <label className="form-label" style={{ display: 'block', marginBottom: '0.5rem' }}>
                   {tc.shippingMethod || 'Shipping Method'}
                 </label>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.65rem' }}>
+                <div className="checkout-shipping-methods" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 160px), 1fr))', gap: '0.65rem' }}>
                   <label
                     style={{
                       display: 'flex',
@@ -1076,7 +1102,9 @@ export default function CheckoutModal({
                       borderRadius: '10px',
                       border: shippingMethod === 'standard' ? '2px solid #2272FF' : '1px solid #E4E9F2',
                       background: shippingMethod === 'standard' ? '#EAF2FF' : '#FFFFFF',
-                      cursor: 'pointer'
+                      cursor: 'pointer',
+                      minWidth: 0,
+                      boxSizing: 'border-box'
                     }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.82rem', fontWeight: 700, color: '#1A1F2B' }}>
@@ -1089,7 +1117,7 @@ export default function CheckoutModal({
                           onChange={() => setShippingMethod('standard')}
                           style={{ marginRight: '0.4rem', accentColor: '#2272FF' }}
                         />
-                        {tc.shippingStandardTitle || 'Standard Tracked (5–9d)'}
+                        {lang === 'fr' ? 'Livraison standard suivie (5 à 9 jours ouvrés)' : lang === 'en' ? 'Standard tracked delivery (5 to 9 business days)' : lang === 'es' ? 'Envío estándar con seguimiento (5 a 9 días laborables)' : 'Standardversand mit Tracking (5 bis 9 Werktage)'}
                       </span>
                       <span>{isFreeShipping ? (tc.free || 'Free') : formatPrice(shippingFee)}</span>
                     </div>
@@ -1107,7 +1135,9 @@ export default function CheckoutModal({
                       borderRadius: '10px',
                       border: shippingMethod === 'priority' ? '2px solid #2272FF' : '1px solid #E4E9F2',
                       background: shippingMethod === 'priority' ? '#EAF2FF' : '#FFFFFF',
-                      cursor: 'pointer'
+                      cursor: 'pointer',
+                      minWidth: 0,
+                      boxSizing: 'border-box'
                     }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.82rem', fontWeight: 700, color: '#1A1F2B' }}>
@@ -1120,7 +1150,7 @@ export default function CheckoutModal({
                           onChange={() => setShippingMethod('priority')}
                           style={{ marginRight: '0.4rem', accentColor: '#2272FF' }}
                         />
-                        {tc.shippingPriorityTitle || 'Priority Tracked (3–5d)'}
+                        {lang === 'fr' ? 'Livraison prioritaire suivie (5 à 9 jours ouvrés)' : lang === 'en' ? 'Priority tracked delivery (5 to 9 business days)' : lang === 'es' ? 'Envío prioritario con seguimiento (5 a 9 días laborables)' : 'Prioritätsversand mit Tracking (5 bis 9 Werktage)'}
                       </span>
                       <span>{formatPrice(6.9)}</span>
                     </div>
@@ -1147,7 +1177,7 @@ export default function CheckoutModal({
                     )}
                   </div>
                   <div className="delivery-date-sub">
-                    {lang === 'fr' ? 'Numéro de suivi inclus par e-mail' : lang === 'en' ? 'Parcel tracking link emailed upon dispatch' : 'Sendungsverfolgung per E-Mail inklusive'}
+                    {selectedCountry.delayText} · {lang === 'fr' ? 'Numéro de suivi inclus par e-mail' : lang === 'en' ? 'Parcel tracking link emailed upon dispatch' : lang === 'es' ? 'Seguimiento por correo electrónico incluido' : 'Sendungsverfolgung per E-Mail inklusive'}
                   </div>
                 </div>
               </div>
@@ -1175,7 +1205,7 @@ export default function CheckoutModal({
                       {items.map((it) => (
                         <div key={it.key || it.id} className="checkout-recap-item">
                           <img src={it.image} alt={it.name} className="recap-thumb" />
-                          <div style={{ flex: 1 }}>
+                          <div style={{ flex: 1, minWidth: 0 }}>
                             <div className="recap-name">{it.name}</div>
                             {(it.selectedSize || it.selectedColor) && (
                               <div className="recap-variant">
@@ -1212,6 +1242,10 @@ export default function CheckoutModal({
                             `${formatPrice(effectiveShippingFee)}`
                           )}
                         </span>
+                      </div>
+                      <div className="summary-row" style={{ fontWeight: 800, color: '#0f172a', borderTop: '1px solid #e2e8f0', paddingTop: '0.4rem' }}>
+                        <span>{lang === 'fr' ? 'Total' : lang === 'en' ? 'Total' : lang === 'es' ? 'Total' : 'Gesamt'}</span>
+                        <span>{formatPrice(effectiveTotal)}</span>
                       </div>
                     </div>
                   </div>
@@ -1253,7 +1287,7 @@ export default function CheckoutModal({
             </div>
 
             {/* Payment & Inventory Error Banner */}
-            {paymentError && (
+            {paymentError && !paymentUnavailable && (
               <div className="checkout-payment-error-box" role="alert">
                 <AlertCircle size={20} style={{ flexShrink: 0, marginTop: '2px' }} />
                 <div style={{ flex: 1 }}>
@@ -1279,8 +1313,82 @@ export default function CheckoutModal({
               </div>
             )}
 
-            {/* Streamlined Stripe Payment Card */}
-            <div className="real-stripe-payment-card" style={{ marginBottom: '1.25rem' }}>
+
+            {/* Order summary, always visible before payment */}
+            <div className="checkout-recap-box checkout-payment-summary" style={{ marginTop: 0, marginBottom: '1rem' }}>
+              <div className="checkout-recap-content" style={{ borderTop: 'none' }}>
+                <div style={{ fontWeight: 700, fontSize: '0.875rem', color: '#0f172a', paddingTop: '0.5rem' }}>
+                  {tc.orderSummary || (lang === 'fr' ? 'Récapitulatif de commande' : lang === 'en' ? 'Order summary' : lang === 'es' ? 'Resumen del pedido' : 'Bestellübersicht')}
+                </div>
+                <div className="checkout-items-list">
+                  {items.map((it) => (
+                    <div key={it.key || it.id} className="checkout-recap-item">
+                      <img src={it.image} alt={it.name} className="recap-thumb" />
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <div className="recap-name">{it.name}</div>
+                        <div className="recap-qty">{lang === 'fr' ? 'Qté' : lang === 'en' ? 'Qty' : lang === 'es' ? 'Cant.' : 'Menge'}: {it.quantity}</div>
+                      </div>
+                      <div className="recap-price" style={{ flexShrink: 0 }}>{formatPrice(it.price * it.quantity)}</div>
+                    </div>
+                  ))}
+                </div>
+                <div className="checkout-pricing-summary">
+                  <div className="summary-row">
+                    <span>{tc.subtotal || (lang === 'fr' ? 'Sous-total' : lang === 'en' ? 'Subtotal' : lang === 'es' ? 'Subtotal' : 'Zwischensumme')}</span>
+                    <span>{formatPrice(subtotal)}</span>
+                  </div>
+                  {discountAmount > 0 && (
+                    <div className="summary-row promo">
+                      <span>{tc.discount || (lang === 'fr' ? 'Remise' : lang === 'en' ? 'Discount' : lang === 'es' ? 'Descuento' : 'Rabatt')} ({discountCode})</span>
+                      <span>-{formatPrice(discountAmount)}</span>
+                    </div>
+                  )}
+                  <div className="summary-row">
+                    <span>{tc.shipping || (lang === 'fr' ? 'Livraison' : lang === 'en' ? 'Shipping' : lang === 'es' ? 'Envío' : 'Versand')}</span>
+                    <span>{effectiveShippingFee === 0 ? (tc.free || (lang === 'fr' ? 'Offerte' : lang === 'en' ? 'Free' : lang === 'es' ? 'Gratis' : 'Kostenlos')) : formatPrice(effectiveShippingFee)}</span>
+                  </div>
+                  <div className="summary-row" style={{ fontWeight: 800, color: '#0f172a', borderTop: '1px solid #e2e8f0', paddingTop: '0.4rem' }}>
+                    <span>{lang === 'fr' ? 'Total' : lang === 'en' ? 'Total' : lang === 'es' ? 'Total' : 'Gesamt'}</span>
+                    <span>{formatPrice(effectiveTotal)}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {(paymentUnavailable || !stripePromise) ? (
+              <div
+                className="checkout-payment-unavailable"
+                role="status"
+                aria-disabled="true"
+                style={{
+                  padding: '1rem',
+                  marginBottom: '1.25rem',
+                  borderRadius: '12px',
+                  border: '1px solid #e2e8f0',
+                  background: '#f8fafc',
+                  color: '#475569',
+                  fontSize: '0.875rem',
+                  lineHeight: 1.5,
+                  textDecoration: 'none',
+                  cursor: 'not-allowed',
+                  overflowWrap: 'anywhere'
+                }}
+              >
+                <strong style={{ display: 'block', color: '#334155', marginBottom: '0.25rem' }}>
+                  {lang === 'fr' ? 'Paiement indisponible pour le moment' : lang === 'en' ? 'Payment currently unavailable' : lang === 'es' ? 'Pago no disponible en este momento' : 'Zahlung derzeit nicht verfügbar'}
+                </strong>
+                <span>
+                  {lang === 'fr'
+                    ? 'Les commandes ne peuvent pas être payées pour le moment. Veuillez réessayer plus tard, aucun montant ne vous sera débité.'
+                    : lang === 'en'
+                      ? 'Orders cannot be paid right now. Please try again later, you will not be charged.'
+                      : lang === 'es'
+                        ? 'Los pedidos no se pueden pagar en este momento. Inténtalo más tarde, no se te cobrará nada.'
+                        : 'Bestellungen können derzeit nicht bezahlt werden. Bitte später erneut versuchen, es wird nichts abgebucht.'}
+                </span>
+              </div>
+            ) : (
+            <div className="real-stripe-payment-card" style={{ marginBottom: '1.25rem', width: '100%', boxSizing: 'border-box', minWidth: 0 }}>
               <div className="stripe-header-badge">
                 <div className="stripe-official-logo">
                   <span className="stripe-brand-text">stripe</span>
@@ -1341,6 +1449,7 @@ export default function CheckoutModal({
                 </button>
               </div>
             </div>
+            )}
 
             {/* Delivery address & total recap summary */}
             <div className="checkout-final-recap">
@@ -1358,31 +1467,33 @@ export default function CheckoutModal({
               </div>
             </div>
 
-            <div className="checkout-actions-row">
+            <div className="checkout-actions-row" style={{ flexWrap: 'wrap' }}>
               <button
                 type="button"
                 className="btn btn-outline"
+                style={{ flex: '0 1 auto', minWidth: 0, whiteSpace: 'normal' }}
                 onClick={() => setStep(1)}
               >
                 <ArrowLeft size={16} />
-                <span>{tc.backBtn || (lang === 'fr' ? "Modifier l'adresse" : lang === 'en' ? 'Change address' : 'Adresse ändern')}</span>
+                <span>{tc.backBtn || (lang === 'fr' ? "Modifier l'adresse" : lang === 'en' ? 'Change address' : lang === 'es' ? 'Cambiar la dirección' : 'Adresse ändern')}</span>
               </button>
 
               <button
                 type="submit"
                 disabled={isProcessingPayment || paymentUnavailable || isInitializingStripe}
-                className="btn btn-primary btn-lg"
-                style={{ flex: 1 }}
+                className="btn btn-primary btn-lg checkout-pay-btn"
+                aria-disabled={isProcessingPayment || paymentUnavailable || isInitializingStripe}
+                style={{ flex: '1 1 180px', minWidth: 0, whiteSpace: 'normal', textAlign: 'center' }}
               >
                 {isProcessingPayment ? (
                   <>
                     <RefreshCw size={18} className="spin-icon" />
-                    <span>{lang === 'fr' ? 'Redirection vers Stripe sécurisé...' : lang === 'en' ? 'Redirecting to secure Stripe...' : 'Weiterleitung zu Stripe...'}</span>
+                    <span>{lang === 'fr' ? 'Paiement en cours...' : lang === 'en' ? 'Processing payment...' : lang === 'es' ? 'Procesando el pago...' : 'Zahlung läuft...'}</span>
                   </>
                 ) : (
                   <>
                     <ShieldCheck size={18} />
-                    <span>{lang === 'fr' ? `Payer ${formatPrice(effectiveTotal)} avec Stripe` : lang === 'en' ? `Pay ${formatPrice(effectiveTotal)} with Stripe` : `Jetzt ${formatPrice(effectiveTotal)} sicher bezahlen`}</span>
+                    <span>{lang === 'fr' ? `Payer ${formatPrice(effectiveTotal)}` : lang === 'en' ? `Pay ${formatPrice(effectiveTotal)}` : lang === 'es' ? `Pagar ${formatPrice(effectiveTotal)}` : `${formatPrice(effectiveTotal)} bezahlen`}</span>
                   </>
                 )}
               </button>

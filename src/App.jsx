@@ -55,7 +55,7 @@ import CompareFloatingBar from './components/CompareFloatingBar';
 import CookieBanner from './components/CookieBanner';
 
 // Services & API
-import { apiGetMe, apiLogout, apiVerifyCheckoutSession, apiValidatePromo, apiClaimLoyaltyReward, apiFetchLoyaltyMe, apiResendVerification, sanitizeStaticProduct } from './services/api';
+import { apiGetMe, apiLogout, apiVerifyCheckoutSession, apiValidatePromo, apiClaimLoyaltyReward, apiFetchLoyaltyMe, apiResendVerification, sanitizeStaticProduct, apiFetchSavedList, apiSaveSavedList } from './services/api';
 import { injectBreadcrumbJsonLd, clearBreadcrumbJsonLd } from './services/seo';
 import {
   trackPageView,
@@ -231,34 +231,6 @@ const hydrateAndMigrateCart = (rawList) => {
 
 const SUPPORTED_LANGS = ['de', 'en', 'fr', 'es'];
 
-const detectBrowserLang = () => {
-  try {
-    const params = new URLSearchParams(window.location.search);
-    const urlLang = (params.get('lang') || '').toLowerCase().split(/[-_]/)[0];
-    if (SUPPORTED_LANGS.includes(urlLang)) {
-      return urlLang;
-    }
-  } catch {}
-
-  try {
-    const candidates = [];
-    if (Array.isArray(navigator.languages)) {
-      candidates.push(...navigator.languages);
-    }
-    if (navigator.language) candidates.push(navigator.language);
-    if (navigator.userLanguage) candidates.push(navigator.userLanguage);
-
-    for (const locale of candidates) {
-      const base = String(locale || '').toLowerCase().split(/[-_]/)[0];
-      if (SUPPORTED_LANGS.includes(base)) {
-        return base;
-      }
-    }
-  } catch {}
-
-  return 'en';
-};
-
 export default function App() {
   // Navigation / View state initialized from URL pathname if present
   const [activeView, setActiveView] = useState(() => {
@@ -291,7 +263,9 @@ export default function App() {
   });
 
   const [selectedSubcategory, setSelectedSubcategory] = useState(null);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(() => {
+    try { return new URLSearchParams(window.location.search).get('q') || ''; } catch { return ''; }
+  });
   const [catalogueInitialSort, setCatalogueInitialSort] = useState(() => {
     try {
       const params = new URLSearchParams(window.location.search);
@@ -316,7 +290,7 @@ export default function App() {
         return saved;
       }
     } catch {}
-    return detectBrowserLang();
+    return 'fr';
   });
 
   const handleSelectLang = (nextLang) => {
@@ -334,16 +308,6 @@ export default function App() {
     } catch {}
   }, [currentLang]);
 
-  useEffect(() => {
-    const handleBrowserLangChange = () => {
-      try {
-        if (localStorage.getItem('eshop_lang_manual') === '1') return;
-      } catch {}
-      setCurrentLang(detectBrowserLang());
-    };
-    window.addEventListener('languagechange', handleBrowserLangChange);
-    return () => window.removeEventListener('languagechange', handleBrowserLangChange);
-  }, []);
 
   // Recently Viewed Products Tracking (persisted across sessions)
   const [recentlyViewedIds, setRecentlyViewedIds] = useState(() => {
@@ -457,7 +421,10 @@ export default function App() {
   const [isReassuranceOpen, setIsReassuranceOpen] = useState(false);
   const [isWishlistOpen, setIsWishlistOpen] = useState(() => isWishlistPath(window.location.pathname));
   const [isLoyaltyOpen, setIsLoyaltyOpen] = useState(false);
-  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(() => {
+    try { return new URLSearchParams(window.location.search).has('reset'); } catch { return false; }
+  });
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState('login');
   const [accountInitialTab, setAccountInitialTab] = useState('orders');
 
@@ -555,7 +522,7 @@ export default function App() {
 
       // 7. Core Views Routing
       if (isAdminPath(path)) {
-        if (currentUser?.role === 'admin') {
+        if ((currentUser?.role === 'admin' || currentUser?.role === 'support')) {
           setActiveView('admin');
         } else {
           setActiveView('home');
@@ -624,7 +591,7 @@ export default function App() {
       canonical = `${DOMAIN}/products/${selectedProduct.slug || selectedProduct.id}`;
     } else if (activeView === 'home') {
       title = 'eshopstore.shop — Practical Everyday Gadgets | Tracked EU Delivery';
-      description = 'Practical unbranded gadgets for Pet Care, Car & Travel, Home & Kitchen, Beauty, Sports & Storage. Tracked EU delivery in 5 to 9 business days.';
+      description = 'Practical everyday gadgets for Pet Care, Car & Travel, Home & Kitchen, Beauty, Sports & Storage. Tracked EU delivery in 5 to 9 business days.';
       canonical = `${DOMAIN}/`;
       clearBreadcrumbJsonLd();
     } else if (activeView === 'shop') {
@@ -636,7 +603,7 @@ export default function App() {
         canonical = `${DOMAIN}/${catObj?.slug || selectedCategory}`;
       } else {
         title = 'All Collections — Practical Everyday Gadgets | eshopstore.shop';
-        description = 'Explore all 7 unbranded collections with tracked European delivery in 5 to 9 business days.';
+        description = 'Explore all 7 collections with tracked European delivery in 5 to 9 business days.';
         canonical = `${DOMAIN}/shop`;
       }
     } else if (activeView === 'account') {
@@ -744,6 +711,12 @@ export default function App() {
     }
   }, [compareList]);
 
+  const compareCopy = {
+    fr: { product: 'Produit', removed: 'retiré du comparateur', added: 'ajouté au comparateur', limit: "Limite atteinte : vous pouvez comparer jusqu'à 4 produits simultanément.", cleared: 'Le comparateur a été vidé', cart: 'ajouté au panier !' },
+    en: { product: 'Product', removed: 'removed from comparison', added: 'added to comparison', limit: 'Limit reached: you can compare up to 4 products at once.', cleared: 'Comparison cleared', cart: 'added to cart!' },
+    de: { product: 'Produkt', removed: 'aus dem Vergleich entfernt', added: 'zum Vergleich hinzugefügt', limit: 'Limit erreicht: Sie können bis zu 4 Produkte gleichzeitig vergleichen.', cleared: 'Vergleich geleert', cart: 'in den Warenkorb gelegt!' },
+    es: { product: 'Producto', removed: 'eliminado de la comparación', added: 'añadido a la comparación', limit: 'Límite alcanzado: puedes comparar hasta 4 productos a la vez.', cleared: 'Comparación vaciada', cart: 'añadido al carrito!' }
+  }[currentLang] || {};
   const showCompareToast = (msg) => {
     setCompareToastMsg(msg);
     setTimeout(() => {
@@ -755,15 +728,15 @@ export default function App() {
     setCompareList((prev) => {
       if (prev.includes(productId)) {
         const prod = CATALOG_PRODUCTS.find((p) => p.id === productId);
-        showCompareToast(`« ${prod?.name || 'Produit'} » retiré du comparateur`);
+        showCompareToast(`« ${prod?.name || compareCopy.product} » ${compareCopy.removed}`);
         return prev.filter((id) => id !== productId);
       }
       if (prev.length >= 4) {
-        showCompareToast('Limite atteinte : vous pouvez comparer jusqu\'à 4 produits simultanément.');
+        showCompareToast(compareCopy.limit);
         return prev;
       }
       const prod = CATALOG_PRODUCTS.find((p) => p.id === productId);
-      showCompareToast(`« ${prod?.name || 'Produit'} » ajouté au comparateur (${prev.length + 1}/4)`);
+      showCompareToast(`« ${prod?.name || compareCopy.product} » ${compareCopy.added} (${prev.length + 1}/4)`);
       return [...prev, productId];
     });
   };
@@ -774,7 +747,7 @@ export default function App() {
 
   const handleClearCompare = () => {
     setCompareList([]);
-    showCompareToast('Le comparateur a été vidé');
+    showCompareToast(compareCopy.cleared);
   };
 
   // Abandoned Cart Recovery (Exit-Intent)
@@ -835,7 +808,7 @@ export default function App() {
             points: user.loyaltyPoints ?? 0,
             referralCode: user.loyaltyCode || ''
           }));
-          if (user.role === 'admin' && isAdminPath(window.location.pathname)) {
+          if ((user.role === 'admin' || user.role === 'support') && isAdminPath(window.location.pathname)) {
             setActiveView('admin');
           }
           apiFetchLoyaltyMe().then((account) => {
@@ -861,7 +834,7 @@ export default function App() {
   // Strict route protection: If current view or URL is admin but user is not admin, kick out immediately
   useEffect(() => {
     if (isAdminPath(window.location.pathname) || activeView === 'admin') {
-      if (!currentUser || currentUser.role !== 'admin') {
+      if (!currentUser || currentUser.role !== 'admin' && currentUser.role !== 'support') {
         setActiveView('home');
         if (window.location.pathname !== '/') {
           window.history.replaceState({}, '', '/');
@@ -1008,6 +981,33 @@ export default function App() {
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cartSubtotal]);
+
+  // Server persistence for wishlist/compare when signed in: merge local
+  // and server lists once per login, then push changes (debounced by the
+  // effect itself; failures keep local state, never fake success).
+  const savedListSyncRef = useRef(null);
+  useEffect(() => {
+    if (!currentUser?.id) { savedListSyncRef.current = null; return; }
+    if (savedListSyncRef.current === currentUser.id) return;
+    savedListSyncRef.current = currentUser.id;
+    (async () => {
+      try {
+        const [serverWishlist, serverCompare] = await Promise.all([
+          apiFetchSavedList('wishlist'), apiFetchSavedList('compare')
+        ]);
+        setWishlist((local) => [...new Set([...(serverWishlist || []), ...local])].slice(0, 100));
+        setCompareList((local) => [...new Set([...(serverCompare || []), ...local])].slice(0, 4));
+      } catch { /* offline or session expired: local lists remain */ }
+    })();
+  }, [currentUser?.id]);
+  useEffect(() => {
+    if (!currentUser?.id || savedListSyncRef.current !== currentUser.id) return;
+    const timer = setTimeout(() => {
+      apiSaveSavedList('wishlist', wishlist).catch(() => {});
+      apiSaveSavedList('compare', compareList).catch(() => {});
+    }, 600);
+    return () => clearTimeout(timer);
+  }, [wishlist, compareList, currentUser?.id]);
 
   // Cart operations with variant support and canonical ID resolution
   const handleAddToCart = (product, quantity = 1, variant = null) => {
@@ -1375,7 +1375,7 @@ export default function App() {
   };
 
   const handleOpenAdmin = () => {
-    if (!currentUser || currentUser.role !== 'admin') {
+    if (!currentUser || currentUser.role !== 'admin' && currentUser.role !== 'support') {
       return;
     }
     setActiveView('admin');
@@ -1437,6 +1437,9 @@ export default function App() {
 
   return (
     <div className="app-layout">
+      <a className="skip-link" href="#main-content">
+        {currentLang === 'en' ? 'Skip to content' : currentLang === 'de' ? 'Zum Inhalt springen' : currentLang === 'es' ? 'Saltar al contenido' : 'Aller au contenu'}
+      </a>
       {/* Top EU Shipping & Free Delivery Announcement Bar */}
       <AnnouncementBar
         cartSubtotal={cartSubtotal}
@@ -1471,6 +1474,7 @@ export default function App() {
         onLogout={handleLogout}
         onOpenAdmin={handleOpenAdmin}
         onOpenAccount={handleOpenAccount}
+        onMobileMenuChange={setIsMobileMenuOpen}
         isDarkMode={isDarkMode}
         onToggleDarkMode={handleToggleDarkMode}
       />
@@ -1505,7 +1509,7 @@ export default function App() {
       )}
 
       {/* Main Content */}
-      <main>
+      <main id="main-content">
         {activeView === 'admin' ? (
           /* ========================================================
              EXECUTIVE ADMIN BACK-OFFICE VIEW (/admin)
@@ -1624,7 +1628,7 @@ export default function App() {
               <div className="container">
                 <SectionHeader
                   title={ts.shopByCategory || 'Shop by Category'}
-                  subtitle={ts.shopByCategorySub || 'Explore practical unbranded gadgets across 7 collections.'}
+                  subtitle={ts.shopByCategorySub || 'Explore practical gadgets across 7 collections.'}
                   actionText={ts.viewAll || 'View all'}
                   onAction={() => handleOpenShop('all')}
                 />
@@ -1902,6 +1906,7 @@ export default function App() {
       <ChatWidget
         lang={currentLang}
         isCheckoutOpen={isCheckoutOpen}
+        isSuppressed={Boolean(selectedProduct || isCartOpen || isCheckoutOpen || isAuthModalOpen || isLegalOpen || isTrackingOpen || isCompareModalOpen || isWishlistOpen || isLoyaltyOpen || isAboutOpen || isReassuranceOpen || isAbandonedCartOpen || isMobileMenuOpen)}
         onOpenTracking={() => setIsTrackingOpen(true)}
         onOpenShop={handleOpenShop}
         onOpenReassurance={() => setIsReassuranceOpen(true)}
@@ -1909,6 +1914,7 @@ export default function App() {
 
       {/* Floating Product Comparison Bar */}
       <CompareFloatingBar
+        lang={currentLang}
         compareList={compareList}
         products={CATALOG_PRODUCTS}
         onOpenCompare={() => setIsCompareModalOpen(true)}
@@ -1926,7 +1932,7 @@ export default function App() {
             products={CATALOG_PRODUCTS}
             onAddToCart={(prod) => {
               handleAddToCart(prod, 1);
-              showCompareToast(`« ${prod.name} » ajouté au panier !`);
+              showCompareToast(`« ${prod.name} » ${compareCopy.cart}`);
             }}
             onRemoveItem={handleRemoveCompareItem}
             onClearAll={handleClearCompare}

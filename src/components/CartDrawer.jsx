@@ -98,11 +98,11 @@ export default function CartDrawer({
         </div>
 
         {/* Drawer Body */}
-        <div className="drawer-body">
+        <div className="drawer-body cart-drawer-body-scroll" style={{ minHeight: 0, scrollPaddingBottom: '1.25rem', paddingBottom: '1.25rem' }}>
           {/* Interactive Free Shipping Tier Tracker */}
           {safeItems.length > 0 && (
-            <div className={`shipping-progress-box ${isFreeDelivery ? 'tier-unlocked' : ''}`}>
-              <div className="shipping-progress-text">
+            <div className={`shipping-progress-box cart-free-delivery-progress ${isFreeDelivery ? 'tier-unlocked' : ''}`} style={{ flexShrink: 0, minWidth: 0, boxSizing: 'border-box' }}>
+              <div className="shipping-progress-text" style={{ flexWrap: 'wrap', gap: '0.35rem' }}>
                 {isFreeDelivery ? (
                   <span className="shipping-unlocked-banner">
                     <Sparkles size={16} color="#059669" />
@@ -113,7 +113,7 @@ export default function CartDrawer({
                     {tc.freeShippingPrefix || 'Noch'} <strong>{formatPrice(remainingForFree)}</strong> {tc.freeShippingSuffix || 'für kostenlosen Versand'}
                   </span>
                 )}
-                <span className="progress-percent-badge">{Math.round(progressPercent)}%</span>
+                <span className="progress-percent-badge" style={{ flexShrink: 0 }}>{Math.round(progressPercent)}%</span>
               </div>
 
               <div className="progress-bar-bg">
@@ -124,7 +124,7 @@ export default function CartDrawer({
               </div>
 
               {/* Milestone Markers */}
-              <div className="shipping-milestones">
+              <div className="shipping-milestones" style={{ flexWrap: 'wrap', gap: '0.35rem' }}>
                 <span className="milestone-label">0 €</span>
                 <span className={`milestone-label ${subtotal >= 20 ? 'passed' : ''}`}>20 €</span>
                 <span className={`milestone-label ${isFreeDelivery ? 'passed' : ''}`}>
@@ -159,7 +159,7 @@ export default function CartDrawer({
               </button>
             </div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', flexShrink: 0 }}>
               {safeItems.map((item) => (
                 <div key={item.key || item.id} className="cart-item">
                   <img
@@ -174,9 +174,9 @@ export default function CartDrawer({
                     <div className="cart-item-title">{item.name}</div>
                     {(item.selectedSize || item.selectedColor) && (
                       <div className="cart-item-variant">
-                        {item.selectedSize && <span>{lang === 'de' ? 'Größe' : lang === 'en' ? 'Size' : 'Taille'} : <strong>{item.selectedSize}</strong></span>}
+                        {item.selectedSize && <span>{lang === 'fr' ? 'Taille' : lang === 'en' ? 'Size' : lang === 'es' ? 'Talla' : 'Größe'} : <strong>{item.selectedSize}</strong></span>}
                         {item.selectedSize && item.selectedColor && <span> • </span>}
-                        {item.selectedColor && <span>{lang === 'de' ? 'Farbe' : lang === 'en' ? 'Color' : 'Couleur'} : <strong>{item.selectedColor}</strong></span>}
+                        {item.selectedColor && <span>{lang === 'fr' ? 'Couleur' : lang === 'en' ? 'Color' : lang === 'es' ? 'Color' : 'Farbe'} : <strong>{item.selectedColor}</strong></span>}
                       </div>
                     )}
                     <div className="cart-item-price">
@@ -220,13 +220,13 @@ export default function CartDrawer({
 
           {/* 1-Click Upsell Impulse Item with Free Shipping Catalyst */}
           {safeItems.length > 0 && !isUpsellInCart && upsellProduct && (
-            <div className="cart-upsell-card">
+            <div className="cart-upsell-card cart-upsell-card-safe" style={{ flexShrink: 0, flexWrap: 'wrap', marginBottom: '0.25rem', boxSizing: 'border-box' }}>
               <img
                 src={upsellProduct.image}
                 alt={upsellProduct.name}
                 className="cart-upsell-img"
               />
-              <div className="cart-upsell-info" style={{ flex: 1 }}>
+              <div className="cart-upsell-info" style={{ flex: '1 1 130px', minWidth: 0 }}>
                 <div className="cart-upsell-header-badge">
                   {remainingForFree > 0 && remainingForFree <= 15 ? (
                     <span className="catalyst-badge">⚡ {tc.freeShippingSuffix || 'Artikel für kostenlosen Versand'}</span>
@@ -275,11 +275,11 @@ export default function CartDrawer({
                 <span>
                   {isFreeDelivery ? (
                     <span className="free-shipping-tag">
-                      <span className="old-shipping-price">3.90 €</span>
+                      <span className="old-shipping-price">{formatPrice(3.9)}</span>
                       <strong>{tc.free || tCart.free || 'FREE'}</strong>
                     </span>
                   ) : (
-                    '3.90 €'
+                    formatPrice(standardShippingFee)
                   )}
                 </span>
               </div>
@@ -314,7 +314,8 @@ export default function CartDrawer({
                       setPromoBusy(false);
                     }
                   }}
-                  style={{ display: 'flex', gap: '0.5rem' }}
+                  className="cart-promo-form"
+                  style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}
                 >
                   <input
                     type="text"
@@ -322,9 +323,18 @@ export default function CartDrawer({
                     onChange={(e) => setPromoInput(e.target.value)}
                     placeholder={lang === 'fr' ? 'Code promo personnel' : lang === 'de' ? 'Persönlicher Aktionscode' : lang === 'es' ? 'Código promocional personal' : 'Personal promo code'}
                     aria-label={lang === 'fr' ? 'Code promo' : 'Promo code'}
-                    style={{ flex: 1, padding: '0.55rem 0.75rem', borderRadius: '8px', border: '1px solid #E4E9F2', fontSize: '0.8125rem' }}
+                    className="cart-promo-input"
+                    style={{ flex: '1 1 140px', minWidth: 0, padding: '0.55rem 0.75rem', borderRadius: '8px', border: '1px solid #E4E9F2', fontSize: '0.8125rem', boxSizing: 'border-box' }}
                   />
-                  <button type="submit" className="btn btn-outline btn-sm" disabled={promoBusy || !promoInput.trim()}>
+                  <button
+                    type="submit"
+                    className="btn btn-outline btn-sm cart-promo-apply-btn"
+                    disabled={promoBusy || !promoInput.trim()}
+                    aria-disabled={promoBusy || !promoInput.trim()}
+                    style={(promoBusy || !promoInput.trim())
+                      ? { flexShrink: 0, background: '#e2e8f0', color: '#334155', borderColor: '#94a3b8', opacity: 1, cursor: 'not-allowed' }
+                      : { flexShrink: 0 }}
+                  >
                     {lang === 'fr' ? 'Appliquer' : lang === 'de' ? 'Anwenden' : lang === 'es' ? 'Aplicar' : 'Apply'}
                   </button>
                 </form>
@@ -358,6 +368,7 @@ export default function CartDrawer({
             {/* Checkout CTA */}
             <button
               className="btn btn-primary btn-block btn-lg checkout-cta-btn"
+              style={{ flexWrap: 'wrap', whiteSpace: 'normal', minWidth: 0 }}
               onClick={onProceedToCheckout}
             >
               <ShieldCheck size={18} />
@@ -365,10 +376,10 @@ export default function CartDrawer({
               <ArrowRight size={16} />
             </button>
 
-            <div className="cart-trust-microcopy">
+            <div className="cart-trust-microcopy" style={{ flexWrap: 'wrap' }}>
               <span>{tc.sslPill || '🔒 256-Bit SSL-Zahlung'}</span>
               <span>•</span>
-              <span>{tc.dispatchPill || 'Lieferung 5–9 Werktage'}</span>
+              <span>{lang === 'fr' ? 'Livraison 5 à 9 jours ouvrés' : lang === 'en' ? 'Delivery 5 to 9 business days' : lang === 'es' ? 'Entrega en 5 a 9 días laborables' : 'Lieferung 5 bis 9 Werktage'}</span>
               <span>•</span>
               <span>{tc.warrantyPill || '2 Jahre EU-Garantie'}</span>
             </div>

@@ -69,10 +69,33 @@ class MemoryRateLimiter {
 }
 
 // Pre-configured rate limiters for different sensitivity levels
+function envLimit(name, fallback) {
+  const parsed = Number.parseInt(process.env[name] || '', 10);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
+}
+
 export const authRateLimiter = new MemoryRateLimiter(
   15 * 60 * 1000, // 15 minutes window
-  10,             // max 10 attempts per 15 min per IP, per endpoint
+  envLimit('AUTH_RATE_MAX', 10), // max attempts per 15 min per IP, per endpoint
   'Trop de tentatives d’authentification. Veuillez patienter 15 minutes avant de réessayer.',
+  { keyByPath: true }
+).middleware();
+
+// SMS OTP: per-IP caps on top of the per-phone DB caps (cooldown,
+// hourly limit, attempt cap) enforced in the auth routes. Env-tunable
+// for tests/ops; defaults are the production values.
+
+export const otpRequestRateLimiter = new MemoryRateLimiter(
+  15 * 60 * 1000,
+  envLimit('OTP_REQUEST_RATE_MAX', 10),
+  'Trop de demandes de code SMS. Veuillez patienter avant de réessayer.',
+  { keyByPath: true }
+).middleware();
+
+export const otpVerifyRateLimiter = new MemoryRateLimiter(
+  15 * 60 * 1000,
+  envLimit('OTP_VERIFY_RATE_MAX', 20),
+  'Trop de tentatives de vérification. Veuillez patienter avant de réessayer.',
   { keyByPath: true }
 ).middleware();
 
@@ -102,6 +125,6 @@ export const reviewsRateLimiter = new MemoryRateLimiter(
 
 export const generalApiRateLimiter = new MemoryRateLimiter(
   1 * 60 * 1000,  // 1 minute window
-  120,            // max 120 API requests per minute per IP
+  envLimit('GENERAL_RATE_MAX', 120), // max API requests per minute per IP
   'Trop de requêtes vers le serveur. Ralentissez vos actions.'
 ).middleware();

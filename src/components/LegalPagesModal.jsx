@@ -20,13 +20,13 @@ export default function LegalPagesModal({ isOpen, onClose, initialTab = 'cgv', l
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="product-detail-modal" style={{ maxWidth: '820px' }} onClick={(e) => e.stopPropagation()}>
+      <div className="product-detail-modal legal-pages-modal" style={{ width: '100%', boxSizing: 'border-box', minWidth: 0 }} onClick={(e) => e.stopPropagation()}>
         <button className="modal-close-btn" onClick={onClose} aria-label={tl.close || 'Close'}>
           <X size={20} />
         </button>
 
-        <div className="modal-scroll-content">
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.75rem', marginBottom: '1.5rem' }}>
+        <div className="modal-scroll-content legal-pages-content" style={{ minWidth: 0, overflowWrap: 'anywhere' }}>
+          <div className="legal-pages-tabs" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.75rem', paddingRight: '2.75rem', marginBottom: '1.5rem', boxSizing: 'border-box' }}>
             <button
               className={`category-tab ${activeTab === 'faq' ? 'active' : ''}`}
               onClick={() => setActiveTab('faq')}
@@ -87,42 +87,42 @@ export default function LegalPagesModal({ isOpen, onClose, initialTab = 'cgv', l
 
           {activeTab === 'shipping' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', fontSize: '0.875rem', color: '#334155', lineHeight: 1.6 }}>
-              <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a' }}>
+              <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a', margin: 0, overflowWrap: 'anywhere' }}>
                 {tl.shipping?.title || 'Shipping & Delivery Policy'}
               </h2>
-              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.shipping?.p1Title}</h4>
+              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a', margin: 0, overflowWrap: 'anywhere' }}>{tl.shipping?.p1Title}</h4>
               <p>{tl.shipping?.p1}</p>
-              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.shipping?.p2Title}</h4>
+              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a', margin: 0, overflowWrap: 'anywhere' }}>{tl.shipping?.p2Title}</h4>
               <p>{tl.shipping?.p2}</p>
-              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.shipping?.p3Title}</h4>
+              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a', margin: 0, overflowWrap: 'anywhere' }}>{tl.shipping?.p3Title}</h4>
               <p>{tl.shipping?.p3}</p>
             </div>
           )}
 
           {activeTab === 'cgv' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', fontSize: '0.875rem', color: '#334155', lineHeight: 1.6 }}>
-              <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a' }}>
+              <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a', margin: 0, overflowWrap: 'anywhere' }}>
                 {tl.cgv?.title || 'Terms & Conditions'}
               </h2>
-              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.cgv?.p1Title}</h4>
+              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a', margin: 0, overflowWrap: 'anywhere' }}>{tl.cgv?.p1Title}</h4>
               <p>{tl.cgv?.p1}</p>
-              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.cgv?.p2Title}</h4>
+              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a', margin: 0, overflowWrap: 'anywhere' }}>{tl.cgv?.p2Title}</h4>
               <p>{tl.cgv?.p2}</p>
-              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.cgv?.p3Title}</h4>
+              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a', margin: 0, overflowWrap: 'anywhere' }}>{tl.cgv?.p3Title}</h4>
               <p>{tl.cgv?.p3}</p>
-              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.cgv?.p4Title}</h4>
+              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a', margin: 0, overflowWrap: 'anywhere' }}>{tl.cgv?.p4Title}</h4>
               <p>{tl.cgv?.p4}</p>
             </div>
           )}
 
           {activeTab === 'retractation' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', fontSize: '0.875rem', color: '#334155', lineHeight: 1.6 }}>
-              <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a' }}>
+              <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a', margin: 0, overflowWrap: 'anywhere' }}>
                 {tl.retractation?.title || '14-Day Right of Withdrawal'}
               </h2>
-              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.retractation?.p1Title}</h4>
+              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a', margin: 0, overflowWrap: 'anywhere' }}>{tl.retractation?.p1Title}</h4>
               <p>{tl.retractation?.p1}</p>
-              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.retractation?.p2Title}</h4>
+              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a', margin: 0, overflowWrap: 'anywhere' }}>{tl.retractation?.p2Title}</h4>
               <p>{tl.retractation?.p2}</p>
               {legalReturnsLines(legal).length > 0 ? (
                 <p>{legalReturnsLines(legal).join(', ')}</p>
@@ -135,31 +135,31 @@ export default function LegalPagesModal({ isOpen, onClose, initialTab = 'cgv', l
                       ? 'La etiqueta y la dirección de devolución se enviarán tras validar tu solicitud.'
                       : 'Return label and address are sent after your request is validated.'}</p>
               )}
-              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.retractation?.p3Title}</h4>
+              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a', margin: 0, overflowWrap: 'anywhere' }}>{tl.retractation?.p3Title}</h4>
               <p>{tl.retractation?.p3}</p>
             </div>
           )}
 
           {activeTab === 'rgpd' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', fontSize: '0.875rem', color: '#334155', lineHeight: 1.6 }}>
-              <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a' }}>
+              <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a', margin: 0, overflowWrap: 'anywhere' }}>
                 {tl.rgpd?.title || 'Privacy Policy & GDPR'}
               </h2>
-              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.rgpd?.p1Title}</h4>
+              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a', margin: 0, overflowWrap: 'anywhere' }}>{tl.rgpd?.p1Title}</h4>
               <p>{tl.rgpd?.p1}</p>
-              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.rgpd?.p2Title}</h4>
+              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a', margin: 0, overflowWrap: 'anywhere' }}>{tl.rgpd?.p2Title}</h4>
               <p>{tl.rgpd?.p2}</p>
-              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.rgpd?.p3Title}</h4>
+              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a', margin: 0, overflowWrap: 'anywhere' }}>{tl.rgpd?.p3Title}</h4>
               <p>{tl.rgpd?.p3}</p>
             </div>
           )}
 
           {activeTab === 'mentions' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', fontSize: '0.875rem', color: '#334155', lineHeight: 1.6 }}>
-              <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a' }}>
+              <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a', margin: 0, overflowWrap: 'anywhere' }}>
                 {tl.mentions?.title || 'Legal Notice / Imprint'}
               </h2>
-              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.mentions?.p1Title}</h4>
+              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a', margin: 0, overflowWrap: 'anywhere' }}>{tl.mentions?.p1Title}</h4>
               {legal?.configured ? (
                 <div>
                   {legalEntityLines(legal).map((line, i) => (
@@ -172,11 +172,28 @@ export default function LegalPagesModal({ isOpen, onClose, initialTab = 'cgv', l
                     </p>
                   )}
                 </div>
+              ) : legal === null ? (
+                <p className="legal-placeholder-note" role="status" style={{ margin: 0, padding: '0.65rem 0.85rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', fontSize: '0.8125rem' }}>
+                  {lang === 'fr' ? 'Chargement des informations légales...' : lang === 'en' ? 'Loading legal information...' : lang === 'es' ? 'Cargando la información legal...' : 'Rechtliche Angaben werden geladen...'}
+                </p>
               ) : (
-                <p>{legalPlaceholder(lang)}</p>
+                <p className="legal-placeholder-note" role="status" style={{ margin: 0, padding: '0.65rem 0.85rem', background: '#fffbeb', border: '1px solid #fde68a', borderRadius: '10px', fontSize: '0.8125rem', color: '#92400e' }}>
+                  {legalPlaceholder(lang)}
+                </p>
               )}
-              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a' }}>{tl.mentions?.p2Title}</h4>
-              <p>{tl.mentions?.p2}</p>
+              <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#0f172a', margin: 0, overflowWrap: 'anywhere' }}>{tl.mentions?.p2Title}</h4>
+              <p style={{ margin: 0, overflowWrap: 'anywhere' }}>
+                {(tl.mentions?.p2 || '').replace(/https?:\/\/\S+/, '').trim()}{' '}
+                <a
+                  href="https://ec.europa.eu/consumers/odr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="legal-odr-link"
+                  style={{ display: 'inline-block', maxWidth: '100%', overflowWrap: 'anywhere', wordBreak: 'break-all', whiteSpace: 'normal', color: '#1d4ed8', textDecoration: 'underline' }}
+                >
+                  ec.europa.eu/consumers/odr
+                </a>
+              </p>
             </div>
           )}
         </div>

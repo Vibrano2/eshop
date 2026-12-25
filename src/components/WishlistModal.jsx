@@ -27,13 +27,13 @@ export default function WishlistModal({
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
-        aria-label={ts.wishlistTitle || 'Wishlist'}
+        aria-label={ts.wishlistTitle || (lang === 'fr' ? "Liste d'envies" : lang === 'en' ? 'Wishlist' : lang === 'es' ? 'Lista de favoritos' : 'Wunschliste')}
       >
         <div className="cart-drawer-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', minWidth: 0 }}>
             <Heart size={20} color="#ef4444" fill="#ef4444" />
-            <h2 style={{ margin: 0, fontSize: '1.125rem', fontWeight: 700 }}>
-              {ts.wishlistTitle || 'Wishlist'} ({items.length})
+            <h2 className="wishlist-modal-title" style={{ margin: 0, fontSize: '1.125rem', fontWeight: 700, minWidth: 0, overflowWrap: 'anywhere' }}>
+              {`${ts.wishlistTitle || (lang === 'fr' ? "Liste d'envies" : lang === 'en' ? 'Wishlist' : lang === 'es' ? 'Lista de favoritos' : 'Wunschliste')} (${items.length})`}
             </h2>
           </div>
           <button
@@ -51,10 +51,10 @@ export default function WishlistModal({
             <div style={{ textAlign: 'center', padding: '3rem 1.25rem', color: '#64748b' }}>
               <Heart size={42} color="#cbd5e1" style={{ marginBottom: '0.75rem' }} />
               <h3 style={{ margin: '0 0 0.5rem', color: '#0f172a', fontSize: '1.05rem' }}>
-                {ts.wishlistEmpty || 'Your wishlist is currently empty.'}
+                {ts.wishlistEmpty || (lang === 'fr' ? "Votre liste d'envies est vide." : lang === 'en' ? 'Your wishlist is currently empty.' : lang === 'es' ? 'Tu lista de favoritos está vacía.' : 'Ihre Wunschliste ist leer.')}
               </h3>
               <p style={{ margin: 0, fontSize: '0.875rem', lineHeight: 1.5 }}>
-                {ts.wishlistEmptyDesc || 'Save favorite items to view or add them to cart anytime.'}
+                {ts.wishlistEmptyDesc || (lang === 'fr' ? 'Enregistrez vos articles favoris pour les retrouver facilement.' : lang === 'en' ? 'Save favorite items to view or add them to cart anytime.' : lang === 'es' ? 'Guarda tus artículos favoritos para verlos o añadirlos al carrito.' : 'Speichern Sie Lieblingsartikel, um sie jederzeit anzusehen oder in den Warenkorb zu legen.')}
               </p>
             </div>
           ) : (
@@ -108,9 +108,8 @@ export default function WishlistModal({
                           fontWeight: 600,
                           color: '#1A1F2B',
                           cursor: 'pointer',
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis',
-                          whiteSpace: 'nowrap'
+                          overflowWrap: 'anywhere',
+                          whiteSpace: 'normal'
                         }}
                       >
                         {name}
@@ -125,7 +124,7 @@ export default function WishlistModal({
                           </span>
                         )}
                       </div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.55rem' }}>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem', marginTop: '0.55rem' }}>
                         <button
                           type="button"
                           onClick={() => {

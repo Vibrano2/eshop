@@ -3,6 +3,39 @@ import { Mail, ArrowRight, CheckCircle, AlertCircle } from 'lucide-react';
 import { apiSubscribeNewsletter } from '../services/api';
 import { TRANSLATIONS } from '../data/translations';
 
+// Slice A local strings (fr/en/de/es) for double opt-in states.
+// French is the fallback.
+const NEWSLETTER_STRINGS = {
+  fr: {
+    pending: 'Presque terminé : cliquez sur le lien de confirmation envoyé à votre adresse e-mail (valable 48 heures). Votre code de bienvenue vous sera remis après confirmation.',
+    unavailable: 'Service e-mail non configuré : l\'inscription à la newsletter est indisponible pour le moment. Aucun e-mail n\'a été envoyé.',
+    already: 'Vous êtes déjà inscrit à la newsletter.',
+    personalCode: 'Votre code personnel :',
+    networkError: 'Erreur réseau. Veuillez réessayer.'
+  },
+  en: {
+    pending: 'Almost done: click the confirmation link sent to your email address (valid 48 hours). Your welcome code will be issued after confirmation.',
+    unavailable: 'Email service is not configured: newsletter signup is currently unavailable. No email has been sent.',
+    already: 'You are already subscribed to the newsletter.',
+    personalCode: 'Your personal code:',
+    networkError: 'Network error. Please try again.'
+  },
+  de: {
+    pending: 'Fast geschafft: Klicken Sie auf den Bestätigungslink in Ihrer E-Mail (48 Stunden gültig). Ihr Willkommenscode wird nach der Bestätigung ausgestellt.',
+    unavailable: 'E-Mail-Dienst nicht konfiguriert: Die Newsletter-Anmeldung ist derzeit nicht verfügbar. Es wurde keine E-Mail gesendet.',
+    already: 'Sie sind bereits für den Newsletter angemeldet.',
+    personalCode: 'Ihr persönlicher Code:',
+    networkError: 'Netzwerkfehler. Bitte versuchen Sie es erneut.'
+  },
+  es: {
+    pending: 'Casi listo: haz clic en el enlace de confirmación enviado a tu correo (válido 48 horas). Tu código de bienvenida se emitirá tras la confirmación.',
+    unavailable: 'Servicio de correo no configurado: la suscripción al boletín no está disponible por el momento. No se ha enviado ningún correo.',
+    already: 'Ya estás suscrito al boletín.',
+    personalCode: 'Tu código personal:',
+    networkError: 'Error de red. Inténtalo de nuevo.'
+  }
+};
+
 export default function NewsletterSection({ onOpenLegal, lang = 'de' }) {
   const [email, setEmail] = useState('');
   const [gdprAccepted, setGdprAccepted] = useState(false);
@@ -12,6 +45,7 @@ export default function NewsletterSection({ onOpenLegal, lang = 'de' }) {
 
   const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
   const tn = t.newsletter || {};
+  const ns = NEWSLETTER_STRINGS[lang] || NEWSLETTER_STRINGS.fr;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -39,22 +73,31 @@ export default function NewsletterSection({ onOpenLegal, lang = 'de' }) {
     setErrorMsg('');
     try {
       const res = await apiSubscribeNewsletter(email);
-      if (res && res.success) {
+      if (res && res.success && res.status === 'pending') {
+        // Double opt-in: no code yet, confirmation email sent.
+        setSuccessMsg(ns.pending);
+        setStatus('success');
+        setEmail('');
+        setGdprAccepted(false);
+      } else if (res && res.success) {
         setSuccessMsg(
           res.promoCode
-            ? `${tn.success || 'Thank you for subscribing!'} ${lang === 'fr' ? 'Votre code personnel :' : lang === 'de' ? 'Ihr persönlicher Code:' : lang === 'es' ? 'Tu código personal:' : 'Your personal code:'} ${res.promoCode}`
-            : (res.message || tn.success || 'Thank you for subscribing!')
+            ? `${ns.already} ${ns.personalCode} ${res.promoCode}`
+            : ns.already
         );
         setStatus('success');
         setEmail('');
         setGdprAccepted(false);
+      } else if (res && (res.status === 503 || res.emailConfigured === false)) {
+        setStatus('error');
+        setErrorMsg(ns.unavailable);
       } else {
         setStatus('error');
-        setErrorMsg(res?.error || 'Subscription failed');
+        setErrorMsg(res?.error || ns.networkError);
       }
     } catch {
       setStatus('error');
-      setErrorMsg('Network error');
+      setErrorMsg(ns.networkError);
     }
   };
 
@@ -68,40 +111,32 @@ export default function NewsletterSection({ onOpenLegal, lang = 'de' }) {
           <h2 className="section-title" style={{ marginBottom: '0.5rem' }}>
             {tn.title || 'Weekly offers & practical finds'}
           </h2>
-          <p style={{ color: '#667085', fontSize: '0.95rem', marginBottom: '1.5rem', maxWidth: '540px', marginLeft: 'auto', marginRight: 'auto' }}>
+          <p className="newsletter-subtitle-text">
             {tn.subtitle || 'Get seasonal promos and helpful new arrivals straight to your inbox.'}
           </p>
 
           {status === 'success' ? (
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', backgroundColor: '#ECFDF5', border: '1px solid #12A66B', color: '#0B6E47', padding: '0.85rem 1.25rem', borderRadius: '10px', fontSize: '0.875rem', fontWeight: 600 }}>
               <CheckCircle size={18} color="#12A66B" />
-              <span>{successMsg || tn.success || 'Thank you for subscribing!'}</span>
+              <span style={{ overflowWrap: 'anywhere' }}>{successMsg || ns.pending}</span>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} style={{ maxWidth: '480px', margin: '0 auto', textAlign: 'left' }}>
-              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <form onSubmit={handleSubmit} className="newsletter-form-mobile">
+              <div className="newsletter-form-row">
                 <input
                   type="email"
                   required
                   placeholder={tn.placeholder || 'your@email.com'}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  style={{
-                    flex: '1 1 240px',
-                    padding: '0.75rem 1rem',
-                    borderRadius: '10px',
-                    border: '1px solid #E4E9F2',
-                    backgroundColor: '#F4F8FF',
-                    fontSize: '0.875rem',
-                    color: '#1A1F2B',
-                    outline: 'none'
-                  }}
+                  className="newsletter-email-input"
+                  style={{ minHeight: 44, minWidth: 0, boxSizing: 'border-box' }}
                 />
                 <button
                   type="submit"
                   className="btn btn-primary"
                   disabled={status === 'loading'}
-                  style={{ flexShrink: 0 }}
+                  style={{ minHeight: 44, flexWrap: 'wrap' }}
                 >
                   {status === 'loading' ? (tn.subscribing || 'Subscribing...') : (
                     <>
@@ -120,7 +155,7 @@ export default function NewsletterSection({ onOpenLegal, lang = 'de' }) {
                     setGdprAccepted(e.target.checked);
                     if (status === 'error') setStatus('idle');
                   }}
-                  style={{ marginTop: '0.18rem', accentColor: '#2272FF', width: 15, height: 15, flexShrink: 0 }}
+                  style={{ marginTop: '0.18rem', accentColor: '#2272FF', width: 20, height: 20, flexShrink: 0 }}
                 />
                 <span>
                   {tn.gdprConsent || 'I agree to receive emails and accept the Privacy Policy (GDPR).'}

@@ -107,16 +107,26 @@ export function initDatabase() {
       email TEXT PRIMARY KEY, promo_code TEXT, created_at TEXT NOT NULL
     );
     CREATE TABLE IF NOT EXISTS users (
-      id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT UNIQUE NOT NULL,
-      password_hash TEXT NOT NULL, salt TEXT NOT NULL,
-      first_name TEXT NOT NULL, last_name TEXT NOT NULL,
+      id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT UNIQUE,
+      password_hash TEXT, salt TEXT,
+      first_name TEXT DEFAULT '', last_name TEXT DEFAULT '',
       phone TEXT DEFAULT '', shipping_address TEXT DEFAULT '',
       postal_code TEXT DEFAULT '', city TEXT DEFAULT '',
       country_code TEXT DEFAULT 'FR', role TEXT DEFAULT 'customer',
       loyalty_code TEXT, created_at TEXT NOT NULL,
       email_verified INTEGER DEFAULT 0,
       email_verification_token_hash TEXT,
-      email_verification_expires_at TEXT
+      email_verification_expires_at TEXT,
+      phone_e164 TEXT, phone_verified INTEGER DEFAULT 0
+    );
+    CREATE TABLE IF NOT EXISTS phone_otps (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, phone_e164 TEXT NOT NULL,
+      code_hash TEXT NOT NULL, purpose TEXT NOT NULL DEFAULT 'login',
+      user_id INTEGER, attempts INTEGER NOT NULL DEFAULT 0,
+      status TEXT NOT NULL DEFAULT 'pending'
+        CHECK (status IN ('pending', 'consumed', 'failed', 'expired', 'locked', 'superseded')),
+      request_ip TEXT, created_at TEXT NOT NULL, expires_at TEXT NOT NULL,
+      consumed_at TEXT
     );
     CREATE TABLE IF NOT EXISTS sessions (
       token TEXT PRIMARY KEY, user_id INTEGER NOT NULL,
@@ -169,6 +179,69 @@ export function initDatabase() {
   addColumnIfMissing('users', 'email_verified', 'INTEGER DEFAULT 0');
   addColumnIfMissing('users', 'email_verification_token_hash', 'TEXT');
   addColumnIfMissing('users', 'email_verification_expires_at', 'TEXT');
+  addColumnIfMissing('users', 'phone_e164', 'TEXT');
+  addColumnIfMissing('users', 'phone_verified', 'INTEGER DEFAULT 0');
+  // Feature stack 2026-12-25 columns (also lazy-ensured by route modules
+  // for DBs created before this; central here so fresh DBs are complete
+  // before any router import order matters).
+  addColumnIfMissing('products', 'is_active', 'INTEGER NOT NULL DEFAULT 1');
+  addColumnIfMissing('products', 'admin_managed', 'INTEGER NOT NULL DEFAULT 0');
+  addColumnIfMissing('product_reviews', 'status', "TEXT NOT NULL DEFAULT 'approved'");
+  addColumnIfMissing('product_reviews', 'moderated_at', 'TEXT');
+  addColumnIfMissing('product_reviews', 'moderated_by', 'TEXT');
+  addColumnIfMissing('orders', 'tracking_number', 'TEXT');
+  addColumnIfMissing('users', 'password_reset_token_hash', 'TEXT');
+  addColumnIfMissing('users', 'password_reset_expires_at', 'TEXT');
+  addColumnIfMissing('newsletter', 'status', "TEXT NOT NULL DEFAULT 'confirmed'");
+  addColumnIfMissing('newsletter', 'confirm_token_hash', 'TEXT');
+  addColumnIfMissing('newsletter', 'confirm_expires_at', 'TEXT');
+  addColumnIfMissing('newsletter', 'unsubscribe_token_hash', 'TEXT');
+  addColumnIfMissing('newsletter', 'consent_at', 'TEXT');
+  addColumnIfMissing('newsletter', 'consent_source', 'TEXT');
+  addColumnIfMissing('newsletter', 'confirmed_at', 'TEXT');
+  addColumnIfMissing('newsletter', 'unsubscribed_at', 'TEXT');
+
+  // Phone-OTP accounts have no email/password yet, so the legacy
+  // NOT NULL constraints on users.email/password_hash/salt/first_name/
+  // last_name must be relaxed. Rebuild once, preserving every row and
+  // column; email stays UNIQUE (SQLite allows multiple NULLs).
+  const userCols = db.prepare('PRAGMA table_info(users)').all();
+  const emailCol = userCols.find((col) => col.name === 'email');
+  if (emailCol && emailCol.notnull === 1) {
+    const shared = [
+      'id', 'email', 'password_hash', 'salt', 'first_name', 'last_name',
+      'phone', 'shipping_address', 'postal_code', 'city', 'country_code',
+      'role', 'loyalty_code', 'created_at', 'email_verified',
+      'email_verification_token_hash', 'email_verification_expires_at',
+      'phone_e164', 'phone_verified'
+    ].filter((name) => userCols.some((col) => col.name === name));
+    db.exec('PRAGMA foreign_keys = OFF;');
+    try {
+      withTransaction(() => {
+        db.exec(`
+          CREATE TABLE users_new (
+            id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT UNIQUE,
+            password_hash TEXT, salt TEXT,
+            first_name TEXT DEFAULT '', last_name TEXT DEFAULT '',
+            phone TEXT DEFAULT '', shipping_address TEXT DEFAULT '',
+            postal_code TEXT DEFAULT '', city TEXT DEFAULT '',
+            country_code TEXT DEFAULT 'FR', role TEXT DEFAULT 'customer',
+            loyalty_code TEXT, created_at TEXT NOT NULL,
+            email_verified INTEGER DEFAULT 0,
+            email_verification_token_hash TEXT,
+            email_verification_expires_at TEXT,
+            phone_e164 TEXT, phone_verified INTEGER DEFAULT 0
+          );
+          INSERT INTO users_new (${shared.join(', ')})
+            SELECT ${shared.join(', ')} FROM users;
+          DROP TABLE users;
+          ALTER TABLE users_new RENAME TO users;
+        `);
+      });
+    } finally {
+      db.exec('PRAGMA foreign_keys = ON;');
+    }
+  }
   addColumnIfMissing('loyalty_accounts', 'user_id', 'INTEGER');
   addColumnIfMissing('order_returns', 'stripe_refund_id', 'TEXT');
   addColumnIfMissing('order_returns', 'refund_status', "TEXT DEFAULT 'pending'");
@@ -220,5 +293,11 @@ export function initDatabase() {
       ON promo_redemptions(code, email);
     CREATE INDEX IF NOT EXISTS idx_orders_status_expires
       ON orders(status, expires_at);
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_users_phone_e164
+      ON users(phone_e164) WHERE phone_e164 IS NOT NULL;
+    CREATE INDEX IF NOT EXISTS idx_phone_otps_phone_created
+      ON phone_otps(phone_e164, created_at);
+    CREATE INDEX IF NOT EXISTS idx_phone_otps_ip_created
+      ON phone_otps(request_ip, created_at);
   `);
 }

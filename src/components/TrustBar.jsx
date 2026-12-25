@@ -17,7 +17,7 @@ export default function TrustBar({ onOpenReassurance, onOpenLegalTab, lang = 'de
         <div className="trust-bar-grid">
           <button
             type="button"
-            className="trust-item-card"
+            className="trust-item-card trust-item-card--mobile-readable"
             onClick={() => handleOpenPolicy('shipping')}
             title={tt.deliveryTitle}
           >
@@ -25,14 +25,14 @@ export default function TrustBar({ onOpenReassurance, onOpenLegalTab, lang = 'de
               <Truck size={20} color="#2272FF" />
             </div>
             <div className="trust-text-wrap">
-              <h3 className="trust-title">{tt.deliveryTitle || '5–9 Days EU Delivery'}</h3>
-              <p className="trust-desc">{tt.deliveryDesc}</p>
+              <h3 className="trust-title trust-title--wrap">{tt.deliveryTitle || '5–9 Days EU Delivery'}</h3>
+              <p className="trust-desc trust-desc--wrap">{tt.deliveryDesc}</p>
             </div>
           </button>
 
           <button
             type="button"
-            className="trust-item-card"
+            className="trust-item-card trust-item-card--mobile-readable"
             onClick={() => handleOpenPolicy('retractation')}
             title={tt.returnsTitle}
           >
@@ -40,14 +40,14 @@ export default function TrustBar({ onOpenReassurance, onOpenLegalTab, lang = 'de
               <RotateCcw size={20} color="#2272FF" />
             </div>
             <div className="trust-text-wrap">
-              <h3 className="trust-title">{tt.returnsTitle || '14-Day Easy Returns'}</h3>
-              <p className="trust-desc">{tt.returnsDesc}</p>
+              <h3 className="trust-title trust-title--wrap">{tt.returnsTitle || '14-Day Easy Returns'}</h3>
+              <p className="trust-desc trust-desc--wrap">{tt.returnsDesc}</p>
             </div>
           </button>
 
           <button
             type="button"
-            className="trust-item-card"
+            className="trust-item-card trust-item-card--mobile-readable"
             onClick={() => handleOpenPolicy('cgv')}
             title={tt.paymentTitle}
           >
@@ -55,14 +55,14 @@ export default function TrustBar({ onOpenReassurance, onOpenLegalTab, lang = 'de
               <Lock size={20} color="#2272FF" />
             </div>
             <div className="trust-text-wrap">
-              <h3 className="trust-title">{tt.paymentTitle || 'Secure Payment'}</h3>
-              <p className="trust-desc">{tt.paymentDesc}</p>
+              <h3 className="trust-title trust-title--wrap">{tt.paymentTitle || 'Secure Payment'}</h3>
+              <p className="trust-desc trust-desc--wrap">{tt.paymentDesc}</p>
             </div>
           </button>
 
           <button
             type="button"
-            className="trust-item-card"
+            className="trust-item-card trust-item-card--mobile-readable"
             onClick={() => handleOpenPolicy('faq')}
             title={tt.warrantyTitle}
           >
@@ -70,8 +70,8 @@ export default function TrustBar({ onOpenReassurance, onOpenLegalTab, lang = 'de
               <Headphones size={20} color="#2272FF" />
             </div>
             <div className="trust-text-wrap">
-              <h3 className="trust-title">{tt.warrantyTitle || 'Helpful Support'}</h3>
-              <p className="trust-desc">{tt.warrantyDesc}</p>
+              <h3 className="trust-title trust-title--wrap">{tt.warrantyTitle || 'Helpful Support'}</h3>
+              <p className="trust-desc trust-desc--wrap">{tt.warrantyDesc}</p>
             </div>
           </button>
         </div>

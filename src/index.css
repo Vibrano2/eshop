@@ -16612,3 +16612,344 @@ body {
 
 
 
+
+/* ==========================================================================
+   MOBILE UI/UX FIXES 2026-12-25
+   No horizontal overflow at 320/360/390/540, tap targets >= 44px,
+   floating widgets below drawers/modals, safe-area aware.
+   ========================================================================== */
+
+/* Layering: compare < chat < cookie < header < drawers/modals */
+.compare-floating-bar-wrap { z-index: 80; }
+.chat-widget-wrapper { z-index: 85; }
+.cookie-consent-banner { z-index: 90; }
+.modal-backdrop, .drawer-backdrop, .auth-modal-backdrop { z-index: 200; }
+.mobile-nav-drawer, .mobile-nav-panel { z-index: 210; }
+.cart-drawer { z-index: 220; }
+
+html, body { overflow-x: clip; }
+*, *::before, *::after { min-width: 0; }
+img, video, iframe, table { max-width: 100%; }
+input, select, textarea { max-width: 100%; }
+
+@media (max-width: 768px) {
+  .container { padding-left: 0.875rem; padding-right: 0.875rem; }
+
+  /* Announcement + header compact */
+  .announcement-bar { padding: 0.35rem 0.5rem; font-size: 0.75rem; }
+  .announcement-text { white-space: normal; text-align: center; }
+  .site-header-modern .container { gap: 0.5rem; }
+  .header-icon-action, .mobile-menu-trigger, .header-user-mobile-btn,
+  .header-cart-action { min-width: 44px; min-height: 44px; }
+  .brand-logo-img { max-height: 34px; width: auto; }
+
+  /* Hero fits 320px */
+  .hero-banner-modern { padding: 1.25rem 0 1.5rem; overflow: clip; }
+  .hero-grid-modern { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .hero-content-modern, .hero-visual-modern { min-width: 0; max-width: 100%; }
+  .hero-title-modern { font-size: clamp(1.55rem, 7.2vw, 2rem); overflow-wrap: break-word; }
+  .hero-subtitle-modern { font-size: 0.95rem; max-width: 100%; overflow-wrap: break-word; }
+  .hero-tag-modern { max-width: 100%; white-space: normal; text-align: center; }
+  .hero-cta-group { flex-direction: column; align-items: stretch; width: 100%; }
+  .btn-hero-primary, .btn-hero-secondary { width: 100%; justify-content: center; min-height: 48px; white-space: normal; text-align: center; }
+  .hero-collage-stage { padding: 0.5rem; }
+  .hero-collage-grid { max-width: 100%; gap: 0.6rem; }
+  .hero-collage-tile { min-width: 0; }
+
+  /* Homepage grids: 2 columns, shorter page */
+  .category-grid-modern, .seven-categories-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem;
+  }
+  .category-card-modern { min-width: 0; }
+  .category-card-title { font-size: 0.85rem; overflow-wrap: break-word; }
+  .trust-bar-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  .trust-item-card { min-height: 44px; }
+  .products-grid-standardized, .catalogue-products-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem;
+  }
+
+  /* Product cards */
+  .product-card-title {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; white-space: normal; min-height: 2.4em;
+  }
+  .product-quick-add-btn { min-height: 44px; }
+  .product-delivery-line { white-space: normal; overflow-wrap: break-word; }
+
+  /* Catalogue controls compact */
+  .catalogue-controls-row { display: flex; flex-wrap: nowrap; gap: 0.5rem; align-items: stretch; }
+  .catalogue-sort-wrap, .catalogue-mobile-filter-btn { flex: 1 1 0; min-height: 44px; }
+  .catalogue-sort-select { width: 100%; min-height: 44px; }
+  .catalogue-inline-search { position: relative; width: 100%; }
+  .catalogue-search-input { width: 100%; min-height: 44px; padding-left: 2.5rem; box-sizing: border-box; }
+  .catalogue-collection-pills-bar, .category-chips-row {
+    overflow-x: auto; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent);
+            mask-image: linear-gradient(to right, #000 88%, transparent);
+  }
+  .catalogue-pagination-bar button, .pagination-num-btn { min-width: 44px; min-height: 44px; }
+
+  /* Chat: icon-only launcher, safe area, never over sticky CTAs */
+  .chat-widget-wrapper { right: 0.75rem; bottom: calc(0.75rem + env(safe-area-inset-bottom)); }
+  .chat-launcher-label { display: none; }
+  .chat-launcher-btn { width: 52px; height: 52px; padding: 0; justify-content: center; border-radius: 50%; }
+  .chat-window-panel { width: calc(100vw - 1.5rem); max-height: calc(100dvh - 6rem); }
+  .chat-quick-topics, .chat-topic-chips { flex-wrap: wrap; }
+  .chat-topic-chip, .quick-topic-btn { min-height: 44px; white-space: normal; }
+
+  /* Compare bar fits, slots shrink */
+  .compare-floating-bar-wrap { bottom: calc(0.5rem + env(safe-area-inset-bottom)); padding: 0 0.5rem; }
+  .compare-floating-bar { padding: 0.55rem 0.65rem; gap: 0.5rem; max-width: 100%; }
+  .compare-bar-sub { display: none; }
+  .compare-slots-row { gap: 0.35rem; overflow-x: auto; justify-content: flex-start; }
+  .compare-slot { min-width: 52px; max-width: 64px; padding: 0.3rem; }
+  .compare-slot-info { display: none; }
+  .compare-slot-remove { min-width: 32px; min-height: 32px; }
+  .compare-bar-actions button { min-height: 44px; white-space: nowrap; }
+
+  /* Cookie banner compact */
+  .cookie-consent-banner { padding: 0.65rem 0.75rem calc(0.65rem + env(safe-area-inset-bottom)); }
+  .cookie-banner-container { gap: 0.6rem; }
+  .cookie-banner-content { flex: 1 1 100%; gap: 0.6rem; }
+  .cookie-banner-icon-wrap { display: none; }
+  .cookie-banner-desc { font-size: 0.78rem; }
+  .cookie-banner-link-btn { white-space: normal; text-align: left; min-height: 32px; }
+  .cookie-banner-actions { width: 100%; flex-wrap: nowrap; gap: 0.45rem; }
+  .cookie-btn { flex: 1 1 0; min-height: 44px; justify-content: center; white-space: normal; padding: 0.5rem 0.4rem; }
+
+  /* Sheets, drawers, modals fit viewport */
+  .modal-backdrop, .auth-modal-backdrop { padding: 0; }
+  .checkout-modal, .product-detail-modal, .auth-modal-card,
+  .legal-modal, .tracking-modal, .wishlist-modal {
+    width: 100%; max-width: 100vw; max-height: 100dvh; border-radius: 0;
+    overflow-x: clip;
+  }
+  .checkout-form { overflow-x: clip; }
+  .checkout-actions-row { flex-wrap: wrap; }
+  .checkout-cta-btn, .checkout-continue-btn { width: 100%; min-height: 50px; white-space: normal; }
+  .cart-drawer { width: 100vw; max-width: 100vw; }
+  .mobile-nav-drawer, .mobile-nav-panel { width: min(88vw, 340px); max-width: 88vw; }
+  .close-drawer-btn, .modal-close-btn, .auth-close-btn, .checkout-header-close {
+    min-width: 44px; min-height: 44px;
+  }
+
+  /* PDP */
+  .pdp-grid { grid-template-columns: minmax(0, 1fr); }
+  .pdp-category-tag { white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .pdp-title { overflow-wrap: break-word; }
+  .pdp-mobile-sticky-name {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; white-space: normal;
+  }
+  .pdp-nav-btn, .pdp-thumb-btn { min-width: 44px; min-height: 44px; }
+
+  /* Footer */
+  .footer-column-links button, .footer-meta-link { min-height: 44px; display: flex; align-items: center; }
+  .copyright-text, .footer-legal-copy { white-space: normal; overflow-wrap: break-word; }
+  .footer-columns-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .footer-bottom-flex { flex-wrap: wrap; gap: 0.5rem; }
+
+  /* Auth */
+  .auth-row-2 { grid-template-columns: minmax(0, 1fr); }
+  .auth-social-btn, .auth-submit-btn { min-height: 48px; width: 100%; }
+  .auth-social-btn:disabled { opacity: 0.45; cursor: not-allowed; filter: grayscale(0.6); }
+  .auth-tabs-nav button { min-height: 44px; }
+
+  /* Generic tap targets + wrapping */
+  button, [role="button"] { touch-action: manipulation; }
+  .section-title { overflow-wrap: break-word; }
+}
+
+@media (max-width: 380px) {
+  .hero-title-modern { font-size: 1.45rem; }
+  .trust-bar-grid { grid-template-columns: minmax(0, 1fr); }
+  .cookie-banner-actions { flex-wrap: wrap; }
+  .cookie-btn { flex: 1 1 40%; }
+  .compare-bar-title { font-size: 0.8rem; }
+}
+
+/* Checkout/cart/auth/tracking/legal mobile classes */
+@media (max-width: 768px) {
+  .checkout-empty-modal, .order-tracking-modal, .legal-pages-modal { width: 100%; max-width: 100vw; }
+  .checkout-payment-summary, .checkout-payment-unavailable { max-width: 100%; overflow-wrap: break-word; }
+  .checkout-pay-btn { min-height: 50px; }
+  .order-tracking-search-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .order-tracking-submit { min-height: 48px; }
+  .legal-pages-content { overflow-wrap: anywhere; }
+  .legal-odr-link { word-break: break-all; min-height: 44px; display: inline-flex; align-items: center; }
+  .cart-drawer-body-scroll { padding-bottom: 1rem; }
+  .cart-promo-apply-btn { min-height: 44px; }
+  .auth-sticky-cta { position: sticky; bottom: 0; background: var(--surface); padding: 0.75rem 0 calc(0.75rem + env(safe-area-inset-bottom)); }
+  .auth-forgot-btn { min-height: 44px; }
+  .auth-phone-input-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .wishlist-modal-title { overflow-wrap: break-word; }
+}
+
+/* Header/chat/compare/cookie/footer/newsletter mobile classes */
+.chat-launcher-wrap { position: relative; display: flex; align-items: center; gap: 0.35rem; }
+.chat-launcher-dismiss {
+  width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+  background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+.chat-launcher-minimized {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--surface); border: 1px solid var(--border); color: var(--blue);
+  display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-md);
+}
+.chat-quick-topics-wrap { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.announcement-bar--clickable { width: 100%; cursor: pointer; }
+.announcement-bar-chevron { flex-shrink: 0; }
+.footer-link-btn { min-height: 44px; }
+.footer-odr-link { min-height: 44px; display: inline-flex; align-items: center; overflow-wrap: anywhere; }
+.footer-email-text { overflow-wrap: anywhere; }
+.newsletter-subtitle-text { max-width: 540px; margin-left: auto; margin-right: auto; overflow-wrap: break-word; }
+.newsletter-form-mobile { max-width: 480px; margin-left: auto; margin-right: auto; width: 100%; }
+.newsletter-form-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.newsletter-email-input {
+  flex: 1 1 200px; min-width: 0; min-height: 48px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text);
+}
+@media (min-width: 769px) {
+  .header-mobile-search-btn, .header-mobile-account-btn, .header-mobile-search-row { display: none !important; }
+}
+@media (max-width: 768px) {
+  .chat-launcher-label--hide-mobile { display: none; }
+  .header-mobile-search-btn, .header-mobile-account-btn {
+    min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .header-mobile-search-row { width: 100%; padding: 0.5rem 0.875rem; }
+  .header-mobile-search-form { display: flex; gap: 0.5rem; }
+  .header-mobile-search-input {
+    flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 0.6rem 0.8rem;
+    border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+  }
+  .header-lang-wrapper--mobile-visible { flex-shrink: 0; }
+  .header-lang-wrapper--mobile-visible button { min-height: 44px; padding: 0.35rem 0.45rem; }
+  .mobile-drawer-close-btn { min-width: 44px; min-height: 44px; }
+  .mobile-drawer-search-input { width: 100%; min-height: 44px; }
+  .compare-slots-row--mobile-shrink { overflow-x: auto; }
+  .compare-bar-actions--mobile-wrap { flex-wrap: wrap; }
+  .cookie-banner-link-btn--full-text { white-space: normal; overflow-wrap: break-word; }
+  .cookie-btn-label { white-space: normal; }
+  .trust-title--wrap, .trust-desc--wrap, .deal-week-desc--wrap { overflow-wrap: break-word; }
+  .deal-countdown-row--wrap, .deal-week-actions--mobile-wrap { flex-wrap: wrap; }
+  .brand-text { display: none; }
+}
+@media (max-width: 380px) {
+  .header-lang-wrapper--mobile-visible .lang-flag, .header-lang-wrapper--mobile-visible svg { display: none; }
+}
+
+/* Catalogue/PDP/card/reviews mobile classes */
+.modal-close-solid {
+  background: var(--surface) !important; border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-md); min-width: 44px; min-height: 44px; z-index: 30;
+}
+.pdp-title-clamp, .pdp-sticky-title-clamp {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.pdp-category-row { display: flex; flex-wrap: wrap; gap: 0.4rem; max-width: 100%; }
+.pdp-category-pill-oneline { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.pdp-specs-table { width: 100%; table-layout: fixed; }
+.pdp-spec-key, .pdp-spec-value { overflow-wrap: break-word; }
+.catalogue-search-field { position: relative; width: 100%; }
+.catalogue-clear-all-btn { min-height: 44px; }
+.catalogue-apply-btn { flex: 1 1 auto; min-height: 48px; }
+.catalogue-filter-footer-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.pagination-btn-touch { min-width: 44px; min-height: 44px; }
+.product-card-touch-target { min-width: 44px; min-height: 44px; }
+.product-card-add-labelled { min-height: 44px; display: inline-flex; align-items: center; gap: 0.35rem; }
+.product-card-title-clamp {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; white-space: normal;
+}
+.product-card-category-oneline { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.product-card-delivery-wrap { white-space: normal; overflow-wrap: break-word; }
+.product-card-no-reviews { font-size: 0.78rem; color: var(--muted); }
+.reviews-empty-compact { padding: 1.25rem 1rem; text-align: center; }
+@media (max-width: 768px) {
+  .catalogue-toolbar-row { display: flex; flex-wrap: nowrap; gap: 0.5rem; align-items: stretch; width: 100%; }
+  .catalogue-toolbar-row > * { flex: 1 1 0; min-width: 0; }
+  .catalogue-chips-scrollfade {
+    overflow-x: auto; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent);
+            mask-image: linear-gradient(to right, #000 88%, transparent);
+  }
+}
+
+/* ==========================================================================
+   SLICE C: ACCESSIBILITY + PERFORMANCE UTILITIES (appended, additive only)
+   ========================================================================== */
+
+/* Screen-reader-only text (used by catalogue search/sort labels). */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Skip link: hidden until keyboard focus. Coordinator: render
+   <a className="skip-link" href="#main-content"> in App.jsx. */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 10000;
+  padding: 0.75rem 1.25rem;
+  background: #0f172a;
+  color: #ffffff;
+  border-radius: 0 0 8px 8px;
+  font-weight: 600;
+}
+.skip-link:focus-visible {
+  top: 0;
+  outline: 3px solid #2272ff;
+  outline-offset: 2px;
+}
+
+/* Stronger, consistent keyboard focus indicator. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #2272ff;
+  outline-offset: 2px;
+}
+
+/* Minimum touch target utility (WCAG 2.5.8 AA is 24px; 44px is comfortable). */
+.touch-target {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Respect reduced motion for transforms/scroll as well as animation. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Skip rendering off-screen product cards until they approach the viewport. */
+.catalogue-products-grid > *,
+.products-grid > *,
+.products-grid-standardized > * {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}

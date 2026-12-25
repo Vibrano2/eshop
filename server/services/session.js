@@ -70,7 +70,7 @@ export function getSessionToken(req) {
  * Reads the 'eshop_session' cookie first, then Authorization: Bearer.
  * Returns the user row (id, email, first_name, last_name, phone,
  * shipping_address, postal_code, city, country_code, role, loyalty_code,
- * email_verified, created_at).
+ * email_verified, phone_e164, phone_verified, created_at).
  */
 export function getSessionUser(req) {
   const token = getSessionToken(req);
@@ -91,7 +91,7 @@ export function getSessionUser(req) {
   const user = db.prepare(`
     SELECT id, email, first_name, last_name, phone, shipping_address,
            postal_code, city, country_code, role, loyalty_code,
-           email_verified, created_at
+           email_verified, phone_e164, phone_verified, created_at
     FROM users WHERE id = ?
   `).get(session.user_id);
   return user || null;

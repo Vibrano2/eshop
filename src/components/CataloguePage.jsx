@@ -33,21 +33,22 @@ export default function CataloguePage({
   onSelectCategory,
   compareList = [],
   onToggleCompare,
-  lang = 'de'
+  lang = 'fr'
 }) {
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [selectedSubcategory, setSelectedSubcategory] = useState(initialSubcategory);
   const [searchQuery, setSearchQuery] = useState(initialSearch);
-  const [minRating, setMinRating] = useState('all');
   const [sortBy, setSortBy] = useState(() => {
     try {
       const urlParams = new URLSearchParams(window.location.search);
       const urlSort = urlParams.get('sort');
-      if (urlSort && ['featured', 'rating', 'price_asc', 'price_desc', 'newest'].includes(urlSort)) {
+      if (urlSort && ['featured', 'price_asc', 'price_desc', 'newest'].includes(urlSort)) {
         return urlSort;
       }
     } catch {}
-    return initialSort || 'featured';
+    return ['featured', 'price_asc', 'price_desc', 'newest'].includes(initialSort)
+      ? initialSort
+      : 'featured';
   });
   const [priceFilter, setPriceFilter] = useState('all'); // all, under25, 25to50, 50to100, over100, custom
   const [minPrice, setMinPrice] = useState('');
@@ -56,7 +57,7 @@ export default function CataloguePage({
   const [currentPage, setCurrentPage] = useState(1);
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
 
-  const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.fr;
   const tc = t.catalogue || {};
 
   // Sync props from outside
@@ -84,7 +85,7 @@ export default function CataloguePage({
         return;
       }
     } catch {}
-    if (initialSort) {
+    if (['featured', 'price_asc', 'price_desc', 'newest'].includes(initialSort)) {
       setSortBy(initialSort);
     }
   }, [initialSort]);
@@ -102,13 +103,19 @@ export default function CataloguePage({
     return getCategoryById(selectedCategory);
   }, [selectedCategory]);
 
+  const selectedSubcategoryLabel = useMemo(() => {
+    if (!selectedSubcategory) return null;
+    const sub = currentCategoryData?.subcategories?.find((item) => item.id === selectedSubcategory);
+    return sub ? getSubcategoryName(sub, lang) : selectedSubcategory;
+  }, [currentCategoryData, selectedSubcategory, lang]);
+
   // SEO & Breadcrumbs
   useEffect(() => {
     const catObj = getCategoryById(selectedCategory);
-    const catName = catObj ? getCategoryName(catObj, lang) : (tc.allProducts || 'Katalog');
-    const subName = selectedSubcategory ? ` • ${selectedSubcategory}` : '';
+    const catName = catObj ? getCategoryName(catObj, lang) : (tc.allProducts || 'Catalogue');
+    const subName = selectedSubcategoryLabel ? ` • ${selectedSubcategoryLabel}` : '';
     const title = `${catName}${subName} — eshopstore.shop`;
-    const desc = catObj?.description?.[lang] || catObj?.description?.de || catObj?.description?.fr || `Katalog ${catName}. Hochwertige Alltagsprodukte mit schnellem Versand direkt aus der EU.`;
+    const desc = catObj?.description?.[lang] || catObj?.description?.de || catObj?.description?.fr || `Catalogue ${catName}. Livraison suivie en Europe en 5 à 9 jours ouvrés.`;
     const canonicalUrl = catObj ? `https://eshopstore.shop/${catObj.slug}` : 'https://eshopstore.shop/shop';
 
     updatePageSEO({
@@ -118,8 +125,8 @@ export default function CataloguePage({
       type: 'website'
     });
 
-    const homeLabel = t.nav?.home || (lang === 'fr' ? 'Accueil' : (lang === 'en' ? 'Home' : 'Startseite'));
-    const shopLabel = t.nav?.shop || (lang === 'fr' ? 'Catalogue' : (lang === 'en' ? 'Catalog' : 'Shop'));
+    const homeLabel = t.nav?.home || 'Accueil';
+    const shopLabel = t.nav?.shop || 'Catalogue';
 
     injectBreadcrumbJsonLd([
       { name: homeLabel, url: '/' },
@@ -137,12 +144,11 @@ export default function CataloguePage({
     return () => {
       clearBreadcrumbJsonLd();
     };
-  }, [selectedCategory, selectedSubcategory, lang, t, tc]);
+  }, [selectedCategory, selectedSubcategory, selectedSubcategoryLabel, lang, t, tc]);
 
   const resetAllFilters = () => {
     setSelectedCategory('all');
     setSelectedSubcategory(null);
-    setMinRating('all');
     setSearchQuery('');
     setSortBy('featured');
     setPriceFilter('all');
@@ -156,13 +162,12 @@ export default function CataloguePage({
     let count = 0;
     if (selectedCategory !== 'all') count++;
     if (selectedSubcategory) count++;
-    if (minRating !== 'all') count++;
     if (priceFilter !== 'all' && priceFilter !== 'custom') count++;
     if (minPrice !== '' || maxPrice !== '') count++;
     if (inStockOnly) count++;
     if (searchQuery.trim()) count++;
     return count;
-  }, [selectedCategory, selectedSubcategory, minRating, priceFilter, minPrice, maxPrice, inStockOnly, searchQuery]);
+  }, [selectedCategory, selectedSubcategory, priceFilter, minPrice, maxPrice, inStockOnly, searchQuery]);
 
   // Main filter & sort logic
   const filteredProducts = useMemo(() => {
@@ -185,14 +190,6 @@ export default function CataloguePage({
         // Subcategory filter
         if (selectedSubcategory && product.subcategory !== selectedSubcategory) {
           return false;
-        }
-
-        // Customer rating filter
-        if (minRating !== 'all') {
-          const threshold = parseFloat(minRating);
-          if ((product.rating || 0) < threshold) {
-            return false;
-          }
         }
 
         // In-stock filter
@@ -227,7 +224,6 @@ export default function CataloguePage({
         return true;
       })
       .sort((a, b) => {
-        if (sortBy === 'rating') return (b.rating || 0) - (a.rating || 0);
         if (sortBy === 'price_asc') return a.price - b.price;
         if (sortBy === 'price_desc') return b.price - a.price;
         if (sortBy === 'newest') return compareProductsByNewest(a, b, products.indexOf(a), products.indexOf(b));
@@ -242,7 +238,6 @@ export default function CataloguePage({
     products,
     selectedCategory,
     selectedSubcategory,
-    minRating,
     inStockOnly,
     priceFilter,
     minPrice,
@@ -255,7 +250,7 @@ export default function CataloguePage({
   // Reset to page 1 whenever filter parameters change
   useEffect(() => {
     setCurrentPage(1);
-  }, [selectedCategory, selectedSubcategory, minRating, inStockOnly, priceFilter, minPrice, maxPrice, searchQuery, sortBy]);
+  }, [selectedCategory, selectedSubcategory, inStockOnly, priceFilter, minPrice, maxPrice, searchQuery, sortBy]);
 
   // Pagination calculation (24 products per page)
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE));
@@ -270,21 +265,23 @@ export default function CataloguePage({
   const endIndexDisplay = Math.min(validCurrentPage * PRODUCTS_PER_PAGE, filteredProducts.length);
 
   // Render Filter Sidebar / Drawer Content
-  const renderFiltersContent = () => (
+  const renderFiltersContent = (inDrawer = false) => (
     <div className="catalogue-filters-inner">
+      {!inDrawer && (
       <div className="filter-header-desktop">
-        <h3 className="filter-panel-title">{tc.filter || 'Filter'}</h3>
+        <h3 className="filter-panel-title">{tc.filter || 'Filtres'}</h3>
         {activeFilterCount > 0 && (
           <button onClick={resetAllFilters} className="filter-reset-link">
             <RotateCcw size={13} />
-            <span>{tc.clearFilters || 'Zurücksetzen'} ({activeFilterCount})</span>
+            <span>{tc.clearFilters || 'Réinitialiser'} ({activeFilterCount})</span>
           </button>
         )}
       </div>
+      )}
 
       {/* 1. Category Filter */}
       <div className="filter-group">
-        <h4 className="filter-group-title">{tc.category || 'Kategorie'}</h4>
+        <h4 className="filter-group-title">{tc.category || 'Catégorie'}</h4>
         <div className="filter-category-list">
           <button
             className={`filter-category-item ${selectedCategory === 'all' ? 'selected' : ''}`}
@@ -293,7 +290,7 @@ export default function CataloguePage({
               setSelectedSubcategory(null);
             }}
           >
-            <span>{tc.allCategories || 'Alle Kategorien'}</span>
+            <span>{tc.allCategories || 'Toutes les catégories'}</span>
             <span className="filter-category-count">{products.length}</span>
           </button>
 
@@ -324,13 +321,13 @@ export default function CataloguePage({
       {/* 2. Subcategory Filter (Contextual if a category is selected) */}
       {currentCategoryData && currentCategoryData.subcategories && currentCategoryData.subcategories.length > 0 && (
         <div className="filter-group">
-          <h4 className="filter-group-title">{tc.subcategory || 'Unterkategorie'}</h4>
+          <h4 className="filter-group-title">{tc.subcategory || 'Sous-catégorie'}</h4>
           <div className="filter-category-list subcategories-filter-list">
             <button
               className={`filter-category-item ${!selectedSubcategory ? 'selected' : ''}`}
               onClick={() => setSelectedSubcategory(null)}
             >
-              <span>{tc.allSubcategories || 'Alle Unterkategorien'}</span>
+              <span>{tc.allSubcategories || 'Toutes les sous-catégories'}</span>
             </button>
             {currentCategoryData.subcategories.map((sub) => {
               const count = products.filter(
@@ -358,10 +355,10 @@ export default function CataloguePage({
 
       {/* 3. Price Filter */}
       <div className="filter-group">
-        <h4 className="filter-group-title">{tc.price || 'Preisspanne'}</h4>
+        <h4 className="filter-group-title">{tc.price || 'Fourchette de prix'}</h4>
         <div className="filter-options-list">
           {[
-            { id: 'all', label: tc.allPrices || 'Alle Preise' },
+            { id: 'all', label: tc.allPrices || 'Tous les prix' },
             { id: 'under25', label: '< 25 €' },
             { id: '25to50', label: '25 € - 50 €' },
             { id: '50to100', label: '50 € - 100 €' },
@@ -413,38 +410,16 @@ export default function CataloguePage({
         </div>
       </div>
 
-      {/* 4. Customer Rating Filter */}
+      {/* 4. In-Stock Filter */}
       <div className="filter-group">
-        <h4 className="filter-group-title">{tc.ratingLabel || 'Customer Rating'}</h4>
-        <div className="filter-options-list">
-          {[
-            { id: 'all', label: tc.allRatings || 'All ratings' },
-            { id: '4', label: tc.rating4Plus || '4★ & up' },
-            { id: '4.5', label: tc.rating45Plus || '4.5★ & up' }
-          ].map((opt) => (
-            <label key={opt.id} className="filter-radio-label">
-              <input
-                type="radio"
-                name="ratingFilter"
-                checked={minRating === opt.id}
-                onChange={() => setMinRating(opt.id)}
-              />
-              <span>{opt.label}</span>
-            </label>
-          ))}
-        </div>
-      </div>
-
-      {/* 5. In-Stock Filter */}
-      <div className="filter-group">
-        <h4 className="filter-group-title">{tc.availability || 'Verfügbarkeit'}</h4>
-        <label className="filter-checkbox-label" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontSize: '0.85rem', color: '#cbd5e1' }}>
+        <h4 className="filter-group-title">{tc.availability || 'Disponibilité'}</h4>
+        <label className="filter-checkbox-label" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontSize: '0.85rem', color: '#334155' }}>
           <input
             type="checkbox"
             checked={inStockOnly}
             onChange={(e) => setInStockOnly(e.target.checked)}
           />
-          <span>{tc.inStockOnly || 'Nur sofort lieferbar'}</span>
+          <span>{tc.inStockOnly || 'En stock uniquement'}</span>
         </label>
       </div>
     </div>
@@ -457,54 +432,62 @@ export default function CataloguePage({
         <div className="catalogue-top-bar">
           <div className="catalogue-top-title-wrap">
             <h1 className="catalogue-heading">
-              {currentCategoryData ? getCategoryName(currentCategoryData, lang) : (tc.allProducts || 'Alle Produkte')}
+              {currentCategoryData ? getCategoryName(currentCategoryData, lang) : (tc.allProducts || 'Tous les produits')}
             </h1>
             {selectedSubcategory && (
               <span className="catalogue-subheading-tag">
-                {selectedSubcategory}
+                {selectedSubcategoryLabel}
               </span>
             )}
           </div>
 
           <div className="catalogue-controls-row">
             {/* Search within catalogue */}
-            <div className="catalogue-inline-search">
-              <Search size={15} color="#94a3b8" />
+            <div className="catalogue-inline-search-wrap catalogue-search-field">
+              <Search size={15} className="catalogue-search-icon" aria-hidden="true" />
+              <label htmlFor="catalogue-search" className="sr-only">
+                {tc.searchPlaceholderShort || 'Rechercher dans le catalogue'}
+              </label>
               <input
-                type="text"
+                id="catalogue-search"
+                type="search"
+                inputMode="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={t.nav?.searchPlaceholder || 'Im Katalog suchen...'}
-                className="catalogue-search-input"
+                placeholder={tc.searchPlaceholderShort || 'Rechercher dans le catalogue'}
+                className="catalogue-inline-search-input"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="catalogue-clear-search-btn"
+                  className="catalogue-search-clear-btn"
+                  aria-label={tc.clearAll || 'Tout effacer'}
                 >
                   <X size={14} />
                 </button>
               )}
             </div>
 
+            {/* Sort + filter stay on one compact row on mobile */}
+            <div className="catalogue-toolbar-row">
             {/* Sorting Select */}
             <div className="catalogue-sort-wrap">
               <ArrowUpDown size={15} color="#64748b" />
               <label htmlFor="catalogue-sort" className="sr-only">
-                {tc.sortBy || 'Sortieren nach'}
+                {tc.sortBy || 'Trier par'}
               </label>
               <select
                 id="catalogue-sort"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
                 className="catalogue-sort-select"
+                aria-label={tc.sortBy || 'Trier par'}
               >
-                <option value="featured">{tc.sortFeatured || 'Empfohlen'}</option>
-                <option value="rating">{tc.sortRating || 'Highest Rated'}</option>
-                <option value="price_asc">{tc.sortPriceAsc || 'Preis: aufsteigend'}</option>
-                <option value="price_desc">{tc.sortPriceDesc || 'Preis: absteigend'}</option>
-                <option value="newest">{tc.sortNewest || 'Neueste zuerst'}</option>
+                <option value="featured">{tc.sortFeatured || 'Sélection'}</option>
+                <option value="price_asc">{tc.sortPriceAsc || 'Prix : croissant'}</option>
+                <option value="price_desc">{tc.sortPriceDesc || 'Prix : décroissant'}</option>
+                <option value="newest">{tc.sortNewest || 'Nouveautés'}</option>
               </select>
             </div>
 
@@ -512,23 +495,23 @@ export default function CataloguePage({
             <button
               className="catalogue-mobile-filter-btn"
               onClick={() => setIsMobileFilterOpen(true)}
-              aria-label={tc.filter || 'Filter öffnen'}
+              aria-label={tc.filter || 'Filtres'}
             >
               <SlidersHorizontal size={16} />
-              <span>{tc.filter || 'Filter'}</span>
+              <span>{tc.filter || 'Filtres'}</span>
               {activeFilterCount > 0 && (
                 <span className="filter-badge-count">{activeFilterCount}</span>
               )}
             </button>
+            </div>
           </div>
         </div>
 
         {/* Quick Collection Pills for 7 Main Categories */}
-        <div className="catalogue-collection-pills-bar" role="tablist" aria-label="Hauptkategorien">
+        <div className="catalogue-collection-pills-bar catalogue-chips-scrollfade" role="group" aria-label={tc.categoriesLabel || 'Catégories'}>
           <button
             type="button"
-            role="tab"
-            aria-selected={selectedCategory === 'all'}
+            aria-pressed={selectedCategory === 'all'}
             className={`collection-pill-btn ${selectedCategory === 'all' ? 'active' : ''}`}
             onClick={() => {
               setSelectedCategory('all');
@@ -536,7 +519,7 @@ export default function CataloguePage({
               onSelectCategory?.('all');
             }}
           >
-            {tc.allCategories || 'Alle'}
+            {tc.allCategories || 'Toutes les catégories'}
           </button>
 
           {MAIN_CATEGORIES.map((cat) => {
@@ -548,8 +531,7 @@ export default function CataloguePage({
               <button
                 key={cat.id}
                 type="button"
-                role="tab"
-                aria-selected={isPillActive}
+                aria-pressed={isPillActive}
                 className={`collection-pill-btn ${isPillActive ? 'active' : ''}`}
                 onClick={() => {
                   setSelectedCategory(cat.id);
@@ -574,12 +556,12 @@ export default function CataloguePage({
           <main className="catalogue-main">
             {/* Results Count & Active Filter Chips */}
             <div className="catalogue-results-header">
-              <span className="results-count">
-                {tc.showing || 'Zeige'} <strong>{startIndexDisplay} - {endIndexDisplay}</strong> {tc.of || 'von'} <strong>{filteredProducts.length}</strong> {tc.products || 'Produkten'}
+              <span className="results-count" role="status" aria-live="polite">
+                {tc.showing || 'Affichage de'} <strong>{startIndexDisplay} - {endIndexDisplay}</strong> {tc.of || 'sur'} <strong>{filteredProducts.length}</strong> {tc.products || 'produits'}
               </span>
               {activeFilterCount > 0 && (
-                <button onClick={resetAllFilters} className="clear-filters-btn">
-                  {tc.clearFilters || 'Filter zurücksetzen'}
+                <button onClick={resetAllFilters} className="clear-filters-btn catalogue-clear-all-btn">
+                  {tc.clearAll || 'Tout effacer'}
                 </button>
               )}
             </div>
@@ -587,13 +569,14 @@ export default function CataloguePage({
             {/* Active Chips */}
             {activeFilterCount > 0 && (
               <div className="catalogue-active-chips-bar">
-                <span className="active-chips-label">{tc.filter || 'Filter'}:</span>
+                <span className="active-chips-label">{tc.filter || 'Filtres'}:</span>
                 <div className="active-chips-list">
                   {selectedCategory !== 'all' && (
                     <span className="filter-chip">
                       <strong>{currentCategoryData ? getCategoryName(currentCategoryData, lang) : selectedCategory}</strong>
                       <button
                         type="button"
+                        aria-label={`${tc.clearAll || 'Tout effacer'}: ${currentCategoryData ? getCategoryName(currentCategoryData, lang) : selectedCategory}`}
                         onClick={() => {
                           setSelectedCategory('all');
                           setSelectedSubcategory(null);
@@ -605,21 +588,11 @@ export default function CataloguePage({
                   )}
                   {selectedSubcategory && (
                     <span className="filter-chip">
-                      <strong>{selectedSubcategory}</strong>
+                      <strong>{selectedSubcategoryLabel}</strong>
                       <button
                         type="button"
+                        aria-label={`${tc.clearAll || 'Tout effacer'}: ${selectedSubcategoryLabel}`}
                         onClick={() => setSelectedSubcategory(null)}
-                      >
-                        ✕
-                      </button>
-                    </span>
-                  )}
-                  {minRating !== 'all' && (
-                    <span className="filter-chip">
-                      {tc.ratingLabel || 'Rating'}: <strong>{minRating}★+</strong>
-                      <button
-                        type="button"
-                        onClick={() => setMinRating('all')}
                       >
                         ✕
                       </button>
@@ -627,9 +600,10 @@ export default function CataloguePage({
                   )}
                   {inStockOnly && (
                     <span className="filter-chip">
-                      <strong>{tc.inStockOnly || 'Sofort lieferbar'}</strong>
+                      <strong>{tc.inStockOnly || 'En stock uniquement'}</strong>
                       <button
                         type="button"
+                        aria-label={`${tc.clearAll || 'Tout effacer'}: ${tc.inStockOnly || 'En stock uniquement'}`}
                         onClick={() => setInStockOnly(false)}
                       >
                         ✕
@@ -652,7 +626,7 @@ export default function CataloguePage({
                     onClick={resetAllFilters}
                     className="clear-all-chips-btn"
                   >
-                    {tc.clearFilters || 'Alle löschen'}
+                    {tc.clearAll || 'Tout effacer'}
                   </button>
                 </div>
               </div>
@@ -679,16 +653,16 @@ export default function CataloguePage({
 
                 {/* Pagination Controls (24 items per page) */}
                 {totalPages > 1 && (
-                  <nav className="catalogue-pagination-bar" aria-label="Katalog-Pagination">
+                  <nav className="catalogue-pagination-bar" aria-label={tc.paginationLabel || 'Pages du catalogue'}>
                     <button
                       type="button"
-                      className="pagination-btn pagination-prev"
+                      className="pagination-btn pagination-prev pagination-btn-touch"
                       disabled={validCurrentPage <= 1}
                       onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                      aria-label={tc.previous || 'Vorherige Seite'}
+                      aria-label={tc.previousPage || 'Page précédente'}
                     >
                       <ChevronLeft size={16} />
-                      <span>{tc.previous || 'Zurück'}</span>
+                      <span>{tc.previous || 'Précédent'}</span>
                     </button>
 
                     <div className="pagination-page-numbers">
@@ -703,7 +677,8 @@ export default function CataloguePage({
                             <button
                               key={pageNum}
                               type="button"
-                              className={`pagination-num-btn ${pageNum === validCurrentPage ? 'active' : ''}`}
+                              className={`pagination-num-btn pagination-btn-touch ${pageNum === validCurrentPage ? 'active' : ''}`}
+                              aria-label={`${tc.page || 'Page'} ${pageNum}`}
                               onClick={() => setCurrentPage(pageNum)}
                               aria-current={pageNum === validCurrentPage ? 'page' : undefined}
                             >
@@ -726,12 +701,12 @@ export default function CataloguePage({
 
                     <button
                       type="button"
-                      className="pagination-btn pagination-next"
+                      className="pagination-btn pagination-next pagination-btn-touch"
                       disabled={validCurrentPage >= totalPages}
                       onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                      aria-label={tc.next || 'Nächste Seite'}
+                      aria-label={tc.nextPage || 'Page suivante'}
                     >
-                      <span>{tc.next || 'Weiter'}</span>
+                      <span>{tc.next || 'Suivant'}</span>
                       <ChevronRight size={16} />
                     </button>
                   </nav>
@@ -740,10 +715,10 @@ export default function CataloguePage({
             ) : (
               <div className="catalogue-empty-state">
                 <Package size={52} className="empty-state-icon" />
-                <h3>{tc.noProducts || 'Keine Produkte gefunden'}</h3>
-                <p>{tc.noProductsDesc || 'Passen Sie Ihre Filterkriterien an, um weitere Artikel zu sehen.'}</p>
+                <h3>{tc.noProducts || 'Aucun produit trouvé'}</h3>
+                <p>{tc.noProductsDesc || 'Essayez de modifier vos critères de filtrage.'}</p>
                 <button onClick={resetAllFilters} className="btn btn-primary">
-                  {tc.clearFilters || 'Filter zurücksetzen'}
+                  {tc.clearFilters || 'Réinitialiser les filtres'}
                 </button>
               </div>
             )}
@@ -759,25 +734,34 @@ export default function CataloguePage({
         >
           <div className="mobile-filter-drawer" onClick={(e) => e.stopPropagation()}>
             <div className="mobile-filter-header">
-              <h3>{tc.filter || 'Filter'}</h3>
+              <h3>{tc.filter || 'Filtres'}</h3>
               <button
                 className="close-drawer-btn"
                 onClick={() => setIsMobileFilterOpen(false)}
-                aria-label={tc.closeFilter || 'Schließen'}
+                aria-label={tc.closeFilter || 'Fermer les filtres'}
               >
                 <X size={20} />
               </button>
             </div>
 
-            <div className="mobile-filter-body">{renderFiltersContent()}</div>
+            <div className="mobile-filter-body">{renderFiltersContent(true)}</div>
 
-            <div className="mobile-filter-footer">
+            <div className="mobile-filter-footer catalogue-filter-footer-actions">
+              {activeFilterCount > 0 && (
+                <button
+                  type="button"
+                  className="btn btn-outline catalogue-clear-all-btn"
+                  onClick={resetAllFilters}
+                >
+                  {tc.clearAll || 'Tout effacer'}
+                </button>
+              )}
               <button
-                className="btn btn-primary"
-                style={{ width: '100%' }}
+                type="button"
+                className="btn btn-primary catalogue-apply-btn"
                 onClick={() => setIsMobileFilterOpen(false)}
               >
-                {filteredProducts.length} {tc.products || 'Produkte'} {tc.showing ? `(${tc.showing})` : ''}
+                {(tc.showProducts || 'Voir {count} produits').replace('{count}', String(filteredProducts.length))}
               </button>
             </div>
           </div>

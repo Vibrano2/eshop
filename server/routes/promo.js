@@ -3,12 +3,35 @@ import { validatePromo } from '../services/promo.js';
 
 const router = Router();
 
+// Rate limit validation attempts per IP so codes cannot be enumerated.
+const promoHits = new Map();
+function promoRateLimiter(req, res, next) {
+  const ip = req.ip || (req.socket && req.socket.remoteAddress) || 'unknown';
+  const now = Date.now();
+  let record = promoHits.get(ip);
+  if (!record || now - record.startTime > 10 * 60 * 1000) {
+    record = { count: 1, startTime: now };
+    promoHits.set(ip, record);
+  } else {
+    record.count += 1;
+  }
+  if (record.count > 30) {
+    return res.status(429).json({
+      valid: false,
+      discountAmount: 0,
+      isFreeShipping: false,
+      message: 'Trop de tentatives. Veuillez réessayer plus tard.'
+    });
+  }
+  return next();
+}
+
 // POST /api/promo/validate
 // Server-only validation. Preview mode: a per-email-limited code may be
 // previewed without an email (the limit is enforced at checkout), but an
 // owner-bound code requires the matching email even to preview. Invalid
 // codes get a generic message that never advertises other codes.
-router.post('/validate', (req, res) => {
+router.post('/validate', promoRateLimiter, (req, res) => {
   try {
     const body = req.body && typeof req.body === 'object' ? req.body : {};
     const { code, subtotal = 0, email = '' } = body;

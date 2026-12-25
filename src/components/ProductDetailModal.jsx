@@ -37,11 +37,55 @@ import {
   getProductName,
   getProductShortDescription,
   getProductBenefits,
-  getProductSpecs,
+  getLocalizedSpecEntries,
   getProductFaq
 } from '../utils/localizeProduct';
 
 const PRODUCTS = RAW_PRODUCTS.map(sanitizeStaticProduct);
+
+// Local strings for review moderation and back-in-stock alerts.
+const LOCAL_COMMERCE = {
+  fr: {
+    pending: 'Merci. Votre avis est en attente de modération et sera visible après validation.',
+    outOfStock: 'Produit épuisé pour le moment.',
+    alertTitle: 'Prévenez-moi quand il revient',
+    alertEmail: 'Votre email',
+    alertConsent: 'J’accepte de recevoir un email quand ce produit revient en stock.',
+    alertButton: 'Créer l’alerte',
+    alertDone: 'Si ce produit est épuisé, nous vous préviendrons par email dès son retour en stock.',
+    alertError: 'Impossible de créer l’alerte. Vérifiez votre email et réessayez.'
+  },
+  en: {
+    pending: 'Thank you. Your review is awaiting moderation and will be visible after approval.',
+    outOfStock: 'This product is currently out of stock.',
+    alertTitle: 'Notify me when it is back',
+    alertEmail: 'Your email',
+    alertConsent: 'I agree to receive an email when this product is back in stock.',
+    alertButton: 'Create alert',
+    alertDone: 'If this product is out of stock, we will email you as soon as it returns.',
+    alertError: 'Could not create the alert. Check your email and try again.'
+  },
+  de: {
+    pending: 'Danke. Ihre Bewertung wartet auf Moderation und wird nach Freigabe sichtbar.',
+    outOfStock: 'Dieses Produkt ist derzeit ausverkauft.',
+    alertTitle: 'Benachrichtigen, wenn wieder verfügbar',
+    alertEmail: 'Ihre E-Mail',
+    alertConsent: 'Ich möchte eine E-Mail erhalten, wenn dieses Produkt wieder verfügbar ist.',
+    alertButton: 'Alarm erstellen',
+    alertDone: 'Wenn dieses Produkt ausverkauft ist, informieren wir Sie per E-Mail, sobald es zurück ist.',
+    alertError: 'Alarm konnte nicht erstellt werden. Prüfen Sie Ihre E-Mail und versuchen Sie es erneut.'
+  },
+  es: {
+    pending: 'Gracias. Tu reseña está pendiente de moderación y será visible tras su aprobación.',
+    outOfStock: 'Este producto está agotado por el momento.',
+    alertTitle: 'Avísame cuando vuelva',
+    alertEmail: 'Tu email',
+    alertConsent: 'Acepto recibir un email cuando este producto vuelva a estar en stock.',
+    alertButton: 'Crear alerta',
+    alertDone: 'Si este producto está agotado, te avisaremos por email en cuanto vuelva.',
+    alertError: 'No se pudo crear la alerta. Comprueba tu email e inténtalo de nuevo.'
+  }
+};
 
 /**
  * Compresses an image file in the browser using HTML5 Canvas
@@ -96,9 +140,9 @@ export default function ProductDetailModal({
   isCompared = false,
   onToggleCompare,
   onOpenCompare,
-  lang = 'de'
+  lang = 'fr'
 }) {
-  const t = TRANSLATIONS[lang] || TRANSLATIONS.de;
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.fr;
   const tpd = t.productDetail || {};
   const tp = t.product || {};
 
@@ -202,6 +246,11 @@ export default function ProductDetailModal({
   const [isSubmittingReview, setIsSubmittingReview] = useState(false);
   const [reviewSuccessMsg, setReviewSuccessMsg] = useState('');
   const [reviewErrorMsg, setReviewErrorMsg] = useState('');
+  const [stockAlertEmail, setStockAlertEmail] = useState('');
+  const [stockAlertConsent, setStockAlertConsent] = useState(false);
+  const [stockAlertMsg, setStockAlertMsg] = useState('');
+  const [stockAlertError, setStockAlertError] = useState('');
+  const [stockAlertSubmitting, setStockAlertSubmitting] = useState(false);
 
   // Extract all customer photos across reviews
   const allCustomerPhotos = React.useMemo(() => {
@@ -257,7 +306,7 @@ export default function ProductDetailModal({
     if (files.length === 0) return;
     const remainingSlots = 3 - reviewPhotos.length;
     if (remainingSlots <= 0) {
-      setReviewErrorMsg('Vous pouvez ajouter jusqu\'à 3 photos au maximum.');
+      setReviewErrorMsg(tpd.maxPhotosError || 'Vous pouvez ajouter jusqu’à 3 photos au maximum.');
       return;
     }
     setIsCompressingPhoto(true);
@@ -268,15 +317,7 @@ export default function ProductDetailModal({
       setReviewPhotos((prev) => [...prev, ...compressedUrls].slice(0, 3));
     } catch (err) {
       console.warn('Image compression error:', err);
-      setReviewErrorMsg(
-        lang === 'fr'
-          ? 'Erreur lors du traitement de votre photo. Assurez-vous qu’il s’agit d’un format d’image valide.'
-          : lang === 'de'
-            ? 'Fehler beim Verarbeiten Ihres Fotos. Bitte verwenden Sie ein gültiges Bildformat.'
-            : lang === 'es'
-              ? 'Error al procesar la foto. Asegúrate de usar un formato de imagen válido.'
-              : 'Error processing your photo. Please ensure it is a valid image format.'
-      );
+      setReviewErrorMsg(tpd.photoError || 'Erreur lors du traitement de votre photo.');
     } finally {
       setIsCompressingPhoto(false);
       if (e.target) e.target.value = '';
@@ -336,7 +377,7 @@ export default function ProductDetailModal({
 
     injectProductJsonLd(product, reviews, url);
 
-    const homeLabel = lang === 'fr' ? 'Accueil' : lang === 'es' ? 'Inicio' : (lang === 'en' ? 'Home' : 'Startseite');
+    const homeLabel = t.nav?.home || 'Accueil';
     injectBreadcrumbJsonLd([
       { name: homeLabel, url: '/' },
       { name: catName, url: `/${catSlug}` },
@@ -359,15 +400,7 @@ export default function ProductDetailModal({
     setReviewSuccessMsg('');
 
     if (!reviewForm.authorName.trim() || !reviewForm.comment.trim()) {
-      setReviewErrorMsg(
-        lang === 'fr'
-          ? 'Veuillez renseigner votre nom et votre commentaire.'
-          : lang === 'de'
-            ? 'Bitte geben Sie Ihren Namen und Ihren Kommentar ein.'
-            : lang === 'es'
-              ? 'Por favor, introduce tu nombre y comentario.'
-              : 'Please enter your name and comment.'
-      );
+      setReviewErrorMsg(tpd.nameCommentRequired || 'Veuillez renseigner votre nom et votre commentaire.');
       return;
     }
 
@@ -379,8 +412,12 @@ export default function ProductDetailModal({
       };
       const res = await apiSubmitProductReview(product.id, payload);
       if (res && res.success) {
-        setReviewSuccessMsg(res.message || 'Votre avis a été enregistré.');
-        if (res.review) {
+        const localCommerce = LOCAL_COMMERCE[lang] || LOCAL_COMMERCE.fr;
+        const isPending = res.status === 'pending' || res.review?.status === 'pending';
+        setReviewSuccessMsg(isPending
+          ? localCommerce.pending
+          : (res.message || tpd.reviewSaved || 'Votre avis a été enregistré.'));
+        if (res.review && !isPending) {
           setReviews((prev) => [res.review, ...prev]);
         }
         if (res.stats) {
@@ -400,10 +437,10 @@ export default function ProductDetailModal({
           setReviewSuccessMsg('');
         }, 3500);
       } else {
-        setReviewErrorMsg(res?.error || 'Erreur lors de la publication.');
+        setReviewErrorMsg(res?.error || tpd.reviewPublishError || 'Erreur lors de la publication.');
       }
     } catch (err) {
-      setReviewErrorMsg('Erreur réseau lors de la publication.');
+      setReviewErrorMsg(tpd.reviewNetworkError || 'Erreur réseau lors de la publication.');
     } finally {
       setIsSubmittingReview(false);
     }
@@ -436,10 +473,42 @@ export default function ProductDetailModal({
     : 0;
   const hasReviews = reviewStats.totalReviews > 0 && reviewStats.averageRating != null;
   const displayBadge = product.badge === 'Best Seller'
-    ? (lang === 'fr' ? 'Sélection' : lang === 'de' ? 'Auswahl' : lang === 'es' ? 'Selección' : 'Featured')
+    ? (tp.bestSeller || 'Sélection')
     : product.badge === 'New'
-      ? (tp.newBadge || 'New')
+      ? (tp.newBadge || 'Nouveau')
       : null;
+
+  const handleStockAlert = async (e) => {
+    e.preventDefault();
+    const localCommerce = LOCAL_COMMERCE[lang] || LOCAL_COMMERCE.fr;
+    setStockAlertMsg('');
+    setStockAlertError('');
+    setStockAlertSubmitting(true);
+    try {
+      const res = await fetch('/api/alerts/back-in-stock', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: stockAlertEmail.trim(),
+          productId: product.id,
+          consent: stockAlertConsent
+        })
+      });
+      const data = await res.json().catch(() => null);
+      if (res.ok && data && data.success) {
+        setStockAlertMsg(data.message || localCommerce.alertDone);
+        setStockAlertEmail('');
+        setStockAlertConsent(false);
+      } else {
+        setStockAlertError((data && data.error) || localCommerce.alertError);
+      }
+    } catch {
+      setStockAlertError(localCommerce.alertError);
+    } finally {
+      setStockAlertSubmitting(false);
+    }
+  };
 
   const handleAddToCartWithVariants = () => {
     const variantInfo = {
@@ -461,7 +530,7 @@ export default function ProductDetailModal({
     <div className="modal-backdrop" onClick={onClose}>
       <div className="product-detail-modal" onClick={(e) => e.stopPropagation()}>
         {/* Close Button */}
-        <button className="modal-close-btn" onClick={onClose} aria-label="Fermer">
+        <button type="button" className="modal-close-btn modal-close-solid" onClick={onClose} aria-label={tpd.close || 'Fermer'} title={tpd.close || 'Fermer'}>
           <X size={20} />
         </button>
 
@@ -480,7 +549,7 @@ export default function ProductDetailModal({
                   )}
                   <img
                     src={selectedImage}
-                    alt={product.altText || product.name}
+                    alt={getProductName(product, lang)}
                     className="pdp-main-image"
                     onError={(e) => {
                       e.currentTarget.src = 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80';
@@ -497,8 +566,8 @@ export default function ProductDetailModal({
                         e.stopPropagation();
                         handlePrevImage();
                       }}
-                      aria-label="Image précédente"
-                      title="Précédent"
+                      aria-label={tpd.previousImage || 'Image précédente'}
+                      title={tpd.previousImage || 'Image précédente'}
                     >
                       <ChevronLeft size={20} />
                     </button>
@@ -509,8 +578,8 @@ export default function ProductDetailModal({
                         e.stopPropagation();
                         handleNextImage();
                       }}
-                      aria-label="Image suivante"
-                      title="Suivant"
+                      aria-label={tpd.nextImage || 'Image suivante'}
+                      title={tpd.nextImage || 'Image suivante'}
                     >
                       <ChevronRight size={20} />
                     </button>
@@ -529,14 +598,14 @@ export default function ProductDetailModal({
                       type="button"
                       className={`pdp-dot ${selectedImage === img ? 'active' : ''}`}
                       onClick={() => setSelectedImage(img)}
-                      aria-label={`Aller à l'image ${idx + 1}`}
+                      aria-label={`${tpd.goToPhoto || 'Aller à l’image'} ${idx + 1}`}
                     />
                   ))}
                 </div>
               )}
 
               {galleryList.length > 1 && (
-                <div className="pdp-thumbs" role="tablist" aria-label="Galerie photos du produit">
+                <div className="pdp-thumbs" role="tablist" aria-label={tpd.galleryLabel || 'Galerie photos du produit'}>
                   {galleryList.map((img, idx) => (
                     <button
                       key={idx}
@@ -545,7 +614,7 @@ export default function ProductDetailModal({
                       aria-selected={selectedImage === img}
                       className={`pdp-thumb-btn ${selectedImage === img ? 'active' : ''}`}
                       onClick={() => setSelectedImage(img)}
-                      title={`Afficher photo ${idx + 1}`}
+                      title={`${tpd.showPhoto || 'Afficher la photo'} ${idx + 1}`}
                     >
                       <picture style={{ display: 'contents' }}>
                         {img && /\.(jpe?g|png)$/i.test(img) && (
@@ -553,7 +622,7 @@ export default function ProductDetailModal({
                         )}
                         <img
                           src={img}
-                          alt={`${product.name} vue ${idx + 1}`}
+                          alt={`${getProductName(product, lang)} ${idx + 1}`}
                           className="pdp-thumb-img"
                           loading="lazy"
                           onError={(e) => {
@@ -583,7 +652,7 @@ export default function ProductDetailModal({
               >
                 <Truck size={16} />
                 <span>
-                  {lang === 'fr' ? 'Livraison suivie en Europe (5 à 9 jours ouvrés)' : lang === 'de' ? 'Versand mit Tracking in Europa (5–9 Werktage)' : lang === 'es' ? 'Envío con seguimiento en Europa (5–9 días laborables)' : 'Tracked delivery in Europe (5–9 business days)'}
+                  {tpd.trackedDeliveryNote || 'Livraison suivie en Europe (5 à 9 jours ouvrés)'}
                 </span>
               </div>
             </div>
@@ -591,8 +660,8 @@ export default function ProductDetailModal({
             {/* Details Column */}
             <div className="pdp-details">
               {/* Category & Badges */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem' }}>
-                <span className="pdp-category-tag">
+              <div className="pdp-category-row" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem', flexWrap: 'wrap' }}>
+                <span className="pdp-category-tag pdp-category-pill-oneline">
                   {catObj ? getCategoryName(catObj, lang) : (product.categoryLabel || product.category)}
                 </span>
                 {hasReviews ? (
@@ -602,8 +671,8 @@ export default function ProductDetailModal({
                     <span>({reviewStats.totalReviews} {tp.reviews || 'reviews'})</span>
                   </div>
                 ) : (
-                  <span style={{ fontSize: '0.8125rem', color: '#64748b' }}>
-                    {lang === 'fr' ? 'Aucun avis pour le moment' : lang === 'de' ? 'Noch keine Bewertungen' : lang === 'es' ? 'Aún no hay opiniones' : 'No reviews yet'}
+                  <span className="pdp-no-reviews-compact" style={{ fontSize: '0.8125rem', color: '#64748b' }}>
+                    {tpd.noReviewsYet || tp.noReviewsYet || 'Aucun avis pour le moment'}
                   </span>
                 )}
                 {displayBadge && (
@@ -613,7 +682,7 @@ export default function ProductDetailModal({
                 )}
               </div>
 
-              <h2 className="pdp-title">{getProductName(product, lang)}</h2>
+              <h2 className="pdp-title pdp-title-clamp">{getProductName(product, lang)}</h2>
 
               {/* Pricing */}
               <div className="pdp-price-box" style={{ flexWrap: 'wrap', alignItems: 'baseline', gap: '0.5rem' }}>
@@ -621,11 +690,11 @@ export default function ProductDetailModal({
                 {product.compareAtPrice && product.compareAtPrice > product.price && (
                   <>
                     <span className="pdp-old-price">{formatPrice(product.compareAtPrice)}</span>
-                    <span className="pdp-save-badge">{tpd.saveBadge || 'Save'} -{discountPercent}%</span>
+                    <span className="pdp-save-badge">{tpd.saveBadge || 'Économisez'} {discountPercent}%</span>
                   </>
                 )}
                 <span style={{ fontSize: '0.8125rem', color: '#667085', fontWeight: 500 }}>
-                  {lang === 'de' ? 'inkl. MwSt. • Versandkostenfrei ab 40 €' : lang === 'fr' ? 'TTC (TVA incluse) • Livraison offerte dès 40 €' : lang === 'es' ? 'IVA incl. • Envío gratis desde 40 €' : 'Incl. VAT • Free EU shipping over €40'}
+                  {tpd.vatShippingNote || 'TTC (TVA incluse) • Livraison offerte dès 40 €'}
                 </span>
               </div>
 
@@ -638,7 +707,7 @@ export default function ProductDetailModal({
               {product.colors && product.colors.length > 0 && (
                 <div className="pdp-variant-block">
                   <div className="pdp-variant-header">
-                    <span className="pdp-variant-label">{tpd.color || 'Farbe:'}</span>
+                    <span className="pdp-variant-label">{tpd.color || 'Couleur :'}</span>
                     <span className="pdp-variant-chosen">{selectedColor}</span>
                   </div>
                   <div className="pdp-color-swatches">
@@ -660,7 +729,7 @@ export default function ProductDetailModal({
               {product.sizes && product.sizes.length > 0 && (
                 <div className="pdp-variant-block">
                   <div className="pdp-variant-header">
-                    <span className="pdp-variant-label">{tpd.size || 'Größe:'}</span>
+                    <span className="pdp-variant-label">{tpd.size || 'Taille :'}</span>
                     <span className="pdp-variant-chosen">{selectedSize}</span>
                   </div>
                   <div className="pdp-size-chips">
@@ -693,7 +762,7 @@ export default function ProductDetailModal({
               {/* Quantity & Actions */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '1.5rem', marginTop: '1rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                  <span style={{ fontSize: '0.875rem', fontWeight: 600 }}>{tpd.quantity || 'Menge:'}</span>
+                  <span style={{ fontSize: '0.875rem', fontWeight: 600 }}>{tpd.quantity || 'Quantité :'}</span>
                   <div className="qty-control">
                     <button
                       className="qty-btn"
@@ -719,7 +788,7 @@ export default function ProductDetailModal({
                     onClick={handleAddToCartWithVariants}
                   >
                     <ShoppingBag size={18} />
-                    <span>{tpd.addToCart || tp.addToCart || 'In den Warenkorb'}</span>
+                    <span>{tpd.addToCart || tp.addToCart || 'Ajouter au panier'}</span>
                   </button>
 
                   <button
@@ -727,9 +796,61 @@ export default function ProductDetailModal({
                     onClick={handleDirectCheckoutWithVariants}
                   >
                     <Zap size={18} color="#fbbf24" />
-                    <span>{tpd.buyNow || tp.buyNow || 'Jetzt kaufen'}</span>
+                    <span>{tpd.buyNow || tp.buyNow || 'Acheter maintenant'}</span>
                   </button>
                 </div>
+
+                {product.stock === 0 && (
+                  <form
+                    onSubmit={handleStockAlert}
+                    style={{
+                      display: 'flex', flexDirection: 'column', gap: '0.5rem',
+                      border: '1px solid #e2e8f0', borderRadius: '10px',
+                      padding: '0.85rem', boxSizing: 'border-box', minWidth: 0
+                    }}
+                  >
+                    <strong style={{ fontSize: '0.875rem' }}>
+                      {(LOCAL_COMMERCE[lang] || LOCAL_COMMERCE.fr).outOfStock}
+                    </strong>
+                    <span style={{ fontSize: '0.8125rem', color: '#475569' }}>
+                      {(LOCAL_COMMERCE[lang] || LOCAL_COMMERCE.fr).alertTitle}
+                    </span>
+                    <input
+                      type="email"
+                      required
+                      autoComplete="email"
+                      placeholder={(LOCAL_COMMERCE[lang] || LOCAL_COMMERCE.fr).alertEmail}
+                      className="form-input"
+                      style={{ width: '100%', minWidth: 0, minHeight: 44, boxSizing: 'border-box' }}
+                      value={stockAlertEmail}
+                      onChange={(e) => setStockAlertEmail(e.target.value)}
+                    />
+                    <label style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start', fontSize: '0.8125rem', color: '#475569', minHeight: 44 }}>
+                      <input
+                        type="checkbox"
+                        required
+                        checked={stockAlertConsent}
+                        onChange={(e) => setStockAlertConsent(e.target.checked)}
+                        style={{ width: 20, height: 20, flexShrink: 0, marginTop: 2 }}
+                      />
+                      <span>{(LOCAL_COMMERCE[lang] || LOCAL_COMMERCE.fr).alertConsent}</span>
+                    </label>
+                    {stockAlertMsg && (
+                      <p style={{ fontSize: '0.8125rem', color: '#065f46', margin: 0 }}>{stockAlertMsg}</p>
+                    )}
+                    {stockAlertError && (
+                      <p style={{ fontSize: '0.8125rem', color: '#b91c1c', margin: 0 }}>{stockAlertError}</p>
+                    )}
+                    <button
+                      type="submit"
+                      className="btn btn-secondary"
+                      disabled={stockAlertSubmitting}
+                      style={{ minHeight: 44, width: '100%' }}
+                    >
+                      {(LOCAL_COMMERCE[lang] || LOCAL_COMMERCE.fr).alertButton}
+                    </button>
+                  </form>
+                )}
 
                 {onToggleCompare && (
                   <div className="pdp-compare-action-wrap">
@@ -739,7 +860,7 @@ export default function ProductDetailModal({
                       onClick={() => onToggleCompare(product.id)}
                     >
                       <ArrowLeftRight size={16} />
-                      <span>{isCompared ? (tpd.compareRemove || 'Aus dem Vergleich entfernen') : (tpd.compareAdd || 'Zum Vergleich hinzufügen')}</span>
+                      <span>{isCompared ? (tpd.compareRemove || 'Retirer du comparateur') : (tpd.compareAdd || 'Ajouter au comparateur')}</span>
                     </button>
                     {isCompared && onOpenCompare && (
                       <button
@@ -747,7 +868,7 @@ export default function ProductDetailModal({
                         className="pdp-compare-view-link"
                         onClick={onOpenCompare}
                       >
-                        {tpd.openCompare || 'Vergleich öffnen ➔'}
+                        {tpd.openCompare || 'Ouvrir le comparateur ➔'}
                       </button>
                     )}
                   </div>
@@ -757,7 +878,7 @@ export default function ProductDetailModal({
               {/* Micro-Reassurance Icons */}
               <div
                 onClick={onOpenReassurance}
-                title="Garantien"
+                title={t.nav?.guarantees || 'Garanties'}
                 style={{
                   display: 'grid',
                   gridTemplateColumns: 'repeat(3, 1fr)',
@@ -776,46 +897,54 @@ export default function ProductDetailModal({
               >
                 <div>
                   <Truck size={16} style={{ margin: '0 auto 2px', color: '#1e3a8a' }} />
-                  <div style={{ fontWeight: 600 }}>{tpd.expressEU || '5–9 days EU delivery'}</div>
+                  <div style={{ fontWeight: 600 }}>{tpd.expressEU || 'Livré en 5 à 9 jours ouvrés'}</div>
                 </div>
                 <div>
                   <ShieldCheck size={16} style={{ margin: '0 auto 2px', color: '#10b981' }} />
-                  <div style={{ fontWeight: 600 }}>{tpd.warranty2y || '2-Year EU Warranty'}</div>
+                  <div style={{ fontWeight: 600 }}>{tpd.warranty2y || 'Garantie 2 ans'}</div>
                 </div>
                 <div>
                   <RotateCcw size={16} style={{ margin: '0 auto 2px', color: '#ea580c' }} />
-                  <div style={{ fontWeight: 600 }}>{tpd.returns14d || '14-Day Returns'}</div>
+                  <div style={{ fontWeight: 600 }}>{tpd.returns14d || 'Retours 14 jours'}</div>
                 </div>
               </div>
 
               {/* Specs Table */}
-              {Object.keys(getProductSpecs(product, lang)).length > 0 && (
-                <div style={{ marginBottom: '1.5rem' }}>
-                  <h4 style={{ fontSize: '0.875rem', fontWeight: 700, marginBottom: '0.5rem' }}>
-                    {tpd.specsTitle || 'Specifications'}
-                  </h4>
-                  <table style={{ width: '100%', fontSize: '0.8125rem', borderCollapse: 'collapse' }}>
-                    <tbody>
-                      {Object.entries(getProductSpecs(product, lang)).map(([key, val]) => (
-                        <tr key={key} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                          <td style={{ padding: '0.4rem 0', color: '#64748b', fontWeight: 500, width: '40%' }}>
-                            {key}
-                          </td>
-                          <td style={{ padding: '0.4rem 0', fontWeight: 600, color: '#1e293b' }}>
-                            {val}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
+              {(() => {
+                const specEntries = getLocalizedSpecEntries(
+                  product,
+                  lang,
+                  catObj ? getCategoryName(catObj, lang) : (product.categoryLabel || product.category)
+                );
+                if (specEntries.length === 0) return null;
+                return (
+                  <div style={{ marginBottom: '1.5rem' }}>
+                    <h4 style={{ fontSize: '0.875rem', fontWeight: 700, marginBottom: '0.5rem' }}>
+                      {tpd.specsTitle || 'Caractéristiques'}
+                    </h4>
+                    <table className="pdp-specs-table" style={{ width: '100%', fontSize: '0.8125rem', borderCollapse: 'collapse' }}>
+                      <tbody>
+                        {specEntries.map(([key, val]) => (
+                          <tr key={key} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                            <td className="pdp-spec-key" style={{ padding: '0.4rem 0', color: '#64748b', fontWeight: 500, width: '40%' }}>
+                              {key}
+                            </td>
+                            <td className="pdp-spec-value" style={{ padding: '0.4rem 0', fontWeight: 600, color: '#1e293b' }}>
+                              {val}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                );
+              })()}
 
               {/* Accordion FAQ */}
               {getProductFaq(product, lang).length > 0 && (
                 <div style={{ marginBottom: '1.5rem' }}>
                   <h4 style={{ fontSize: '0.875rem', fontWeight: 700, marginBottom: '0.5rem' }}>
-                    {tpd.faqTitle || 'Frequently Asked Questions'}
+                    {tpd.faqTitle || 'Questions fréquentes'}
                   </h4>
                   {getProductFaq(product, lang).map((item, idx) => {
                     const isOpen = openFaqIndex === idx;
@@ -849,14 +978,14 @@ export default function ProductDetailModal({
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
                       <h4 style={{ fontSize: '1rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-                        {tpd.reviewsTitle || 'Verified Customer Reviews'}
+                        {tpd.reviewsTitle || 'Avis clients vérifiés'}
                       </h4>
                       <span style={{ fontSize: '0.75rem', background: '#ecfdf5', color: '#059669', padding: '0.15rem 0.5rem', borderRadius: '9999px', fontWeight: 700 }}>
                         ✓ EU
                       </span>
                     </div>
                     <p style={{ fontSize: '0.8125rem', color: '#667085', margin: 0 }}>
-                      {lang === 'de' ? 'Kundenbewertungen direkt aus unserem Shop-System.' : lang === 'fr' ? 'Avis publiés directement par nos acheteurs.' : lang === 'es' ? 'Opiniones enviadas directamente por compradores.' : 'Customer reviews submitted through our store.'}
+                      {tpd.reviewsIntro || 'Avis publiés directement par nos acheteurs.'}
                     </p>
                   </div>
 
@@ -876,11 +1005,12 @@ export default function ProductDetailModal({
                     }}
                   >
                     <Edit3 size={14} />
-                    <span>{showReviewForm ? (t.nav?.close || 'Close') : (lang === 'de' ? 'Bewertung schreiben' : lang === 'fr' ? 'Donner mon avis' : lang === 'es' ? 'Escribir opinión' : 'Write a review')}</span>
+                    <span>{showReviewForm ? (t.nav?.close || 'Fermer') : (tpd.writeReview || 'Donner mon avis')}</span>
                   </button>
                 </div>
 
-                {/* Overall Score & Rating Breakdown Grid */}
+                {/* Overall Score & Rating Breakdown Grid (only with real reviews) */}
+                {hasReviews ? (
                 <div style={{
                   display: 'grid',
                   gridTemplateColumns: 'minmax(110px, 1fr) 2fr',
@@ -894,9 +1024,9 @@ export default function ProductDetailModal({
                 }}>
                   <div style={{ textAlign: 'center' }}>
                     <div style={{ fontSize: '2.25rem', fontWeight: 900, color: '#1e3a8a', lineHeight: 1 }}>
-                      {hasReviews ? Number(reviewStats.averageRating).toFixed(1) : '—'}
+                      {Number(reviewStats.averageRating).toFixed(1)}
                     </div>
-                    {hasReviews && (
+                    {(
                       <div style={{ display: 'flex', justifyContent: 'center', gap: '2px', margin: '0.35rem 0' }}>
                         {[1, 2, 3, 4, 5].map((star) => (
                           <Star
@@ -909,9 +1039,7 @@ export default function ProductDetailModal({
                       </div>
                     )}
                     <div style={{ fontSize: '0.75rem', color: '#64748b' }}>
-                      {hasReviews
-                        ? `${reviewStats.totalReviews} ${tp.reviews || 'avis'}`
-                        : (lang === 'fr' ? 'Aucun avis pour le moment' : lang === 'de' ? 'Noch keine Bewertungen' : lang === 'es' ? 'Aún no hay opiniones' : 'No reviews yet')}
+                      {`${reviewStats.totalReviews} ${tp.reviews || 'avis'}`}
                     </div>
                   </div>
 
@@ -938,6 +1066,13 @@ export default function ProductDetailModal({
                     })}
                   </div>
                 </div>
+                ) : (
+                  !isLoadingReviews && (
+                    <p className="pdp-no-reviews-compact" style={{ fontSize: '0.875rem', color: '#64748b', margin: '0 0 1rem' }}>
+                      {tpd.noReviewsForItem || 'Aucun avis pour cet article pour le moment.'}
+                    </p>
+                  )
+                )}
 
                 {/* Interactive Review Submission Form */}
                 {showReviewForm && (
@@ -949,13 +1084,13 @@ export default function ProductDetailModal({
                     marginBottom: '1.25rem'
                   }}>
                     <h5 style={{ fontSize: '0.9375rem', fontWeight: 800, color: '#1e3a8a', marginBottom: '0.75rem' }}>
-                      {lang === 'fr' ? 'Partager votre retour d’expérience' : lang === 'de' ? 'Teilen Sie Ihre Erfahrung' : lang === 'es' ? 'Comparte tu experiencia' : 'Share your experience'}
+                      {tpd.shareExperience || 'Partager votre retour d’expérience'}
                     </h5>
 
                     {/* Star Picker */}
                     <div style={{ marginBottom: '1rem' }}>
                       <label style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 600, marginBottom: '0.35rem', color: '#334155' }}>
-                        {lang === 'fr' ? 'Votre note globale * :' : lang === 'de' ? 'Ihre Gesamtbewertung *:' : lang === 'es' ? 'Tu valoración *:' : 'Your overall rating *:'}
+                        {tpd.yourRating || 'Votre note globale * :'}
                       </label>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                         {[1, 2, 3, 4, 5].map((s) => (
@@ -972,7 +1107,7 @@ export default function ProductDetailModal({
                               padding: '2px',
                               lineHeight: 1
                             }}
-                            title={`${s} étoiles sur 5`}
+                            title={`${s} ${tpd.starsOf5 || 'étoiles sur 5'}`}
                           >
                             <Star
                               size={24}
@@ -991,12 +1126,12 @@ export default function ProductDetailModal({
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '0.75rem', marginBottom: '0.75rem' }}>
                       <div>
                         <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, marginBottom: '0.25rem', color: '#475569' }}>
-                          Votre Nom ou Prénom * :
+                          {tpd.nameLabel || 'Votre nom ou prénom * :'}
                         </label>
                         <input
                           type="text"
                           required
-                          placeholder="Ex: Sophie M."
+                          placeholder={tpd.namePlaceholder || 'Ex : Sophie M.'}
                           className="form-input"
                           value={reviewForm.authorName}
                           onChange={(e) => setReviewForm({ ...reviewForm, authorName: e.target.value })}
@@ -1006,11 +1141,11 @@ export default function ProductDetailModal({
 
                       <div>
                         <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, marginBottom: '0.25rem', color: '#475569' }}>
-                          Adresse Email (non publiée) :
+                          {tpd.emailLabel || 'Adresse e-mail (non publiée) :'}
                         </label>
                         <input
                           type="email"
-                          placeholder="Ex: sophie@example.com"
+                          placeholder="sophie@example.com"
                           className="form-input"
                           value={reviewForm.authorEmail}
                           onChange={(e) => setReviewForm({ ...reviewForm, authorEmail: e.target.value })}
@@ -1020,11 +1155,11 @@ export default function ProductDetailModal({
 
                       <div>
                         <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, marginBottom: '0.25rem', color: '#475569' }}>
-                          N° Commande (optionnel) :
+                          {tpd.orderLabel || 'N° de commande (optionnel) :'}
                         </label>
                         <input
                           type="text"
-                          placeholder="Ex: EU-184150"
+                          placeholder="EU-184150"
                           className="form-input"
                           value={reviewForm.orderNumber}
                           onChange={(e) => setReviewForm({ ...reviewForm, orderNumber: e.target.value })}
@@ -1035,11 +1170,11 @@ export default function ProductDetailModal({
 
                     <div style={{ marginBottom: '0.75rem' }}>
                       <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, marginBottom: '0.25rem', color: '#475569' }}>
-                        Titre de votre avis :
+                        {tpd.reviewTitleLabel || 'Titre de votre avis :'}
                       </label>
                       <input
                         type="text"
-                        placeholder="Ex: Confort exceptionnel et expédition rapide !"
+                        placeholder={tpd.titlePlaceholder || 'Ex : Confort exceptionnel et expédition rapide !'}
                         className="form-input"
                         value={reviewForm.title}
                         onChange={(e) => setReviewForm({ ...reviewForm, title: e.target.value })}
@@ -1049,12 +1184,12 @@ export default function ProductDetailModal({
 
                     <div style={{ marginBottom: '0.75rem' }}>
                       <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, marginBottom: '0.25rem', color: '#475569' }}>
-                        Votre commentaire détaillé * :
+                        {tpd.commentLabel || 'Votre commentaire détaillé * :'}
                       </label>
                       <textarea
                         required
                         rows={3}
-                        placeholder="Décrivez votre expérience d'utilisation, la qualité des finitions..."
+                        placeholder={tpd.commentPlaceholder || 'Décrivez votre expérience d’utilisation...'}
                         className="form-input"
                         value={reviewForm.comment}
                         onChange={(e) => setReviewForm({ ...reviewForm, comment: e.target.value })}
@@ -1067,10 +1202,10 @@ export default function ProductDetailModal({
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.35rem' }}>
                         <label style={{ fontSize: '0.75rem', fontWeight: 600, color: '#475569', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                           <Camera size={14} color="#2563eb" />
-                          <span>Photos réelles du produit (max 3) :</span>
+                          <span>{tpd.photosLabel || 'Photos réelles du produit (max 3) :'}</span>
                         </label>
                         <span style={{ fontSize: '0.7rem', color: '#94a3b8' }}>
-                          {reviewPhotos.length} / 3 photos
+                          {reviewPhotos.length} / 3
                         </span>
                       </div>
 
@@ -1103,16 +1238,16 @@ export default function ProductDetailModal({
                           {isCompressingPhoto ? (
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#2563eb', fontSize: '0.75rem', fontWeight: 600 }}>
                               <Loader2 size={15} className="spin-icon" />
-                              <span>Optimisation et compression de la photo...</span>
+                              <span>{tpd.compressingPhoto || 'Optimisation de la photo...'}</span>
                             </div>
                           ) : (
                             <>
                               <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#334155', fontSize: '0.75rem', fontWeight: 600 }}>
                                 <Camera size={16} color="#2563eb" />
-                                <span>Ajouter des photos de votre produit reçu</span>
+                                <span>{tpd.addPhotos || 'Ajouter des photos de votre produit reçu'}</span>
                               </div>
                               <span style={{ fontSize: '0.6875rem', color: '#94a3b8', marginTop: '0.2rem' }}>
-                                Déballage, produit en situation • Compression automatique haute fidélité
+                                {tpd.addPhotosHint || 'Déballage, produit en situation. Compression automatique.'}
                               </span>
                             </>
                           )}
@@ -1137,13 +1272,13 @@ export default function ProductDetailModal({
                             >
                               <img
                                 src={imgUrl}
-                                alt={`Aperçu photo ${pIdx + 1}`}
+                                alt={`${tpd.photoPreview || 'Aperçu photo'} ${pIdx + 1}`}
                                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                               />
                               <button
                                 type="button"
                                 onClick={() => handleRemoveReviewPhoto(pIdx)}
-                                title="Supprimer cette photo"
+                                title={tpd.removePhoto || 'Supprimer cette photo'} aria-label={tpd.removePhoto || 'Supprimer cette photo'}
                                 style={{
                                   position: 'absolute',
                                   top: '2px',
@@ -1189,7 +1324,7 @@ export default function ProductDetailModal({
                         className="btn btn-outline btn-sm"
                         onClick={() => setShowReviewForm(false)}
                       >
-                        Annuler
+                        {tpd.cancel || 'Annuler'}
                       </button>
                       <button
                         type="submit"
@@ -1200,12 +1335,12 @@ export default function ProductDetailModal({
                         {isSubmittingReview ? (
                           <>
                             <Loader2 size={14} className="spin-icon" />
-                            <span>Publication...</span>
+                            <span>{tpd.publishing || 'Publication...'}</span>
                           </>
                         ) : (
                           <>
                             <CheckCircle2 size={14} />
-                            <span>Publier mon avis vérifié</span>
+                            <span>{tpd.publishReview || 'Publier mon avis'}</span>
                           </>
                         )}
                       </button>
@@ -1226,11 +1361,11 @@ export default function ProductDetailModal({
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
                         <Camera size={16} color="#2563eb" />
                         <span style={{ fontSize: '0.8125rem', fontWeight: 800, color: '#1e293b' }}>
-                          Photos de nos clients ({allCustomerPhotos.length})
+                          {tpd.customerPhotos || 'Photos de nos clients'} ({allCustomerPhotos.length})
                         </span>
                       </div>
                       <span style={{ fontSize: '0.6875rem', color: '#64748b' }}>
-                        Cliquez pour agrandir
+                        {tpd.clickToEnlarge || 'Toucher pour agrandir'}
                       </span>
                     </div>
 
@@ -1260,12 +1395,12 @@ export default function ProductDetailModal({
                             cursor: 'pointer',
                             background: '#0f172a'
                           }}
-                          title={`Voir la photo de ${photoItem.author} en grand`}
+                          title={`${tpd.enlargePhoto || 'Agrandir la photo client'} : ${photoItem.author}`}
                           className="customer-photo-thumb-btn"
                         >
                           <img
                             src={photoItem.url}
-                            alt={`Photo client par ${photoItem.author}`}
+                            alt={`${tpd.photoBy || 'Photo de'} ${photoItem.author}`}
                             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                           />
                         </button>
@@ -1274,7 +1409,8 @@ export default function ProductDetailModal({
                   </div>
                 )}
 
-                {/* Filter and Count Bar */}
+                {/* Filter and Count Bar (only when there are reviews) */}
+                {reviews.length > 0 && (
                 <div style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -1300,7 +1436,7 @@ export default function ProductDetailModal({
                         transition: 'all 0.15s'
                       }}
                     >
-                      Tous les avis ({reviews.length})
+                      {tpd.allReviews || 'Tous les avis'} ({reviews.length})
                     </button>
                     {allCustomerPhotos.length > 0 && (
                       <button
@@ -1323,36 +1459,39 @@ export default function ProductDetailModal({
                         }}
                       >
                         <Camera size={13} />
-                        <span>Avec photos ({reviews.filter(r => (Array.isArray(r.photos) ? r.photos.length : (JSON.parse(r.photos_json || '[]')).length) > 0).length})</span>
+                        <span>{tpd.withPhotos || 'Avec photos'} ({reviews.filter(r => (Array.isArray(r.photos) ? r.photos.length : (JSON.parse(r.photos_json || '[]')).length) > 0).length})</span>
                       </button>
                     )}
                   </div>
                 </div>
+                )}
 
                 {/* Reviews List */}
                 {isLoadingReviews ? (
                   <div style={{ textAlign: 'center', padding: '1.5rem', color: '#64748b' }}>
                     <Loader2 size={24} className="spin-icon" style={{ margin: '0 auto 0.5rem' }} />
                     <span style={{ fontSize: '0.8125rem' }}>
-                      {lang === 'fr' ? 'Chargement des avis...' : lang === 'de' ? 'Bewertungen werden geladen...' : lang === 'es' ? 'Cargando reseñas...' : 'Loading reviews...'}
+                      {tpd.loadingReviews || 'Chargement des avis...'}
                     </span>
                   </div>
                 ) : (filterOnlyWithPhotos ? reviews.filter(r => (Array.isArray(r.photos) ? r.photos.length : (JSON.parse(r.photos_json || '[]')).length) > 0) : reviews).length === 0 ? (
+                  filterOnlyWithPhotos ? (
                   <div style={{ textAlign: 'center', padding: '1.5rem', background: '#ffffff', borderRadius: '10px', color: '#64748b' }}>
                     <MessageSquare size={28} style={{ margin: '0 auto 0.5rem', color: '#94a3b8' }} />
                     <p style={{ margin: 0, fontSize: '0.875rem' }}>
                       {filterOnlyWithPhotos
-                        ? (lang === 'fr' ? 'Aucun avis avec photo pour le moment.' : lang === 'de' ? 'Noch keine Bewertungen mit Foto.' : lang === 'es' ? 'Aún no hay reseñas con foto.' : 'No photo reviews yet.')
-                        : (lang === 'fr' ? 'Aucun avis pour cet article pour le moment.' : lang === 'de' ? 'Noch keine Bewertungen für diesen Artikel.' : lang === 'es' ? 'Aún no hay reseñas para este artículo.' : 'No reviews for this item yet.')}
+                        ? (tpd.noPhotoReviews || 'Aucun avis avec photo pour le moment.')
+                        : (tpd.noReviewsForItem || 'Aucun avis pour cet article pour le moment.')}
                     </p>
                   </div>
+                  ) : null
                 ) : (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                     {(filterOnlyWithPhotos ? reviews.filter(r => (Array.isArray(r.photos) ? r.photos.length : (JSON.parse(r.photos_json || '[]')).length) > 0) : reviews).map((rev) => {
                       const dateLocale = lang === 'fr' ? 'fr-FR' : lang === 'de' ? 'de-DE' : lang === 'es' ? 'es-ES' : 'en-GB';
                       const revDate = rev.created_at
                         ? new Date(rev.created_at).toLocaleDateString(dateLocale, { day: 'numeric', month: 'short', year: 'numeric' })
-                        : (lang === 'fr' ? 'Récent' : lang === 'de' ? 'Aktuell' : lang === 'es' ? 'Reciente' : 'Recent');
+                        : '';
 
                       const hasVoted = votedHelpfulIds.has(rev.id);
 
@@ -1399,12 +1538,12 @@ export default function ProductDetailModal({
                                   <strong style={{ fontSize: '0.875rem', color: '#0f172a' }}>{rev.author_name}</strong>
                                   {Boolean(rev.is_verified_buyer) && (
                                     <span style={{ fontSize: '0.6875rem', background: '#ecfdf5', color: '#059669', padding: '0.1rem 0.4rem', borderRadius: '4px', fontWeight: 600 }}>
-                                      ✓ Achat vérifié UE
+                                      ✓ {tpd.verifiedPurchase || 'Achat vérifié UE'}
                                     </span>
                                   )}
                                 </div>
                                 <div style={{ fontSize: '0.6875rem', color: '#94a3b8' }}>
-                                  Avis posté le {revDate}
+                                  {tpd.postedOn || 'Avis posté le'} {revDate}
                                 </div>
                               </div>
                             </div>
@@ -1453,12 +1592,12 @@ export default function ProductDetailModal({
                                       cursor: 'pointer',
                                       background: '#0f172a'
                                     }}
-                                    title="Agrandir la photo client"
+                                    title={tpd.enlargePhoto || 'Agrandir la photo client'}
                                     className="customer-review-photo-btn"
                                   >
                                     <img
                                       src={pUrl}
-                                      alt={`Photo ${pIdx + 1} de ${rev.author_name}`}
+                                      alt={`${tpd.photoPreview || 'Photo'} ${pIdx + 1} : ${rev.author_name}`}
                                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                                     />
                                   </button>
@@ -1487,7 +1626,7 @@ export default function ProductDetailModal({
                               }}
                             >
                               <ThumbsUp size={13} color={hasVoted ? '#059669' : '#64748b'} />
-                              <span>Utile ({rev.helpful_count || 0})</span>
+                              <span>{tpd.helpful || 'Utile'} ({rev.helpful_count || 0})</span>
                             </button>
                           </div>
                         </div>
@@ -1517,7 +1656,7 @@ export default function ProductDetailModal({
                       marginBottom: '0.35rem'
                     }}
                   >
-                    {lang === 'de' ? 'Häufig zusammen gekauft' : lang === 'fr' ? 'Complément utile' : 'Frequently paired with'}
+                    {tpd.frequentlyPaired || 'Complément utile'}
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                     <img
@@ -1541,7 +1680,7 @@ export default function ProductDetailModal({
                       onClick={() => onAddToCart(bundleProduct, 1)}
                     >
                       <Plus size={14} />
-                      {tp.addToCart || 'Add'}
+                      {tp.addToCartShort || tp.addToCart || 'Ajouter'}
                     </button>
                   </div>
                 </div>
@@ -1552,7 +1691,7 @@ export default function ProductDetailModal({
           {/* Sticky Mobile Add-to-Cart Bar */}
           <div className="pdp-mobile-sticky-bar">
             <div className="pdp-mobile-sticky-info">
-              <div className="pdp-mobile-sticky-name">{getProductName(product, lang)}</div>
+              <div className="pdp-mobile-sticky-name pdp-sticky-title-clamp" title={getProductName(product, lang)}>{getProductName(product, lang)}</div>
               <div className="pdp-mobile-sticky-price">{formatPrice(product.price)}</div>
             </div>
             <button
@@ -1561,7 +1700,7 @@ export default function ProductDetailModal({
               onClick={handleAddToCartWithVariants}
             >
               <ShoppingBag size={16} />
-              <span>{tpd.addToCart || tp.addToCart || 'Add to Cart'}</span>
+              <span>{tpd.addToCart || tp.addToCart || 'Ajouter au panier'}</span>
             </button>
           </div>
         </div>
@@ -1572,7 +1711,7 @@ export default function ProductDetailModal({
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Visionneuse de photo client"
+          aria-label={tpd.photoViewerLabel || 'Visionneuse de photo client'}
           style={{
             position: 'fixed',
             inset: 0,
@@ -1617,7 +1756,7 @@ export default function ProductDetailModal({
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                 <Camera size={16} color="#60a5fa" />
                 <span style={{ fontSize: '0.875rem', fontWeight: 700, color: '#f8fafc' }}>
-                  Photo client réelle • {lightboxIndex + 1} sur {allCustomerPhotos.length}
+                  {tpd.customerPhoto || 'Photo client réelle'} • {lightboxIndex + 1} {tpd.photoOf || 'sur'} {allCustomerPhotos.length}
                 </span>
               </div>
               <button
@@ -1636,7 +1775,7 @@ export default function ProductDetailModal({
                   cursor: 'pointer',
                   transition: 'background 0.2s'
                 }}
-                title="Fermer (Échap)"
+                title={tpd.close || 'Fermer'} aria-label={tpd.close || 'Fermer'}
               >
                 <X size={18} />
               </button>
@@ -1656,7 +1795,7 @@ export default function ProductDetailModal({
             }}>
               <img
                 src={allCustomerPhotos[lightboxIndex].url}
-                alt={`Photo client par ${allCustomerPhotos[lightboxIndex].author}`}
+                alt={`${tpd.photoBy || 'Photo de'} ${allCustomerPhotos[lightboxIndex].author}`}
                 style={{
                   maxWidth: '100%',
                   maxHeight: '62vh',
@@ -1689,7 +1828,7 @@ export default function ProductDetailModal({
                       cursor: 'pointer',
                       boxShadow: '0 4px 6px rgba(0,0,0,0.3)'
                     }}
-                    title="Photo précédente (Flèche gauche)"
+                    title={tpd.previousImage || 'Image précédente'}
                   >
                     <ChevronLeft size={24} />
                   </button>
@@ -1716,7 +1855,7 @@ export default function ProductDetailModal({
                       cursor: 'pointer',
                       boxShadow: '0 4px 6px rgba(0,0,0,0.3)'
                     }}
-                    title="Photo suivante (Flèche droite)"
+                    title={tpd.nextImage || 'Image suivante'}
                   >
                     <ChevronRight size={24} />
                   </button>
@@ -1737,12 +1876,12 @@ export default function ProductDetailModal({
                   </strong>
                   {allCustomerPhotos[lightboxIndex].isVerified && (
                     <span style={{ fontSize: '0.6875rem', background: 'rgba(5, 150, 105, 0.25)', color: '#34d399', padding: '0.15rem 0.45rem', borderRadius: '4px', fontWeight: 600 }}>
-                      ✓ Achat vérifié UE
+                      ✓ {tpd.verifiedPurchase || 'Achat vérifié UE'}
                     </span>
                   )}
                   {allCustomerPhotos[lightboxIndex].date && (
                     <span style={{ fontSize: '0.7rem', color: '#64748b' }}>
-                      {new Date(allCustomerPhotos[lightboxIndex].date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}
+                      {new Date(allCustomerPhotos[lightboxIndex].date).toLocaleDateString(lang === 'fr' ? 'fr-FR' : lang === 'de' ? 'de-DE' : lang === 'es' ? 'es-ES' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
                     </span>
                   )}
                 </div>
