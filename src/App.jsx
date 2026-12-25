@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo, useRef, useCallback, lazy, Suspens
 import AnnouncementBar from './components/AnnouncementBar';
 import Header from './components/Header';
 import HeroBanner from './components/HeroBanner';
+import NewYearPromo from './components/NewYearPromo';
 import TrustBar from './components/TrustBar';
 import CategoryCard from './components/CategoryCard';
 import SectionHeader from './components/SectionHeader';
@@ -1604,6 +1605,16 @@ export default function App() {
              EXACT HOMEPAGE HIERARCHY (Sections 14, 15, 16, 17)
              ======================================================== */
           <>
+            {/* 0. New Year promo (auto-hides after 1 Jan 2027 23:59 Berlin) */}
+            <NewYearPromo
+              products={CATALOG_PRODUCTS}
+              categories={MAIN_CATEGORIES}
+              lang={currentLang}
+              onOpenProduct={handleOpenProduct}
+              onShopNow={() => handleOpenShop('all')}
+              onSelectCategory={(catId) => handleOpenShop(catId)}
+            />
+
             {/* 1. Hero Banner */}
             <HeroBanner
               onShopNow={() => handleOpenShop('all')}
